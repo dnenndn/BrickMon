@@ -123,3 +123,11 @@ def test_reads_hold_the_lock(tmp_path):
     ob.db = Guard()
     ob.pending()
     ob.oldest_pending()
+
+
+def test_last_error_reported(tmp_path):
+    ob = Outbox(tmp_path / 'o.db')
+    ob.add('alert', 'telegram', '1', {'text': 'a'}, ts=T)
+    ob.run_once({'telegram': Sender(fail=True)}, T + 1)
+    e = ob.last_error()
+    assert e['channel'] == 'telegram' and 'no internet' in e['error']

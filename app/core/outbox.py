@@ -47,6 +47,12 @@ class Outbox:
             r = self.db.execute("SELECT MIN(ts) FROM outbox WHERE status='pending'").fetchone()
         return r[0] if r else None
 
+    def last_error(self):
+        with self.lock:
+            r = self.db.execute("SELECT channel, error, next_try, tries FROM outbox WHERE status='pending' AND error IS NOT NULL "
+                                'ORDER BY id DESC LIMIT 1').fetchone()
+        return {'channel': r[0], 'error': r[1], 'next_try': r[2], 'tries': r[3]} if r else None
+
     def run_once(self, senders, now=None, retry_s=60, alert_max_h=48):
         now = now or time.time()
         res = {'sent': 0, 'failed': 0, 'expired': 0}

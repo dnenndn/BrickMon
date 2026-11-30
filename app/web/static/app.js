@@ -694,7 +694,12 @@ routes.network = async () => {
 /* ------------------------------------------------------------------ system */
 routes.system = async () => {
   const [m, c, n] = await Promise.all([api('/api/model'), api('/api/config'), api('/api/notify/log')]);
-  api('/api/notify/pending').then(p => { const el = $('#obpend'); if (el) el.innerHTML = p.pending ? `<span class="badge amber">${p.pending} waiting to be sent</span> since ${fmtT(p.oldest)} – no internet? They go out by themselves when the connection is back.` : 'Outbox empty – everything sent.'; }).catch(() => {});
+  api('/api/notify/pending').then(p => { const el = $('#obpend'); if (!el) return;
+    const t = p.telegram || {}; const chats = (t.chat_ids || []).map(String);
+    let h = p.pending ? `<span class="badge amber">${p.pending} waiting to be sent</span> since ${fmtT(p.oldest)} – they go out by themselves when the connection works.` : 'Outbox empty – everything sent.';
+    if (p.last_error) h += `<div class="warnbox" style="margin-top:6px">Last error (${esc(p.last_error.channel)}, ${p.last_error.tries} tries): <b>${esc(p.last_error.error)}</b></div>`;
+    h += `<div>Telegram: ${t.token_set ? `bot ${esc(t.bot_id)}` : '<b>no bot token</b>'} → chat ${chats.length ? esc(chats.join(', ')) : '<b>no chat id</b>'}${chats.includes(t.bot_id) ? ' <b class="bad">– this is the bot itself, put YOUR chat id</b>' : ''}${p.enabled === false ? ' · <b>notifications disabled ([notify] enabled = false)</b>' : ''}</div>`;
+    el.innerHTML = h; }).catch(() => {});
   $('#view').innerHTML = `<h1>System</h1><div class="grid g2"><div class="card"><h2>Connection</h2><div id="sys"></div><button id="ntest">Send test notification</button></div>
   <div class="card"><h2>Program model</h2><p>Built from <b>${esc(m.source.awl)}</b> (${m.source.awl_lines} lines), <b>${esc(m.source.sdf)}</b>, ${m.source.cfg ? `<b>${esc(m.source.cfg)}</b>` : '<span class="bad">no hardware configuration</span>'}.</p>
   <p>${m.counts.alarms} PLC alarms with conditions · ${m.counts.drives} drives · ${m.counts.cylinders} supervised cylinders · ${m.counts.timers} timers · ${m.counts.io} named I/O · ${m.blocks.length} logic blocks.</p>

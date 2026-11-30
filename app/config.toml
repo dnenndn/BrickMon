@@ -1,5 +1,7 @@
 # =====================================================================
 #  BRICKMON configuration – brick plant (several machines, one PC)
+#  SECRETS (Telegram bot token and chat ids, AI / Kapso keys, e-mail password, PINs) go in config.local.toml
+#  in this same folder: it is read on top of this file and is never put in git. See config.local.example.toml.
 #  Global sections below apply to every machine; each [[machines]] entry at the end
 #  overrides what differs (PLC address, DB read ranges, ...).
 # =====================================================================
@@ -163,10 +165,11 @@ repeat_suppress_min = 10
 telegram_alerts = ["pillar", "breakdown", "not_running"]   # alerts that go to Telegram (reports always do); others: e-mail / webhook only
 outbox_retry_s = 60                # no internet: every message waits on disk (var/outbox_<machine>.db) and is retried
 outbox_alert_max_h = 48            # alerts older than this are dropped instead of sent late; reports are never dropped
+# proxy = "http://10.0.0.1:8080"   # only if this PC reaches the internet through a proxy (the BrickMon service does not see the browser's proxy)
 
 [notify.telegram]
-bot_token = "8269132469:AAHiDZsuAQ5V1wzAGXuFh1hy41j-m3NnTgw"             # create a bot with @BotFather, paste the token here
-chat_ids = [8714636303]              # e.g. [123456789, -100987654321]
+bot_token = ""             # put the real token in config.local.toml (not in git) – create a bot with @BotFather
+chat_ids = []              # your chat id from getUpdates ("chat":{"id": ...}), NOT the bot id – in config.local.toml
 
 [notify.email]
 smtp_host = ""
@@ -179,6 +182,13 @@ to = []
 
 [notify.webhook]
 url = ""                   # optional: Teams / Slack / WhatsApp gateway
+
+[tls]
+# Company firewall that inspects HTTPS ("self-signed certificate in certificate chain" on the System page):
+# BrickMon first uses the Windows certificate store (package truststore). If that is not enough, export the
+# firewall's ROOT certificate from the browser (padlock › certificate › top of the chain › export, Base64 .cer),
+# put it in the app folder and name it here:
+# ca_file = "company_ca.cer"
 
 [security]
 # PINs entered in the UI (top right). Change them!

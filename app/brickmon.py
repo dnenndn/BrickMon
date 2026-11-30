@@ -17,6 +17,9 @@ from datetime import datetime
 from pathlib import Path
 
 HERE = Path(__file__).parent
+
+from core.tls import use_os_trust       # noqa: E402
+use_os_trust()                          # check HTTPS certificates with Windows' store (company firewalls)
 sys.path.insert(0, str(HERE))
 
 try:
@@ -38,6 +41,21 @@ def deep_merge(a, b):
     for k, v in b.items():
         out[k] = deep_merge(out[k], v) if isinstance(v, dict) and isinstance(out.get(k), dict) else v
     return out
+
+
+def load_config(path):
+    """config.toml, then config.local.toml from the same folder on top of it (not in git: bot token, chat ids,
+    API keys, PINs, e-mail password). [machine_overrides.<id>] in the local file changes one machine's settings."""
+    path = Path(path)
+    cfg = tomllib.loads(path.read_text(encoding='utf-8'))
+    local = path.with_name('config.local.toml')
+    if local.exists():
+        loc = tomllib.loads(local.read_text(encoding='utf-8'))
+        mo = loc.pop('machine_overrides', {})
+        cfg = deep_merge(cfg, loc)
+        if 'machines' in cfg:
+            cfg['machines'] = [deep_merge(m, mo.get(m.get('id'), {})) for m in cfg['machines']]
+    return cfg
 
 
 def machine_list(cfg):
@@ -119,7 +137,11 @@ def main():
     ap.add_argument('--machine', action='append', help='only start this machine id or group (repeatable)')
     ap.add_argument('--port', type=int)
     a = ap.parse_args()
-    cfg = tomllib.loads(Path(a.config).read_text(encoding='utf-8'))
+    cfg = load_config(a.config)
+    ca = (cfg.get('tls') or {}).get('ca_file')
+    if ca:
+        from core.tls import add_ca_file
+        add_ca_file(ca if Path(ca).is_absolute() else str(HERE / ca))
     logging.basicConfig(level=getattr(logging, cfg.get('log_level', 'INFO')),
                         format='%(asctime)s %(levelname)s %(name)s: %(message)s')
     mdefs = machine_list(cfg)

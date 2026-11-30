@@ -3,3 +3,4 @@ flask>=3.0
 waitress>=3.0
 tomli>=2.0; python_version < "3.11"
 anthropic>=0.40
+truststore>=0.9            # HTTPS through company firewalls: use the Windows certificate store

@@ -1,0 +1,11 @@
+# runtime data and secrets – never in git
+app/var/
+app/config.local.toml
+app/*.cer
+app/*.pem
+run_service.bat
+nssm.exe
+nssm/
+__pycache__/
+.pytest_cache/
+.superpowers/

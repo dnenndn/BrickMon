@@ -783,7 +783,12 @@ def create_app(ctx):
     @app.route('/api/notify/pending')
     def notify_pending():
         ob = ctx['notifier'].outbox
-        return jsonify({'pending': ob.pending(), 'oldest': ob.oldest_pending()})
+        cfg_n = cfg.get('notify', {})
+        tg = cfg_n.get('telegram', {})
+        return jsonify({'pending': ob.pending(), 'oldest': ob.oldest_pending(), 'last_error': ob.last_error(),
+                        'telegram': {'token_set': bool(tg.get('bot_token')), 'chat_ids': tg.get('chat_ids', []),
+                                     'bot_id': (tg.get('bot_token') or ':').split(':')[0]},
+                        'enabled': cfg_n.get('enabled', True)})
 
     @app.route('/api/notify/test', methods=['POST'])
     def notify_test():

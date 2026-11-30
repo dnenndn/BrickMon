@@ -1,0 +1,25 @@
+# Copy this file to config.local.toml (same folder) and fill in. config.local.toml is read on top of config.toml
+# and is never put in git, so the bot token, keys and passwords stay on the plant PC.
+
+[notify.telegram]
+bot_token = ""            # from @BotFather
+chat_ids = []             # YOUR chat id (getUpdates "chat":{"id": ...}), not the bot id
+
+# [notify.email]
+# user = ""
+# password = ""
+
+# [ai]
+# enabled = true
+# api_key = "sk-ant-..."
+
+# [whatsapp]
+# api_key = ""
+# phone_number_id = ""
+
+# [security]
+# pins = { operator = "1111", maintenance = "2222", engineer = "9999" }
+
+# One machine's settings (by id), e.g. an IP address that should not be published:
+# [machine_overrides.B2_MOUL.plc]
+# ip = "192.168.x.x"
