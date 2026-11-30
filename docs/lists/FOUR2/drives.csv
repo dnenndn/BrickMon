@@ -1,0 +1,34 @@
+﻿Tag;Name;PIW/PQW;DP address;Command byte;Run bit;Fault bit;Driver FC;Called in;Disabled in PLC
+VT_TIRO;VT_TIRO Draught fans (controller);;;;DB540.DBX3.1;DB540.DBX3.6;;;False
+VT_TIRO_1;VT_TIRO_1 Draught fan 1;;;;DB541.DBX3.1;DB541.DBX3.6;;;False
+VT_TIRO_2;VT_TIRO_2 Draught fan 2;;;;DB542.DBX3.1;DB542.DBX3.6;;;False
+VT_RCP;VT_RCP Recovery fan;;;;DB550.DBX3.1;DB550.DBX3.6;;;False
+VT_BOV_IMP;VT_BOV_IMP Roof supply fans (controller);;;;DB610.DBX3.1;DB610.DBX3.6;;;False
+VT_BOV_IMP_1;VT_BOV_IMP_1 Roof supply fan 1;;;;DB611.DBX3.1;DB611.DBX3.6;;;False
+VT_BOV_IMP_2;VT_BOV_IMP_2 Roof supply fan 2;;;;DB612.DBX3.1;DB612.DBX3.6;;;False
+VT_CTRVEC;VT_CTRVEC Counter-current fans (controller);;;;DB620.DBX3.1;DB620.DBX3.6;;;False
+VT_CTRVEC_1;VT_CTRVEC_1 Counter-current fan 1;;;;DB621.DBX3.1;DB621.DBX3.6;;;False
+VT_CTRVEC_2;VT_CTRVEC_2 Counter-current fan 2;;;;DB622.DBX3.1;DB622.DBX3.6;;;False
+VT_CTRVEC_3;VT_CTRVEC_3 Counter-current fan 3;;;;DB623.DBX3.1;DB623.DBX3.6;;;False
+VT_CTRVEC_4;VT_CTRVEC_4 Counter-current fan 4;;;;DB624.DBX3.1;DB624.DBX3.6;;;False
+VT_FOSO_IMP;VT_FOSO_IMP Pit supply fans (controller);;;;DB630.DBX3.1;DB630.DBX3.6;;;False
+VT_FOSO_IMP_1;VT_FOSO_IMP_1 Pit supply fan 1;;;;DB631.DBX3.1;DB631.DBX3.6;;;False
+VT_FOSO_IMP_2;VT_FOSO_IMP_2 Pit supply fan 2;;;;DB632.DBX3.1;DB632.DBX3.6;;;False
+VT_FOSO_EXT;VT_FOSO_EXT Pit extraction fan;;;;DB633.DBX3.1;DB633.DBX3.6;;;False
+VT_QLAT_IZQ;VT_QLAT_IZQ Side burners air fan, left;;;;DB651.DBX3.1;DB651.DBX3.6;;;False
+VT_QLAT_DRC;VT_QLAT_DRC Side burners air fan, right;;;;DB661.DBX3.1;DB661.DBX3.6;;;False
+VT_RCL_1;VT_RCL_1 Recirculation fan 1;;;;DB691.DBX3.1;DB691.DBX3.6;;;False
+VT_RCL_2;VT_RCL_2 Recirculation fan 2;;;;DB692.DBX3.1;DB692.DBX3.6;;;False
+VT_ICV1;VT_ICV1 Burner ICV1 combustion air fan;;;;DB711.DBX3.1;DB711.DBX3.6;;;False
+VT_ICV2;VT_ICV2 Burner ICV2 combustion air fan;;;;DB712.DBX3.1;DB712.DBX3.6;;;False
+VT_ICV3;VT_ICV3 Burner ICV3 combustion air fan;;;;DB713.DBX3.1;DB713.DBX3.6;;;False
+VT_ICV4;VT_ICV4 Burner ICV4 combustion air fan;;;;DB714.DBX3.1;DB714.DBX3.6;;;False
+VT_ICV5;VT_ICV5 Burner ICV5 combustion air fan;;;;DB715.DBX3.1;DB715.DBX3.6;;;False
+VT_ICV6;VT_ICV6 Burner ICV6 combustion air fan;;;;DB716.DBX3.1;DB716.DBX3.6;;;False
+VT_ICV7;VT_ICV7 Burner ICV7 combustion air fan;;;;DB717.DBX3.1;DB717.DBX3.6;;;False
+VT_ICV8;VT_ICV8 Burner ICV8 combustion air fan;;;;DB718.DBX3.1;DB718.DBX3.6;;;False
+VT_FOCV1;VT_FOCV1 Vertical burners 1 air fan;;;;DB731.DBX3.1;DB731.DBX3.6;;;False
+VT_FOCV2;VT_FOCV2 Vertical burners 2 air fan;;;;DB732.DBX3.1;DB732.DBX3.6;;;False
+VT_ENFR_1;VT_ENFR_1 Rapid-cooling fan 1;;;;DB751.DBX3.1;DB751.DBX3.6;;;False
+VT_ENFR_2;VT_ENFR_2 Rapid-cooling fan 2;;;;DB752.DBX3.1;DB752.DBX3.6;;;False
+VT_ENFR_3;VT_ENFR_3 Rapid-cooling fan 3;;;;DB753.DBX3.1;DB753.DBX3.6;;;False

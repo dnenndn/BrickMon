@@ -1108,8 +1108,6 @@
   },
   "curve_db": 3,
   "read": [
-   "DB10.DBX0.1",
-   "DB10.DBX0.6",
    "DB10.DBX0.7",
    "DB10.DBX1.0",
    "DB10.DBX1.1",
@@ -1117,7 +1115,6 @@
    "DB10.DBX1.3",
    "DB10.DBX1.4",
    "DB10.DBX1.5",
-   "DB10.DBX1.7",
    "DB10.DBX11.0",
    "DB10.DBX11.1",
    "DB10.DBX11.2",
@@ -1188,7 +1185,6 @@
    "DB10.DBX23.1",
    "DB10.DBX23.2",
    "DB10.DBX23.3",
-   "DB10.DBX23.4",
    "DB10.DBX23.5",
    "DB10.DBX23.6",
    "DB10.DBX23.7",
@@ -1196,7 +1192,6 @@
    "DB10.DBX24.1",
    "DB10.DBX24.2",
    "DB10.DBX24.3",
-   "DB10.DBX24.4",
    "DB10.DBX24.5",
    "DB10.DBX24.6",
    "DB10.DBX25.0",
@@ -1207,25 +1202,11 @@
    "DB10.DBX25.5",
    "DB10.DBX25.6",
    "DB10.DBX25.7",
-   "DB10.DBX26.0",
-   "DB10.DBX26.1",
-   "DB10.DBX26.2",
-   "DB10.DBX26.3",
-   "DB10.DBX26.4",
-   "DB10.DBX26.5",
    "DB10.DBX26.7",
    "DB10.DBX27.1",
    "DB10.DBX27.2",
    "DB10.DBX27.6",
    "DB10.DBX27.7",
-   "DB10.DBX28.0",
-   "DB10.DBX28.1",
-   "DB10.DBX28.2",
-   "DB10.DBX28.3",
-   "DB10.DBX28.4",
-   "DB10.DBX29.0",
-   "DB10.DBX29.1",
-   "DB10.DBX29.6",
    "DB10.DBX3.0",
    "DB10.DBX3.1",
    "DB10.DBX3.2",
@@ -1244,16 +1225,12 @@
    "DB10.DBX30.7",
    "DB10.DBX31.0",
    "DB10.DBX31.1",
-   "DB10.DBX31.2",
-   "DB10.DBX31.3",
    "DB10.DBX31.4",
    "DB10.DBX31.5",
    "DB10.DBX31.6",
    "DB10.DBX31.7",
    "DB10.DBX32.0",
    "DB10.DBX33.0",
-   "DB10.DBX33.1",
-   "DB10.DBX33.2",
    "DB10.DBX33.3",
    "DB10.DBX33.4",
    "DB10.DBX33.5",
@@ -1302,11 +1279,9 @@
    "DB10.DBX5.0",
    "DB10.DBX5.1",
    "DB10.DBX5.2",
-   "DB10.DBX5.4",
    "DB10.DBX7.0",
    "DB10.DBX7.1",
    "DB10.DBX7.2",
-   "DB10.DBX7.4",
    "DB10.DBX8.0",
    "DB10.DBX8.1",
    "DB10.DBX8.2",
@@ -2930,12 +2905,6 @@
    "byte0": 26
   },
   {
-   "index": 15,
-   "area": "Alarm word 15",
-   "prefix": "DB10.DBX",
-   "byte0": 28
-  },
-  {
    "index": 16,
    "area": "Alarm word 16",
    "prefix": "DB10.DBX",
@@ -3113,75 +3082,9 @@
    "area": "Gas & safety",
    "severity": "critical",
    "signals": [
-    "aRMP_GAS00"
+    "aRMP_GAS"
    ],
    "scada_count": 5
-  },
-  {
-   "no": 8,
-   "group": 1,
-   "addr": "DB10.DBX1.7",
-   "fc": "FC10",
-   "net": 1,
-   "line": 0,
-   "text": "Protection tripped: 24 Vdc ICVs 5,6,7 and 8 (Q16, Q101)",
-   "text2": "F1_008 Fallo protección de 24 Vdc de los ICVs 5,6,7 y 8 (Q16, Q101)",
-   "text_source": "SCADA",
-   "latched": false,
-   "possibly_disabled": false,
-   "expr": {
-    "t": "bit",
-    "a": "DB10.DBX1.7"
-   },
-   "zone": 0,
-   "area": "Burners ICV",
-   "severity": "critical",
-   "signals": [],
-   "scada_count": 1
-  },
-  {
-   "no": 10,
-   "group": 1,
-   "addr": "DB10.DBX0.1",
-   "fc": "FC10",
-   "net": 1,
-   "line": 0,
-   "text": "Communication fault fan Foso 2 (Q210,A431)",
-   "text2": "F1_010 Fallo Comunicación Ventilador Foso 2 (Q210,A431)",
-   "text_source": "SCADA",
-   "latched": false,
-   "possibly_disabled": false,
-   "expr": {
-    "t": "bit",
-    "a": "DB10.DBX0.1"
-   },
-   "zone": 0,
-   "area": "Fans",
-   "severity": "critical",
-   "signals": [],
-   "scada_count": 1
-  },
-  {
-   "no": 15,
-   "group": 1,
-   "addr": "DB10.DBX0.6",
-   "fc": "FC10",
-   "net": 1,
-   "line": 0,
-   "text": "Communication fault Ventildor Extracción roof 2 left (Q213,A37)",
-   "text2": "F1_015 Fallo Comunicación Ventildor Extracción Boveda 2 Izquierdo (Q213,A37)",
-   "text_source": "SCADA",
-   "latched": false,
-   "possibly_disabled": false,
-   "expr": {
-    "t": "bit",
-    "a": "DB10.DBX0.6"
-   },
-   "zone": 0,
-   "area": "Communication",
-   "severity": "critical",
-   "signals": [],
-   "scada_count": 1
   },
   {
    "no": 16,
@@ -3238,9 +3141,9 @@
    "fc": "FC10",
    "net": 2,
    "line": 0,
-   "text": "Gas train fault",
+   "text": "Signal ALM_COM_PLC (SCADA text \"Gas train fault\" does not match)",
    "text2": "F1_018 Fallo Rampa de GAS",
-   "text_source": "SCADA",
+   "text_source": "program",
    "latched": false,
    "possibly_disabled": false,
    "expr": {
@@ -3504,28 +3407,6 @@
    "scada_count": 3
   },
   {
-   "no": 37,
-   "group": 3,
-   "addr": "DB10.DBX5.4",
-   "fc": "FC10",
-   "net": 3,
-   "line": 0,
-   "text": "Presostato Gas burner side zone 1",
-   "text2": "F1_037 Presostato Gas Quemador Lateral Zona 1",
-   "text_source": "SCADA",
-   "latched": false,
-   "possibly_disabled": false,
-   "expr": {
-    "t": "bit",
-    "a": "DB10.DBX5.4"
-   },
-   "zone": 0,
-   "area": "Side burners",
-   "severity": "critical",
-   "signals": [],
-   "scada_count": 1
-  },
-  {
    "no": 41,
    "group": 3,
    "addr": "DB10.DBX4.0",
@@ -3698,28 +3579,6 @@
     "FOCL2.BITS_EST.aSP_AIR"
    ],
    "scada_count": 32
-  },
-  {
-   "no": 53,
-   "group": 4,
-   "addr": "DB10.DBX7.4",
-   "fc": "FC10",
-   "net": 4,
-   "line": 0,
-   "text": "Presostato Gas burner side zone 2",
-   "text2": "F1_053 Presostato Gas Quemador Lateral Zona 2",
-   "text_source": "SCADA",
-   "latched": false,
-   "possibly_disabled": false,
-   "expr": {
-    "t": "bit",
-    "a": "DB10.DBX7.4"
-   },
-   "zone": 0,
-   "area": "Side burners",
-   "severity": "critical",
-   "signals": [],
-   "scada_count": 1
   },
   {
    "no": 65,
@@ -3989,7 +3848,7 @@
    "area": "Burners ICV",
    "severity": "critical",
    "signals": [
-    "6ICV1.aTEMP_ALTA"
+    "ICV1.aTEMP_ALTA"
    ],
    "scada_count": 99
   },
@@ -4013,7 +3872,7 @@
    "area": "Burners ICV",
    "severity": "critical",
    "signals": [
-    "6ICV2.aTEMP_ALTA"
+    "ICV2.aTEMP_ALTA"
    ],
    "scada_count": 84
   },
@@ -4181,7 +4040,7 @@
    "area": "Burners ICV",
    "severity": "critical",
    "signals": [
-    "7ICV1.aSP_AIR"
+    "ICV1.aSP_AIR"
    ],
    "scada_count": 35
   },
@@ -4205,7 +4064,7 @@
    "area": "Burners ICV",
    "severity": "critical",
    "signals": [
-    "7ICV2.aSP_AIR"
+    "ICV2.aSP_AIR"
    ],
    "scada_count": 32
   },
@@ -4613,7 +4472,7 @@
    "area": "Burners ICV",
    "severity": "critical",
    "signals": [
-    "4ICV1.aMIN_ENC"
+    "ICV1.aMIN_ENC"
    ],
    "scada_count": 25
   },
@@ -4637,7 +4496,7 @@
    "area": "Burners ICV",
    "severity": "critical",
    "signals": [
-    "4ICV2.aMIN_ENC"
+    "ICV2.aMIN_ENC"
    ],
    "scada_count": 2
   },
@@ -4853,7 +4712,7 @@
    "area": "Probes & sensors",
    "severity": "warning",
    "signals": [
-    "0TEMP.PREC_1.LEC.aERR"
+    "TEMP.PREC_1.LEC.aERR"
    ],
    "scada_count": 6
   },
@@ -4877,7 +4736,7 @@
    "area": "Probes & sensors",
    "severity": "warning",
    "signals": [
-    "0TEMP.PREC_2.LEC.aERR"
+    "TEMP.PREC_2.LEC.aERR"
    ],
    "scada_count": 1
   },
@@ -4901,7 +4760,7 @@
    "area": "Probes & sensors",
    "severity": "warning",
    "signals": [
-    "0TEMP.FOCL1.LEC.aERR"
+    "TEMP.FOCL1.LEC.aERR"
    ],
    "scada_count": 11
   },
@@ -4925,7 +4784,7 @@
    "area": "Probes & sensors",
    "severity": "warning",
    "signals": [
-    "0TEMP.FOCL2.LEC.aERR"
+    "TEMP.FOCL2.LEC.aERR"
    ],
    "scada_count": 1
   },
@@ -4949,7 +4808,7 @@
    "area": "Probes & sensors",
    "severity": "warning",
    "signals": [
-    "0TEMP.FOCV1.LEC.aERR"
+    "TEMP.FOCV1.LEC.aERR"
    ],
    "scada_count": 8
   },
@@ -4973,7 +4832,7 @@
    "area": "Probes & sensors",
    "severity": "warning",
    "signals": [
-    "0TEMP.FOCV2.LEC.aERR"
+    "TEMP.FOCV2.LEC.aERR"
    ],
    "scada_count": 480
   },
@@ -4997,7 +4856,7 @@
    "area": "Probes & sensors",
    "severity": "warning",
    "signals": [
-    "0TEMP.ICV1.LEC.aERR"
+    "TEMP.ICV1.LEC.aERR"
    ],
    "scada_count": 8
   },
@@ -5021,7 +4880,7 @@
    "area": "Probes & sensors",
    "severity": "warning",
    "signals": [
-    "0TEMP.ICV2.LEC.aERR"
+    "TEMP.ICV2.LEC.aERR"
    ],
    "scada_count": 7
   },
@@ -5045,7 +4904,7 @@
    "area": "Probes & sensors",
    "severity": "warning",
    "signals": [
-    "0TEMP.ICV3.LEC.aERR"
+    "TEMP.ICV3.LEC.aERR"
    ],
    "scada_count": 10
   },
@@ -5069,7 +4928,7 @@
    "area": "Probes & sensors",
    "severity": "warning",
    "signals": [
-    "0TEMP.ICV4.LEC.aERR"
+    "TEMP.ICV4.LEC.aERR"
    ],
    "scada_count": 8
   },
@@ -5093,7 +4952,7 @@
    "area": "Probes & sensors",
    "severity": "warning",
    "signals": [
-    "0TEMP.ICV5.LEC.aERR"
+    "TEMP.ICV5.LEC.aERR"
    ],
    "scada_count": 7
   },
@@ -5117,7 +4976,7 @@
    "area": "Probes & sensors",
    "severity": "warning",
    "signals": [
-    "0TEMP.ICV6.LEC.aERR"
+    "TEMP.ICV6.LEC.aERR"
    ],
    "scada_count": 1
   },
@@ -5141,7 +5000,7 @@
    "area": "Probes & sensors",
    "severity": "warning",
    "signals": [
-    "0TEMP.ICV7.LEC.aERR"
+    "TEMP.ICV7.LEC.aERR"
    ],
    "scada_count": 2
   },
@@ -5174,7 +5033,7 @@
    "area": "Probes & sensors",
    "severity": "warning",
    "signals": [
-    "0TEMP.ICV8.LEC.aERR",
+    "TEMP.ICV8.LEC.aERR",
     "ALR.GRUAL.GRUAL[10]"
    ],
    "scada_count": 5
@@ -5199,7 +5058,7 @@
    "area": "Probes & sensors",
    "severity": "warning",
    "signals": [
-    "0TEMP.ENFR.LEC.aERR"
+    "TEMP.ENFR.LEC.aERR"
    ],
    "scada_count": 1127
   },
@@ -5267,7 +5126,7 @@
    "area": "Probes & sensors",
    "severity": "warning",
    "signals": [
-    "0TEMP.ENF_1.LEC.aERR"
+    "TEMP.ENF_1.LEC.aERR"
    ],
    "scada_count": 16
   },
@@ -5357,7 +5216,7 @@
    "area": "Probes & sensors",
    "severity": "warning",
    "signals": [
-    "0TEMP.RCP_CND.LEC.aERR"
+    "TEMP.RCP_CND.LEC.aERR"
    ],
    "scada_count": 17022
   },
@@ -5381,7 +5240,7 @@
    "area": "Probes & sensors",
    "severity": "warning",
    "signals": [
-    "0TEMP.2_RCP_CND.LEC.aERR"
+    "TEMP.2_RCP_CND.LEC.aERR"
    ],
    "scada_count": 5
   },
@@ -5405,7 +5264,7 @@
    "area": "Probes & sensors",
    "severity": "warning",
    "signals": [
-    "0TEMP.BOV_EXT.LEC.aERR"
+    "TEMP.BOV_EXT.LEC.aERR"
    ],
    "scada_count": 11
   },
@@ -5429,7 +5288,7 @@
    "area": "Probes & sensors",
    "severity": "warning",
    "signals": [
-    "0TEMP.FOSO_IMP.LEC.aERR"
+    "TEMP.FOSO_IMP.LEC.aERR"
    ],
    "scada_count": 1
   },
@@ -5453,7 +5312,7 @@
    "area": "Probes & sensors",
    "severity": "warning",
    "signals": [
-    "0TEMP.PREC_3.LEC.aERR"
+    "TEMP.PREC_3.LEC.aERR"
    ],
    "scada_count": 441
   },
@@ -5499,7 +5358,7 @@
    "area": "Probes & sensors",
    "severity": "warning",
    "signals": [
-    "0TEMP.ICV9.LEC.aERR"
+    "TEMP.ICV9.LEC.aERR"
    ],
    "scada_count": 113
   },
@@ -5532,7 +5391,7 @@
    "area": "Probes & sensors",
    "severity": "warning",
    "signals": [
-    "0TEMP.ENF_5.LEC.aERR",
+    "TEMP.ENF_5.LEC.aERR",
     "ALR.GRUAL.GRUAL[11]"
    ],
    "scada_count": 9
@@ -5557,7 +5416,7 @@
    "area": "Probes & sensors",
    "severity": "warning",
    "signals": [
-    "0PRES.TIRO_1.LEC.aERR"
+    "PRES.TIRO_1.LEC.aERR"
    ],
    "scada_count": 298
   },
@@ -5581,7 +5440,7 @@
    "area": "Probes & sensors",
    "severity": "warning",
    "signals": [
-    "0PRES.QLAT_IZQ.LEC.aERR"
+    "PRES.QLAT_IZQ.LEC.aERR"
    ],
    "scada_count": 8
   },
@@ -5605,7 +5464,7 @@
    "area": "Probes & sensors",
    "severity": "warning",
    "signals": [
-    "0PRES.QLAT_DRC.LEC.aERR"
+    "PRES.QLAT_DRC.LEC.aERR"
    ],
    "scada_count": 5
   },
@@ -5629,31 +5488,9 @@
    "area": "Probes & sensors",
    "severity": "warning",
    "signals": [
-    "0PRES.EQL.LEC.aERR"
+    "PRES.EQL.LEC.aERR"
    ],
    "scada_count": 392
-  },
-  {
-   "no": 181,
-   "group": 12,
-   "addr": "DB10.DBX23.4",
-   "fc": "FC10",
-   "net": 12,
-   "line": 0,
-   "text": "Pressure sensor reading error balance 2",
-   "text2": "F1_181 Error de lectura del sensor de presión de equilibrio 2",
-   "text_source": "SCADA",
-   "latched": false,
-   "possibly_disabled": false,
-   "expr": {
-    "t": "bit",
-    "a": "DB10.DBX23.4"
-   },
-   "zone": 0,
-   "area": "Probes & sensors",
-   "severity": "warning",
-   "signals": [],
-   "scada_count": 2
   },
   {
    "no": 182,
@@ -5697,7 +5534,7 @@
    "area": "Probes & sensors",
    "severity": "warning",
    "signals": [
-    "0PRES.FOSO_EXT.LEC.aERR"
+    "PRES.FOSO_EXT.LEC.aERR"
    ],
    "scada_count": 3
   },
@@ -5743,7 +5580,7 @@
    "area": "Fans",
    "severity": "critical",
    "signals": [
-    "0VT_RCP.TEMP_CTRL.LIM.aINF"
+    "VT_RCP.TEMP_CTRL.LIM.aINF"
    ],
    "scada_count": 520
   },
@@ -5791,7 +5628,7 @@
    "area": "Dampers",
    "severity": "critical",
    "signals": [
-    "0RM_ENFR_1.TEMP_CTRL.LIM.a"
+    "RM_ENFR_1.TEMP_CTRL.LIM.a"
    ],
    "scada_count": 86
   },
@@ -5839,7 +5676,7 @@
    "area": "Dampers",
    "severity": "critical",
    "signals": [
-    "0RM_ENFR_2.TEMP_CTRL.LIM.a"
+    "RM_ENFR_2.TEMP_CTRL.LIM.a"
    ],
    "scada_count": 5
   },
@@ -5887,7 +5724,7 @@
    "area": "Dampers",
    "severity": "critical",
    "signals": [
-    "0RM_ENFR_3.TEMP_CTRL.LIM.a"
+    "RM_ENFR_3.TEMP_CTRL.LIM.a"
    ],
    "scada_count": 4
   },
@@ -5983,7 +5820,7 @@
    "area": "Temperatures",
    "severity": "critical",
    "signals": [
-    "1TEMP.RCP_CND.LIM.aSUP"
+    "TEMP.RCP_CND.LIM.aSUP"
    ],
    "scada_count": 224
   },
@@ -6007,31 +5844,9 @@
    "area": "Temperatures",
    "severity": "critical",
    "signals": [
-    "1TEMP.FOSO_IMP.LIM.aSUP"
+    "TEMP.FOSO_IMP.LIM.aSUP"
    ],
    "scada_count": 217
-  },
-  {
-   "no": 205,
-   "group": 13,
-   "addr": "DB10.DBX24.4",
-   "fc": "FC10",
-   "net": 13,
-   "line": 0,
-   "text": "High temperature in pit extraction",
-   "text2": "F1_205 Temperatura alta en la extracción del foso",
-   "text_source": "SCADA",
-   "latched": false,
-   "possibly_disabled": false,
-   "expr": {
-    "t": "bit",
-    "a": "DB10.DBX24.4"
-   },
-   "zone": 0,
-   "area": "Temperatures",
-   "severity": "critical",
-   "signals": [],
-   "scada_count": 21
   },
   {
    "no": 206,
@@ -6053,7 +5868,7 @@
    "area": "Temperatures",
    "severity": "critical",
    "signals": [
-    "1TEMP.BOV_EXT.LIM.aSUP"
+    "TEMP.BOV_EXT.LIM.aSUP"
    ],
    "scada_count": 231
   },
@@ -6101,7 +5916,7 @@
    "area": "Pressures",
    "severity": "critical",
    "signals": [
-    "0PRES.TIRO_1.LIM.aINF"
+    "PRES.TIRO_1.LIM.aINF"
    ],
    "scada_count": 90
   },
@@ -6125,7 +5940,7 @@
    "area": "Pressures",
    "severity": "critical",
    "signals": [
-    "0PRES.TIRO_2.LIM.aINF"
+    "PRES.TIRO_2.LIM.aINF"
    ],
    "scada_count": 74
   },
@@ -6149,7 +5964,7 @@
    "area": "Pressures",
    "severity": "critical",
    "signals": [
-    "1PRES.RCP.LIM.aSUP"
+    "PRES.RCP.LIM.aSUP"
    ],
    "scada_count": 108
   },
@@ -6173,141 +5988,9 @@
    "area": "Pressures",
    "severity": "critical",
    "signals": [
-    "0PRES.RCP.LIM.aINF"
+    "PRES.RCP.LIM.aINF"
    ],
    "scada_count": 23
-  },
-  {
-   "no": 217,
-   "group": 14,
-   "addr": "DB10.DBX26.0",
-   "fc": "FC10",
-   "net": 14,
-   "line": 0,
-   "text": "High pressure pit extraction",
-   "text2": "F1_217 Presión alta el la extracción del foso",
-   "text_source": "SCADA",
-   "latched": false,
-   "possibly_disabled": false,
-   "expr": {
-    "t": "bit",
-    "a": "DB10.DBX26.0"
-   },
-   "zone": 0,
-   "area": "Pressures",
-   "severity": "critical",
-   "signals": [],
-   "scada_count": 64
-  },
-  {
-   "no": 218,
-   "group": 14,
-   "addr": "DB10.DBX26.1",
-   "fc": "FC10",
-   "net": 14,
-   "line": 0,
-   "text": "Low pressure pit extraction",
-   "text2": "F1_218 Presión baja el la extracción del foso",
-   "text_source": "SCADA",
-   "latched": false,
-   "possibly_disabled": false,
-   "expr": {
-    "t": "bit",
-    "a": "DB10.DBX26.1"
-   },
-   "zone": 0,
-   "area": "Pressures",
-   "severity": "critical",
-   "signals": [],
-   "scada_count": 65
-  },
-  {
-   "no": 219,
-   "group": 14,
-   "addr": "DB10.DBX26.2",
-   "fc": "FC10",
-   "net": 14,
-   "line": 0,
-   "text": "High pressure in roof extraction",
-   "text2": "F1_219 Presión alta en la extracción de boveda",
-   "text_source": "SCADA",
-   "latched": false,
-   "possibly_disabled": false,
-   "expr": {
-    "t": "bit",
-    "a": "DB10.DBX26.2"
-   },
-   "zone": 0,
-   "area": "Pressures",
-   "severity": "critical",
-   "signals": [],
-   "scada_count": 65
-  },
-  {
-   "no": 220,
-   "group": 14,
-   "addr": "DB10.DBX26.3",
-   "fc": "FC10",
-   "net": 14,
-   "line": 0,
-   "text": "Low pressure in roof extraction",
-   "text2": "F1_220 Presión baja en la extracción de boveda",
-   "text_source": "SCADA",
-   "latched": false,
-   "possibly_disabled": false,
-   "expr": {
-    "t": "bit",
-    "a": "DB10.DBX26.3"
-   },
-   "zone": 0,
-   "area": "Pressures",
-   "severity": "critical",
-   "signals": [],
-   "scada_count": 11
-  },
-  {
-   "no": 221,
-   "group": 14,
-   "addr": "DB10.DBX26.4",
-   "fc": "FC10",
-   "net": 14,
-   "line": 0,
-   "text": "Presión balance baja",
-   "text2": "F1_221 Presión de equilibrio baja",
-   "text_source": "SCADA",
-   "latched": false,
-   "possibly_disabled": false,
-   "expr": {
-    "t": "bit",
-    "a": "DB10.DBX26.4"
-   },
-   "zone": 0,
-   "area": "Pressures",
-   "severity": "critical",
-   "signals": [],
-   "scada_count": 289
-  },
-  {
-   "no": 222,
-   "group": 14,
-   "addr": "DB10.DBX26.5",
-   "fc": "FC10",
-   "net": 14,
-   "line": 0,
-   "text": "Presión balance alta",
-   "text2": "F1_222 Presión de equilibrio alta",
-   "text_source": "SCADA",
-   "latched": false,
-   "possibly_disabled": false,
-   "expr": {
-    "t": "bit",
-    "a": "DB10.DBX26.5"
-   },
-   "zone": 0,
-   "area": "Pressures",
-   "severity": "critical",
-   "signals": [],
-   "scada_count": 195
   },
   {
    "no": 224,
@@ -6332,182 +6015,6 @@
     "ciH.iCFM_VT_BOV_1"
    ],
    "scada_count": 13
-  },
-  {
-   "no": 225,
-   "group": 15,
-   "addr": "DB10.DBX29.0",
-   "fc": "FC10",
-   "net": 15,
-   "line": 0,
-   "text": "High temperature vertical burners 1 Autoencendido",
-   "text2": "F1_225 Temperatura Alta Quemadores Vertical 1 de Autoencendido",
-   "text_source": "SCADA",
-   "latched": false,
-   "possibly_disabled": false,
-   "expr": {
-    "t": "bit",
-    "a": "DB10.DBX29.0"
-   },
-   "zone": 0,
-   "area": "Vertical burners",
-   "severity": "critical",
-   "signals": [],
-   "scada_count": 1
-  },
-  {
-   "no": 226,
-   "group": 15,
-   "addr": "DB10.DBX29.1",
-   "fc": "FC10",
-   "net": 15,
-   "line": 0,
-   "text": "Temperature reading error vertical burners 1 Autoencendido",
-   "text2": "F1_226 Error Lectura Temperatura Quemadores Vertical 1 de Autoencendido",
-   "text_source": "SCADA",
-   "latched": false,
-   "possibly_disabled": false,
-   "expr": {
-    "t": "bit",
-    "a": "DB10.DBX29.1"
-   },
-   "zone": 0,
-   "area": "Probes & sensors",
-   "severity": "warning",
-   "signals": [],
-   "scada_count": 56
-  },
-  {
-   "no": 231,
-   "group": 15,
-   "addr": "DB10.DBX29.6",
-   "fc": "FC10",
-   "net": 15,
-   "line": 0,
-   "text": "Hay algun burner bloqueado in group burner Vertical 1 self-ignition",
-   "text2": "F1_231 Hay algun quemador bloqueado en el grupo del quemador Vertical 1 de autoencendido",
-   "text_source": "SCADA",
-   "latched": false,
-   "possibly_disabled": false,
-   "expr": {
-    "t": "bit",
-    "a": "DB10.DBX29.6"
-   },
-   "zone": 0,
-   "area": "Vertical burners",
-   "severity": "critical",
-   "signals": [],
-   "scada_count": 50
-  },
-  {
-   "no": 233,
-   "group": 15,
-   "addr": "DB10.DBX28.0",
-   "fc": "FC10",
-   "net": 15,
-   "line": 0,
-   "text": "High temperature vertical burners 2 Autoencendido",
-   "text2": "F1_233 Temperatura Alta Quemadores Vertical 2 de Autoencendido",
-   "text_source": "SCADA",
-   "latched": false,
-   "possibly_disabled": false,
-   "expr": {
-    "t": "bit",
-    "a": "DB10.DBX28.0"
-   },
-   "zone": 0,
-   "area": "Vertical burners",
-   "severity": "critical",
-   "signals": [],
-   "scada_count": 1
-  },
-  {
-   "no": 234,
-   "group": 15,
-   "addr": "DB10.DBX28.1",
-   "fc": "FC10",
-   "net": 15,
-   "line": 0,
-   "text": "Temperature reading error vertical burners 2 Autoencendido",
-   "text2": "F1_234 Error Lectura Temperatura Quemadores Vertical 2 de Autoencendido",
-   "text_source": "SCADA",
-   "latched": false,
-   "possibly_disabled": false,
-   "expr": {
-    "t": "bit",
-    "a": "DB10.DBX28.1"
-   },
-   "zone": 0,
-   "area": "Probes & sensors",
-   "severity": "warning",
-   "signals": [],
-   "scada_count": 55
-  },
-  {
-   "no": 235,
-   "group": 15,
-   "addr": "DB10.DBX28.2",
-   "fc": "FC10",
-   "net": 15,
-   "line": 0,
-   "text": "Air pressure switch vertical burner 2 self-ignition (KA24)",
-   "text2": "F1_235 Presostato de Aire del quemador vertical 2 de autoencendido (KA24)",
-   "text_source": "SCADA",
-   "latched": false,
-   "possibly_disabled": false,
-   "expr": {
-    "t": "bit",
-    "a": "DB10.DBX28.2"
-   },
-   "zone": 0,
-   "area": "Vertical burners",
-   "severity": "critical",
-   "signals": [],
-   "scada_count": 55
-  },
-  {
-   "no": 236,
-   "group": 15,
-   "addr": "DB10.DBX28.3",
-   "fc": "FC10",
-   "net": 15,
-   "line": 0,
-   "text": "Gas pressure switch vertical burner 2 self-ignition (KA22)",
-   "text2": "F1_236 Presostato de Gas del quemador vertical 2 de autoencendido (KA22)",
-   "text_source": "SCADA",
-   "latched": false,
-   "possibly_disabled": false,
-   "expr": {
-    "t": "bit",
-    "a": "DB10.DBX28.3"
-   },
-   "zone": 0,
-   "area": "Vertical burners",
-   "severity": "critical",
-   "signals": [],
-   "scada_count": 1
-  },
-  {
-   "no": 237,
-   "group": 15,
-   "addr": "DB10.DBX28.4",
-   "fc": "FC10",
-   "net": 15,
-   "line": 0,
-   "text": "Circuit breaker vertical burner 2 self-ignition (Q150)",
-   "text2": "F1_237 Magnetotérmico del quemador vertical 2 de autoencendido (Q150)",
-   "text_source": "SCADA",
-   "latched": false,
-   "possibly_disabled": false,
-   "expr": {
-    "t": "bit",
-    "a": "DB10.DBX28.4"
-   },
-   "zone": 0,
-   "area": "Vertical burners",
-   "severity": "critical",
-   "signals": [],
-   "scada_count": 1
   },
   {
    "no": 241,
@@ -6556,50 +6063,6 @@
     "ciH.iQM_VT_TIRO_2"
    ],
    "scada_count": 2
-  },
-  {
-   "no": 243,
-   "group": 16,
-   "addr": "DB10.DBX31.2",
-   "fc": "FC10",
-   "net": 16,
-   "line": 0,
-   "text": "Protection tripped: fan recirculation 1 (Q103,F103)",
-   "text2": "F1_243 Fallo protección del ventilador de recirculador 1 (Q103,F103)",
-   "text_source": "SCADA",
-   "latched": false,
-   "possibly_disabled": false,
-   "expr": {
-    "t": "bit",
-    "a": "DB10.DBX31.2"
-   },
-   "zone": 0,
-   "area": "Fans",
-   "severity": "critical",
-   "signals": [],
-   "scada_count": 15
-  },
-  {
-   "no": 244,
-   "group": 16,
-   "addr": "DB10.DBX31.3",
-   "fc": "FC10",
-   "net": 16,
-   "line": 0,
-   "text": "Protection tripped: fan recirculation 2 (Q104,F104)",
-   "text2": "F1_244 Fallo protección del ventilador de recirculador 2 (Q104,F104)",
-   "text_source": "SCADA",
-   "latched": false,
-   "possibly_disabled": false,
-   "expr": {
-    "t": "bit",
-    "a": "DB10.DBX31.3"
-   },
-   "zone": 0,
-   "area": "Fans",
-   "severity": "critical",
-   "signals": [],
-   "scada_count": 15
   },
   {
    "no": 245,
@@ -6920,50 +6383,6 @@
    "severity": "critical",
    "signals": [],
    "scada_count": 194
-  },
-  {
-   "no": 258,
-   "group": 17,
-   "addr": "DB10.DBX33.1",
-   "fc": "FC10",
-   "net": 17,
-   "line": 0,
-   "text": "Protection tripped: fans rapid cooling 2 (Q116,F116)",
-   "text2": "F1_258 Fallo protección del ventilador del enfriamiento rapido 2 (Q116,F116)",
-   "text_source": "SCADA",
-   "latched": false,
-   "possibly_disabled": false,
-   "expr": {
-    "t": "bit",
-    "a": "DB10.DBX33.1"
-   },
-   "zone": 0,
-   "area": "Fans",
-   "severity": "critical",
-   "signals": [],
-   "scada_count": 17
-  },
-  {
-   "no": 259,
-   "group": 17,
-   "addr": "DB10.DBX33.2",
-   "fc": "FC10",
-   "net": 17,
-   "line": 0,
-   "text": "Protection tripped: fans rapid cooling 3 (Q117,F117)",
-   "text2": "F1_259 Fallo protección del ventilador del enfriamiento rapido 3 (Q117,F117)",
-   "text_source": "SCADA",
-   "latched": false,
-   "possibly_disabled": false,
-   "expr": {
-    "t": "bit",
-    "a": "DB10.DBX33.2"
-   },
-   "zone": 0,
-   "area": "Fans",
-   "severity": "critical",
-   "signals": [],
-   "scada_count": 17
   },
   {
    "no": 260,
@@ -8073,7 +7492,6 @@
     12,
     13,
     14,
-    15,
     16,
     17,
     18,
@@ -9528,7 +8946,7 @@
  "findings": [
   {
    "sev": "critical",
-   "title": "Chronic alarms in the SCADA history (2022–2026)",
+   "title": "Chronic alarms in the SCADA history (2025–2026)",
    "detail": "Most frequent Four1 alarms in the AVEVA Edge alarm history: Temperature reading error 1 recovery duct – 17022× (from 2025-07-29 to 2026-09-23); Temperature reading error cooling 4 – 1447× (from 2025-07-31 to 2026-07-29); Temperature reading error rapid cooling 1 – 1127× (from 2025-07-30 to 2026-08-19); Pressure sensor reading error recovery – 861× (from 2025-07-29 to 2026-09-17); No push done (too long since the push order) – 750× (from 2025-08-07 to 2026-09-23); A burner is locked out in burner group vertical 2 – 695× (from 2025-08-05 to 2026-09-22); A burner is locked out in burner group vertical 1 – 557× (from 2025-09-04 to 2026-09-22); Low temperature in recovery – 520× (from 2025-09-04 to 2026-09-23); Temperature reading error vertical burner 2 – 480× (from 2025-07-29 to 2026-09-22); Temperature reading error preheating 3 – 441× (from 2025-07-31 to 2026-07-20); Low temperature in burner ICV 1 – 435× (from 2025-08-08 to 2026-09-21); Pressure sensor reading error balance 1 – 392× (from 2025-07-29 to 2025-08-05). A probe that reports a reading error thousands of times has a loose thermocouple, a damaged compensation cable or a bad terminal – the kiln then regulates on a wrong value. BrickMon shows the raw card value of every probe and counts the reading errors per shift so the repair can be checked."
   },
   {
@@ -9538,13 +8956,23 @@
   },
   {
    "sev": "warning",
-   "title": "41 probes/sensors with reading errors in the history",
-   "detail": "1 recovery duct (17022×), cooling 4 (1447×), rapid cooling 1 (1127×), recovery (861×), vertical burner 2 (480×), preheating 3 (441×), balance 1 (392×), draught (298×), burner ICV 9 (113×), roof supply (78×), vertical burners 1 Autoencendido (56×), vertical burners 2 Autoencendido (55×), cooling 1 (16×), roof extraction (11×), burners side 1 (11×)."
+   "title": "38 probes/sensors with reading errors in the history",
+   "detail": "1 recovery duct (17022×), cooling 4 (1447×), rapid cooling 1 (1127×), recovery (861×), vertical burner 2 (480×), preheating 3 (441×), balance 1 (392×), draught (298×), burner ICV 9 (113×), roof supply (78×), cooling 1 (16×), roof extraction (11×), burners side 1 (11×), burner ICV 3 (10×), cooling 5 (9×)."
+  },
+  {
+   "sev": "warning",
+   "title": "1 SCADA alarm texts do not match the PLC bit",
+   "detail": "The AVEVA Edge alarm sheet shows these texts for bits that, in the PLC program (FC10/FC11), are fed by other signals – the operators read a wrong text when they appear. BrickMon names them from the PLC signals: #18 \"Fallo Rampa de GAS\" → PLC: ALM_COM_PLC."
+  },
+  {
+   "sev": "info",
+   "title": "25 SCADA alarms belong to an older program",
+   "detail": "They are in the SCADA alarm history but their bit is fixed at 0 in the current PLC program, so they cannot appear any more: #221 \"Presión de equilibrio baja\" (289×); #222 \"Presión de equilibrio alta\" (195×); #219 \"Presión alta en la extracción de boveda\" (65×); #218 \"Presión baja el la extracción del foso\" (65×); #217 \"Presión alta el la extracción del foso\" (64×); #226 \"Error Lectura Temperatura Quemadores Vertical 1 de Autoencendido\" (56×); #235 \"Presostato de Aire del quemador vertical 2 de autoencendido (KA24)\" (55×); #234 \"Error Lectura Temperatura Quemadores Vertical 2 de Autoencendido\" (55×); #231 \"Hay algun quemador bloqueado en el grupo del quemador Vertical 1 de autoencendido\" (50×); #205 \"Temperatura alta en la extracción del foso\" (21×); #259 \"Fallo protección del ventilador del enfriamiento rapido 3 (Q117,F117)\" (17×); #258 \"Fallo protección del ventilador del enfriamiento rapido 2 (Q116,F116)\" (17×); #244 \"Fallo protección del ventilador de recirculador 2 (Q104,F104)\" (15×); #243 \"Fallo protección del ventilador de recirculador 1 (Q103,F103)\" (15×); #220 \"Presión baja en la extracción de boveda\" (11×)."
   },
   {
    "sev": "info",
    "title": "How this program was read",
-   "detail": "TIA Portal printout (462 pages, LAD + FBD + SCL + STL) and the PLC tag table: 232 blocks, 160 data blocks with 6534 members read with their offsets (standard access – BrickMon can read them). Alarm texts and their history come from the AVEVA Edge SCADA project (alarm history files): 180 of 209 alarms carry the SCADA text (translated to English, Spanish original kept), the rest are named from the signals packed into the alarm word by FC10. LAD/STL logic is traced live; FBD networks (FC1, FC9–FC11, FC55, FC60, burner and fan FCs) are read for their signals only."
+   "detail": "TIA Portal printout (462 pages, LAD + FBD + SCL + STL) and the PLC tag table: 232 blocks, 160 data blocks with 6534 members read with their offsets (standard access – BrickMon can read them). Alarm texts and their history come from the AVEVA Edge SCADA project (alarm history files): 154 of 184 alarms carry the SCADA text (translated to English, Spanish original kept), the rest are named from the signals packed into the alarm word by FC10. LAD/STL logic is traced live; FBD networks (FC1, FC9–FC11, FC55, FC60, burner and fan FCs) are read for their signals only."
   },
   {
    "sev": "info",
@@ -9555,16 +8983,11 @@
    "sev": "info",
    "title": "Pulse-fired burners ICV1–8 (FB2 CONTROL_ICV)",
    "detail": "Stage 0 = below ignition temperature (no gas), 1 = continuous firing, 2–4 = pulsing (on/off times by distance to the setpoint), 5 = stopped for high temperature. A group that stays in stage 1 cannot reach its setpoint (burner, gas pressure or air); one that stays in 5 is overheated by its neighbours. BrickMon logs the time in each stage and the number of pulses per shift."
-  },
-  {
-   "sev": "info",
-   "title": "Blocks not called",
-   "detail": "FB0, FB100, FB1000, FB1001, FB1002, FB200, FB201, FB287, FB3, FB4, FB5, FB7, FB700, FB8, FC1006, FC1007, FC1011, FC6, FC7"
   }
  ],
  "sequence_bits": [],
  "counts": {
-  "alarms": 209,
+  "alarms": 184,
   "warnings": 24,
   "probes": 34,
   "pressures": 8,
@@ -9572,6 +8995,6 @@
   "fans": 33,
   "dampers": 6,
   "io": 97,
-  "alarm_texts_from_scada": 180
+  "alarm_texts_from_scada": 154
  }
 }

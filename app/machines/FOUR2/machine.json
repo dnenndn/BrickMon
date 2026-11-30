@@ -1,0 +1,8995 @@
+{
+ "machine": {
+  "id": "FOUR2",
+  "name": "Four 2",
+  "group": "FOUR",
+  "type": "kiln",
+  "description": "Gas tunnel kiln 2: preheating (draught fans, probes 1–4), firing with side burners (FOCL 1–2), vertical burners (FOCV 1–2) and pulse-fired roof burner groups ICV 1–10, rapid cooling and cooling with fans and dampers; kiln-car pusher driven by the handling PLC; gas meter. SCADA: AVEVA Edge."
+ },
+ "plc": {
+  "cpu": "S7-1500 (TIA Portal) – ET200M with SM331 analog cards",
+  "ip": "10.100.41.1",
+  "rack": 0,
+  "slot": 1,
+  "mpi": null,
+  "watchdog_ms": null,
+  "step7": "TIA Portal",
+  "profibus_baud": null
+ },
+ "shifts": {
+  "source": "plant shifts (the kiln PLC has no shift logic)",
+  "starts": [
+   "05:00",
+   "13:00",
+   "21:00"
+  ]
+ },
+ "production": {
+  "counters": [
+   {
+    "key": "wagons",
+    "label": "Kiln cars pushed in (3 pushes)",
+    "kind": "edge",
+    "addr": "DB4.DBX17.1",
+    "div": 3,
+    "line": "kiln",
+    "unit": "wagons",
+    "note": "end of push ciH.iFIN_AVANCE (DB4.DBX17.1) ÷ 3"
+   },
+   {
+    "key": "pushes",
+    "label": "Pushes",
+    "kind": "edge",
+    "addr": "DB4.DBX17.1",
+    "line": "pusher",
+    "unit": "pushes",
+    "note": "rising edge of the end-of-push limit switch"
+   },
+   {
+    "key": "gas_m3",
+    "label": "Gas (m³)",
+    "kind": "counter",
+    "addr": "DB12.DBD2",
+    "line": "gas",
+    "unit": "m³",
+    "note": "DB12 \"Gas m3 Current\" from FB8 CONTADOR_GAS"
+   }
+  ],
+  "primary": [
+   "wagons"
+  ],
+  "kpi_label": "Kiln cars",
+  "plc_counters": [],
+  "formats": {}
+ },
+ "kiln": {
+  "probes": [
+   {
+    "key": "TIRO_1",
+    "label": "Draught 1 (flue gas)",
+    "zone": "Preheating",
+    "pv": "DB101.DBD0",
+    "sp": "DB101.DBD8",
+    "lo": "DB101.DBW14",
+    "hi": "DB101.DBW16",
+    "err": "DB101.DBX6.0",
+    "a_lo": "DB101.DBX18.0",
+    "a_hi": "DB101.DBX18.1",
+    "in_profile": true,
+    "order": 0,
+    "raw": "DB19.DBW0"
+   },
+   {
+    "key": "TIRO_2",
+    "label": "Draught 2 (flue gas)",
+    "zone": "Preheating",
+    "pv": "DB101.DBD20",
+    "sp": "DB101.DBD28",
+    "lo": "DB101.DBW34",
+    "hi": "DB101.DBW36",
+    "err": "DB101.DBX26.0",
+    "a_lo": "DB101.DBX38.0",
+    "a_hi": "DB101.DBX38.1",
+    "in_profile": true,
+    "order": 1,
+    "raw": "DB19.DBW2"
+   },
+   {
+    "key": "PREC_1",
+    "label": "Preheating 1",
+    "zone": "Preheating",
+    "pv": "DB101.DBD40",
+    "sp": "DB101.DBD48",
+    "lo": "DB101.DBW54",
+    "hi": "DB101.DBW56",
+    "err": "DB101.DBX46.0",
+    "a_lo": "DB101.DBX58.0",
+    "a_hi": "DB101.DBX58.1",
+    "in_profile": true,
+    "order": 2,
+    "raw": "DB19.DBW4"
+   },
+   {
+    "key": "PREC_2",
+    "label": "Preheating 2",
+    "zone": "Preheating",
+    "pv": "DB101.DBD60",
+    "sp": "DB101.DBD68",
+    "lo": "DB101.DBW74",
+    "hi": "DB101.DBW76",
+    "err": "DB101.DBX66.0",
+    "a_lo": "DB101.DBX78.0",
+    "a_hi": "DB101.DBX78.1",
+    "in_profile": true,
+    "order": 3,
+    "raw": "DB19.DBW6"
+   },
+   {
+    "key": "PREC_3",
+    "label": "Preheating 3",
+    "zone": "Preheating",
+    "pv": "DB101.DBD620",
+    "sp": "DB101.DBD628",
+    "lo": "DB101.DBW634",
+    "hi": "DB101.DBW636",
+    "err": "DB101.DBX626.0",
+    "a_lo": "DB101.DBX638.0",
+    "a_hi": "DB101.DBX638.1",
+    "in_profile": true,
+    "order": 4,
+    "raw": "DB19.DBW8"
+   },
+   {
+    "key": "PREC_4",
+    "label": "Preheating 4",
+    "zone": "Preheating",
+    "pv": "DB101.DBD640",
+    "sp": "DB101.DBD648",
+    "lo": "DB101.DBW654",
+    "hi": "DB101.DBW656",
+    "err": "DB101.DBX646.0",
+    "a_lo": "DB101.DBX658.0",
+    "a_hi": "DB101.DBX658.1",
+    "in_profile": true,
+    "order": 5,
+    "raw": "DB19.DBW10"
+   },
+   {
+    "key": "FOCL1",
+    "label": "Side burners 1",
+    "zone": "Firing",
+    "pv": "DB101.DBD80",
+    "sp": "DB101.DBD88",
+    "lo": "DB101.DBW94",
+    "hi": "DB101.DBW96",
+    "err": "DB101.DBX86.0",
+    "a_lo": "DB101.DBX98.0",
+    "a_hi": "DB101.DBX98.1",
+    "in_profile": true,
+    "order": 6,
+    "raw": "DB19.DBW14"
+   },
+   {
+    "key": "FOCL2",
+    "label": "Side burners 2",
+    "zone": "Firing",
+    "pv": "DB101.DBD100",
+    "sp": "DB101.DBD108",
+    "lo": "DB101.DBW114",
+    "hi": "DB101.DBW116",
+    "err": "DB101.DBX106.0",
+    "a_lo": "DB101.DBX118.0",
+    "a_hi": "DB101.DBX118.1",
+    "in_profile": true,
+    "order": 7,
+    "raw": "DB19.DBW16"
+   },
+   {
+    "key": "FOCV1",
+    "label": "Vertical burners 1",
+    "zone": "Firing",
+    "pv": "DB101.DBD120",
+    "sp": "DB101.DBD128",
+    "lo": "DB101.DBW134",
+    "hi": "DB101.DBW136",
+    "err": "DB101.DBX126.0",
+    "a_lo": "DB101.DBX138.0",
+    "a_hi": "DB101.DBX138.1",
+    "in_profile": true,
+    "order": 8,
+    "raw": "DB19.DBW18"
+   },
+   {
+    "key": "FOCV2",
+    "label": "Vertical burners 2",
+    "zone": "Firing",
+    "pv": "DB101.DBD140",
+    "sp": "DB101.DBD148",
+    "lo": "DB101.DBW154",
+    "hi": "DB101.DBW156",
+    "err": "DB101.DBX146.0",
+    "a_lo": "DB101.DBX158.0",
+    "a_hi": "DB101.DBX158.1",
+    "in_profile": true,
+    "order": 9,
+    "raw": "DB19.DBW20"
+   },
+   {
+    "key": "ICV1",
+    "label": "Firing ICV1",
+    "zone": "Firing",
+    "pv": "DB101.DBD160",
+    "sp": "DB101.DBD168",
+    "lo": "DB101.DBW174",
+    "hi": "DB101.DBW176",
+    "err": "DB101.DBX166.0",
+    "a_lo": "DB101.DBX178.0",
+    "a_hi": "DB101.DBX178.1",
+    "in_profile": true,
+    "order": 10,
+    "raw": "DB19.DBW22"
+   },
+   {
+    "key": "ICV2",
+    "label": "Firing ICV2",
+    "zone": "Firing",
+    "pv": "DB101.DBD180",
+    "sp": "DB101.DBD188",
+    "lo": "DB101.DBW194",
+    "hi": "DB101.DBW196",
+    "err": "DB101.DBX186.0",
+    "a_lo": "DB101.DBX198.0",
+    "a_hi": "DB101.DBX198.1",
+    "in_profile": true,
+    "order": 11,
+    "raw": "DB19.DBW24"
+   },
+   {
+    "key": "ICV3",
+    "label": "Firing ICV3",
+    "zone": "Firing",
+    "pv": "DB101.DBD200",
+    "sp": "DB101.DBD208",
+    "lo": "DB101.DBW214",
+    "hi": "DB101.DBW216",
+    "err": "DB101.DBX206.0",
+    "a_lo": "DB101.DBX218.0",
+    "a_hi": "DB101.DBX218.1",
+    "in_profile": true,
+    "order": 12,
+    "raw": "DB19.DBW26"
+   },
+   {
+    "key": "ICV4",
+    "label": "Firing ICV4",
+    "zone": "Firing",
+    "pv": "DB101.DBD220",
+    "sp": "DB101.DBD228",
+    "lo": "DB101.DBW234",
+    "hi": "DB101.DBW236",
+    "err": "DB101.DBX226.0",
+    "a_lo": "DB101.DBX238.0",
+    "a_hi": "DB101.DBX238.1",
+    "in_profile": true,
+    "order": 13,
+    "raw": "DB19.DBW28"
+   },
+   {
+    "key": "ICV5",
+    "label": "Firing ICV5",
+    "zone": "Firing",
+    "pv": "DB101.DBD240",
+    "sp": "DB101.DBD248",
+    "lo": "DB101.DBW254",
+    "hi": "DB101.DBW256",
+    "err": "DB101.DBX246.0",
+    "a_lo": "DB101.DBX258.0",
+    "a_hi": "DB101.DBX258.1",
+    "in_profile": true,
+    "order": 14,
+    "raw": "DB19.DBW30"
+   },
+   {
+    "key": "ICV6",
+    "label": "Firing ICV6",
+    "zone": "Firing",
+    "pv": "DB101.DBD260",
+    "sp": "DB101.DBD268",
+    "lo": "DB101.DBW274",
+    "hi": "DB101.DBW276",
+    "err": "DB101.DBX266.0",
+    "a_lo": "DB101.DBX278.0",
+    "a_hi": "DB101.DBX278.1",
+    "in_profile": true,
+    "order": 15,
+    "raw": "DB19.DBW32"
+   },
+   {
+    "key": "ICV7",
+    "label": "Firing ICV7",
+    "zone": "Firing",
+    "pv": "DB101.DBD280",
+    "sp": "DB101.DBD288",
+    "lo": "DB101.DBW294",
+    "hi": "DB101.DBW296",
+    "err": "DB101.DBX286.0",
+    "a_lo": "DB101.DBX298.0",
+    "a_hi": "DB101.DBX298.1",
+    "in_profile": true,
+    "order": 16,
+    "raw": "DB19.DBW34"
+   },
+   {
+    "key": "ICV8",
+    "label": "Firing ICV8",
+    "zone": "Firing",
+    "pv": "DB101.DBD300",
+    "sp": "DB101.DBD308",
+    "lo": "DB101.DBW314",
+    "hi": "DB101.DBW316",
+    "err": "DB101.DBX306.0",
+    "a_lo": "DB101.DBX318.0",
+    "a_hi": "DB101.DBX318.1",
+    "in_profile": true,
+    "order": 17,
+    "raw": "DB19.DBW36"
+   },
+   {
+    "key": "ICV9",
+    "label": "Firing ICV9",
+    "zone": "Firing",
+    "pv": "DB101.DBD320",
+    "sp": "DB101.DBD328",
+    "lo": "DB101.DBW334",
+    "hi": "DB101.DBW336",
+    "err": "DB101.DBX326.0",
+    "a_lo": "DB101.DBX338.0",
+    "a_hi": "DB101.DBX338.1",
+    "in_profile": true,
+    "order": 18,
+    "raw": "DB19.DBW38"
+   },
+   {
+    "key": "ICV10",
+    "label": "Firing ICV10",
+    "zone": "Firing",
+    "pv": "DB101.DBD340",
+    "sp": "DB101.DBD348",
+    "lo": "DB101.DBW354",
+    "hi": "DB101.DBW356",
+    "err": "DB101.DBX346.0",
+    "a_lo": "DB101.DBX358.0",
+    "a_hi": "DB101.DBX358.1",
+    "in_profile": true,
+    "order": 19
+   },
+   {
+    "key": "ENFR",
+    "label": "Rapid cooling 1",
+    "zone": "Rapid cooling",
+    "pv": "DB101.DBD360",
+    "sp": "DB101.DBD368",
+    "lo": "DB101.DBW374",
+    "hi": "DB101.DBW376",
+    "err": "DB101.DBX366.0",
+    "a_lo": "DB101.DBX378.0",
+    "a_hi": "DB101.DBX378.1",
+    "in_profile": true,
+    "order": 20,
+    "raw": "DB19.DBW42"
+   },
+   {
+    "key": "ENFR_aux_1",
+    "label": "Rapid cooling 2",
+    "zone": "Rapid cooling",
+    "pv": "DB101.DBD380",
+    "sp": "DB101.DBD388",
+    "lo": "DB101.DBW394",
+    "hi": "DB101.DBW396",
+    "err": "DB101.DBX386.0",
+    "a_lo": "DB101.DBX398.0",
+    "a_hi": "DB101.DBX398.1",
+    "in_profile": true,
+    "order": 21
+   },
+   {
+    "key": "ENFR_aux_2",
+    "label": "Rapid cooling 3",
+    "zone": "Rapid cooling",
+    "pv": "DB101.DBD400",
+    "sp": "DB101.DBD408",
+    "lo": "DB101.DBW414",
+    "hi": "DB101.DBW416",
+    "err": "DB101.DBX406.0",
+    "a_lo": "DB101.DBX418.0",
+    "a_hi": "DB101.DBX418.1",
+    "in_profile": true,
+    "order": 22
+   },
+   {
+    "key": "ENF_1",
+    "label": "Cooling 1",
+    "zone": "Cooling",
+    "pv": "DB101.DBD420",
+    "sp": "DB101.DBD428",
+    "lo": "DB101.DBW434",
+    "hi": "DB101.DBW436",
+    "err": "DB101.DBX426.0",
+    "a_lo": "DB101.DBX438.0",
+    "a_hi": "DB101.DBX438.1",
+    "in_profile": true,
+    "order": 23,
+    "raw": "DB19.DBW46"
+   },
+   {
+    "key": "ENF_2",
+    "label": "Cooling 2",
+    "zone": "Cooling",
+    "pv": "DB101.DBD440",
+    "sp": "DB101.DBD448",
+    "lo": "DB101.DBW454",
+    "hi": "DB101.DBW456",
+    "err": "DB101.DBX446.0",
+    "a_lo": "DB101.DBX458.0",
+    "a_hi": "DB101.DBX458.1",
+    "in_profile": true,
+    "order": 24,
+    "raw": "DB19.DBW50"
+   },
+   {
+    "key": "ENF_3",
+    "label": "Cooling 3",
+    "zone": "Cooling",
+    "pv": "DB101.DBD460",
+    "sp": "DB101.DBD468",
+    "lo": "DB101.DBW474",
+    "hi": "DB101.DBW476",
+    "err": "DB101.DBX466.0",
+    "a_lo": "DB101.DBX478.0",
+    "a_hi": "DB101.DBX478.1",
+    "in_profile": true,
+    "order": 25,
+    "raw": "DB19.DBW52"
+   },
+   {
+    "key": "ENF_4",
+    "label": "Cooling 4",
+    "zone": "Cooling",
+    "pv": "DB101.DBD480",
+    "sp": "DB101.DBD488",
+    "lo": "DB101.DBW494",
+    "hi": "DB101.DBW496",
+    "err": "DB101.DBX486.0",
+    "a_lo": "DB101.DBX498.0",
+    "a_hi": "DB101.DBX498.1",
+    "in_profile": true,
+    "order": 26,
+    "raw": "DB19.DBW54"
+   },
+   {
+    "key": "ENF_5",
+    "label": "Cooling 5",
+    "zone": "Cooling",
+    "pv": "DB101.DBD500",
+    "sp": "DB101.DBD508",
+    "lo": "DB101.DBW514",
+    "hi": "DB101.DBW516",
+    "err": "DB101.DBX506.0",
+    "a_lo": "DB101.DBX518.0",
+    "a_hi": "DB101.DBX518.1",
+    "in_profile": true,
+    "order": 27,
+    "raw": "DB19.DBW56"
+   },
+   {
+    "key": "RCP_CND",
+    "label": "Recovery duct",
+    "zone": "Auxiliary",
+    "pv": "DB101.DBD520",
+    "sp": "DB101.DBD528",
+    "lo": "DB101.DBW534",
+    "hi": "DB101.DBW536",
+    "err": "DB101.DBX526.0",
+    "a_lo": "DB101.DBX538.0",
+    "a_hi": "DB101.DBX538.1",
+    "in_profile": false,
+    "order": 126
+   },
+   {
+    "key": "BOV_EXT",
+    "label": "Roof extraction",
+    "zone": "Auxiliary",
+    "pv": "DB101.DBD560",
+    "sp": "DB101.DBD568",
+    "lo": "DB101.DBW574",
+    "hi": "DB101.DBW576",
+    "err": "DB101.DBX566.0",
+    "a_lo": "DB101.DBX578.0",
+    "a_hi": "DB101.DBX578.1",
+    "in_profile": false,
+    "order": 127
+   },
+   {
+    "key": "FOSO_IMP",
+    "label": "Pit supply",
+    "zone": "Auxiliary",
+    "pv": "DB101.DBD580",
+    "sp": "DB101.DBD588",
+    "lo": "DB101.DBW594",
+    "hi": "DB101.DBW596",
+    "err": "DB101.DBX586.0",
+    "a_lo": "DB101.DBX598.0",
+    "a_hi": "DB101.DBX598.1",
+    "in_profile": false,
+    "order": 128
+   },
+   {
+    "key": "FOSO_EXT",
+    "label": "Pit extraction",
+    "zone": "Auxiliary",
+    "pv": "DB101.DBD600",
+    "sp": "DB101.DBD608",
+    "lo": "DB101.DBW614",
+    "hi": "DB101.DBW616",
+    "err": "DB101.DBX606.0",
+    "a_lo": "DB101.DBX618.0",
+    "a_hi": "DB101.DBX618.1",
+    "in_profile": false,
+    "order": 129
+   },
+   {
+    "key": "BOV_IMP",
+    "label": "Roof supply",
+    "zone": "Auxiliary",
+    "pv": "DB101.DBD660",
+    "sp": "DB101.DBD668",
+    "lo": "DB101.DBW674",
+    "hi": "DB101.DBW676",
+    "err": "DB101.DBX666.0",
+    "a_lo": "DB101.DBX678.0",
+    "a_hi": "DB101.DBX678.1",
+    "in_profile": false,
+    "order": 132
+   },
+   {
+    "key": "BOV",
+    "label": "Roof",
+    "zone": "Auxiliary",
+    "pv": "DB101.DBD680",
+    "sp": "DB101.DBD688",
+    "lo": "DB101.DBW694",
+    "hi": "DB101.DBW696",
+    "err": "DB101.DBX686.0",
+    "a_lo": "DB101.DBX698.0",
+    "a_hi": "DB101.DBX698.1",
+    "in_profile": false,
+    "order": 133,
+    "raw": "DB19.DBW40"
+   }
+  ],
+  "pressures": [
+   {
+    "key": "TIRO_2",
+    "label": "Draught 2",
+    "zone": "Preheating",
+    "pv": "DB100.DBD0",
+    "sp": "DB100.DBD8",
+    "lo": "DB100.DBW14",
+    "hi": "DB100.DBW16",
+    "err": "DB100.DBX6.0",
+    "a_lo": "DB100.DBX18.0",
+    "a_hi": "DB100.DBX18.1",
+    "in_profile": false,
+    "order": 100
+   },
+   {
+    "key": "TIRO_1",
+    "label": "Draught 1",
+    "zone": "Preheating",
+    "pv": "DB100.DBD20",
+    "sp": "DB100.DBD28",
+    "lo": "DB100.DBW34",
+    "hi": "DB100.DBW36",
+    "err": "DB100.DBX26.0",
+    "a_lo": "DB100.DBX38.0",
+    "a_hi": "DB100.DBX38.1",
+    "in_profile": false,
+    "order": 101
+   },
+   {
+    "key": "QLAT_IZQ",
+    "label": "Side burners air, left",
+    "zone": "Auxiliary",
+    "pv": "DB100.DBD40",
+    "sp": "DB100.DBD48",
+    "lo": "DB100.DBW54",
+    "hi": "DB100.DBW56",
+    "err": "DB100.DBX46.0",
+    "a_lo": "DB100.DBX58.0",
+    "a_hi": "DB100.DBX58.1",
+    "in_profile": false,
+    "order": 102
+   },
+   {
+    "key": "QLAT_DRC",
+    "label": "Side burners air, right",
+    "zone": "Auxiliary",
+    "pv": "DB100.DBD60",
+    "sp": "DB100.DBD68",
+    "lo": "DB100.DBW74",
+    "hi": "DB100.DBW76",
+    "err": "DB100.DBX66.0",
+    "a_lo": "DB100.DBX78.0",
+    "a_hi": "DB100.DBX78.1",
+    "in_profile": false,
+    "order": 103
+   },
+   {
+    "key": "EQL",
+    "label": "Balance (equilibrium)",
+    "zone": "Auxiliary",
+    "pv": "DB100.DBD80",
+    "sp": "DB100.DBD88",
+    "lo": "DB100.DBW94",
+    "hi": "DB100.DBW96",
+    "err": "DB100.DBX86.0",
+    "a_lo": "DB100.DBX98.0",
+    "a_hi": "DB100.DBX98.1",
+    "in_profile": false,
+    "order": 104
+   },
+   {
+    "key": "RCP",
+    "label": "Recovery",
+    "zone": "Auxiliary",
+    "pv": "DB100.DBD100",
+    "sp": "DB100.DBD108",
+    "lo": "DB100.DBW114",
+    "hi": "DB100.DBW116",
+    "err": "DB100.DBX106.0",
+    "a_lo": "DB100.DBX118.0",
+    "a_hi": "DB100.DBX118.1",
+    "in_profile": false,
+    "order": 105
+   },
+   {
+    "key": "FOSO_EXT",
+    "label": "Pit extraction",
+    "zone": "Auxiliary",
+    "pv": "DB100.DBD120",
+    "sp": "DB100.DBD128",
+    "lo": "DB100.DBW134",
+    "hi": "DB100.DBW136",
+    "err": "DB100.DBX126.0",
+    "a_lo": "DB100.DBX138.0",
+    "a_hi": "DB100.DBX138.1",
+    "in_profile": false,
+    "order": 106
+   },
+   {
+    "key": "BOV_EXT",
+    "label": "Roof extraction",
+    "zone": "Auxiliary",
+    "pv": "DB100.DBD140",
+    "sp": "DB100.DBD148",
+    "lo": "DB100.DBW154",
+    "hi": "DB100.DBW156",
+    "err": "DB100.DBX146.0",
+    "a_lo": "DB100.DBX158.0",
+    "a_hi": "DB100.DBX158.1",
+    "in_profile": false,
+    "order": 107
+   }
+  ],
+  "burners": [
+   {
+    "key": "ICV1",
+    "label": "Burner group ICV1 (roof, pulse firing)",
+    "kind": "icv",
+    "db": 811,
+    "probe": "ICV1",
+    "fan": "VT_ICV1",
+    "stage": "DB811.DBW40",
+    "state": "DB811.DBW42",
+    "enabled": "DB811.DBX44.0",
+    "ready": "DB811.DBX48.1",
+    "gas_valve": "DB811.DBX48.2",
+    "pulse_valve": "DB811.DBX48.3",
+    "speed_sp": "DB811.DBW4",
+    "diff": "DB811.DBW38",
+    "alarms": {
+     "below ignition": "DB811.DBX48.4",
+     "low temp.": "DB811.DBX48.5",
+     "high temp.": "DB811.DBX48.6",
+     "air pressure": "DB811.DBX48.7",
+     "fan speed": "DB811.DBX49.0",
+     "24 V": "DB811.DBX49.1"
+    }
+   },
+   {
+    "key": "ICV2",
+    "label": "Burner group ICV2 (roof, pulse firing)",
+    "kind": "icv",
+    "db": 812,
+    "probe": "ICV2",
+    "fan": "VT_ICV2",
+    "stage": "DB812.DBW40",
+    "state": "DB812.DBW42",
+    "enabled": "DB812.DBX44.0",
+    "ready": "DB812.DBX48.1",
+    "gas_valve": "DB812.DBX48.2",
+    "pulse_valve": "DB812.DBX48.3",
+    "speed_sp": "DB812.DBW4",
+    "diff": "DB812.DBW38",
+    "alarms": {
+     "below ignition": "DB812.DBX48.4",
+     "low temp.": "DB812.DBX48.5",
+     "high temp.": "DB812.DBX48.6",
+     "air pressure": "DB812.DBX48.7",
+     "fan speed": "DB812.DBX49.0",
+     "24 V": "DB812.DBX49.1"
+    }
+   },
+   {
+    "key": "ICV3",
+    "label": "Burner group ICV3 (roof, pulse firing)",
+    "kind": "icv",
+    "db": 13,
+    "probe": "ICV3",
+    "fan": "VT_ICV3",
+    "stage": "DB13.DBW40",
+    "state": "DB13.DBW42",
+    "enabled": "DB13.DBX44.0",
+    "ready": "DB13.DBX48.1",
+    "gas_valve": "DB13.DBX48.2",
+    "pulse_valve": "DB13.DBX48.3",
+    "speed_sp": "DB13.DBW4",
+    "diff": "DB13.DBW38",
+    "alarms": {
+     "below ignition": "DB13.DBX48.4",
+     "low temp.": "DB13.DBX48.5",
+     "high temp.": "DB13.DBX48.6",
+     "air pressure": "DB13.DBX48.7",
+     "fan speed": "DB13.DBX49.0",
+     "24 V": "DB13.DBX49.1"
+    }
+   },
+   {
+    "key": "ICV4",
+    "label": "Burner group ICV4 (roof, pulse firing)",
+    "kind": "icv",
+    "db": 14,
+    "probe": "ICV4",
+    "fan": "VT_ICV4",
+    "stage": "DB14.DBW40",
+    "state": "DB14.DBW42",
+    "enabled": "DB14.DBX44.0",
+    "ready": "DB14.DBX48.1",
+    "gas_valve": "DB14.DBX48.2",
+    "pulse_valve": "DB14.DBX48.3",
+    "speed_sp": "DB14.DBW4",
+    "diff": "DB14.DBW38",
+    "alarms": {
+     "below ignition": "DB14.DBX48.4",
+     "low temp.": "DB14.DBX48.5",
+     "high temp.": "DB14.DBX48.6",
+     "air pressure": "DB14.DBX48.7",
+     "fan speed": "DB14.DBX49.0",
+     "24 V": "DB14.DBX49.1"
+    }
+   },
+   {
+    "key": "ICV5",
+    "label": "Burner group ICV5 (roof, pulse firing)",
+    "kind": "icv",
+    "db": 15,
+    "probe": "ICV5",
+    "fan": "VT_ICV5",
+    "stage": "DB15.DBW40",
+    "state": "DB15.DBW42",
+    "enabled": "DB15.DBX44.0",
+    "ready": "DB15.DBX48.1",
+    "gas_valve": "DB15.DBX48.2",
+    "pulse_valve": "DB15.DBX48.3",
+    "speed_sp": "DB15.DBW4",
+    "diff": "DB15.DBW38",
+    "alarms": {
+     "below ignition": "DB15.DBX48.4",
+     "low temp.": "DB15.DBX48.5",
+     "high temp.": "DB15.DBX48.6",
+     "air pressure": "DB15.DBX48.7",
+     "fan speed": "DB15.DBX49.0",
+     "24 V": "DB15.DBX49.1"
+    }
+   },
+   {
+    "key": "ICV6",
+    "label": "Burner group ICV6 (roof, pulse firing)",
+    "kind": "icv",
+    "db": 16,
+    "probe": "ICV6",
+    "fan": "VT_ICV6",
+    "stage": "DB16.DBW40",
+    "state": "DB16.DBW42",
+    "enabled": "DB16.DBX46.0",
+    "ready": "DB16.DBX46.2",
+    "gas_valve": "DB16.DBX46.3",
+    "pulse_valve": "DB16.DBX46.4",
+    "speed_sp": "DB16.DBW4",
+    "diff": "DB16.DBW38",
+    "alarms": {
+     "below ignition": "DB16.DBX46.5",
+     "low temp.": "DB16.DBX46.6",
+     "high temp.": "DB16.DBX46.7",
+     "air pressure": "DB16.DBX47.0",
+     "fan speed": "DB16.DBX47.1",
+     "24 V": "DB16.DBX47.2"
+    }
+   },
+   {
+    "key": "ICV7",
+    "label": "Burner group ICV7 (roof, pulse firing)",
+    "kind": "icv",
+    "db": 17,
+    "probe": "ICV7",
+    "fan": "VT_ICV7",
+    "stage": "DB17.DBW40",
+    "state": "DB17.DBW42",
+    "enabled": "DB17.DBX44.0",
+    "ready": "DB17.DBX48.1",
+    "gas_valve": "DB17.DBX48.2",
+    "pulse_valve": "DB17.DBX48.3",
+    "speed_sp": "DB17.DBW4",
+    "diff": "DB17.DBW38",
+    "alarms": {
+     "below ignition": "DB17.DBX48.4",
+     "low temp.": "DB17.DBX48.5",
+     "high temp.": "DB17.DBX48.6",
+     "air pressure": "DB17.DBX48.7",
+     "fan speed": "DB17.DBX49.0",
+     "24 V": "DB17.DBX49.1"
+    }
+   },
+   {
+    "key": "ICV8",
+    "label": "Burner group ICV8 (roof, pulse firing)",
+    "kind": "icv",
+    "db": 18,
+    "probe": "ICV8",
+    "fan": "VT_ICV8",
+    "stage": "DB18.DBW40",
+    "state": "DB18.DBW42",
+    "enabled": "DB18.DBX44.0",
+    "ready": "DB18.DBX48.1",
+    "gas_valve": "DB18.DBX48.2",
+    "pulse_valve": "DB18.DBX48.3",
+    "speed_sp": "DB18.DBW4",
+    "diff": "DB18.DBW38",
+    "alarms": {
+     "below ignition": "DB18.DBX48.4",
+     "low temp.": "DB18.DBX48.5",
+     "high temp.": "DB18.DBX48.6",
+     "air pressure": "DB18.DBX48.7",
+     "fan speed": "DB18.DBX49.0",
+     "24 V": "DB18.DBX49.1"
+    }
+   },
+   {
+    "key": "FOCL1",
+    "label": "Side burners 1 (side wall)",
+    "kind": "foc",
+    "db": 111,
+    "probe": "FOCL1",
+    "fan": "VT_QLAT_IZQ",
+    "on": "DB111.DBX3.1",
+    "ready": "DB111.DBX3.0",
+    "max_flame": "DB111.DBX2.7",
+    "pid_inc": "DB111.DBX2.1",
+    "pid_dec": "DB111.DBX2.2",
+    "sp": "DB111.DBW10",
+    "diff": "DB111.DBD74",
+    "alarms": {
+     "high temp.": "DB111.DBX3.2",
+     "low temp.": "DB111.DBX3.3",
+     "below ignition": "DB111.DBX3.4",
+     "locked out L": "DB111.DBX3.5",
+     "locked out R": "DB111.DBX3.6",
+     "air pressure": "DB111.DBX2.5",
+     "gas pressure": "DB111.DBX2.6",
+     "air servo": "DB111.DBX2.3",
+     "gas valve": "DB111.DBX2.4"
+    }
+   },
+   {
+    "key": "FOCL2",
+    "label": "Side burners 2 (side wall)",
+    "kind": "foc",
+    "db": 121,
+    "probe": "FOCL2",
+    "fan": "VT_QLAT_DRC",
+    "on": "DB121.DBX3.1",
+    "ready": "DB121.DBX3.0",
+    "max_flame": "DB121.DBX2.7",
+    "pid_inc": "DB121.DBX2.1",
+    "pid_dec": "DB121.DBX2.2",
+    "sp": "DB121.DBW10",
+    "diff": "DB121.DBD74",
+    "alarms": {
+     "high temp.": "DB121.DBX3.2",
+     "low temp.": "DB121.DBX3.3",
+     "below ignition": "DB121.DBX3.4",
+     "locked out L": "DB121.DBX3.5",
+     "locked out R": "DB121.DBX3.6",
+     "air pressure": "DB121.DBX2.5",
+     "gas pressure": "DB121.DBX2.6",
+     "air servo": "DB121.DBX2.3",
+     "gas valve": "DB121.DBX2.4"
+    }
+   },
+   {
+    "key": "FOCV1",
+    "label": "Vertical burners 1 (vertical, modulating)",
+    "kind": "foc",
+    "db": 191,
+    "probe": "FOCV1",
+    "fan": "VT_FOCV1",
+    "on": "DB191.DBX3.1",
+    "ready": "DB191.DBX3.0",
+    "max_flame": "DB191.DBX2.7",
+    "pid_inc": "DB191.DBX2.1",
+    "pid_dec": "DB191.DBX2.2",
+    "sp": "DB191.DBW10",
+    "diff": "DB191.DBD74",
+    "alarms": {
+     "high temp.": "DB191.DBX3.2",
+     "low temp.": "DB191.DBX3.3",
+     "below ignition": "DB191.DBX3.4",
+     "locked out L": "DB191.DBX3.5",
+     "locked out R": "DB191.DBX3.6",
+     "air pressure": "DB191.DBX2.5",
+     "gas pressure": "DB191.DBX2.6",
+     "air servo": "DB191.DBX2.3",
+     "gas valve": "DB191.DBX2.4"
+    }
+   },
+   {
+    "key": "FOCV2",
+    "label": "Vertical burners 2 (vertical, modulating)",
+    "kind": "foc",
+    "db": 196,
+    "probe": "FOCV2",
+    "fan": "VT_FOCV2",
+    "on": "DB196.DBX3.1",
+    "ready": "DB196.DBX3.0",
+    "max_flame": "DB196.DBX2.7",
+    "pid_inc": "DB196.DBX2.1",
+    "pid_dec": "DB196.DBX2.2",
+    "sp": "DB196.DBW10",
+    "diff": "DB196.DBD74",
+    "alarms": {
+     "high temp.": "DB196.DBX3.2",
+     "low temp.": "DB196.DBX3.3",
+     "below ignition": "DB196.DBX3.4",
+     "locked out L": "DB196.DBX3.5",
+     "locked out R": "DB196.DBX3.6",
+     "air pressure": "DB196.DBX2.5",
+     "gas pressure": "DB196.DBX2.6",
+     "air servo": "DB196.DBX2.3",
+     "gas valve": "DB196.DBX2.4"
+    }
+   }
+  ],
+  "dampers": [
+   {
+    "key": "RM_TIRO_1",
+    "label": "Draught damper 1",
+    "db": 841,
+    "on": "DB841.DBX3.1",
+    "auto": "DB841.DBX3.2",
+    "pos": "DB841.DBD110",
+    "sp": "DB841.DBW6",
+    "alarms": {
+     "motor protection": "DB841.DBX3.4",
+     "travel time": "DB841.DBX2.6",
+     "position reading": "DB841.DBX2.5",
+     "calibration 0": "DB841.DBX2.3",
+     "calibration 100": "DB841.DBX2.4"
+    }
+   },
+   {
+    "key": "RM_TIRO_2",
+    "label": "Draught damper 2",
+    "db": 851,
+    "on": "DB851.DBX3.1",
+    "auto": "DB851.DBX3.2",
+    "pos": "DB851.DBD110",
+    "sp": "DB851.DBW6",
+    "alarms": {
+     "motor protection": "DB851.DBX3.4",
+     "travel time": "DB851.DBX2.6",
+     "position reading": "DB851.DBX2.5",
+     "calibration 0": "DB851.DBX2.3",
+     "calibration 100": "DB851.DBX2.4"
+    }
+   },
+   {
+    "key": "RM_ENFR_1",
+    "label": "Rapid-cooling damper 1",
+    "db": 861,
+    "on": "DB861.DBX3.1",
+    "auto": "DB861.DBX3.2",
+    "pos": null,
+    "sp": null,
+    "alarms": {
+     "motor protection": "DB861.DBX3.4",
+     "travel time": "DB861.DBX2.6",
+     "position reading": "DB861.DBX2.5",
+     "calibration 0": "DB861.DBX2.3",
+     "calibration 100": "DB861.DBX2.4"
+    }
+   },
+   {
+    "key": "RM_ENFR_2",
+    "label": "Rapid-cooling damper 2",
+    "db": 862,
+    "on": "DB862.DBX3.1",
+    "auto": "DB862.DBX3.2",
+    "pos": null,
+    "sp": null,
+    "alarms": {
+     "motor protection": "DB862.DBX3.4",
+     "travel time": "DB862.DBX2.6",
+     "position reading": "DB862.DBX2.5",
+     "calibration 0": "DB862.DBX2.3",
+     "calibration 100": "DB862.DBX2.4"
+    }
+   },
+   {
+    "key": "RM_ENFR_3",
+    "label": "Rapid-cooling damper 3",
+    "db": 863,
+    "on": "DB863.DBX3.1",
+    "auto": "DB863.DBX3.2",
+    "pos": null,
+    "sp": null,
+    "alarms": {
+     "motor protection": "DB863.DBX3.4",
+     "travel time": "DB863.DBX2.6",
+     "position reading": "DB863.DBX2.5",
+     "calibration 0": "DB863.DBX2.3",
+     "calibration 100": "DB863.DBX2.4"
+    }
+   },
+   {
+    "key": "RM_SCP",
+    "label": "Recovery damper (SCP)",
+    "db": 871,
+    "on": "DB871.DBX3.1",
+    "auto": "DB871.DBX3.2",
+    "pos": "DB871.DBD110",
+    "sp": "DB871.DBW6",
+    "alarms": {
+     "motor protection": "DB871.DBX3.4",
+     "travel time": "DB871.DBX2.6",
+     "position reading": "DB871.DBX2.5",
+     "calibration 0": "DB871.DBX2.3",
+     "calibration 100": "DB871.DBX2.4"
+    }
+   }
+  ],
+  "pusher": {
+   "auto": "DB51.DBX3.0",
+   "order": "DB51.DBX3.1",
+   "order_handling": "DB51.DBX3.2",
+   "forced": "DB51.DBX3.4",
+   "clock_stopped": "DB51.DBX3.5",
+   "warn": [
+    "DB51.DBX3.6",
+    "DB51.DBX3.7",
+    "DB51.DBX4.0"
+   ],
+   "burners_allowed": "DB51.DBX4.2",
+   "no_push_alarm": "DB51.DBX4.3",
+   "wagons_day_x10": "DB51.DBW6",
+   "no_push_alarm_min": "DB51.DBW18",
+   "modules_left": "DB51.DBW32",
+   "interval_s": "DB51.DBD34",
+   "time_left_s": "DB51.DBD38",
+   "since_order_s": "DB50.DBD60",
+   "since_push_s": "DB50.DBD64",
+   "pushing": "DB4.DBX17.0",
+   "push_done": "DB4.DBX17.1",
+   "pushes_per_wagon": 3,
+   "note": "FC52 network 4 calls FB300 IMP_HORNO (DB50) with NIMP_VAG = 3 pushes per kiln car, IMP_ON = ciH.iIMP_VAG_AV (push in progress), FIN_IMP = ciH.iFIN_AVANCE (end of push). Push interval = 864000 / (VAGx10 × 3) s. The push itself is done by the handling PLC (S7-300) on the order sent through PUT (FC8)."
+  },
+  "gas": {
+   "m3": "DB12.DBD2",
+   "note": "FB8 CONTADOR_GAS → DB12 \"Gas m3 Current\" (UDInt, m³) + 30-day history"
+  },
+  "curve_db": 3,
+  "read": [
+   "DB10.DBX0.7",
+   "DB10.DBX1.0",
+   "DB10.DBX1.1",
+   "DB10.DBX1.2",
+   "DB10.DBX1.3",
+   "DB10.DBX1.4",
+   "DB10.DBX1.5",
+   "DB10.DBX11.0",
+   "DB10.DBX11.1",
+   "DB10.DBX11.2",
+   "DB10.DBX11.3",
+   "DB10.DBX11.4",
+   "DB10.DBX11.5",
+   "DB10.DBX11.6",
+   "DB10.DBX11.7",
+   "DB10.DBX13.0",
+   "DB10.DBX13.1",
+   "DB10.DBX13.2",
+   "DB10.DBX13.3",
+   "DB10.DBX13.4",
+   "DB10.DBX13.5",
+   "DB10.DBX13.6",
+   "DB10.DBX13.7",
+   "DB10.DBX14.0",
+   "DB10.DBX14.1",
+   "DB10.DBX15.0",
+   "DB10.DBX15.1",
+   "DB10.DBX15.2",
+   "DB10.DBX15.3",
+   "DB10.DBX15.4",
+   "DB10.DBX15.5",
+   "DB10.DBX15.6",
+   "DB10.DBX15.7",
+   "DB10.DBX17.0",
+   "DB10.DBX17.1",
+   "DB10.DBX17.2",
+   "DB10.DBX17.3",
+   "DB10.DBX17.4",
+   "DB10.DBX17.5",
+   "DB10.DBX17.6",
+   "DB10.DBX17.7",
+   "DB10.DBX18.0",
+   "DB10.DBX18.1",
+   "DB10.DBX18.2",
+   "DB10.DBX18.3",
+   "DB10.DBX18.4",
+   "DB10.DBX18.5",
+   "DB10.DBX18.6",
+   "DB10.DBX18.7",
+   "DB10.DBX19.0",
+   "DB10.DBX19.1",
+   "DB10.DBX19.2",
+   "DB10.DBX19.3",
+   "DB10.DBX19.4",
+   "DB10.DBX19.5",
+   "DB10.DBX19.6",
+   "DB10.DBX19.7",
+   "DB10.DBX2.4",
+   "DB10.DBX20.0",
+   "DB10.DBX20.1",
+   "DB10.DBX20.2",
+   "DB10.DBX20.4",
+   "DB10.DBX20.5",
+   "DB10.DBX20.6",
+   "DB10.DBX20.7",
+   "DB10.DBX21.0",
+   "DB10.DBX21.1",
+   "DB10.DBX21.2",
+   "DB10.DBX21.3",
+   "DB10.DBX21.4",
+   "DB10.DBX21.5",
+   "DB10.DBX21.6",
+   "DB10.DBX21.7",
+   "DB10.DBX23.0",
+   "DB10.DBX23.1",
+   "DB10.DBX23.2",
+   "DB10.DBX23.3",
+   "DB10.DBX23.5",
+   "DB10.DBX23.6",
+   "DB10.DBX23.7",
+   "DB10.DBX24.0",
+   "DB10.DBX24.1",
+   "DB10.DBX24.2",
+   "DB10.DBX24.3",
+   "DB10.DBX24.5",
+   "DB10.DBX24.6",
+   "DB10.DBX25.0",
+   "DB10.DBX25.1",
+   "DB10.DBX25.2",
+   "DB10.DBX25.3",
+   "DB10.DBX25.4",
+   "DB10.DBX25.5",
+   "DB10.DBX25.6",
+   "DB10.DBX25.7",
+   "DB10.DBX26.7",
+   "DB10.DBX27.1",
+   "DB10.DBX27.2",
+   "DB10.DBX27.6",
+   "DB10.DBX27.7",
+   "DB10.DBX3.0",
+   "DB10.DBX3.1",
+   "DB10.DBX3.2",
+   "DB10.DBX3.3",
+   "DB10.DBX3.4",
+   "DB10.DBX3.5",
+   "DB10.DBX3.6",
+   "DB10.DBX3.7",
+   "DB10.DBX30.0",
+   "DB10.DBX30.1",
+   "DB10.DBX30.2",
+   "DB10.DBX30.3",
+   "DB10.DBX30.4",
+   "DB10.DBX30.5",
+   "DB10.DBX30.6",
+   "DB10.DBX30.7",
+   "DB10.DBX31.0",
+   "DB10.DBX31.1",
+   "DB10.DBX31.4",
+   "DB10.DBX31.5",
+   "DB10.DBX31.6",
+   "DB10.DBX31.7",
+   "DB10.DBX32.0",
+   "DB10.DBX33.0",
+   "DB10.DBX33.3",
+   "DB10.DBX33.4",
+   "DB10.DBX33.5",
+   "DB10.DBX33.6",
+   "DB10.DBX33.7",
+   "DB10.DBX34.0",
+   "DB10.DBX34.1",
+   "DB10.DBX34.2",
+   "DB10.DBX34.3",
+   "DB10.DBX34.4",
+   "DB10.DBX34.5",
+   "DB10.DBX35.0",
+   "DB10.DBX35.1",
+   "DB10.DBX35.2",
+   "DB10.DBX35.3",
+   "DB10.DBX35.4",
+   "DB10.DBX35.5",
+   "DB10.DBX35.6",
+   "DB10.DBX35.7",
+   "DB10.DBX37.0",
+   "DB10.DBX37.1",
+   "DB10.DBX37.2",
+   "DB10.DBX37.3",
+   "DB10.DBX38.1",
+   "DB10.DBX38.3",
+   "DB10.DBX39.0",
+   "DB10.DBX39.1",
+   "DB10.DBX39.2",
+   "DB10.DBX39.3",
+   "DB10.DBX39.4",
+   "DB10.DBX39.5",
+   "DB10.DBX39.6",
+   "DB10.DBX39.7",
+   "DB10.DBX4.0",
+   "DB10.DBX4.1",
+   "DB10.DBX4.2",
+   "DB10.DBX40.0",
+   "DB10.DBX41.0",
+   "DB10.DBX41.1",
+   "DB10.DBX41.2",
+   "DB10.DBX41.3",
+   "DB10.DBX41.4",
+   "DB10.DBX41.5",
+   "DB10.DBX41.6",
+   "DB10.DBX41.7",
+   "DB10.DBX5.0",
+   "DB10.DBX5.1",
+   "DB10.DBX5.2",
+   "DB10.DBX7.0",
+   "DB10.DBX7.1",
+   "DB10.DBX7.2",
+   "DB10.DBX8.0",
+   "DB10.DBX8.1",
+   "DB10.DBX8.2",
+   "DB10.DBX8.3",
+   "DB10.DBX8.4",
+   "DB10.DBX9.0",
+   "DB10.DBX9.1",
+   "DB10.DBX9.2",
+   "DB10.DBX9.3",
+   "DB10.DBX9.4",
+   "DB100.DBD0",
+   "DB100.DBD100",
+   "DB100.DBD108",
+   "DB100.DBD120",
+   "DB100.DBD128",
+   "DB100.DBD140",
+   "DB100.DBD148",
+   "DB100.DBD20",
+   "DB100.DBD28",
+   "DB100.DBD40",
+   "DB100.DBD48",
+   "DB100.DBD60",
+   "DB100.DBD68",
+   "DB100.DBD8",
+   "DB100.DBD80",
+   "DB100.DBD88",
+   "DB100.DBW114",
+   "DB100.DBW116",
+   "DB100.DBW134",
+   "DB100.DBW136",
+   "DB100.DBW14",
+   "DB100.DBW154",
+   "DB100.DBW156",
+   "DB100.DBW16",
+   "DB100.DBW34",
+   "DB100.DBW36",
+   "DB100.DBW54",
+   "DB100.DBW56",
+   "DB100.DBW74",
+   "DB100.DBW76",
+   "DB100.DBW94",
+   "DB100.DBW96",
+   "DB100.DBX106.0",
+   "DB100.DBX118.0",
+   "DB100.DBX118.1",
+   "DB100.DBX126.0",
+   "DB100.DBX138.0",
+   "DB100.DBX138.1",
+   "DB100.DBX146.0",
+   "DB100.DBX158.0",
+   "DB100.DBX158.1",
+   "DB100.DBX18.0",
+   "DB100.DBX18.1",
+   "DB100.DBX26.0",
+   "DB100.DBX38.0",
+   "DB100.DBX38.1",
+   "DB100.DBX46.0",
+   "DB100.DBX58.0",
+   "DB100.DBX58.1",
+   "DB100.DBX6.0",
+   "DB100.DBX66.0",
+   "DB100.DBX78.0",
+   "DB100.DBX78.1",
+   "DB100.DBX86.0",
+   "DB100.DBX98.0",
+   "DB100.DBX98.1",
+   "DB101.DBD0",
+   "DB101.DBD100",
+   "DB101.DBD108",
+   "DB101.DBD120",
+   "DB101.DBD128",
+   "DB101.DBD140",
+   "DB101.DBD148",
+   "DB101.DBD160",
+   "DB101.DBD168",
+   "DB101.DBD180",
+   "DB101.DBD188",
+   "DB101.DBD20",
+   "DB101.DBD200",
+   "DB101.DBD208",
+   "DB101.DBD220",
+   "DB101.DBD228",
+   "DB101.DBD240",
+   "DB101.DBD248",
+   "DB101.DBD260",
+   "DB101.DBD268",
+   "DB101.DBD28",
+   "DB101.DBD280",
+   "DB101.DBD288",
+   "DB101.DBD300",
+   "DB101.DBD308",
+   "DB101.DBD320",
+   "DB101.DBD328",
+   "DB101.DBD340",
+   "DB101.DBD348",
+   "DB101.DBD360",
+   "DB101.DBD368",
+   "DB101.DBD380",
+   "DB101.DBD388",
+   "DB101.DBD40",
+   "DB101.DBD400",
+   "DB101.DBD408",
+   "DB101.DBD420",
+   "DB101.DBD428",
+   "DB101.DBD440",
+   "DB101.DBD448",
+   "DB101.DBD460",
+   "DB101.DBD468",
+   "DB101.DBD48",
+   "DB101.DBD480",
+   "DB101.DBD488",
+   "DB101.DBD500",
+   "DB101.DBD508",
+   "DB101.DBD520",
+   "DB101.DBD528",
+   "DB101.DBD560",
+   "DB101.DBD568",
+   "DB101.DBD580",
+   "DB101.DBD588",
+   "DB101.DBD60",
+   "DB101.DBD600",
+   "DB101.DBD608",
+   "DB101.DBD620",
+   "DB101.DBD628",
+   "DB101.DBD640",
+   "DB101.DBD648",
+   "DB101.DBD660",
+   "DB101.DBD668",
+   "DB101.DBD68",
+   "DB101.DBD680",
+   "DB101.DBD688",
+   "DB101.DBD8",
+   "DB101.DBD80",
+   "DB101.DBD88",
+   "DB101.DBW114",
+   "DB101.DBW116",
+   "DB101.DBW134",
+   "DB101.DBW136",
+   "DB101.DBW14",
+   "DB101.DBW154",
+   "DB101.DBW156",
+   "DB101.DBW16",
+   "DB101.DBW174",
+   "DB101.DBW176",
+   "DB101.DBW194",
+   "DB101.DBW196",
+   "DB101.DBW214",
+   "DB101.DBW216",
+   "DB101.DBW234",
+   "DB101.DBW236",
+   "DB101.DBW254",
+   "DB101.DBW256",
+   "DB101.DBW274",
+   "DB101.DBW276",
+   "DB101.DBW294",
+   "DB101.DBW296",
+   "DB101.DBW314",
+   "DB101.DBW316",
+   "DB101.DBW334",
+   "DB101.DBW336",
+   "DB101.DBW34",
+   "DB101.DBW354",
+   "DB101.DBW356",
+   "DB101.DBW36",
+   "DB101.DBW374",
+   "DB101.DBW376",
+   "DB101.DBW394",
+   "DB101.DBW396",
+   "DB101.DBW414",
+   "DB101.DBW416",
+   "DB101.DBW434",
+   "DB101.DBW436",
+   "DB101.DBW454",
+   "DB101.DBW456",
+   "DB101.DBW474",
+   "DB101.DBW476",
+   "DB101.DBW494",
+   "DB101.DBW496",
+   "DB101.DBW514",
+   "DB101.DBW516",
+   "DB101.DBW534",
+   "DB101.DBW536",
+   "DB101.DBW54",
+   "DB101.DBW56",
+   "DB101.DBW574",
+   "DB101.DBW576",
+   "DB101.DBW594",
+   "DB101.DBW596",
+   "DB101.DBW614",
+   "DB101.DBW616",
+   "DB101.DBW634",
+   "DB101.DBW636",
+   "DB101.DBW654",
+   "DB101.DBW656",
+   "DB101.DBW674",
+   "DB101.DBW676",
+   "DB101.DBW694",
+   "DB101.DBW696",
+   "DB101.DBW74",
+   "DB101.DBW76",
+   "DB101.DBW94",
+   "DB101.DBW96",
+   "DB101.DBX106.0",
+   "DB101.DBX118.0",
+   "DB101.DBX118.1",
+   "DB101.DBX126.0",
+   "DB101.DBX138.0",
+   "DB101.DBX138.1",
+   "DB101.DBX146.0",
+   "DB101.DBX158.0",
+   "DB101.DBX158.1",
+   "DB101.DBX166.0",
+   "DB101.DBX178.0",
+   "DB101.DBX178.1",
+   "DB101.DBX18.0",
+   "DB101.DBX18.1",
+   "DB101.DBX186.0",
+   "DB101.DBX198.0",
+   "DB101.DBX198.1",
+   "DB101.DBX206.0",
+   "DB101.DBX218.0",
+   "DB101.DBX218.1",
+   "DB101.DBX226.0",
+   "DB101.DBX238.0",
+   "DB101.DBX238.1",
+   "DB101.DBX246.0",
+   "DB101.DBX258.0",
+   "DB101.DBX258.1",
+   "DB101.DBX26.0",
+   "DB101.DBX266.0",
+   "DB101.DBX278.0",
+   "DB101.DBX278.1",
+   "DB101.DBX286.0",
+   "DB101.DBX298.0",
+   "DB101.DBX298.1",
+   "DB101.DBX306.0",
+   "DB101.DBX318.0",
+   "DB101.DBX318.1",
+   "DB101.DBX326.0",
+   "DB101.DBX338.0",
+   "DB101.DBX338.1",
+   "DB101.DBX346.0",
+   "DB101.DBX358.0",
+   "DB101.DBX358.1",
+   "DB101.DBX366.0",
+   "DB101.DBX378.0",
+   "DB101.DBX378.1",
+   "DB101.DBX38.0",
+   "DB101.DBX38.1",
+   "DB101.DBX386.0",
+   "DB101.DBX398.0",
+   "DB101.DBX398.1",
+   "DB101.DBX406.0",
+   "DB101.DBX418.0",
+   "DB101.DBX418.1",
+   "DB101.DBX426.0",
+   "DB101.DBX438.0",
+   "DB101.DBX438.1",
+   "DB101.DBX446.0",
+   "DB101.DBX458.0",
+   "DB101.DBX458.1",
+   "DB101.DBX46.0",
+   "DB101.DBX466.0",
+   "DB101.DBX478.0",
+   "DB101.DBX478.1",
+   "DB101.DBX486.0",
+   "DB101.DBX498.0",
+   "DB101.DBX498.1",
+   "DB101.DBX506.0",
+   "DB101.DBX518.0",
+   "DB101.DBX518.1",
+   "DB101.DBX526.0",
+   "DB101.DBX538.0",
+   "DB101.DBX538.1",
+   "DB101.DBX566.0",
+   "DB101.DBX578.0",
+   "DB101.DBX578.1",
+   "DB101.DBX58.0",
+   "DB101.DBX58.1",
+   "DB101.DBX586.0",
+   "DB101.DBX598.0",
+   "DB101.DBX598.1",
+   "DB101.DBX6.0",
+   "DB101.DBX606.0",
+   "DB101.DBX618.0",
+   "DB101.DBX618.1",
+   "DB101.DBX626.0",
+   "DB101.DBX638.0",
+   "DB101.DBX638.1",
+   "DB101.DBX646.0",
+   "DB101.DBX658.0",
+   "DB101.DBX658.1",
+   "DB101.DBX66.0",
+   "DB101.DBX666.0",
+   "DB101.DBX678.0",
+   "DB101.DBX678.1",
+   "DB101.DBX686.0",
+   "DB101.DBX698.0",
+   "DB101.DBX698.1",
+   "DB101.DBX78.0",
+   "DB101.DBX78.1",
+   "DB101.DBX86.0",
+   "DB101.DBX98.0",
+   "DB101.DBX98.1",
+   "DB11.DBX0.0",
+   "DB11.DBX0.1",
+   "DB11.DBX0.2",
+   "DB11.DBX0.3",
+   "DB11.DBX1.0",
+   "DB11.DBX1.1",
+   "DB11.DBX1.2",
+   "DB11.DBX1.3",
+   "DB11.DBX1.4",
+   "DB11.DBX1.5",
+   "DB11.DBX1.6",
+   "DB11.DBX1.7",
+   "DB11.DBX2.0",
+   "DB11.DBX2.1",
+   "DB11.DBX2.2",
+   "DB11.DBX2.3",
+   "DB11.DBX3.0",
+   "DB11.DBX3.1",
+   "DB11.DBX3.2",
+   "DB11.DBX3.3",
+   "DB11.DBX3.4",
+   "DB11.DBX3.5",
+   "DB11.DBX3.6",
+   "DB11.DBX3.7",
+   "DB111.DBD74",
+   "DB111.DBW10",
+   "DB111.DBX2.1",
+   "DB111.DBX2.2",
+   "DB111.DBX2.3",
+   "DB111.DBX2.4",
+   "DB111.DBX2.5",
+   "DB111.DBX2.6",
+   "DB111.DBX2.7",
+   "DB111.DBX3.0",
+   "DB111.DBX3.1",
+   "DB111.DBX3.2",
+   "DB111.DBX3.3",
+   "DB111.DBX3.4",
+   "DB111.DBX3.5",
+   "DB111.DBX3.6",
+   "DB12.DBD2",
+   "DB121.DBD74",
+   "DB121.DBW10",
+   "DB121.DBX2.1",
+   "DB121.DBX2.2",
+   "DB121.DBX2.3",
+   "DB121.DBX2.4",
+   "DB121.DBX2.5",
+   "DB121.DBX2.6",
+   "DB121.DBX2.7",
+   "DB121.DBX3.0",
+   "DB121.DBX3.1",
+   "DB121.DBX3.2",
+   "DB121.DBX3.3",
+   "DB121.DBX3.4",
+   "DB121.DBX3.5",
+   "DB121.DBX3.6",
+   "DB13.DBW38",
+   "DB13.DBW4",
+   "DB13.DBW40",
+   "DB13.DBW42",
+   "DB13.DBX44.0",
+   "DB13.DBX48.1",
+   "DB13.DBX48.2",
+   "DB13.DBX48.3",
+   "DB13.DBX48.4",
+   "DB13.DBX48.5",
+   "DB13.DBX48.6",
+   "DB13.DBX48.7",
+   "DB13.DBX49.0",
+   "DB13.DBX49.1",
+   "DB14.DBW38",
+   "DB14.DBW4",
+   "DB14.DBW40",
+   "DB14.DBW42",
+   "DB14.DBX44.0",
+   "DB14.DBX48.1",
+   "DB14.DBX48.2",
+   "DB14.DBX48.3",
+   "DB14.DBX48.4",
+   "DB14.DBX48.5",
+   "DB14.DBX48.6",
+   "DB14.DBX48.7",
+   "DB14.DBX49.0",
+   "DB14.DBX49.1",
+   "DB15.DBW38",
+   "DB15.DBW4",
+   "DB15.DBW40",
+   "DB15.DBW42",
+   "DB15.DBX44.0",
+   "DB15.DBX48.1",
+   "DB15.DBX48.2",
+   "DB15.DBX48.3",
+   "DB15.DBX48.4",
+   "DB15.DBX48.5",
+   "DB15.DBX48.6",
+   "DB15.DBX48.7",
+   "DB15.DBX49.0",
+   "DB15.DBX49.1",
+   "DB16.DBW38",
+   "DB16.DBW4",
+   "DB16.DBW40",
+   "DB16.DBW42",
+   "DB16.DBX46.0",
+   "DB16.DBX46.2",
+   "DB16.DBX46.3",
+   "DB16.DBX46.4",
+   "DB16.DBX46.5",
+   "DB16.DBX46.6",
+   "DB16.DBX46.7",
+   "DB16.DBX47.0",
+   "DB16.DBX47.1",
+   "DB16.DBX47.2",
+   "DB17.DBW38",
+   "DB17.DBW4",
+   "DB17.DBW40",
+   "DB17.DBW42",
+   "DB17.DBX44.0",
+   "DB17.DBX48.1",
+   "DB17.DBX48.2",
+   "DB17.DBX48.3",
+   "DB17.DBX48.4",
+   "DB17.DBX48.5",
+   "DB17.DBX48.6",
+   "DB17.DBX48.7",
+   "DB17.DBX49.0",
+   "DB17.DBX49.1",
+   "DB18.DBW38",
+   "DB18.DBW4",
+   "DB18.DBW40",
+   "DB18.DBW42",
+   "DB18.DBX44.0",
+   "DB18.DBX48.1",
+   "DB18.DBX48.2",
+   "DB18.DBX48.3",
+   "DB18.DBX48.4",
+   "DB18.DBX48.5",
+   "DB18.DBX48.6",
+   "DB18.DBX48.7",
+   "DB18.DBX49.0",
+   "DB18.DBX49.1",
+   "DB191.DBD74",
+   "DB191.DBW10",
+   "DB191.DBX2.1",
+   "DB191.DBX2.2",
+   "DB191.DBX2.3",
+   "DB191.DBX2.4",
+   "DB191.DBX2.5",
+   "DB191.DBX2.6",
+   "DB191.DBX2.7",
+   "DB191.DBX3.0",
+   "DB191.DBX3.1",
+   "DB191.DBX3.2",
+   "DB191.DBX3.3",
+   "DB191.DBX3.4",
+   "DB191.DBX3.5",
+   "DB191.DBX3.6",
+   "DB196.DBD74",
+   "DB196.DBW10",
+   "DB196.DBX2.1",
+   "DB196.DBX2.2",
+   "DB196.DBX2.3",
+   "DB196.DBX2.4",
+   "DB196.DBX2.5",
+   "DB196.DBX2.6",
+   "DB196.DBX2.7",
+   "DB196.DBX3.0",
+   "DB196.DBX3.1",
+   "DB196.DBX3.2",
+   "DB196.DBX3.3",
+   "DB196.DBX3.4",
+   "DB196.DBX3.5",
+   "DB196.DBX3.6",
+   "DB4.DBX17.0",
+   "DB4.DBX17.1",
+   "DB50.DBD60",
+   "DB50.DBD64",
+   "DB51.DBD34",
+   "DB51.DBD38",
+   "DB51.DBW18",
+   "DB51.DBW32",
+   "DB51.DBW6",
+   "DB51.DBX3.0",
+   "DB51.DBX3.1",
+   "DB51.DBX3.2",
+   "DB51.DBX3.4",
+   "DB51.DBX3.5",
+   "DB51.DBX3.6",
+   "DB51.DBX3.7",
+   "DB51.DBX4.0",
+   "DB51.DBX4.2",
+   "DB51.DBX4.3",
+   "DB540.DBW114",
+   "DB540.DBW4",
+   "DB540.DBW6",
+   "DB540.DBX2.7",
+   "DB540.DBX3.0",
+   "DB540.DBX3.1",
+   "DB540.DBX3.2",
+   "DB540.DBX3.4",
+   "DB540.DBX3.5",
+   "DB540.DBX3.6",
+   "DB541.DBW4",
+   "DB541.DBW6",
+   "DB541.DBX2.7",
+   "DB541.DBX3.0",
+   "DB541.DBX3.1",
+   "DB541.DBX3.2",
+   "DB541.DBX3.4",
+   "DB541.DBX3.5",
+   "DB541.DBX3.6",
+   "DB542.DBW4",
+   "DB542.DBW6",
+   "DB542.DBX2.7",
+   "DB542.DBX3.0",
+   "DB542.DBX3.1",
+   "DB542.DBX3.2",
+   "DB542.DBX3.4",
+   "DB542.DBX3.5",
+   "DB542.DBX3.6",
+   "DB550.DBW114",
+   "DB550.DBW4",
+   "DB550.DBW6",
+   "DB550.DBX2.7",
+   "DB550.DBX3.0",
+   "DB550.DBX3.1",
+   "DB550.DBX3.2",
+   "DB550.DBX3.4",
+   "DB550.DBX3.5",
+   "DB550.DBX3.6",
+   "DB610.DBW114",
+   "DB610.DBW4",
+   "DB610.DBW6",
+   "DB610.DBX2.7",
+   "DB610.DBX3.0",
+   "DB610.DBX3.1",
+   "DB610.DBX3.2",
+   "DB610.DBX3.4",
+   "DB610.DBX3.5",
+   "DB610.DBX3.6",
+   "DB611.DBW4",
+   "DB611.DBW6",
+   "DB611.DBX2.7",
+   "DB611.DBX3.0",
+   "DB611.DBX3.1",
+   "DB611.DBX3.2",
+   "DB611.DBX3.4",
+   "DB611.DBX3.5",
+   "DB611.DBX3.6",
+   "DB612.DBW4",
+   "DB612.DBW6",
+   "DB612.DBX2.7",
+   "DB612.DBX3.0",
+   "DB612.DBX3.1",
+   "DB612.DBX3.2",
+   "DB612.DBX3.4",
+   "DB612.DBX3.5",
+   "DB612.DBX3.6",
+   "DB620.DBW114",
+   "DB620.DBW4",
+   "DB620.DBW6",
+   "DB620.DBX2.7",
+   "DB620.DBX3.0",
+   "DB620.DBX3.1",
+   "DB620.DBX3.2",
+   "DB620.DBX3.4",
+   "DB620.DBX3.5",
+   "DB620.DBX3.6",
+   "DB621.DBW4",
+   "DB621.DBW6",
+   "DB621.DBX2.7",
+   "DB621.DBX3.0",
+   "DB621.DBX3.1",
+   "DB621.DBX3.2",
+   "DB621.DBX3.4",
+   "DB621.DBX3.5",
+   "DB621.DBX3.6",
+   "DB622.DBW4",
+   "DB622.DBW6",
+   "DB622.DBX2.7",
+   "DB622.DBX3.0",
+   "DB622.DBX3.1",
+   "DB622.DBX3.2",
+   "DB622.DBX3.4",
+   "DB622.DBX3.5",
+   "DB622.DBX3.6",
+   "DB623.DBX2.7",
+   "DB623.DBX3.0",
+   "DB623.DBX3.1",
+   "DB623.DBX3.2",
+   "DB623.DBX3.4",
+   "DB623.DBX3.5",
+   "DB623.DBX3.6",
+   "DB624.DBX2.7",
+   "DB624.DBX3.0",
+   "DB624.DBX3.1",
+   "DB624.DBX3.2",
+   "DB624.DBX3.4",
+   "DB624.DBX3.5",
+   "DB624.DBX3.6",
+   "DB630.DBW114",
+   "DB630.DBW4",
+   "DB630.DBW6",
+   "DB630.DBX2.7",
+   "DB630.DBX3.0",
+   "DB630.DBX3.1",
+   "DB630.DBX3.2",
+   "DB630.DBX3.4",
+   "DB630.DBX3.5",
+   "DB630.DBX3.6",
+   "DB631.DBW4",
+   "DB631.DBW6",
+   "DB631.DBX2.7",
+   "DB631.DBX3.0",
+   "DB631.DBX3.1",
+   "DB631.DBX3.2",
+   "DB631.DBX3.4",
+   "DB631.DBX3.5",
+   "DB631.DBX3.6",
+   "DB632.DBW4",
+   "DB632.DBW6",
+   "DB632.DBX2.7",
+   "DB632.DBX3.0",
+   "DB632.DBX3.1",
+   "DB632.DBX3.2",
+   "DB632.DBX3.4",
+   "DB632.DBX3.5",
+   "DB632.DBX3.6",
+   "DB633.DBX2.7",
+   "DB633.DBX3.0",
+   "DB633.DBX3.1",
+   "DB633.DBX3.2",
+   "DB633.DBX3.4",
+   "DB633.DBX3.5",
+   "DB633.DBX3.6",
+   "DB651.DBW114",
+   "DB651.DBW4",
+   "DB651.DBW6",
+   "DB651.DBX2.7",
+   "DB651.DBX3.0",
+   "DB651.DBX3.1",
+   "DB651.DBX3.2",
+   "DB651.DBX3.4",
+   "DB651.DBX3.5",
+   "DB651.DBX3.6",
+   "DB661.DBW114",
+   "DB661.DBW4",
+   "DB661.DBW6",
+   "DB661.DBX2.7",
+   "DB661.DBX3.0",
+   "DB661.DBX3.1",
+   "DB661.DBX3.2",
+   "DB661.DBX3.4",
+   "DB661.DBX3.5",
+   "DB661.DBX3.6",
+   "DB691.DBX2.7",
+   "DB691.DBX3.0",
+   "DB691.DBX3.1",
+   "DB691.DBX3.2",
+   "DB691.DBX3.4",
+   "DB691.DBX3.5",
+   "DB691.DBX3.6",
+   "DB692.DBX2.7",
+   "DB692.DBX3.0",
+   "DB692.DBX3.1",
+   "DB692.DBX3.2",
+   "DB692.DBX3.4",
+   "DB692.DBX3.5",
+   "DB692.DBX3.6",
+   "DB711.DBW4",
+   "DB711.DBW6",
+   "DB711.DBX2.7",
+   "DB711.DBX3.0",
+   "DB711.DBX3.1",
+   "DB711.DBX3.2",
+   "DB711.DBX3.4",
+   "DB711.DBX3.5",
+   "DB711.DBX3.6",
+   "DB712.DBW4",
+   "DB712.DBW6",
+   "DB712.DBX2.7",
+   "DB712.DBX3.0",
+   "DB712.DBX3.1",
+   "DB712.DBX3.2",
+   "DB712.DBX3.4",
+   "DB712.DBX3.5",
+   "DB712.DBX3.6",
+   "DB713.DBW4",
+   "DB713.DBW6",
+   "DB713.DBX2.7",
+   "DB713.DBX3.0",
+   "DB713.DBX3.1",
+   "DB713.DBX3.2",
+   "DB713.DBX3.4",
+   "DB713.DBX3.5",
+   "DB713.DBX3.6",
+   "DB714.DBW4",
+   "DB714.DBW6",
+   "DB714.DBX2.7",
+   "DB714.DBX3.0",
+   "DB714.DBX3.1",
+   "DB714.DBX3.2",
+   "DB714.DBX3.4",
+   "DB714.DBX3.5",
+   "DB714.DBX3.6",
+   "DB715.DBW4",
+   "DB715.DBW6",
+   "DB715.DBX2.7",
+   "DB715.DBX3.0",
+   "DB715.DBX3.1",
+   "DB715.DBX3.2",
+   "DB715.DBX3.4",
+   "DB715.DBX3.5",
+   "DB715.DBX3.6",
+   "DB716.DBW4",
+   "DB716.DBW6",
+   "DB716.DBX2.7",
+   "DB716.DBX3.0",
+   "DB716.DBX3.1",
+   "DB716.DBX3.2",
+   "DB716.DBX3.4",
+   "DB716.DBX3.5",
+   "DB716.DBX3.6",
+   "DB717.DBW4",
+   "DB717.DBW6",
+   "DB717.DBX2.7",
+   "DB717.DBX3.0",
+   "DB717.DBX3.1",
+   "DB717.DBX3.2",
+   "DB717.DBX3.4",
+   "DB717.DBX3.5",
+   "DB717.DBX3.6",
+   "DB718.DBW4",
+   "DB718.DBW6",
+   "DB718.DBX2.7",
+   "DB718.DBX3.0",
+   "DB718.DBX3.1",
+   "DB718.DBX3.2",
+   "DB718.DBX3.4",
+   "DB718.DBX3.5",
+   "DB718.DBX3.6",
+   "DB731.DBW4",
+   "DB731.DBW6",
+   "DB731.DBX2.7",
+   "DB731.DBX3.0",
+   "DB731.DBX3.1",
+   "DB731.DBX3.2",
+   "DB731.DBX3.4",
+   "DB731.DBX3.5",
+   "DB731.DBX3.6",
+   "DB732.DBW4",
+   "DB732.DBW6",
+   "DB732.DBX2.7",
+   "DB732.DBX3.0",
+   "DB732.DBX3.1",
+   "DB732.DBX3.2",
+   "DB732.DBX3.4",
+   "DB732.DBX3.5",
+   "DB732.DBX3.6",
+   "DB751.DBX2.7",
+   "DB751.DBX3.0",
+   "DB751.DBX3.1",
+   "DB751.DBX3.2",
+   "DB751.DBX3.4",
+   "DB751.DBX3.5",
+   "DB751.DBX3.6",
+   "DB752.DBX2.7",
+   "DB752.DBX3.0",
+   "DB752.DBX3.1",
+   "DB752.DBX3.2",
+   "DB752.DBX3.4",
+   "DB752.DBX3.5",
+   "DB752.DBX3.6",
+   "DB753.DBX2.7",
+   "DB753.DBX3.0",
+   "DB753.DBX3.1",
+   "DB753.DBX3.2",
+   "DB753.DBX3.4",
+   "DB753.DBX3.5",
+   "DB753.DBX3.6",
+   "DB811.DBW38",
+   "DB811.DBW4",
+   "DB811.DBW40",
+   "DB811.DBW42",
+   "DB811.DBX44.0",
+   "DB811.DBX48.1",
+   "DB811.DBX48.2",
+   "DB811.DBX48.3",
+   "DB811.DBX48.4",
+   "DB811.DBX48.5",
+   "DB811.DBX48.6",
+   "DB811.DBX48.7",
+   "DB811.DBX49.0",
+   "DB811.DBX49.1",
+   "DB812.DBW38",
+   "DB812.DBW4",
+   "DB812.DBW40",
+   "DB812.DBW42",
+   "DB812.DBX44.0",
+   "DB812.DBX48.1",
+   "DB812.DBX48.2",
+   "DB812.DBX48.3",
+   "DB812.DBX48.4",
+   "DB812.DBX48.5",
+   "DB812.DBX48.6",
+   "DB812.DBX48.7",
+   "DB812.DBX49.0",
+   "DB812.DBX49.1",
+   "DB841.DBD110",
+   "DB841.DBW6",
+   "DB841.DBX2.3",
+   "DB841.DBX2.4",
+   "DB841.DBX2.5",
+   "DB841.DBX2.6",
+   "DB841.DBX3.1",
+   "DB841.DBX3.2",
+   "DB841.DBX3.4",
+   "DB851.DBD110",
+   "DB851.DBW6",
+   "DB851.DBX2.3",
+   "DB851.DBX2.4",
+   "DB851.DBX2.5",
+   "DB851.DBX2.6",
+   "DB851.DBX3.1",
+   "DB851.DBX3.2",
+   "DB851.DBX3.4",
+   "DB861.DBX2.3",
+   "DB861.DBX2.4",
+   "DB861.DBX2.5",
+   "DB861.DBX2.6",
+   "DB861.DBX3.1",
+   "DB861.DBX3.2",
+   "DB861.DBX3.4",
+   "DB862.DBX2.3",
+   "DB862.DBX2.4",
+   "DB862.DBX2.5",
+   "DB862.DBX2.6",
+   "DB862.DBX3.1",
+   "DB862.DBX3.2",
+   "DB862.DBX3.4",
+   "DB863.DBX2.3",
+   "DB863.DBX2.4",
+   "DB863.DBX2.5",
+   "DB863.DBX2.6",
+   "DB863.DBX3.1",
+   "DB863.DBX3.2",
+   "DB863.DBX3.4",
+   "DB871.DBD110",
+   "DB871.DBW6",
+   "DB871.DBX2.3",
+   "DB871.DBX2.4",
+   "DB871.DBX2.5",
+   "DB871.DBX2.6",
+   "DB871.DBX3.1",
+   "DB871.DBX3.2",
+   "DB871.DBX3.4"
+  ]
+ },
+ "trend_points": {
+  "T.TIRO_1": [
+   "DB101.DBD0",
+   "real"
+  ],
+  "T.TIRO_1.sp": [
+   "DB101.DBD8",
+   "real"
+  ],
+  "T.TIRO_2": [
+   "DB101.DBD20",
+   "real"
+  ],
+  "T.TIRO_2.sp": [
+   "DB101.DBD28",
+   "real"
+  ],
+  "T.PREC_1": [
+   "DB101.DBD40",
+   "real"
+  ],
+  "T.PREC_1.sp": [
+   "DB101.DBD48",
+   "real"
+  ],
+  "T.PREC_2": [
+   "DB101.DBD60",
+   "real"
+  ],
+  "T.PREC_2.sp": [
+   "DB101.DBD68",
+   "real"
+  ],
+  "T.PREC_3": [
+   "DB101.DBD620",
+   "real"
+  ],
+  "T.PREC_3.sp": [
+   "DB101.DBD628",
+   "real"
+  ],
+  "T.PREC_4": [
+   "DB101.DBD640",
+   "real"
+  ],
+  "T.PREC_4.sp": [
+   "DB101.DBD648",
+   "real"
+  ],
+  "T.FOCL1": [
+   "DB101.DBD80",
+   "real"
+  ],
+  "T.FOCL1.sp": [
+   "DB101.DBD88",
+   "real"
+  ],
+  "T.FOCL2": [
+   "DB101.DBD100",
+   "real"
+  ],
+  "T.FOCL2.sp": [
+   "DB101.DBD108",
+   "real"
+  ],
+  "T.FOCV1": [
+   "DB101.DBD120",
+   "real"
+  ],
+  "T.FOCV1.sp": [
+   "DB101.DBD128",
+   "real"
+  ],
+  "T.FOCV2": [
+   "DB101.DBD140",
+   "real"
+  ],
+  "T.FOCV2.sp": [
+   "DB101.DBD148",
+   "real"
+  ],
+  "T.ICV1": [
+   "DB101.DBD160",
+   "real"
+  ],
+  "T.ICV1.sp": [
+   "DB101.DBD168",
+   "real"
+  ],
+  "T.ICV2": [
+   "DB101.DBD180",
+   "real"
+  ],
+  "T.ICV2.sp": [
+   "DB101.DBD188",
+   "real"
+  ],
+  "T.ICV3": [
+   "DB101.DBD200",
+   "real"
+  ],
+  "T.ICV3.sp": [
+   "DB101.DBD208",
+   "real"
+  ],
+  "T.ICV4": [
+   "DB101.DBD220",
+   "real"
+  ],
+  "T.ICV4.sp": [
+   "DB101.DBD228",
+   "real"
+  ],
+  "T.ICV5": [
+   "DB101.DBD240",
+   "real"
+  ],
+  "T.ICV5.sp": [
+   "DB101.DBD248",
+   "real"
+  ],
+  "T.ICV6": [
+   "DB101.DBD260",
+   "real"
+  ],
+  "T.ICV6.sp": [
+   "DB101.DBD268",
+   "real"
+  ],
+  "T.ICV7": [
+   "DB101.DBD280",
+   "real"
+  ],
+  "T.ICV7.sp": [
+   "DB101.DBD288",
+   "real"
+  ],
+  "T.ICV8": [
+   "DB101.DBD300",
+   "real"
+  ],
+  "T.ICV8.sp": [
+   "DB101.DBD308",
+   "real"
+  ],
+  "T.ICV9": [
+   "DB101.DBD320",
+   "real"
+  ],
+  "T.ICV9.sp": [
+   "DB101.DBD328",
+   "real"
+  ],
+  "T.ICV10": [
+   "DB101.DBD340",
+   "real"
+  ],
+  "T.ICV10.sp": [
+   "DB101.DBD348",
+   "real"
+  ],
+  "T.ENFR": [
+   "DB101.DBD360",
+   "real"
+  ],
+  "T.ENFR.sp": [
+   "DB101.DBD368",
+   "real"
+  ],
+  "T.ENFR_aux_1": [
+   "DB101.DBD380",
+   "real"
+  ],
+  "T.ENFR_aux_1.sp": [
+   "DB101.DBD388",
+   "real"
+  ],
+  "T.ENFR_aux_2": [
+   "DB101.DBD400",
+   "real"
+  ],
+  "T.ENFR_aux_2.sp": [
+   "DB101.DBD408",
+   "real"
+  ],
+  "T.ENF_1": [
+   "DB101.DBD420",
+   "real"
+  ],
+  "T.ENF_1.sp": [
+   "DB101.DBD428",
+   "real"
+  ],
+  "T.ENF_2": [
+   "DB101.DBD440",
+   "real"
+  ],
+  "T.ENF_2.sp": [
+   "DB101.DBD448",
+   "real"
+  ],
+  "T.ENF_3": [
+   "DB101.DBD460",
+   "real"
+  ],
+  "T.ENF_3.sp": [
+   "DB101.DBD468",
+   "real"
+  ],
+  "T.ENF_4": [
+   "DB101.DBD480",
+   "real"
+  ],
+  "T.ENF_4.sp": [
+   "DB101.DBD488",
+   "real"
+  ],
+  "T.ENF_5": [
+   "DB101.DBD500",
+   "real"
+  ],
+  "T.ENF_5.sp": [
+   "DB101.DBD508",
+   "real"
+  ],
+  "T.RCP_CND": [
+   "DB101.DBD520",
+   "real"
+  ],
+  "T.RCP_CND.sp": [
+   "DB101.DBD528",
+   "real"
+  ],
+  "T.BOV_EXT": [
+   "DB101.DBD560",
+   "real"
+  ],
+  "T.BOV_EXT.sp": [
+   "DB101.DBD568",
+   "real"
+  ],
+  "T.FOSO_IMP": [
+   "DB101.DBD580",
+   "real"
+  ],
+  "T.FOSO_IMP.sp": [
+   "DB101.DBD588",
+   "real"
+  ],
+  "T.FOSO_EXT": [
+   "DB101.DBD600",
+   "real"
+  ],
+  "T.FOSO_EXT.sp": [
+   "DB101.DBD608",
+   "real"
+  ],
+  "T.BOV_IMP": [
+   "DB101.DBD660",
+   "real"
+  ],
+  "T.BOV_IMP.sp": [
+   "DB101.DBD668",
+   "real"
+  ],
+  "T.BOV": [
+   "DB101.DBD680",
+   "real"
+  ],
+  "T.BOV.sp": [
+   "DB101.DBD688",
+   "real"
+  ],
+  "P.TIRO_2": [
+   "DB100.DBD0",
+   "real"
+  ],
+  "P.TIRO_1": [
+   "DB100.DBD20",
+   "real"
+  ],
+  "P.QLAT_IZQ": [
+   "DB100.DBD40",
+   "real"
+  ],
+  "P.QLAT_DRC": [
+   "DB100.DBD60",
+   "real"
+  ],
+  "P.EQL": [
+   "DB100.DBD80",
+   "real"
+  ],
+  "P.RCP": [
+   "DB100.DBD100",
+   "real"
+  ],
+  "P.FOSO_EXT": [
+   "DB100.DBD120",
+   "real"
+  ],
+  "P.BOV_EXT": [
+   "DB100.DBD140",
+   "real"
+  ],
+  "ICV1.stage": [
+   "DB811.DBW40",
+   "int"
+  ],
+  "ICV2.stage": [
+   "DB812.DBW40",
+   "int"
+  ],
+  "ICV3.stage": [
+   "DB13.DBW40",
+   "int"
+  ],
+  "ICV4.stage": [
+   "DB14.DBW40",
+   "int"
+  ],
+  "ICV5.stage": [
+   "DB15.DBW40",
+   "int"
+  ],
+  "ICV6.stage": [
+   "DB16.DBW40",
+   "int"
+  ],
+  "ICV7.stage": [
+   "DB17.DBW40",
+   "int"
+  ],
+  "ICV8.stage": [
+   "DB18.DBW40",
+   "int"
+  ],
+  "RM_TIRO_1.pos": [
+   "DB841.DBD110",
+   "real"
+  ],
+  "RM_TIRO_2.pos": [
+   "DB851.DBD110",
+   "real"
+  ],
+  "RM_SCP.pos": [
+   "DB871.DBD110",
+   "real"
+  ],
+  "pusher.time_left_s": [
+   "DB51.DBD38",
+   "int"
+  ],
+  "pusher.wagons_day_x10": [
+   "DB51.DBW6",
+   "int"
+  ],
+  "gas.m3": [
+   "DB12.DBD2",
+   "int"
+  ]
+ },
+ "clock": {},
+ "clock_bytes": [],
+ "log_dbs": [
+  "10",
+  "11"
+ ],
+ "ob_faults": [],
+ "scan_time": {
+  "last": "MW50"
+ },
+ "energy": null,
+ "power_safety": [],
+ "extra_alarms": [
+  {
+   "key": "AVI001",
+   "addr": "DB11.DBX1.0",
+   "text": "W001 Low temperature in side burners 1",
+   "area": "Side burners",
+   "severity": "warning",
+   "notify": false,
+   "signals": [
+    "FOCL1.BITS_EST.aTEMP_BAJA"
+   ],
+   "scada_count": 0
+  },
+  {
+   "key": "AVI002",
+   "addr": "DB11.DBX1.1",
+   "text": "W002 Low temperature in side burners 2",
+   "area": "Side burners",
+   "severity": "warning",
+   "notify": false,
+   "signals": [
+    "FOCL2.BITS_EST.aTEMP_BAJA"
+   ],
+   "scada_count": 0
+  },
+  {
+   "key": "AVI003",
+   "addr": "DB11.DBX1.2",
+   "text": "W003 Low temperature in vertical burner 1",
+   "area": "Vertical burners",
+   "severity": "warning",
+   "notify": false,
+   "signals": [
+    "FOCV1.BITS_EST.aTEMP_BAJA"
+   ],
+   "scada_count": 0
+  },
+  {
+   "key": "AVI004",
+   "addr": "DB11.DBX1.3",
+   "text": "W004 Signal FOCV2.BITS_EST.aTEMP_BAJA",
+   "area": "Vertical burners",
+   "severity": "warning",
+   "notify": false,
+   "signals": [
+    "FOCV2.BITS_EST.aTEMP_BAJA"
+   ],
+   "scada_count": 0
+  },
+  {
+   "key": "AVI005",
+   "addr": "DB11.DBX1.4",
+   "text": "W005 Low temperature in burner ICV 1",
+   "area": "Burners ICV",
+   "severity": "warning",
+   "notify": false,
+   "signals": [
+    "ICV1.aTEMP_BAJA"
+   ],
+   "scada_count": 0
+  },
+  {
+   "key": "AVI006",
+   "addr": "DB11.DBX1.5",
+   "text": "W006 Low temperature in burner ICV 2",
+   "area": "Burners ICV",
+   "severity": "warning",
+   "notify": false,
+   "signals": [
+    "ICV2.aTEMP_BAJA"
+   ],
+   "scada_count": 0
+  },
+  {
+   "key": "AVI007",
+   "addr": "DB11.DBX1.6",
+   "text": "W007 Low temperature in burner ICV 3",
+   "area": "Burners ICV",
+   "severity": "warning",
+   "notify": false,
+   "signals": [
+    "ICV3.aTEMP_BAJA"
+   ],
+   "scada_count": 0
+  },
+  {
+   "key": "AVI008",
+   "addr": "DB11.DBX1.7",
+   "text": "W008 Low temperature in burner ICV 4",
+   "area": "Burners ICV",
+   "severity": "warning",
+   "notify": false,
+   "signals": [
+    "ICV4.aTEMP_BAJA"
+   ],
+   "scada_count": 0
+  },
+  {
+   "key": "AVI009",
+   "addr": "DB11.DBX0.0",
+   "text": "W009 Low temperature in burner ICV 5",
+   "area": "Burners ICV",
+   "severity": "warning",
+   "notify": false,
+   "signals": [
+    "ICV5.aTEMP_BAJA"
+   ],
+   "scada_count": 0
+  },
+  {
+   "key": "AVI010",
+   "addr": "DB11.DBX0.1",
+   "text": "W010 Low temperature in burner ICV 6",
+   "area": "Burners ICV",
+   "severity": "warning",
+   "notify": false,
+   "signals": [
+    "ICV6.aTEMP_BAJA"
+   ],
+   "scada_count": 0
+  },
+  {
+   "key": "AVI011",
+   "addr": "DB11.DBX0.2",
+   "text": "W011 Low temperature in burner ICV 7",
+   "area": "Burners ICV",
+   "severity": "warning",
+   "notify": false,
+   "signals": [
+    "ICV7.aTEMP_BAJA"
+   ],
+   "scada_count": 0
+  },
+  {
+   "key": "AVI012",
+   "addr": "DB11.DBX0.3",
+   "text": "W012 Low temperature in burner ICV 8",
+   "area": "Burners ICV",
+   "severity": "warning",
+   "notify": false,
+   "signals": [
+    "ICV8.aTEMP_BAJA"
+   ],
+   "scada_count": 0
+  },
+  {
+   "key": "AVI017",
+   "addr": "DB11.DBX3.0",
+   "text": "W017 Signal ciH.iSA_sinVF_VT_TIRO_1",
+   "area": "Fans",
+   "severity": "warning",
+   "notify": false,
+   "signals": [
+    "ciH.iSA_sinVF_VT_TIRO_1"
+   ],
+   "scada_count": 0
+  },
+  {
+   "key": "AVI018",
+   "addr": "DB11.DBX3.1",
+   "text": "W018 Signal ciH.iSA_sinVF_VT_TIRO_2",
+   "area": "Fans",
+   "severity": "warning",
+   "notify": false,
+   "signals": [
+    "ciH.iSA_sinVF_VT_TIRO_2"
+   ],
+   "scada_count": 0
+  },
+  {
+   "key": "AVI019",
+   "addr": "DB11.DBX3.2",
+   "text": "W019 Bypass active: fanse recovery",
+   "area": "Fans",
+   "severity": "warning",
+   "notify": false,
+   "signals": [
+    "ciH.iSA_sinVF_VT_RCP"
+   ],
+   "scada_count": 0
+  },
+  {
+   "key": "AVI020",
+   "addr": "DB11.DBX3.3",
+   "text": "W020 Bypass active: fan roof supply",
+   "area": "Fans",
+   "severity": "warning",
+   "notify": false,
+   "signals": [
+    "ciH.iSA_sinVF_VT_BOV_1y2"
+   ],
+   "scada_count": 0
+  },
+  {
+   "key": "AVI021",
+   "addr": "DB11.DBX3.4",
+   "text": "W021 Bypass active: fan pit supply",
+   "area": "Fans",
+   "severity": "warning",
+   "notify": false,
+   "signals": [
+    "ciH.iSA_sinVF_VT_FOSO_1y2"
+   ],
+   "scada_count": 0
+  },
+  {
+   "key": "AVI022",
+   "addr": "DB11.DBX3.5",
+   "text": "W022 Bypass active: fan counter-current",
+   "area": "Fans",
+   "severity": "warning",
+   "notify": false,
+   "signals": [
+    "ciH.iSA_sinVF_VT_CTRVECs"
+   ],
+   "scada_count": 0
+  },
+  {
+   "key": "AVI023",
+   "addr": "DB11.DBX3.6",
+   "text": "W023 Cabinet selector for the drive of fan draught 1, is in position 0",
+   "area": "Fans",
+   "severity": "warning",
+   "notify": false,
+   "signals": [
+    "ciH.iSA_conVF_VT_TIRO_1",
+    "ciH.iSA_sinVF_VT_TIRO_1"
+   ],
+   "scada_count": 0
+  },
+  {
+   "key": "AVI024",
+   "addr": "DB11.DBX3.7",
+   "text": "W024 Cabinet selector for the drive of fan draught 2, is in position 0",
+   "area": "Fans",
+   "severity": "warning",
+   "notify": false,
+   "signals": [
+    "ciH.iSA_conVF_VT_TIRO_2",
+    "ciH.iSA_sinVF_VT_TIRO_2"
+   ],
+   "scada_count": 0
+  },
+  {
+   "key": "AVI025",
+   "addr": "DB11.DBX2.0",
+   "text": "W025 Cabinet selector for the drive of fans recovery, is in position 0",
+   "area": "Fans",
+   "severity": "warning",
+   "notify": false,
+   "signals": [
+    "ciH.iSA_conVF_VT_RCP",
+    "ciH.iSA_sinVF_VT_RCP"
+   ],
+   "scada_count": 0
+  },
+  {
+   "key": "AVI026",
+   "addr": "DB11.DBX2.1",
+   "text": "W026 Cabinet selector for the drive of fan roof supply, is in position 0",
+   "area": "Fans",
+   "severity": "warning",
+   "notify": false,
+   "signals": [
+    "ciH.iSA_conVF_VT_BOV_1y2",
+    "ciH.iSA_sinVF_VT_BOV_1y2"
+   ],
+   "scada_count": 0
+  },
+  {
+   "key": "AVI027",
+   "addr": "DB11.DBX2.2",
+   "text": "W027 Cabinet selector for the drive of fan pit supply, is in position 0",
+   "area": "Fans",
+   "severity": "warning",
+   "notify": false,
+   "signals": [
+    "ciH.iSA_conVF_VT_FOSO_1y2",
+    "ciH.iSA_sinVF_VT_FOSO_1y2"
+   ],
+   "scada_count": 0
+  },
+  {
+   "key": "AVI028",
+   "addr": "DB11.DBX2.3",
+   "text": "W028 Cabinet selector for the drive of fan counter-current, is in position 0",
+   "area": "Fans",
+   "severity": "warning",
+   "notify": false,
+   "signals": [
+    "ciH.iSA_conVF_VT_CTRVECs",
+    "ciH.iSA_sinVF_VT_CTRVECs"
+   ],
+   "scada_count": 0
+  }
+ ],
+ "cycle_counters": {},
+ "reset": {
+  "pb": [],
+  "bit": null
+ },
+ "alarm_groups": [
+  {
+   "index": 1,
+   "area": "Alarm word 1",
+   "prefix": "DB10.DBX",
+   "byte0": 0
+  },
+  {
+   "index": 2,
+   "area": "Alarm word 2",
+   "prefix": "DB10.DBX",
+   "byte0": 2
+  },
+  {
+   "index": 3,
+   "area": "Alarm word 3",
+   "prefix": "DB10.DBX",
+   "byte0": 4
+  },
+  {
+   "index": 4,
+   "area": "Alarm word 4",
+   "prefix": "DB10.DBX",
+   "byte0": 6
+  },
+  {
+   "index": 5,
+   "area": "Alarm word 5",
+   "prefix": "DB10.DBX",
+   "byte0": 8
+  },
+  {
+   "index": 6,
+   "area": "Alarm word 6",
+   "prefix": "DB10.DBX",
+   "byte0": 10
+  },
+  {
+   "index": 7,
+   "area": "Alarm word 7",
+   "prefix": "DB10.DBX",
+   "byte0": 12
+  },
+  {
+   "index": 8,
+   "area": "Alarm word 8",
+   "prefix": "DB10.DBX",
+   "byte0": 14
+  },
+  {
+   "index": 9,
+   "area": "Alarm word 9",
+   "prefix": "DB10.DBX",
+   "byte0": 16
+  },
+  {
+   "index": 10,
+   "area": "Alarm word 10",
+   "prefix": "DB10.DBX",
+   "byte0": 18
+  },
+  {
+   "index": 11,
+   "area": "Alarm word 11",
+   "prefix": "DB10.DBX",
+   "byte0": 20
+  },
+  {
+   "index": 12,
+   "area": "Alarm word 12",
+   "prefix": "DB10.DBX",
+   "byte0": 22
+  },
+  {
+   "index": 13,
+   "area": "Alarm word 13",
+   "prefix": "DB10.DBX",
+   "byte0": 24
+  },
+  {
+   "index": 14,
+   "area": "Alarm word 14",
+   "prefix": "DB10.DBX",
+   "byte0": 26
+  },
+  {
+   "index": 16,
+   "area": "Alarm word 16",
+   "prefix": "DB10.DBX",
+   "byte0": 30
+  },
+  {
+   "index": 17,
+   "area": "Alarm word 17",
+   "prefix": "DB10.DBX",
+   "byte0": 32
+  },
+  {
+   "index": 18,
+   "area": "Alarm word 18",
+   "prefix": "DB10.DBX",
+   "byte0": 34
+  },
+  {
+   "index": 19,
+   "area": "Alarm word 19",
+   "prefix": "DB10.DBX",
+   "byte0": 36
+  },
+  {
+   "index": 20,
+   "area": "Alarm word 20",
+   "prefix": "DB10.DBX",
+   "byte0": 38
+  },
+  {
+   "index": 21,
+   "area": "Alarm word 21",
+   "prefix": "DB10.DBX",
+   "byte0": 40
+  }
+ ],
+ "alarms": [
+  {
+   "no": 1,
+   "group": 1,
+   "addr": "DB10.DBX1.0",
+   "fc": "FC10",
+   "net": 1,
+   "line": 0,
+   "text": "Protection tripped: control circuit 220 Vac, in the control cabinet of the burners (Q13,Q14,Q15)",
+   "text2": "F2_001 Fallo protección de maniobra 220 Vac, en el armario del control de los quemadores (Q13,Q14,Q15)",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "I1.5"
+   },
+   "zone": 0,
+   "area": "Power supply",
+   "severity": "critical",
+   "signals": [
+    "iQM_230VAC_MBR"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 2,
+   "group": 1,
+   "addr": "DB10.DBX1.1",
+   "fc": "FC10",
+   "net": 1,
+   "line": 0,
+   "text": "Supply fault a 220 Vac (1Q12, 1F12, 3F12, 5K10)",
+   "text2": "F2_002 Fallo de la tensión a 220 Vac (1Q12, 1F12, 3F12, 5K10)",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB4.DBX16.1"
+   },
+   "zone": 0,
+   "area": "Power supply",
+   "severity": "critical",
+   "signals": [
+    "ciH.iQM_I220V"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 3,
+   "group": 1,
+   "addr": "DB10.DBX1.2",
+   "fc": "FC10",
+   "net": 1,
+   "line": 0,
+   "text": "Supply fault a 24 Vac (1Q14, 1F14, 3F14, 4F14, 5F14)",
+   "text2": "F2_003 Fallo de la tensión a 24 Vac (1Q14, 1F14, 3F14, 4F14, 5F14)",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB4.DBX16.3"
+   },
+   "zone": 0,
+   "area": "Power supply",
+   "severity": "critical",
+   "signals": [
+    "ciH.iQM_24VAC_OK"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 4,
+   "group": 1,
+   "addr": "DB10.DBX1.3",
+   "fc": "FC10",
+   "net": 1,
+   "line": 0,
+   "text": "Supply fault a 24 Vdc (1Q13, 1F13)",
+   "text2": "F2_004 Fallo de la tensión a 24 Vdc (1Q13, 1F13)",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB4.DBX16.2"
+   },
+   "zone": 0,
+   "area": "Power supply",
+   "severity": "critical",
+   "signals": [
+    "ciH.iQM_24VDC_OK"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 5,
+   "group": 1,
+   "addr": "DB10.DBX1.4",
+   "fc": "FC10",
+   "net": 1,
+   "line": 0,
+   "text": "Signal iQM_230VAC_RMP_GAS",
+   "text2": "derived from FC10 network 1",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "I1.6"
+   },
+   "zone": 0,
+   "area": "Gas & safety",
+   "severity": "critical",
+   "signals": [
+    "iQM_230VAC_RMP_GAS"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 6,
+   "group": 1,
+   "addr": "DB10.DBX1.5",
+   "fc": "FC10",
+   "net": 1,
+   "line": 0,
+   "text": "Fault rampa gas",
+   "text2": "F2_006 Fallo de la rampa de gas",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "M300.2"
+   },
+   "zone": 0,
+   "area": "Gas & safety",
+   "severity": "critical",
+   "signals": [
+    "aRMP_GAS"
+   ],
+   "scada_count": 93
+  },
+  {
+   "no": 16,
+   "group": 1,
+   "addr": "DB10.DBX0.7",
+   "fc": "FC10",
+   "net": 1,
+   "line": 0,
+   "text": "Fault communication profinet with cabinet electrical old. (PLC300)",
+   "text2": "F2_016 Fallo comunicación de profinet con el armario eléctrico viejo. (PLC300)",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "M5.2"
+   },
+   "zone": 0,
+   "area": "Communication",
+   "severity": "critical",
+   "signals": [
+    "ALM_COM_PLC"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 17,
+   "group": 2,
+   "addr": "DB10.DBX3.0",
+   "fc": "FC10",
+   "net": 2,
+   "line": 0,
+   "text": "Signal CFM_POT_CTRL",
+   "text2": "derived from FC10 network 2",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "M300.3"
+   },
+   "zone": 0,
+   "area": "General",
+   "severity": "critical",
+   "signals": [
+    "CFM_POT_CTRL"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 18,
+   "group": 2,
+   "addr": "DB10.DBX3.1",
+   "fc": "FC10",
+   "net": 2,
+   "line": 0,
+   "text": "Signal ALM_COM_PLC (SCADA text \"Gas train fault\" does not match)",
+   "text2": "F2_018 Fallo Rampa de GAS",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "M5.2"
+   },
+   "zone": 0,
+   "area": "Gas & safety",
+   "severity": "critical",
+   "signals": [
+    "ALM_COM_PLC"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 19,
+   "group": 2,
+   "addr": "DB10.DBX3.2",
+   "fc": "FC10",
+   "net": 2,
+   "line": 0,
+   "text": "Signal VT_TIRO.BITS_EST.CRG",
+   "text2": "derived from FC10 network 2",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB540.DBX3.7"
+   },
+   "zone": 0,
+   "area": "Fans",
+   "severity": "critical",
+   "signals": [
+    "VT_TIRO.BITS_EST.CRG"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 20,
+   "group": 2,
+   "addr": "DB10.DBX3.3",
+   "fc": "FC10",
+   "net": 2,
+   "line": 0,
+   "text": "Signal VT_TIRO_1.BITS_EST.CRG",
+   "text2": "derived from FC10 network 2",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB541.DBX3.7"
+   },
+   "zone": 0,
+   "area": "Fans",
+   "severity": "critical",
+   "signals": [
+    "VT_TIRO_1.BITS_EST.CRG"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 21,
+   "group": 2,
+   "addr": "DB10.DBX3.4",
+   "fc": "FC10",
+   "net": 2,
+   "line": 0,
+   "text": "Signal VT_TIRO_2.BITS_EST.CRG",
+   "text2": "derived from FC10 network 2",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB542.DBX3.7"
+   },
+   "zone": 0,
+   "area": "Fans",
+   "severity": "critical",
+   "signals": [
+    "VT_TIRO_2.BITS_EST.CRG"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 22,
+   "group": 2,
+   "addr": "DB10.DBX3.5",
+   "fc": "FC10",
+   "net": 2,
+   "line": 0,
+   "text": "Protection tripped: air servos burner ICV (Q173)",
+   "text2": "F2_022 Fallo protección de los servos de aire de los quemadores ICVs (Q173)",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB541.DBX2.7"
+   },
+   "zone": 0,
+   "area": "Burners ICV",
+   "severity": "critical",
+   "signals": [
+    "VT_TIRO_1.BITS_EST.CFM"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 23,
+   "group": 2,
+   "addr": "DB10.DBX3.6",
+   "fc": "FC10",
+   "net": 2,
+   "line": 0,
+   "text": "Signal ciH.iCFM_VT_TIRO_1",
+   "text2": "derived from FC10 network 2",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB4.DBX0.3"
+   },
+   "zone": 0,
+   "area": "Fans",
+   "severity": "critical",
+   "signals": [
+    "ciH.iCFM_VT_TIRO_1"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 24,
+   "group": 2,
+   "addr": "DB10.DBX3.7",
+   "fc": "FC10",
+   "net": 2,
+   "line": 0,
+   "text": "Signal VT_TIRO_2.BITS_EST.CFM",
+   "text2": "derived from FC10 network 2",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB542.DBX2.7"
+   },
+   "zone": 0,
+   "area": "Fans",
+   "severity": "critical",
+   "signals": [
+    "VT_TIRO_2.BITS_EST.CFM"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 29,
+   "group": 2,
+   "addr": "DB10.DBX2.4",
+   "fc": "FC10",
+   "net": 2,
+   "line": 0,
+   "text": "No push done (too long since the push order)",
+   "text2": "F2_029 No ha hecho la impulsión (Tiempo excesivo transcurrido desde la orden de impulsión)",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "or",
+    "c": [
+     {
+      "t": "bit",
+      "a": "DB4.DBX0.7"
+     },
+     {
+      "t": "bit",
+      "a": "DB51.DBX4.3"
+     }
+    ]
+   },
+   "zone": 0,
+   "area": "Pusher",
+   "severity": "critical",
+   "signals": [
+    "ciH.iCFM_VT_TIRO_2",
+    "IMP_HOR.ALR_NOIMP_VAG"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 33,
+   "group": 3,
+   "addr": "DB10.DBX5.0",
+   "fc": "FC10",
+   "net": 3,
+   "line": 0,
+   "text": "High temperature in side burner zone 1",
+   "text2": "F2_033 Temperatura alta en la zona de quemadores del lateral 1",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB111.DBX3.2"
+   },
+   "zone": 0,
+   "area": "Side burners",
+   "severity": "critical",
+   "signals": [
+    "FOCL1.BITS_EST.aTEMP_ALTA"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 34,
+   "group": 3,
+   "addr": "DB10.DBX5.1",
+   "fc": "FC10",
+   "net": 3,
+   "line": 0,
+   "text": "Side burner 1.1 locked out",
+   "text2": "F2_034 El quemador 1 del lateral 1 esta bloqueado",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "I2.4"
+   },
+   "zone": 0,
+   "area": "Side burners",
+   "severity": "critical",
+   "signals": [
+    "iBLO_FOCL1_Z1"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 35,
+   "group": 3,
+   "addr": "DB10.DBX5.2",
+   "fc": "FC10",
+   "net": 3,
+   "line": 0,
+   "text": "Side burner 1.2 locked out",
+   "text2": "F2_035 El quemador 2 del lateral 1 esta bloqueado",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB10.DBX5.2"
+   },
+   "zone": 0,
+   "area": "Side burners",
+   "severity": "critical",
+   "signals": [],
+   "scada_count": 0
+  },
+  {
+   "no": 41,
+   "group": 3,
+   "addr": "DB10.DBX4.0",
+   "fc": "FC10",
+   "net": 3,
+   "line": 0,
+   "text": "High temperature in side burner zone 2",
+   "text2": "F2_041 Temperatura alta en la zona de quemadores del lateral 2",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB121.DBX3.2"
+   },
+   "zone": 0,
+   "area": "Side burners",
+   "severity": "critical",
+   "signals": [
+    "FOCL2.BITS_EST.aTEMP_ALTA"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 42,
+   "group": 3,
+   "addr": "DB10.DBX4.1",
+   "fc": "FC10",
+   "net": 3,
+   "line": 0,
+   "text": "Side burner 2.1 locked out",
+   "text2": "F2_042 El quemador 1 del lateral 2 esta bloqueado",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "I2.5"
+   },
+   "zone": 0,
+   "area": "Side burners",
+   "severity": "critical",
+   "signals": [
+    "iBLO_FOCL2_Z1"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 43,
+   "group": 3,
+   "addr": "DB10.DBX4.2",
+   "fc": "FC10",
+   "net": 3,
+   "line": 0,
+   "text": "Side burner 2.2 locked out",
+   "text2": "F2_043 El quemador 2 del lateral 2 esta bloqueado",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "or",
+    "c": [
+     {
+      "t": "bit",
+      "a": "I3.0"
+     },
+     {
+      "t": "bit",
+      "a": "I3.1"
+     }
+    ]
+   },
+   "zone": 0,
+   "area": "Side burners",
+   "severity": "critical",
+   "signals": [
+    "iBLO_FOCL1_Z200",
+    "iBLO_FOCL2_Z200"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 49,
+   "group": 4,
+   "addr": "DB10.DBX7.0",
+   "fc": "FC10",
+   "net": 4,
+   "line": 0,
+   "text": "Protection tripped: 230 Vac in side burners (Q21)",
+   "text2": "F2_049 Fallo protección de 230 Vac en los quemadores laterales (Q21)",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "I2.1"
+   },
+   "zone": 0,
+   "area": "Side burners",
+   "severity": "critical",
+   "signals": [
+    "iQM_230VAC_QLAT"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 50,
+   "group": 4,
+   "addr": "DB10.DBX7.1",
+   "fc": "FC10",
+   "net": 4,
+   "line": 0,
+   "text": "Gas pressure fault in side burners",
+   "text2": "F2_050 Fallo de la presión de gas en los quemadores laterales",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "or",
+    "c": [
+     {
+      "t": "bit",
+      "a": "DB111.DBX2.6"
+     },
+     {
+      "t": "bit",
+      "a": "DB121.DBX2.6"
+     }
+    ]
+   },
+   "zone": 0,
+   "area": "Side burners",
+   "severity": "critical",
+   "signals": [
+    "FOCL1.BITS_EST.aSP_GAS",
+    "FOCL2.BITS_EST.aSP_GAS"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 51,
+   "group": 4,
+   "addr": "DB10.DBX7.2",
+   "fc": "FC10",
+   "net": 4,
+   "line": 0,
+   "text": "Air pressure fault of the side burners",
+   "text2": "F2_051 Fallo de la presión de aire de los quemadores laterales",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "or",
+    "c": [
+     {
+      "t": "bit",
+      "a": "DB111.DBX2.5"
+     },
+     {
+      "t": "bit",
+      "a": "DB121.DBX2.5"
+     }
+    ]
+   },
+   "zone": 0,
+   "area": "Side burners",
+   "severity": "critical",
+   "signals": [
+    "FOCL1.BITS_EST.aSP_AIR",
+    "FOCL2.BITS_EST.aSP_AIR"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 65,
+   "group": 5,
+   "addr": "DB10.DBX9.0",
+   "fc": "FC10",
+   "net": 5,
+   "line": 0,
+   "text": "High temperature in vertical burner 1",
+   "text2": "F2_065 Temperatura alta en el quemador vertical 1",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB191.DBX3.2"
+   },
+   "zone": 0,
+   "area": "Vertical burners",
+   "severity": "critical",
+   "signals": [
+    "FOCV1.BITS_EST.aTEMP_ALTA"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 66,
+   "group": 5,
+   "addr": "DB10.DBX9.1",
+   "fc": "FC10",
+   "net": 5,
+   "line": 0,
+   "text": "A burner is locked out in burner group vertical 1",
+   "text2": "F2_066 Hay algún quemador bloqueador en el grupo del quemadores vertical 1",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB191.DBX3.5"
+   },
+   "zone": 0,
+   "area": "Vertical burners",
+   "severity": "critical",
+   "signals": [
+    "FOCV1.BITS_EST.aBLO_IZQ"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 67,
+   "group": 5,
+   "addr": "DB10.DBX9.2",
+   "fc": "FC10",
+   "net": 5,
+   "line": 0,
+   "text": "Air pressure fault in vertical burner 1",
+   "text2": "F2_067 Fallo de la presión de aire en el quemador vertical 1",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB191.DBX2.5"
+   },
+   "zone": 0,
+   "area": "Vertical burners",
+   "severity": "critical",
+   "signals": [
+    "FOCV1.BITS_EST.aSP_AIR"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 68,
+   "group": 5,
+   "addr": "DB10.DBX9.3",
+   "fc": "FC10",
+   "net": 5,
+   "line": 0,
+   "text": "Gas pressure fault in vertical burner 1",
+   "text2": "F2_068 Fallo de la presión de gas en el quemador vertical 1",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB191.DBX2.6"
+   },
+   "zone": 0,
+   "area": "Vertical burners",
+   "severity": "critical",
+   "signals": [
+    "FOCV1.BITS_EST.aSP_GAS"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 69,
+   "group": 5,
+   "addr": "DB10.DBX9.4",
+   "fc": "FC10",
+   "net": 5,
+   "line": 0,
+   "text": "Protection tripped: 230 Vac in vertical burner 1 (Q19)",
+   "text2": "F2_069 Fallo de la protección de 230 Vac en el quemador vertical 1 (Q19)",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB10.DBX9.4"
+   },
+   "zone": 0,
+   "area": "Vertical burners",
+   "severity": "critical",
+   "signals": [],
+   "scada_count": 0
+  },
+  {
+   "no": 73,
+   "group": 5,
+   "addr": "DB10.DBX8.0",
+   "fc": "FC10",
+   "net": 5,
+   "line": 0,
+   "text": "High temperature in vertical burner 2",
+   "text2": "F2_073 Temperatura alta en el quemador vertical 2",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB196.DBX3.2"
+   },
+   "zone": 0,
+   "area": "Vertical burners",
+   "severity": "critical",
+   "signals": [
+    "FOCV2.BITS_EST.aTEMP_ALTA"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 74,
+   "group": 5,
+   "addr": "DB10.DBX8.1",
+   "fc": "FC10",
+   "net": 5,
+   "line": 0,
+   "text": "A burner is locked out in burner group vertical 2",
+   "text2": "F2_074 Hay algún quemador bloqueador en el grupo del quemadores vertical 2",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB196.DBX3.5"
+   },
+   "zone": 0,
+   "area": "Vertical burners",
+   "severity": "critical",
+   "signals": [
+    "FOCV2.BITS_EST.aBLO_IZQ"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 75,
+   "group": 5,
+   "addr": "DB10.DBX8.2",
+   "fc": "FC10",
+   "net": 5,
+   "line": 0,
+   "text": "Air pressure fault in vertical burner 2",
+   "text2": "F2_075 Fallo de la presión de aire en el quemador vertical 2",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB196.DBX2.5"
+   },
+   "zone": 0,
+   "area": "Vertical burners",
+   "severity": "critical",
+   "signals": [
+    "FOCV2.BITS_EST.aSP_AIR"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 76,
+   "group": 5,
+   "addr": "DB10.DBX8.3",
+   "fc": "FC10",
+   "net": 5,
+   "line": 0,
+   "text": "Gas pressure fault in vertical burner 2",
+   "text2": "F2_076 Fallo de la presión de gas en el quemador vertical 2",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB196.DBX2.6"
+   },
+   "zone": 0,
+   "area": "Vertical burners",
+   "severity": "critical",
+   "signals": [
+    "FOCV2.BITS_EST.aSP_GAS"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 77,
+   "group": 5,
+   "addr": "DB10.DBX8.4",
+   "fc": "FC10",
+   "net": 5,
+   "line": 0,
+   "text": "Protection tripped: 230 Vac in vertical burner 1 (Q20)",
+   "text2": "F2_077 Fallo de la protección de 230 Vac en el quemador vertical 1 (Q20)",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "or",
+    "c": [
+     {
+      "t": "bit",
+      "a": "DB191.DBX2.3"
+     },
+     {
+      "t": "bit",
+      "a": "DB196.DBX2.3"
+     }
+    ]
+   },
+   "zone": 0,
+   "area": "Vertical burners",
+   "severity": "critical",
+   "signals": [
+    "FOCV1.BITS_EST.aQSV_AIR",
+    "FOCV2.BITS_EST.aQSV_AIR"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 81,
+   "group": 6,
+   "addr": "DB10.DBX11.0",
+   "fc": "FC10",
+   "net": 6,
+   "line": 0,
+   "text": "High temperature in burner ICV 1",
+   "text2": "F2_081 Temperatura alta en el quemador ICV 1",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB811.DBX48"
+   },
+   "zone": 0,
+   "area": "Burners ICV",
+   "severity": "critical",
+   "signals": [
+    "ICV1.aTEMP_ALTA"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 82,
+   "group": 6,
+   "addr": "DB10.DBX11.1",
+   "fc": "FC10",
+   "net": 6,
+   "line": 0,
+   "text": "High temperature in burner ICV 2",
+   "text2": "F2_082 Temperatura alta en el quemador ICV 2",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB812.DBX48"
+   },
+   "zone": 0,
+   "area": "Burners ICV",
+   "severity": "critical",
+   "signals": [
+    "ICV2.aTEMP_ALTA"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 83,
+   "group": 6,
+   "addr": "DB10.DBX11.2",
+   "fc": "FC10",
+   "net": 6,
+   "line": 0,
+   "text": "High temperature in burner ICV 3",
+   "text2": "F2_083 Temperatura alta en el quemador ICV 3",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB13.DBX48.6"
+   },
+   "zone": 0,
+   "area": "Burners ICV",
+   "severity": "critical",
+   "signals": [
+    "ICV3.aTEMP_ALTA"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 84,
+   "group": 6,
+   "addr": "DB10.DBX11.3",
+   "fc": "FC10",
+   "net": 6,
+   "line": 0,
+   "text": "High temperature in burner ICV 4",
+   "text2": "F2_084 Temperatura alta en el quemador ICV 4",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB14.DBX48.6"
+   },
+   "zone": 0,
+   "area": "Burners ICV",
+   "severity": "critical",
+   "signals": [
+    "ICV4.aTEMP_ALTA"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 85,
+   "group": 6,
+   "addr": "DB10.DBX11.4",
+   "fc": "FC10",
+   "net": 6,
+   "line": 0,
+   "text": "High temperature in burner ICV 5",
+   "text2": "F2_085 Temperatura alta en el quemador ICV 5",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB15.DBX48.6"
+   },
+   "zone": 0,
+   "area": "Burners ICV",
+   "severity": "critical",
+   "signals": [
+    "ICV5.aTEMP_ALTA"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 86,
+   "group": 6,
+   "addr": "DB10.DBX11.5",
+   "fc": "FC10",
+   "net": 6,
+   "line": 0,
+   "text": "High temperature in burner ICV 6",
+   "text2": "F2_086 Temperatura alta en el quemador ICV 6",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB16.DBX46.7"
+   },
+   "zone": 0,
+   "area": "Burners ICV",
+   "severity": "critical",
+   "signals": [
+    "ICV6.aTEMP_ALTA"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 87,
+   "group": 6,
+   "addr": "DB10.DBX11.6",
+   "fc": "FC10",
+   "net": 6,
+   "line": 0,
+   "text": "High temperature in burner ICV 7",
+   "text2": "F2_087 Temperatura alta en el quemador ICV 7",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB17.DBX48.6"
+   },
+   "zone": 0,
+   "area": "Burners ICV",
+   "severity": "critical",
+   "signals": [
+    "ICV7.aTEMP_ALTA"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 88,
+   "group": 6,
+   "addr": "DB10.DBX11.7",
+   "fc": "FC10",
+   "net": 6,
+   "line": 0,
+   "text": "High temperature in burner ICV 8",
+   "text2": "F2_088 Temperatura alta en el quemador ICV 8",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB18.DBX48.6"
+   },
+   "zone": 0,
+   "area": "Burners ICV",
+   "severity": "critical",
+   "signals": [
+    "ICV8.aTEMP_ALTA"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 97,
+   "group": 7,
+   "addr": "DB10.DBX13.0",
+   "fc": "FC10",
+   "net": 7,
+   "line": 0,
+   "text": "Air pressure fault in burner ICV 1",
+   "text2": "F2_097 Fallo de la presión de aire en el quemador ICV 1",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB811.DBX48"
+   },
+   "zone": 0,
+   "area": "Burners ICV",
+   "severity": "critical",
+   "signals": [
+    "ICV1.aSP_AIR"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 98,
+   "group": 7,
+   "addr": "DB10.DBX13.1",
+   "fc": "FC10",
+   "net": 7,
+   "line": 0,
+   "text": "Air pressure fault in burner ICV 2",
+   "text2": "F2_098 Fallo de la presión de aire en el quemador ICV 2",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB812.DBX48"
+   },
+   "zone": 0,
+   "area": "Burners ICV",
+   "severity": "critical",
+   "signals": [
+    "ICV2.aSP_AIR"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 99,
+   "group": 7,
+   "addr": "DB10.DBX13.2",
+   "fc": "FC10",
+   "net": 7,
+   "line": 0,
+   "text": "Air pressure fault in burner ICV 3",
+   "text2": "F2_099 Fallo de la presión de aire en el quemador ICV 3",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB13.DBX48.7"
+   },
+   "zone": 0,
+   "area": "Burners ICV",
+   "severity": "critical",
+   "signals": [
+    "ICV3.aSP_AIR"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 100,
+   "group": 7,
+   "addr": "DB10.DBX13.3",
+   "fc": "FC10",
+   "net": 7,
+   "line": 0,
+   "text": "Air pressure fault in burner ICV 4",
+   "text2": "F2_100 Fallo de la presión de aire en el quemador ICV 4",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB14.DBX48.7"
+   },
+   "zone": 0,
+   "area": "Burners ICV",
+   "severity": "critical",
+   "signals": [
+    "ICV4.aSP_AIR"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 101,
+   "group": 7,
+   "addr": "DB10.DBX13.4",
+   "fc": "FC10",
+   "net": 7,
+   "line": 0,
+   "text": "Air pressure fault in burner ICV 5",
+   "text2": "F2_101 Fallo de la presión de aire en el quemador ICV 5",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB15.DBX48.7"
+   },
+   "zone": 0,
+   "area": "Burners ICV",
+   "severity": "critical",
+   "signals": [
+    "ICV5.aSP_AIR"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 102,
+   "group": 7,
+   "addr": "DB10.DBX13.5",
+   "fc": "FC10",
+   "net": 7,
+   "line": 0,
+   "text": "Air pressure fault in burner ICV 6",
+   "text2": "F2_102 Fallo de la presión de aire en el quemador ICV 6",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB16.DBX47.0"
+   },
+   "zone": 0,
+   "area": "Burners ICV",
+   "severity": "critical",
+   "signals": [
+    "ICV6.aSP_AIR"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 103,
+   "group": 7,
+   "addr": "DB10.DBX13.6",
+   "fc": "FC10",
+   "net": 7,
+   "line": 0,
+   "text": "Air pressure fault in burner ICV 7",
+   "text2": "F2_103 Fallo de la presión de aire en el quemador ICV 7",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB17.DBX48.7"
+   },
+   "zone": 0,
+   "area": "Burners ICV",
+   "severity": "critical",
+   "signals": [
+    "ICV7.aSP_AIR"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 104,
+   "group": 7,
+   "addr": "DB10.DBX13.7",
+   "fc": "FC10",
+   "net": 7,
+   "line": 0,
+   "text": "Air pressure fault in burner ICV 8",
+   "text2": "F2_104 Fallo de la presión de aire en el quemador ICV 8",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB18.DBX48.7"
+   },
+   "zone": 0,
+   "area": "Burners ICV",
+   "severity": "critical",
+   "signals": [
+    "ICV8.aSP_AIR"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 113,
+   "group": 8,
+   "addr": "DB10.DBX15.0",
+   "fc": "FC10",
+   "net": 8,
+   "line": 0,
+   "text": "Protection tripped: 24 Vdc group burner ICV 1 (Q101-OUT1)",
+   "text2": "F2_113 Fallo protección de 24 Vdc del grupo de quemadores ICV 1 (Q101-OUT1)",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB811.DBX49.1"
+   },
+   "zone": 0,
+   "area": "Burners ICV",
+   "severity": "critical",
+   "signals": [
+    "ICV1.a24V"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 114,
+   "group": 8,
+   "addr": "DB10.DBX15.1",
+   "fc": "FC10",
+   "net": 8,
+   "line": 0,
+   "text": "Protection tripped: 24 Vdc group burner ICV 2 (Q101-OUT2)",
+   "text2": "F2_114 Fallo protección de 24 Vdc del grupo de quemadores ICV 2 (Q101-OUT2)",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB812.DBX49.1"
+   },
+   "zone": 0,
+   "area": "Burners ICV",
+   "severity": "critical",
+   "signals": [
+    "ICV2.a24V"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 115,
+   "group": 8,
+   "addr": "DB10.DBX15.2",
+   "fc": "FC10",
+   "net": 8,
+   "line": 0,
+   "text": "Protection tripped: 24 Vdc group burner ICV 3 (Q101-OUT3)",
+   "text2": "F2_115 Fallo protección de 24 Vdc del grupo de quemadores ICV 3 (Q101-OUT3)",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB13.DBX49.1"
+   },
+   "zone": 0,
+   "area": "Burners ICV",
+   "severity": "critical",
+   "signals": [
+    "ICV3.a24V"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 116,
+   "group": 8,
+   "addr": "DB10.DBX15.3",
+   "fc": "FC10",
+   "net": 8,
+   "line": 0,
+   "text": "Protection tripped: 24 Vdc group burner ICV 4 (Q101-OUT4)",
+   "text2": "F2_116 Fallo protección de 24 Vdc del grupo de quemadores ICV 4 (Q101-OUT4)",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB14.DBX49.1"
+   },
+   "zone": 0,
+   "area": "Burners ICV",
+   "severity": "critical",
+   "signals": [
+    "ICV4.a24V"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 117,
+   "group": 8,
+   "addr": "DB10.DBX15.4",
+   "fc": "FC10",
+   "net": 8,
+   "line": 0,
+   "text": "Protection tripped: 24 Vdc group burner ICV 5 (Q102-OUT1)",
+   "text2": "F2_117 Fallo protección de 24 Vdc del grupo de quemadores ICV 5 (Q102-OUT1)",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB15.DBX49.1"
+   },
+   "zone": 0,
+   "area": "Burners ICV",
+   "severity": "critical",
+   "signals": [
+    "ICV5.a24V"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 118,
+   "group": 8,
+   "addr": "DB10.DBX15.5",
+   "fc": "FC10",
+   "net": 8,
+   "line": 0,
+   "text": "Protection tripped: 24 Vdc group burner ICV 6 (Q102-OUT2)",
+   "text2": "F2_118 Fallo protección de 24 Vdc del grupo de quemadores ICV 6 (Q102-OUT2)",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB16.DBX47.2"
+   },
+   "zone": 0,
+   "area": "Burners ICV",
+   "severity": "critical",
+   "signals": [
+    "ICV6.a24V"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 119,
+   "group": 8,
+   "addr": "DB10.DBX15.6",
+   "fc": "FC10",
+   "net": 8,
+   "line": 0,
+   "text": "Protection tripped: 24 Vdc group burner ICV 7 (Q102-OUT3)",
+   "text2": "F2_119 Fallo protección de 24 Vdc del grupo de quemadores ICV 7 (Q102-OUT3)",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB17.DBX49.1"
+   },
+   "zone": 0,
+   "area": "Burners ICV",
+   "severity": "critical",
+   "signals": [
+    "ICV7.a24V"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 120,
+   "group": 8,
+   "addr": "DB10.DBX15.7",
+   "fc": "FC10",
+   "net": 8,
+   "line": 0,
+   "text": "Protection tripped: 24 Vdc group burner ICV 8 (Q102-OUT4)",
+   "text2": "F2_120 Fallo protección de 24 Vdc del grupo de quemadores ICV 8 (Q102-OUT4)",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB18.DBX49.1"
+   },
+   "zone": 0,
+   "area": "Burners ICV",
+   "severity": "critical",
+   "signals": [
+    "ICV8.a24V"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 121,
+   "group": 8,
+   "addr": "DB10.DBX14.0",
+   "fc": "FC10",
+   "net": 8,
+   "line": 0,
+   "text": "Protection tripped: 24 Vdc ICVs 1,2,3 and 4 (Q16, Q101)",
+   "text2": "F2_121 Fallo protección de 24 Vdc de los ICVs 1,2,3 y 4 (Q16, Q101)",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "I5.0"
+   },
+   "zone": 0,
+   "area": "Burners ICV",
+   "severity": "critical",
+   "signals": [
+    "i24V_ICV1a4"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 122,
+   "group": 8,
+   "addr": "DB10.DBX14.1",
+   "fc": "FC10",
+   "net": 8,
+   "line": 0,
+   "text": "Protection tripped: 24 Vdc ICVs 5,6,7 and 8 (Q17, Q102)",
+   "text2": "F2_122 Fallo protección de 24 Vdc de los ICVs 5,6,7 y 8 (Q17, Q102)",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "I5.1"
+   },
+   "zone": 0,
+   "area": "Burners ICV",
+   "severity": "critical",
+   "signals": [
+    "i24V_ICV5a800"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 129,
+   "group": 9,
+   "addr": "DB10.DBX17.0",
+   "fc": "FC10",
+   "net": 9,
+   "line": 0,
+   "text": "Temperature below minimum ignition temperature, burner ICV 1",
+   "text2": "F2_129 Temperatura por debajo de la mínima de encendido del quemador ICV 1",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB811.DBX48"
+   },
+   "zone": 0,
+   "area": "Burners ICV",
+   "severity": "critical",
+   "signals": [
+    "ICV1.aMIN_ENC"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 130,
+   "group": 9,
+   "addr": "DB10.DBX17.1",
+   "fc": "FC10",
+   "net": 9,
+   "line": 0,
+   "text": "Temperature below minimum ignition temperature, burner ICV 2",
+   "text2": "F2_130 Temperatura por debajo de la mínima de encendido del quemador ICV 2",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB812.DBX48"
+   },
+   "zone": 0,
+   "area": "Burners ICV",
+   "severity": "critical",
+   "signals": [
+    "ICV2.aMIN_ENC"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 131,
+   "group": 9,
+   "addr": "DB10.DBX17.2",
+   "fc": "FC10",
+   "net": 9,
+   "line": 0,
+   "text": "Temperature below minimum ignition temperature, burner ICV 3",
+   "text2": "F2_131 Temperatura por debajo de la mínima de encendido del quemador ICV 3",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB13.DBX48.4"
+   },
+   "zone": 0,
+   "area": "Burners ICV",
+   "severity": "critical",
+   "signals": [
+    "ICV3.aMIN_ENC"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 132,
+   "group": 9,
+   "addr": "DB10.DBX17.3",
+   "fc": "FC10",
+   "net": 9,
+   "line": 0,
+   "text": "Temperature below minimum ignition temperature, burner ICV 4",
+   "text2": "F2_132 Temperatura por debajo de la mínima de encendido del quemador ICV 4",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB14.DBX48.4"
+   },
+   "zone": 0,
+   "area": "Burners ICV",
+   "severity": "critical",
+   "signals": [
+    "ICV4.aMIN_ENC"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 133,
+   "group": 9,
+   "addr": "DB10.DBX17.4",
+   "fc": "FC10",
+   "net": 9,
+   "line": 0,
+   "text": "Temperature below minimum ignition temperature, burner ICV 5",
+   "text2": "F2_133 Temperatura por debajo de la mínima de encendido del quemador ICV 5",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB15.DBX48.4"
+   },
+   "zone": 0,
+   "area": "Burners ICV",
+   "severity": "critical",
+   "signals": [
+    "ICV5.aMIN_ENC"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 134,
+   "group": 9,
+   "addr": "DB10.DBX17.5",
+   "fc": "FC10",
+   "net": 9,
+   "line": 0,
+   "text": "Temperature below minimum ignition temperature, burner ICV 6",
+   "text2": "F2_134 Temperatura por debajo de la mínima de encendido del quemador ICV 6",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB16.DBX46.5"
+   },
+   "zone": 0,
+   "area": "Burners ICV",
+   "severity": "critical",
+   "signals": [
+    "ICV6.aMIN_ENC"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 135,
+   "group": 9,
+   "addr": "DB10.DBX17.6",
+   "fc": "FC10",
+   "net": 9,
+   "line": 0,
+   "text": "Temperature below minimum ignition temperature, burner ICV 7",
+   "text2": "F2_135 Temperatura por debajo de la mínima de encendido del quemador ICV 7",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB17.DBX48.4"
+   },
+   "zone": 0,
+   "area": "Burners ICV",
+   "severity": "critical",
+   "signals": [
+    "ICV7.aMIN_ENC"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 136,
+   "group": 9,
+   "addr": "DB10.DBX17.7",
+   "fc": "FC10",
+   "net": 9,
+   "line": 0,
+   "text": "Temperature below minimum ignition temperature, burner ICV 8",
+   "text2": "F2_136 Temperatura por debajo de la mínima de encendido del quemador ICV 8",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB18.DBX48.4"
+   },
+   "zone": 0,
+   "area": "Burners ICV",
+   "severity": "critical",
+   "signals": [
+    "ICV8.aMIN_ENC"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 145,
+   "group": 10,
+   "addr": "DB10.DBX19.0",
+   "fc": "FC10",
+   "net": 10,
+   "line": 0,
+   "text": "Temperature reading error draught 1",
+   "text2": "F2_145 Error de lectura de la temperatura del tiro 1",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB101.DBX6.0"
+   },
+   "zone": 0,
+   "area": "Probes & sensors",
+   "severity": "warning",
+   "signals": [
+    "TEMP.TIRO_1.LEC.aERR"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 146,
+   "group": 10,
+   "addr": "DB10.DBX19.1",
+   "fc": "FC10",
+   "net": 10,
+   "line": 0,
+   "text": "Temperature reading error draught 2",
+   "text2": "F2_146 Error de lectura de la temperatura del tiro 2",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB101.DBX26.0"
+   },
+   "zone": 0,
+   "area": "Probes & sensors",
+   "severity": "warning",
+   "signals": [
+    "TEMP.TIRO_2.LEC.aERR"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 147,
+   "group": 10,
+   "addr": "DB10.DBX19.2",
+   "fc": "FC10",
+   "net": 10,
+   "line": 0,
+   "text": "Temperature reading error preheating 1",
+   "text2": "F2_147 Error de lectura de la temperatura del precalentamiento 1",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB101.DBX46"
+   },
+   "zone": 0,
+   "area": "Probes & sensors",
+   "severity": "warning",
+   "signals": [
+    "TEMP.PREC_1.LEC.aERR"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 148,
+   "group": 10,
+   "addr": "DB10.DBX19.3",
+   "fc": "FC10",
+   "net": 10,
+   "line": 0,
+   "text": "Temperature reading error preheating 2",
+   "text2": "F2_148 Error de lectura de la temperatura del precalentamiento 2",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB101.DBX66"
+   },
+   "zone": 0,
+   "area": "Probes & sensors",
+   "severity": "warning",
+   "signals": [
+    "TEMP.PREC_2.LEC.aERR"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 149,
+   "group": 10,
+   "addr": "DB10.DBX19.4",
+   "fc": "FC10",
+   "net": 10,
+   "line": 0,
+   "text": "Temperature reading error burners side 1",
+   "text2": "F2_149 Error de lectura de la temperatura de los quemadores del lateral 1",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB101.DBX86"
+   },
+   "zone": 0,
+   "area": "Probes & sensors",
+   "severity": "warning",
+   "signals": [
+    "TEMP.FOCL1.LEC.aERR"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 150,
+   "group": 10,
+   "addr": "DB10.DBX19.5",
+   "fc": "FC10",
+   "net": 10,
+   "line": 0,
+   "text": "Temperature reading error burners side 2",
+   "text2": "F2_150 Error de lectura de la temperatura de los quemadores del lateral 2",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB101.DBX106"
+   },
+   "zone": 0,
+   "area": "Probes & sensors",
+   "severity": "warning",
+   "signals": [
+    "TEMP.FOCL2.LEC.aERR"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 151,
+   "group": 10,
+   "addr": "DB10.DBX19.6",
+   "fc": "FC10",
+   "net": 10,
+   "line": 0,
+   "text": "Temperature reading error vertical burner 1",
+   "text2": "F2_151 Error de lectura de la temperatura del quemador vertical 1",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB101.DBX126"
+   },
+   "zone": 0,
+   "area": "Probes & sensors",
+   "severity": "warning",
+   "signals": [
+    "TEMP.FOCV1.LEC.aERR"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 152,
+   "group": 10,
+   "addr": "DB10.DBX19.7",
+   "fc": "FC10",
+   "net": 10,
+   "line": 0,
+   "text": "Temperature reading error vertical burner 2",
+   "text2": "F2_152 Error de lectura de la temperatura del quemador vertical 2",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB101.DBX146"
+   },
+   "zone": 0,
+   "area": "Probes & sensors",
+   "severity": "warning",
+   "signals": [
+    "TEMP.FOCV2.LEC.aERR"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 153,
+   "group": 10,
+   "addr": "DB10.DBX18.0",
+   "fc": "FC10",
+   "net": 10,
+   "line": 0,
+   "text": "Temperature reading error burner ICV 1",
+   "text2": "F2_153 Error de lectura de la temperatura del quemador ICV 1",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB101.DBX166"
+   },
+   "zone": 0,
+   "area": "Probes & sensors",
+   "severity": "warning",
+   "signals": [
+    "TEMP.ICV1.LEC.aERR"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 154,
+   "group": 10,
+   "addr": "DB10.DBX18.1",
+   "fc": "FC10",
+   "net": 10,
+   "line": 0,
+   "text": "Temperature reading error burner ICV 2",
+   "text2": "F2_154 Error de lectura de la temperatura del quemador ICV 2",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB101.DBX186"
+   },
+   "zone": 0,
+   "area": "Probes & sensors",
+   "severity": "warning",
+   "signals": [
+    "TEMP.ICV2.LEC.aERR"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 155,
+   "group": 10,
+   "addr": "DB10.DBX18.2",
+   "fc": "FC10",
+   "net": 10,
+   "line": 0,
+   "text": "Temperature reading error burner ICV 3",
+   "text2": "F2_155 Error de lectura de la temperatura del quemador ICV 3",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB101.DBX206"
+   },
+   "zone": 0,
+   "area": "Probes & sensors",
+   "severity": "warning",
+   "signals": [
+    "TEMP.ICV3.LEC.aERR"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 156,
+   "group": 10,
+   "addr": "DB10.DBX18.3",
+   "fc": "FC10",
+   "net": 10,
+   "line": 0,
+   "text": "Temperature reading error burner ICV 4",
+   "text2": "F2_156 Error de lectura de la temperatura del quemador ICV 4",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB101.DBX226"
+   },
+   "zone": 0,
+   "area": "Probes & sensors",
+   "severity": "warning",
+   "signals": [
+    "TEMP.ICV4.LEC.aERR"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 157,
+   "group": 10,
+   "addr": "DB10.DBX18.4",
+   "fc": "FC10",
+   "net": 10,
+   "line": 0,
+   "text": "Temperature reading error burner ICV 5",
+   "text2": "F2_157 Error de lectura de la temperatura del quemador ICV 5",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB101.DBX246"
+   },
+   "zone": 0,
+   "area": "Probes & sensors",
+   "severity": "warning",
+   "signals": [
+    "TEMP.ICV5.LEC.aERR"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 158,
+   "group": 10,
+   "addr": "DB10.DBX18.5",
+   "fc": "FC10",
+   "net": 10,
+   "line": 0,
+   "text": "Temperature reading error burner ICV 6",
+   "text2": "F2_158 Error de lectura de la temperatura del quemador ICV 6",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB101.DBX266"
+   },
+   "zone": 0,
+   "area": "Probes & sensors",
+   "severity": "warning",
+   "signals": [
+    "TEMP.ICV6.LEC.aERR"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 159,
+   "group": 10,
+   "addr": "DB10.DBX18.6",
+   "fc": "FC10",
+   "net": 10,
+   "line": 0,
+   "text": "Temperature reading error burner ICV 7",
+   "text2": "F2_159 Error de lectura de la temperatura del quemador ICV 7",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB101.DBX286"
+   },
+   "zone": 0,
+   "area": "Probes & sensors",
+   "severity": "warning",
+   "signals": [
+    "TEMP.ICV7.LEC.aERR"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 160,
+   "group": 10,
+   "addr": "DB10.DBX18.7",
+   "fc": "FC10",
+   "net": 10,
+   "line": 0,
+   "text": "Temperature reading error burner ICV 8",
+   "text2": "F2_160 Error de lectura de la temperatura del quemador ICV 8",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "or",
+    "c": [
+     {
+      "t": "bit",
+      "a": "DB101.DBX306"
+     },
+     {
+      "t": "bit",
+      "a": "DB10.DBW18"
+     }
+    ]
+   },
+   "zone": 0,
+   "area": "Probes & sensors",
+   "severity": "warning",
+   "signals": [
+    "TEMP.ICV8.LEC.aERR",
+    "ALR.GRUAL.GRUAL[10]"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 161,
+   "group": 11,
+   "addr": "DB10.DBX21.0",
+   "fc": "FC10",
+   "net": 11,
+   "line": 0,
+   "text": "Temperature reading error rapid cooling 1",
+   "text2": "F2_161 Error de lectura de la temperatura del enfriamiento rapido 1",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB101.DBX366"
+   },
+   "zone": 0,
+   "area": "Probes & sensors",
+   "severity": "warning",
+   "signals": [
+    "TEMP.ENFR.LEC.aERR"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 162,
+   "group": 11,
+   "addr": "DB10.DBX21.1",
+   "fc": "FC10",
+   "net": 11,
+   "line": 0,
+   "text": "Temperature reading error roof supply",
+   "text2": "F2_162 Error de lectura de la temperatura de la impulsión de la boveda",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB10.DBX21.1"
+   },
+   "zone": 0,
+   "area": "Probes & sensors",
+   "severity": "warning",
+   "signals": [],
+   "scada_count": 0
+  },
+  {
+   "no": 163,
+   "group": 11,
+   "addr": "DB10.DBX21.2",
+   "fc": "FC10",
+   "net": 11,
+   "line": 0,
+   "text": "Temperature reading error roof",
+   "text2": "F2_163 Error de lectura de la temperatura de la boveda",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB10.DBX21.2"
+   },
+   "zone": 0,
+   "area": "Probes & sensors",
+   "severity": "warning",
+   "signals": [],
+   "scada_count": 0
+  },
+  {
+   "no": 164,
+   "group": 11,
+   "addr": "DB10.DBX21.3",
+   "fc": "FC10",
+   "net": 11,
+   "line": 0,
+   "text": "Temperature reading error cooling 1",
+   "text2": "F2_164 Error de lectura de la temperatura del enfriamiento 1",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB101.DBX426"
+   },
+   "zone": 0,
+   "area": "Probes & sensors",
+   "severity": "warning",
+   "signals": [
+    "TEMP.ENF_1.LEC.aERR"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 165,
+   "group": 11,
+   "addr": "DB10.DBX21.4",
+   "fc": "FC10",
+   "net": 11,
+   "line": 0,
+   "text": "Temperature reading error cooling 2",
+   "text2": "F2_165 Error de lectura de la temperatura del enfriamiento 2",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB10.DBX21.4"
+   },
+   "zone": 0,
+   "area": "Probes & sensors",
+   "severity": "warning",
+   "signals": [],
+   "scada_count": 0
+  },
+  {
+   "no": 166,
+   "group": 11,
+   "addr": "DB10.DBX21.5",
+   "fc": "FC10",
+   "net": 11,
+   "line": 0,
+   "text": "Temperature reading error cooling 3",
+   "text2": "F2_166 Error de lectura de la temperatura del enfriamiento 3",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB10.DBX21.5"
+   },
+   "zone": 0,
+   "area": "Probes & sensors",
+   "severity": "warning",
+   "signals": [],
+   "scada_count": 0
+  },
+  {
+   "no": 167,
+   "group": 11,
+   "addr": "DB10.DBX21.6",
+   "fc": "FC10",
+   "net": 11,
+   "line": 0,
+   "text": "Temperature reading error cooling 4",
+   "text2": "F2_167 Error de lectura de la temperatura del enfriamiento 4",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB10.DBX21.6"
+   },
+   "zone": 0,
+   "area": "Probes & sensors",
+   "severity": "warning",
+   "signals": [],
+   "scada_count": 0
+  },
+  {
+   "no": 168,
+   "group": 11,
+   "addr": "DB10.DBX21.7",
+   "fc": "FC10",
+   "net": 11,
+   "line": 0,
+   "text": "Temperature reading error 1 recovery duct",
+   "text2": "F2_168 Error de lectura de la temperatura 1 del conducto de recuperación",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB101.DBX526"
+   },
+   "zone": 0,
+   "area": "Probes & sensors",
+   "severity": "warning",
+   "signals": [
+    "TEMP.RCP_CND.LEC.aERR"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 169,
+   "group": 11,
+   "addr": "DB10.DBX20.0",
+   "fc": "FC10",
+   "net": 11,
+   "line": 0,
+   "text": "Temperature reading error 2 recovery duct",
+   "text2": "F2_169 Error de lectura de la temperatura 2 del conducto de recuperación",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB101.DBX546"
+   },
+   "zone": 0,
+   "area": "Probes & sensors",
+   "severity": "warning",
+   "signals": [
+    "TEMP.2_RCP_CND.LEC.aERR"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 170,
+   "group": 11,
+   "addr": "DB10.DBX20.1",
+   "fc": "FC10",
+   "net": 11,
+   "line": 0,
+   "text": "Temperature reading error roof extraction",
+   "text2": "F2_170 Error de lectura de la temperatura de extracción de la boveda",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB101.DBX566"
+   },
+   "zone": 0,
+   "area": "Probes & sensors",
+   "severity": "warning",
+   "signals": [
+    "TEMP.BOV_EXT.LEC.aERR"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 171,
+   "group": 11,
+   "addr": "DB10.DBX20.2",
+   "fc": "FC10",
+   "net": 11,
+   "line": 0,
+   "text": "Temperature reading error pit supply",
+   "text2": "F2_171 Error de lectura de la temperatura de impulsión del foso",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB101.DBX586"
+   },
+   "zone": 0,
+   "area": "Probes & sensors",
+   "severity": "warning",
+   "signals": [
+    "TEMP.FOSO_IMP.LEC.aERR"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 173,
+   "group": 11,
+   "addr": "DB10.DBX20.4",
+   "fc": "FC10",
+   "net": 11,
+   "line": 0,
+   "text": "Temperature reading error preheating 3",
+   "text2": "F2_173 Error de lectura de la temperatura del precalentamiento 3",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB101.DBX626"
+   },
+   "zone": 0,
+   "area": "Probes & sensors",
+   "severity": "warning",
+   "signals": [
+    "TEMP.PREC_3.LEC.aERR"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 174,
+   "group": 11,
+   "addr": "DB10.DBX20.5",
+   "fc": "FC10",
+   "net": 11,
+   "line": 0,
+   "text": "Temperature reading error preheating 4",
+   "text2": "F2_174 Error de lectura de la temperatura del precalentamiento 4",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB10.DBX20.5"
+   },
+   "zone": 0,
+   "area": "Probes & sensors",
+   "severity": "warning",
+   "signals": [],
+   "scada_count": 0
+  },
+  {
+   "no": 175,
+   "group": 11,
+   "addr": "DB10.DBX20.6",
+   "fc": "FC10",
+   "net": 11,
+   "line": 0,
+   "text": "Temperature reading error burner ICV 9",
+   "text2": "F2_175 Error de lectura de la temperatura del quemador ICV 9",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB101.DBX326"
+   },
+   "zone": 0,
+   "area": "Probes & sensors",
+   "severity": "warning",
+   "signals": [
+    "TEMP.ICV9.LEC.aERR"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 176,
+   "group": 11,
+   "addr": "DB10.DBX20.7",
+   "fc": "FC10",
+   "net": 11,
+   "line": 0,
+   "text": "Temperature reading error cooling 5",
+   "text2": "F2_176 Error de lectura de la temperatura del enfriamiento 5",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "or",
+    "c": [
+     {
+      "t": "bit",
+      "a": "DB101.DBX506"
+     },
+     {
+      "t": "bit",
+      "a": "DB10.DBW20"
+     }
+    ]
+   },
+   "zone": 0,
+   "area": "Probes & sensors",
+   "severity": "warning",
+   "signals": [
+    "TEMP.ENF_5.LEC.aERR",
+    "ALR.GRUAL.GRUAL[11]"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 177,
+   "group": 12,
+   "addr": "DB10.DBX23.0",
+   "fc": "FC10",
+   "net": 12,
+   "line": 0,
+   "text": "Pressure sensor reading error draught",
+   "text2": "F2_177 Error de lectura del sensor de presión de tiro",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB100.DBX26"
+   },
+   "zone": 0,
+   "area": "Probes & sensors",
+   "severity": "warning",
+   "signals": [
+    "PRES.TIRO_1.LEC.aERR"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 178,
+   "group": 12,
+   "addr": "DB10.DBX23.1",
+   "fc": "FC10",
+   "net": 12,
+   "line": 0,
+   "text": "Pressure sensor reading error aire of the side burners left",
+   "text2": "F2_178 Error de lectura del sensor de presión de aire de los quemadores laterales izquierdo",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB100.DBX46"
+   },
+   "zone": 0,
+   "area": "Probes & sensors",
+   "severity": "warning",
+   "signals": [
+    "PRES.QLAT_IZQ.LEC.aERR"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 179,
+   "group": 12,
+   "addr": "DB10.DBX23.2",
+   "fc": "FC10",
+   "net": 12,
+   "line": 0,
+   "text": "Pressure sensor reading error aire of the side burners right",
+   "text2": "F2_179 Error de lectura del sensor de presión de aire de los quemadores laterales derechos",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB100.DBX66"
+   },
+   "zone": 0,
+   "area": "Probes & sensors",
+   "severity": "warning",
+   "signals": [
+    "PRES.QLAT_DRC.LEC.aERR"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 180,
+   "group": 12,
+   "addr": "DB10.DBX23.3",
+   "fc": "FC10",
+   "net": 12,
+   "line": 0,
+   "text": "Pressure sensor reading error balance 1",
+   "text2": "F2_180 Error de lectura del sensor de presión de equilibrio 1",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB100.DBX86"
+   },
+   "zone": 0,
+   "area": "Probes & sensors",
+   "severity": "warning",
+   "signals": [
+    "PRES.EQL.LEC.aERR"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 182,
+   "group": 12,
+   "addr": "DB10.DBX23.5",
+   "fc": "FC10",
+   "net": 12,
+   "line": 0,
+   "text": "Pressure sensor reading error recovery",
+   "text2": "F2_182 Error de lectura del sensor de presión recuperación",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB10.DBX23.5"
+   },
+   "zone": 0,
+   "area": "Probes & sensors",
+   "severity": "warning",
+   "signals": [],
+   "scada_count": 0
+  },
+  {
+   "no": 183,
+   "group": 12,
+   "addr": "DB10.DBX23.6",
+   "fc": "FC10",
+   "net": 12,
+   "line": 0,
+   "text": "Pressure sensor reading error pit extraction",
+   "text2": "F2_183 Error de lectura del sensor de presión de la extracción de foso",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB100.DBX126"
+   },
+   "zone": 0,
+   "area": "Probes & sensors",
+   "severity": "warning",
+   "signals": [
+    "PRES.FOSO_EXT.LEC.aERR"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 184,
+   "group": 12,
+   "addr": "DB10.DBX23.7",
+   "fc": "FC10",
+   "net": 12,
+   "line": 0,
+   "text": "Pressure sensor reading error roof extraction",
+   "text2": "F2_184 Error de lectura del sensor de presión de la extracción de boveda",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB10.DBX23.7"
+   },
+   "zone": 0,
+   "area": "Probes & sensors",
+   "severity": "warning",
+   "signals": [],
+   "scada_count": 0
+  },
+  {
+   "no": 193,
+   "group": 13,
+   "addr": "DB10.DBX25.0",
+   "fc": "FC10",
+   "net": 13,
+   "line": 0,
+   "text": "Low temperature in recovery",
+   "text2": "F2_193 Temperatura baja en la recuperación",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB550.DBX64"
+   },
+   "zone": 0,
+   "area": "Fans",
+   "severity": "critical",
+   "signals": [
+    "VT_RCP.TEMP_CTRL.LIM.aINF"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 194,
+   "group": 13,
+   "addr": "DB10.DBX25.1",
+   "fc": "FC10",
+   "net": 13,
+   "line": 0,
+   "text": "High temperature in recovery",
+   "text2": "F2_194 Temperatura alta en la recuperación",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB550.DBX64.1"
+   },
+   "zone": 0,
+   "area": "Fans",
+   "severity": "critical",
+   "signals": [
+    "VT_RCP.TEMP_CTRL.LIM.aSUP"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 195,
+   "group": 13,
+   "addr": "DB10.DBX25.2",
+   "fc": "FC10",
+   "net": 13,
+   "line": 0,
+   "text": "Low temperature in rapid cooling 1",
+   "text2": "F2_195 Temperatura baja en el enfriamiento rápido 1",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB861.DBX72"
+   },
+   "zone": 0,
+   "area": "Dampers",
+   "severity": "critical",
+   "signals": [
+    "RM_ENFR_1.TEMP_CTRL.LIM.a"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 196,
+   "group": 13,
+   "addr": "DB10.DBX25.3",
+   "fc": "FC10",
+   "net": 13,
+   "line": 0,
+   "text": "High temperature in rapid cooling 1",
+   "text2": "F2_196 Temperatura alta en el enfriamiento rápido 1",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB861.DBX72.1"
+   },
+   "zone": 0,
+   "area": "Dampers",
+   "severity": "critical",
+   "signals": [
+    "RM_ENFR_1.TEMP_CTRL.LIM.aSUP"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 197,
+   "group": 13,
+   "addr": "DB10.DBX25.4",
+   "fc": "FC10",
+   "net": 13,
+   "line": 0,
+   "text": "Low temperature in rapid cooling 2",
+   "text2": "F2_197 Temperatura baja en el enfriamiento rápido 2",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB862.DBX72"
+   },
+   "zone": 0,
+   "area": "Dampers",
+   "severity": "critical",
+   "signals": [
+    "RM_ENFR_2.TEMP_CTRL.LIM.a"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 198,
+   "group": 13,
+   "addr": "DB10.DBX25.5",
+   "fc": "FC10",
+   "net": 13,
+   "line": 0,
+   "text": "High temperature in rapid cooling 2",
+   "text2": "F2_198 Temperatura alta en el enfriamiento rápido 2",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB862.DBX72.1"
+   },
+   "zone": 0,
+   "area": "Dampers",
+   "severity": "critical",
+   "signals": [
+    "RM_ENFR_2.TEMP_CTRL.LIM.aSUP"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 199,
+   "group": 13,
+   "addr": "DB10.DBX25.6",
+   "fc": "FC10",
+   "net": 13,
+   "line": 0,
+   "text": "Low temperature in rapid cooling 3",
+   "text2": "F2_199 Temperatura baja en el enfriamiento rápido 3",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB863.DBX72"
+   },
+   "zone": 0,
+   "area": "Dampers",
+   "severity": "critical",
+   "signals": [
+    "RM_ENFR_3.TEMP_CTRL.LIM.a"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 200,
+   "group": 13,
+   "addr": "DB10.DBX25.7",
+   "fc": "FC10",
+   "net": 13,
+   "line": 0,
+   "text": "High temperature in rapid cooling 3",
+   "text2": "F2_200 Temperatura alta en el enfriamiento rápido 3",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB863.DBX72.1"
+   },
+   "zone": 0,
+   "area": "Dampers",
+   "severity": "critical",
+   "signals": [
+    "RM_ENFR_3.TEMP_CTRL.LIM.aSUP"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 201,
+   "group": 13,
+   "addr": "DB10.DBX24.0",
+   "fc": "FC10",
+   "net": 13,
+   "line": 0,
+   "text": "High temperature in draught 1",
+   "text2": "F2_201 Temperatura alta en el tiro 1",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB101.DBX18.1"
+   },
+   "zone": 0,
+   "area": "Temperatures",
+   "severity": "critical",
+   "signals": [
+    "TEMP.TIRO_1.aSUP"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 202,
+   "group": 13,
+   "addr": "DB10.DBX24.1",
+   "fc": "FC10",
+   "net": 13,
+   "line": 0,
+   "text": "High temperature in draught 2",
+   "text2": "F2_202 Temperatura alta en el tiro 2",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB101.DBX38.1"
+   },
+   "zone": 0,
+   "area": "Temperatures",
+   "severity": "critical",
+   "signals": [
+    "TEMP.TIRO_2.aSUP"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 203,
+   "group": 13,
+   "addr": "DB10.DBX24.2",
+   "fc": "FC10",
+   "net": 13,
+   "line": 0,
+   "text": "High temperature in recovery duct",
+   "text2": "F2_203 Temperatura alta en el conducto de recuperación",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB101.DBX538"
+   },
+   "zone": 0,
+   "area": "Temperatures",
+   "severity": "critical",
+   "signals": [
+    "TEMP.RCP_CND.LIM.aSUP"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 204,
+   "group": 13,
+   "addr": "DB10.DBX24.3",
+   "fc": "FC10",
+   "net": 13,
+   "line": 0,
+   "text": "High temperature in foso",
+   "text2": "F2_204 Temperatura alta en el foso",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB101.DBX598"
+   },
+   "zone": 0,
+   "area": "Temperatures",
+   "severity": "critical",
+   "signals": [
+    "TEMP.FOSO_IMP.LIM.aSUP"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 206,
+   "group": 13,
+   "addr": "DB10.DBX24.5",
+   "fc": "FC10",
+   "net": 13,
+   "line": 0,
+   "text": "High temperature in extraction roof",
+   "text2": "F2_206 Temperatura alta en la extracción del boveda",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB101.DBX578"
+   },
+   "zone": 0,
+   "area": "Temperatures",
+   "severity": "critical",
+   "signals": [
+    "TEMP.BOV_EXT.LIM.aSUP"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 207,
+   "group": 13,
+   "addr": "DB10.DBX24.6",
+   "fc": "FC10",
+   "net": 13,
+   "line": 0,
+   "text": "Signal ALR.GRUAL.GRUAL[13]",
+   "text2": "derived from FC10 network 13",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB10.DBW24"
+   },
+   "zone": 0,
+   "area": "General",
+   "severity": "critical",
+   "signals": [
+    "ALR.GRUAL.GRUAL[13]"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 210,
+   "group": 14,
+   "addr": "DB10.DBX27.1",
+   "fc": "FC10",
+   "net": 14,
+   "line": 0,
+   "text": "Low pressure in draught 1",
+   "text2": "F2_210 Presión baja en el tiro 1",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB100.DBX38"
+   },
+   "zone": 0,
+   "area": "Pressures",
+   "severity": "critical",
+   "signals": [
+    "PRES.TIRO_1.LIM.aINF"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 211,
+   "group": 14,
+   "addr": "DB10.DBX27.2",
+   "fc": "FC10",
+   "net": 14,
+   "line": 0,
+   "text": "Low pressure in draught 2",
+   "text2": "F2_211 Presión baja en en tiro 2",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB100.DBX18"
+   },
+   "zone": 0,
+   "area": "Pressures",
+   "severity": "critical",
+   "signals": [
+    "PRES.TIRO_2.LIM.aINF"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 215,
+   "group": 14,
+   "addr": "DB10.DBX27.6",
+   "fc": "FC10",
+   "net": 14,
+   "line": 0,
+   "text": "High pressure in conducto recovery",
+   "text2": "F2_215 Presión alta en el conducto de la recuperación",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB100.DBX118"
+   },
+   "zone": 0,
+   "area": "Pressures",
+   "severity": "critical",
+   "signals": [
+    "PRES.RCP.LIM.aSUP"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 216,
+   "group": 14,
+   "addr": "DB10.DBX27.7",
+   "fc": "FC10",
+   "net": 14,
+   "line": 0,
+   "text": "Low pressure in conducto recovery",
+   "text2": "F2_216 Presión baja en el conducto de la recuperación",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB100.DBX118"
+   },
+   "zone": 0,
+   "area": "Pressures",
+   "severity": "critical",
+   "signals": [
+    "PRES.RCP.LIM.aINF"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 224,
+   "group": 14,
+   "addr": "DB10.DBX26.7",
+   "fc": "FC10",
+   "net": 14,
+   "line": 0,
+   "text": "Fault depimómetro draught",
+   "text2": "F2_224 Fallo  depimómetro del tiro",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB4.DBX7.6"
+   },
+   "zone": 0,
+   "area": "Fans",
+   "severity": "critical",
+   "signals": [
+    "ciH.iCFM_VT_BOV_1"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 241,
+   "group": 16,
+   "addr": "DB10.DBX31.0",
+   "fc": "FC10",
+   "net": 16,
+   "line": 0,
+   "text": "Protection tripped: fan Tiro 1 (Q101,F101)",
+   "text2": "F2_241 Fallo protección del ventilador de Tiro 1 (Q101,F101)",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB4.DBX0.0"
+   },
+   "zone": 0,
+   "area": "Fans",
+   "severity": "critical",
+   "signals": [
+    "ciH.iQM_VT_TIRO_1"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 242,
+   "group": 16,
+   "addr": "DB10.DBX31.1",
+   "fc": "FC10",
+   "net": 16,
+   "line": 0,
+   "text": "Protection tripped: fan Tiro 2 (Q102,F102)",
+   "text2": "F2_242 Fallo protección del ventilador de Tiro 2 (Q102,F102)",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB4.DBX0.4"
+   },
+   "zone": 0,
+   "area": "Fans",
+   "severity": "critical",
+   "signals": [
+    "ciH.iQM_VT_TIRO_2"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 245,
+   "group": 16,
+   "addr": "DB10.DBX31.4",
+   "fc": "FC10",
+   "net": 16,
+   "line": 0,
+   "text": "Protection tripped: fans left of the side burners (Q1)",
+   "text2": "F2_245 Fallo protección del ventilador izquierdo de los quemadores laterales (Q1)",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB651.DBX3.4"
+   },
+   "zone": 0,
+   "area": "Side burners",
+   "severity": "critical",
+   "signals": [
+    "VT_QLAT_IZQ.BITS_EST.aQUM"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 246,
+   "group": 16,
+   "addr": "DB10.DBX31.5",
+   "fc": "FC10",
+   "net": 16,
+   "line": 0,
+   "text": "Protection tripped: fans left burners right (Q2)",
+   "text2": "F2_246 Fallo protección del ventilador izquierdo de los quemadores derechos (Q2)",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB661.DBX3.4"
+   },
+   "zone": 0,
+   "area": "Side burners",
+   "severity": "critical",
+   "signals": [
+    "VT_QLAT_DRC.BITS_EST.aQUM"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 247,
+   "group": 16,
+   "addr": "DB10.DBX31.6",
+   "fc": "FC10",
+   "net": 16,
+   "line": 0,
+   "text": "Protection tripped: fan burner Vertical 1 (Q3)",
+   "text2": "F2_247 Fallo protección del ventilador del quemador Vertical 1 (Q3)",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB731.DBX3.4"
+   },
+   "zone": 0,
+   "area": "Vertical burners",
+   "severity": "critical",
+   "signals": [
+    "VT_FOCV1.BITS_EST.aQUM"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 248,
+   "group": 16,
+   "addr": "DB10.DBX31.7",
+   "fc": "FC10",
+   "net": 16,
+   "line": 0,
+   "text": "Protection tripped: fan burner Vertical 2 (Q4)",
+   "text2": "F2_248 Fallo protección del ventilador del quemador Vertical 2 (Q4)",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB732.DBX3.4"
+   },
+   "zone": 0,
+   "area": "Vertical burners",
+   "severity": "critical",
+   "signals": [
+    "VT_FOCV2.BITS_EST.aQUM"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 249,
+   "group": 16,
+   "addr": "DB10.DBX30.0",
+   "fc": "FC10",
+   "net": 16,
+   "line": 0,
+   "text": "Protection tripped: fans burner ICV 1 (Q5)",
+   "text2": "F2_249 Fallo protección del ventilador del quemador ICV 1 (Q5)",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB711.DBX3.4"
+   },
+   "zone": 0,
+   "area": "Burners ICV",
+   "severity": "critical",
+   "signals": [
+    "VT_ICV1.BITS_EST.aQUM"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 250,
+   "group": 16,
+   "addr": "DB10.DBX30.1",
+   "fc": "FC10",
+   "net": 16,
+   "line": 0,
+   "text": "Protection tripped: fans burner ICV 2 (Q6)",
+   "text2": "F2_250 Fallo protección del ventilador del quemador ICV 2 (Q6)",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB712.DBX3.4"
+   },
+   "zone": 0,
+   "area": "Burners ICV",
+   "severity": "critical",
+   "signals": [
+    "VT_ICV2.BITS_EST.aQUM"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 251,
+   "group": 16,
+   "addr": "DB10.DBX30.2",
+   "fc": "FC10",
+   "net": 16,
+   "line": 0,
+   "text": "Protection tripped: fans burner ICV 3 (Q7)",
+   "text2": "F2_251 Fallo protección del ventilador del quemador ICV 3 (Q7)",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB713.DBX3.4"
+   },
+   "zone": 0,
+   "area": "Burners ICV",
+   "severity": "critical",
+   "signals": [
+    "VT_ICV3.BITS_EST.aQUM"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 252,
+   "group": 16,
+   "addr": "DB10.DBX30.3",
+   "fc": "FC10",
+   "net": 16,
+   "line": 0,
+   "text": "Protection tripped: fans burner ICV 4 (Q8)",
+   "text2": "F2_252 Fallo protección del ventilador del quemador ICV 4 (Q8)",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB714.DBX3.4"
+   },
+   "zone": 0,
+   "area": "Burners ICV",
+   "severity": "critical",
+   "signals": [
+    "VT_ICV4.BITS_EST.aQUM"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 253,
+   "group": 16,
+   "addr": "DB10.DBX30.4",
+   "fc": "FC10",
+   "net": 16,
+   "line": 0,
+   "text": "Protection tripped: fans burner ICV 5 (Q9)",
+   "text2": "F2_253 Fallo protección del ventilador del quemador ICV 5 (Q9)",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB715.DBX3.4"
+   },
+   "zone": 0,
+   "area": "Burners ICV",
+   "severity": "critical",
+   "signals": [
+    "VT_ICV5.BITS_EST.aQUM"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 254,
+   "group": 16,
+   "addr": "DB10.DBX30.5",
+   "fc": "FC10",
+   "net": 16,
+   "line": 0,
+   "text": "Protection tripped: fans burner ICV 6 (Q10)",
+   "text2": "F2_254 Fallo protección del ventilador del quemador ICV 6 (Q10)",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB716.DBX3.4"
+   },
+   "zone": 0,
+   "area": "Burners ICV",
+   "severity": "critical",
+   "signals": [
+    "VT_ICV6.BITS_EST.aQUM"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 255,
+   "group": 16,
+   "addr": "DB10.DBX30.6",
+   "fc": "FC10",
+   "net": 16,
+   "line": 0,
+   "text": "Protection tripped: fans burner ICV 7 (Q11)",
+   "text2": "F2_255 Fallo protección del ventilador del quemador ICV 7 (Q11)",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB717.DBX3.4"
+   },
+   "zone": 0,
+   "area": "Burners ICV",
+   "severity": "critical",
+   "signals": [
+    "VT_ICV7.BITS_EST.aQUM"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 256,
+   "group": 16,
+   "addr": "DB10.DBX30.7",
+   "fc": "FC10",
+   "net": 16,
+   "line": 0,
+   "text": "Protection tripped: fans burner ICV 8 (Q12)",
+   "text2": "F2_256 Fallo protección del ventilador del quemador ICV 8 (Q12)",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "or",
+    "c": [
+     {
+      "t": "bit",
+      "a": "DB718.DBX3.4"
+     },
+     {
+      "t": "bit",
+      "a": "DB10.DBW30"
+     }
+    ]
+   },
+   "zone": 0,
+   "area": "Burners ICV",
+   "severity": "critical",
+   "signals": [
+    "VT_ICV8.BITS_EST.aQUM",
+    "ALR.GRUAL.GRUAL[16]"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 257,
+   "group": 17,
+   "addr": "DB10.DBX33.0",
+   "fc": "FC10",
+   "net": 17,
+   "line": 0,
+   "text": "Protection tripped: fans rapid cooling (Q115,F115)",
+   "text2": "F2_257 Fallo protección del ventilador del enfriamiento rapido  (Q115,F115)",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB10.DBX33.0"
+   },
+   "zone": 0,
+   "area": "Fans",
+   "severity": "critical",
+   "signals": [],
+   "scada_count": 0
+  },
+  {
+   "no": 260,
+   "group": 17,
+   "addr": "DB10.DBX33.3",
+   "fc": "FC10",
+   "net": 17,
+   "line": 0,
+   "text": "Protection tripped: fan impulaión foso (Q122,Q122B,Q122C)",
+   "text2": "F2_260 Fallo protección del ventilador de la impulaión de foso (Q122,Q122B,Q122C)",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB630.DBX3.4"
+   },
+   "zone": 0,
+   "area": "Pusher",
+   "severity": "critical",
+   "signals": [
+    "VT_FOSO_IMP.BITS_EST.aQUM"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 261,
+   "group": 17,
+   "addr": "DB10.DBX33.4",
+   "fc": "FC10",
+   "net": 17,
+   "line": 0,
+   "text": "Protection tripped: fans pit extraction (Q123,F123)",
+   "text2": "F2_261 Fallo protección del ventilador de la extracción de foso (Q123,F123)",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB633.DBX3.4"
+   },
+   "zone": 0,
+   "area": "Fans",
+   "severity": "critical",
+   "signals": [
+    "VT_FOSO_EXT.BITS_EST.aQUM"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 262,
+   "group": 17,
+   "addr": "DB10.DBX33.5",
+   "fc": "FC10",
+   "net": 17,
+   "line": 0,
+   "text": "Protection tripped: fan impulaión roof (Q120,Q120B,Q120C)",
+   "text2": "F2_262 Fallo protección del ventilador de la impulaión de boveda (Q120,Q120B,Q120C)",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB610.DBX3.4"
+   },
+   "zone": 0,
+   "area": "Pusher",
+   "severity": "critical",
+   "signals": [
+    "VT_BOV_IMP.BITS_EST.aQUM"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 263,
+   "group": 17,
+   "addr": "DB10.DBX33.6",
+   "fc": "FC10",
+   "net": 17,
+   "line": 0,
+   "text": "Protection tripped: fans roof extraction (Q121,F121)",
+   "text2": "F2_263 Fallo protección del ventilador de la extracción de boveda (Q121,F121)",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB613.DBX3.4"
+   },
+   "zone": 0,
+   "area": "Fans",
+   "severity": "critical",
+   "signals": [
+    "VT_BOV_EXT.BITS_EST_M3.aQUM"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 264,
+   "group": 17,
+   "addr": "DB10.DBX33.7",
+   "fc": "FC10",
+   "net": 17,
+   "line": 0,
+   "text": "Protection tripped: fans drecovery (Q118,F118)",
+   "text2": "F2_264 Fallo protección del ventilador del recuperación (Q118,F118)",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB550.DBX3.4"
+   },
+   "zone": 0,
+   "area": "Fans",
+   "severity": "critical",
+   "signals": [
+    "VT_RCP.BITS_EST.aQUM"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 265,
+   "group": 17,
+   "addr": "DB10.DBX32.0",
+   "fc": "FC10",
+   "net": 17,
+   "line": 0,
+   "text": "Protection tripped: fan counter-current (Q119,Q119B,Q119C,Q119D,Q119E)",
+   "text2": "F2_265 Fallo protección del ventilador de contravec (Q119,Q119B,Q119C,Q119D,Q119E)",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "or",
+    "c": [
+     {
+      "t": "bit",
+      "a": "DB4.DBX5.5"
+     },
+     {
+      "t": "bit",
+      "a": "DB620.DBX3.4"
+     }
+    ]
+   },
+   "zone": 0,
+   "area": "Fans",
+   "severity": "critical",
+   "signals": [
+    "ciH.iCFM_VT_ENFR",
+    "VT_CTRVEC.BITS_EST.aQUM"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 273,
+   "group": 18,
+   "addr": "DB10.DBX35.0",
+   "fc": "FC10",
+   "net": 18,
+   "line": 0,
+   "text": "Drive fault, fan draught (FC101)",
+   "text2": "F2_273 Fallo del variador del ventilador de tiro (FC101)",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB541.DBX3.6"
+   },
+   "zone": 0,
+   "area": "Fans",
+   "severity": "critical",
+   "signals": [
+    "VT_TIRO_1.BITS_EST.aFAULT"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 274,
+   "group": 18,
+   "addr": "DB10.DBX35.1",
+   "fc": "FC10",
+   "net": 18,
+   "line": 0,
+   "text": "Drive fault, fan draught (FC102)",
+   "text2": "F2_274 Fallo del variador del ventilador de tiro (FC102)",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB542.DBX3.6"
+   },
+   "zone": 0,
+   "area": "Fans",
+   "severity": "critical",
+   "signals": [
+    "VT_TIRO_2.BITS_EST.aFAULT"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 275,
+   "group": 18,
+   "addr": "DB10.DBX35.2",
+   "fc": "FC10",
+   "net": 18,
+   "line": 0,
+   "text": "Drive fault, fan left of the side burners (A1)",
+   "text2": "F2_275 Fallo del variador del ventilador izquierdo de los quemadores laterales (A1)",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB651.DBX3.6"
+   },
+   "zone": 0,
+   "area": "Side burners",
+   "severity": "critical",
+   "signals": [
+    "VT_QLAT_IZQ.BITS_EST.aFAULT"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 276,
+   "group": 18,
+   "addr": "DB10.DBX35.3",
+   "fc": "FC10",
+   "net": 18,
+   "line": 0,
+   "text": "Drive fault, fan left burners right (A2)",
+   "text2": "F2_276 Fallo del variador del ventilador izquierdo de los quemadores derechos (A2)",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB661.DBX3.6"
+   },
+   "zone": 0,
+   "area": "Side burners",
+   "severity": "critical",
+   "signals": [
+    "VT_QLAT_DRC.BITS_EST.aFAULT"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 277,
+   "group": 18,
+   "addr": "DB10.DBX35.4",
+   "fc": "FC10",
+   "net": 18,
+   "line": 0,
+   "text": "Drive fault, fan burner Vertical 1 (A3)",
+   "text2": "F2_277 Fallo del variador del ventilador del quemador Vertical 1 (A3)",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB731.DBX3.6"
+   },
+   "zone": 0,
+   "area": "Vertical burners",
+   "severity": "critical",
+   "signals": [
+    "VT_FOCV1.BITS_EST.aFAULT"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 278,
+   "group": 18,
+   "addr": "DB10.DBX35.5",
+   "fc": "FC10",
+   "net": 18,
+   "line": 0,
+   "text": "Drive fault, fan burner Vertical 2 (A4)",
+   "text2": "F2_278 Fallo del variador del ventilador del quemador Vertical 2 (A4)",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB732.DBX3.6"
+   },
+   "zone": 0,
+   "area": "Vertical burners",
+   "severity": "critical",
+   "signals": [
+    "VT_FOCV2.BITS_EST.aFAULT"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 279,
+   "group": 18,
+   "addr": "DB10.DBX35.6",
+   "fc": "FC10",
+   "net": 18,
+   "line": 0,
+   "text": "Drive fault, fan burner ICV 1 (A5)",
+   "text2": "F2_279 Fallo del variador del ventilador del quemador ICV 1 (A5)",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB711.DBX3.6"
+   },
+   "zone": 0,
+   "area": "Burners ICV",
+   "severity": "critical",
+   "signals": [
+    "VT_ICV1.BITS_EST.aFAULT"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 280,
+   "group": 18,
+   "addr": "DB10.DBX35.7",
+   "fc": "FC10",
+   "net": 18,
+   "line": 0,
+   "text": "Drive fault, fan burner ICV 2 (A6)",
+   "text2": "F2_280 Fallo del variador del ventilador del quemador ICV 2 (A6)",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB712.DBX3.6"
+   },
+   "zone": 0,
+   "area": "Burners ICV",
+   "severity": "critical",
+   "signals": [
+    "VT_ICV2.BITS_EST.aFAULT"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 281,
+   "group": 18,
+   "addr": "DB10.DBX34.0",
+   "fc": "FC10",
+   "net": 18,
+   "line": 0,
+   "text": "Drive fault, fan burner ICV 3 (A7)",
+   "text2": "F2_281 Fallo del variador del ventilador del quemador ICV 3 (A7)",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB713.DBX3.6"
+   },
+   "zone": 0,
+   "area": "Burners ICV",
+   "severity": "critical",
+   "signals": [
+    "VT_ICV3.BITS_EST.aFAULT"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 282,
+   "group": 18,
+   "addr": "DB10.DBX34.1",
+   "fc": "FC10",
+   "net": 18,
+   "line": 0,
+   "text": "Drive fault, fan burner ICV 4 (A8)",
+   "text2": "F2_282 Fallo del variador del ventilador del quemador ICV 4 (A8)",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB714.DBX3.6"
+   },
+   "zone": 0,
+   "area": "Burners ICV",
+   "severity": "critical",
+   "signals": [
+    "VT_ICV4.BITS_EST.aFAULT"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 283,
+   "group": 18,
+   "addr": "DB10.DBX34.2",
+   "fc": "FC10",
+   "net": 18,
+   "line": 0,
+   "text": "Drive fault, fan burner ICV 5 (A9)",
+   "text2": "F2_283 Fallo del variador del ventilador del quemador ICV 5 (A9)",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB715.DBX3.6"
+   },
+   "zone": 0,
+   "area": "Burners ICV",
+   "severity": "critical",
+   "signals": [
+    "VT_ICV5.BITS_EST.aFAULT"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 284,
+   "group": 18,
+   "addr": "DB10.DBX34.3",
+   "fc": "FC10",
+   "net": 18,
+   "line": 0,
+   "text": "Drive fault, fan burner ICV 6 (A10)",
+   "text2": "F2_284 Fallo del variador del ventilador del quemador ICV 6 (A10)",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB716.DBX3.6"
+   },
+   "zone": 0,
+   "area": "Burners ICV",
+   "severity": "critical",
+   "signals": [
+    "VT_ICV6.BITS_EST.aFAULT"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 285,
+   "group": 18,
+   "addr": "DB10.DBX34.4",
+   "fc": "FC10",
+   "net": 18,
+   "line": 0,
+   "text": "Drive fault, fan burner ICV 7 (A11)",
+   "text2": "F2_285 Fallo del variador del ventilador del quemador ICV 7 (A11)",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB717.DBX3.6"
+   },
+   "zone": 0,
+   "area": "Burners ICV",
+   "severity": "critical",
+   "signals": [
+    "VT_ICV7.BITS_EST.aFAULT"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 286,
+   "group": 18,
+   "addr": "DB10.DBX34.5",
+   "fc": "FC10",
+   "net": 18,
+   "line": 0,
+   "text": "Drive fault, fan burner ICV 8 (A12)",
+   "text2": "F2_286 Fallo del variador del ventilador del quemador ICV 8 (A12)",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB718.DBX3.6"
+   },
+   "zone": 0,
+   "area": "Burners ICV",
+   "severity": "critical",
+   "signals": [
+    "VT_ICV8.BITS_EST.aFAULT"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 289,
+   "group": 19,
+   "addr": "DB10.DBX37.0",
+   "fc": "FC10",
+   "net": 19,
+   "line": 0,
+   "text": "Signal VT_RCP.BITS_EST.aFAULT",
+   "text2": "derived from FC10 network 19",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB550.DBX3.6"
+   },
+   "zone": 0,
+   "area": "Fans",
+   "severity": "critical",
+   "signals": [
+    "VT_RCP.BITS_EST.aFAULT"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 290,
+   "group": 19,
+   "addr": "DB10.DBX37.1",
+   "fc": "FC10",
+   "net": 19,
+   "line": 0,
+   "text": "Signal VT_FOSO_IMP.BITS_EST.aFAULT",
+   "text2": "derived from FC10 network 19",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB630.DBX3.6"
+   },
+   "zone": 0,
+   "area": "Fans",
+   "severity": "critical",
+   "signals": [
+    "VT_FOSO_IMP.BITS_EST.aFAULT"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 291,
+   "group": 19,
+   "addr": "DB10.DBX37.2",
+   "fc": "FC10",
+   "net": 19,
+   "line": 0,
+   "text": "Signal VT_BOV_IMP.BITS_EST.aFAULT",
+   "text2": "derived from FC10 network 19",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB610.DBX3.6"
+   },
+   "zone": 0,
+   "area": "Fans",
+   "severity": "critical",
+   "signals": [
+    "VT_BOV_IMP.BITS_EST.aFAULT"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 292,
+   "group": 19,
+   "addr": "DB10.DBX37.3",
+   "fc": "FC10",
+   "net": 19,
+   "line": 0,
+   "text": "Signal VT_CTRVEC.BITS_EST.aFAULT",
+   "text2": "derived from FC10 network 19",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB620.DBX3.6"
+   },
+   "zone": 0,
+   "area": "Fans",
+   "severity": "critical",
+   "signals": [
+    "VT_CTRVEC.BITS_EST.aFAULT"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 305,
+   "group": 20,
+   "addr": "DB10.DBX39.0",
+   "fc": "FC10",
+   "net": 20,
+   "line": 0,
+   "text": "Motor protection fault, motorised damper draught 1 (Q130)",
+   "text2": "F2_305 Fallo de la protección del registro motorizado del tiro 1 (Q130)",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB841.DBX3.4"
+   },
+   "zone": 0,
+   "area": "Dampers",
+   "severity": "critical",
+   "signals": [
+    "RM_TIRO_1.BITS_EST.aQM"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 306,
+   "group": 20,
+   "addr": "DB10.DBX39.1",
+   "fc": "FC10",
+   "net": 20,
+   "line": 0,
+   "text": "Signal RM_TIRO_1.BITS_EST.aTMX",
+   "text2": "derived from FC10 network 20",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB841.DBX2.6"
+   },
+   "zone": 0,
+   "area": "Dampers",
+   "severity": "critical",
+   "signals": [
+    "RM_TIRO_1.BITS_EST.aTMX"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 307,
+   "group": 20,
+   "addr": "DB10.DBX39.2",
+   "fc": "FC10",
+   "net": 20,
+   "line": 0,
+   "text": "Signal RM_TIRO_1.BITS_EST.aLEC_POS",
+   "text2": "derived from FC10 network 20",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB841.DBX2.5"
+   },
+   "zone": 0,
+   "area": "Dampers",
+   "severity": "critical",
+   "signals": [
+    "RM_TIRO_1.BITS_EST.aLEC_POS"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 308,
+   "group": 20,
+   "addr": "DB10.DBX39.3",
+   "fc": "FC10",
+   "net": 20,
+   "line": 0,
+   "text": "Signal RM_TIRO_1.BITS_EST.aCAL_0",
+   "text2": "derived from FC10 network 20",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB841.DBX2.3"
+   },
+   "zone": 0,
+   "area": "Dampers",
+   "severity": "critical",
+   "signals": [
+    "RM_TIRO_1.BITS_EST.aCAL_0"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 309,
+   "group": 20,
+   "addr": "DB10.DBX39.4",
+   "fc": "FC10",
+   "net": 20,
+   "line": 0,
+   "text": "Signal RM_TIRO_1.BITS_EST.aCAL_100",
+   "text2": "derived from FC10 network 20",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB841.DBX2.4"
+   },
+   "zone": 0,
+   "area": "Dampers",
+   "severity": "critical",
+   "signals": [
+    "RM_TIRO_1.BITS_EST.aCAL_100"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 310,
+   "group": 20,
+   "addr": "DB10.DBX39.5",
+   "fc": "FC10",
+   "net": 20,
+   "line": 0,
+   "text": "Motor protection fault, motorised damper draught 2 (Q131)",
+   "text2": "F2_310 Fallo de la protección del registro motorizado del tiro 2 (Q131)",
+   "text_source": "SCADA",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB851.DBX3.4"
+   },
+   "zone": 0,
+   "area": "Dampers",
+   "severity": "critical",
+   "signals": [
+    "RM_TIRO_2.BITS_EST.aQM"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 311,
+   "group": 20,
+   "addr": "DB10.DBX39.6",
+   "fc": "FC10",
+   "net": 20,
+   "line": 0,
+   "text": "Signal RM_TIRO_2.BITS_EST.aTMX",
+   "text2": "derived from FC10 network 20",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB851.DBX2.6"
+   },
+   "zone": 0,
+   "area": "Dampers",
+   "severity": "critical",
+   "signals": [
+    "RM_TIRO_2.BITS_EST.aTMX"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 312,
+   "group": 20,
+   "addr": "DB10.DBX39.7",
+   "fc": "FC10",
+   "net": 20,
+   "line": 0,
+   "text": "Signal RM_TIRO_2.BITS_EST.aLEC_POS + RM_TIRO_2.BITS_EST.aCAL_0",
+   "text2": "derived from FC10 network 20",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "or",
+    "c": [
+     {
+      "t": "bit",
+      "a": "DB851.DBX2.5"
+     },
+     {
+      "t": "bit",
+      "a": "DB851.DBX2.3"
+     }
+    ]
+   },
+   "zone": 0,
+   "area": "Dampers",
+   "severity": "critical",
+   "signals": [
+    "RM_TIRO_2.BITS_EST.aLEC_POS",
+    "RM_TIRO_2.BITS_EST.aCAL_0"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 314,
+   "group": 20,
+   "addr": "DB10.DBX38.1",
+   "fc": "FC10",
+   "net": 20,
+   "line": 0,
+   "text": "Signal ciH.iRM_TIRO_1_AB + RM_TIRO_2.BITS_EST.aCAL_100 + ciH.iRM_TIRO_1_CE",
+   "text2": "derived from FC10 network 20",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "or",
+    "c": [
+     {
+      "t": "bit",
+      "a": "DB4.DBX12.0"
+     },
+     {
+      "t": "bit",
+      "a": "DB851.DBX2.4"
+     },
+     {
+      "t": "bit",
+      "a": "DB4.DBX14.0"
+     }
+    ]
+   },
+   "zone": 0,
+   "area": "Dampers",
+   "severity": "critical",
+   "signals": [
+    "ciH.iRM_TIRO_1_AB",
+    "RM_TIRO_2.BITS_EST.aCAL_100",
+    "ciH.iRM_TIRO_1_CE"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 316,
+   "group": 20,
+   "addr": "DB10.DBX38.3",
+   "fc": "FC10",
+   "net": 20,
+   "line": 0,
+   "text": "Signal ciH.iRM_TIRO_2_AB + ciH.iRM_TIRO_2_CE",
+   "text2": "derived from FC10 network 20",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "or",
+    "c": [
+     {
+      "t": "bit",
+      "a": "DB4.DBX12.1"
+     },
+     {
+      "t": "bit",
+      "a": "DB4.DBX14.1"
+     }
+    ]
+   },
+   "zone": 0,
+   "area": "Dampers",
+   "severity": "critical",
+   "signals": [
+    "ciH.iRM_TIRO_2_AB",
+    "ciH.iRM_TIRO_2_CE"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 321,
+   "group": 21,
+   "addr": "DB10.DBX41.0",
+   "fc": "FC10",
+   "net": 21,
+   "line": 0,
+   "text": "Signal RM_ENFR_1.BITS_EST.aQM",
+   "text2": "derived from FC10 network 21",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB861.DBX3.4"
+   },
+   "zone": 0,
+   "area": "Dampers",
+   "severity": "critical",
+   "signals": [
+    "RM_ENFR_1.BITS_EST.aQM"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 322,
+   "group": 21,
+   "addr": "DB10.DBX41.1",
+   "fc": "FC10",
+   "net": 21,
+   "line": 0,
+   "text": "Signal RM_ENFR_1.BITS_EST.aTMX",
+   "text2": "derived from FC10 network 21",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB861.DBX2.6"
+   },
+   "zone": 0,
+   "area": "Dampers",
+   "severity": "critical",
+   "signals": [
+    "RM_ENFR_1.BITS_EST.aTMX"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 323,
+   "group": 21,
+   "addr": "DB10.DBX41.2",
+   "fc": "FC10",
+   "net": 21,
+   "line": 0,
+   "text": "Signal RM_ENFR_1.BITS_EST.aLEC_POS",
+   "text2": "derived from FC10 network 21",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB861.DBX2.5"
+   },
+   "zone": 0,
+   "area": "Dampers",
+   "severity": "critical",
+   "signals": [
+    "RM_ENFR_1.BITS_EST.aLEC_POS"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 324,
+   "group": 21,
+   "addr": "DB10.DBX41.3",
+   "fc": "FC10",
+   "net": 21,
+   "line": 0,
+   "text": "Signal RM_ENFR_1.BITS_EST.aCAL_0",
+   "text2": "derived from FC10 network 21",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB861.DBX2.3"
+   },
+   "zone": 0,
+   "area": "Dampers",
+   "severity": "critical",
+   "signals": [
+    "RM_ENFR_1.BITS_EST.aCAL_0"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 325,
+   "group": 21,
+   "addr": "DB10.DBX41.4",
+   "fc": "FC10",
+   "net": 21,
+   "line": 0,
+   "text": "Signal RM_ENFR_1.BITS_EST.aCAL_100",
+   "text2": "derived from FC10 network 21",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB861.DBX2.4"
+   },
+   "zone": 0,
+   "area": "Dampers",
+   "severity": "critical",
+   "signals": [
+    "RM_ENFR_1.BITS_EST.aCAL_100"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 326,
+   "group": 21,
+   "addr": "DB10.DBX41.5",
+   "fc": "FC10",
+   "net": 21,
+   "line": 0,
+   "text": "Signal RM_ENFR_2.BITS_EST.aQM",
+   "text2": "derived from FC10 network 21",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB862.DBX3.4"
+   },
+   "zone": 0,
+   "area": "Dampers",
+   "severity": "critical",
+   "signals": [
+    "RM_ENFR_2.BITS_EST.aQM"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 327,
+   "group": 21,
+   "addr": "DB10.DBX41.6",
+   "fc": "FC10",
+   "net": 21,
+   "line": 0,
+   "text": "Signal RM_ENFR_2.BITS_EST.aTMX",
+   "text2": "derived from FC10 network 21",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB862.DBX2.6"
+   },
+   "zone": 0,
+   "area": "Dampers",
+   "severity": "critical",
+   "signals": [
+    "RM_ENFR_2.BITS_EST.aTMX"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 328,
+   "group": 21,
+   "addr": "DB10.DBX41.7",
+   "fc": "FC10",
+   "net": 21,
+   "line": 0,
+   "text": "Signal RM_ENFR_2.BITS_EST.aLEC_POS",
+   "text2": "derived from FC10 network 21",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB862.DBX2.5"
+   },
+   "zone": 0,
+   "area": "Dampers",
+   "severity": "critical",
+   "signals": [
+    "RM_ENFR_2.BITS_EST.aLEC_POS"
+   ],
+   "scada_count": 0
+  },
+  {
+   "no": 329,
+   "group": 21,
+   "addr": "DB10.DBX40.0",
+   "fc": "FC10",
+   "net": 21,
+   "line": 0,
+   "text": "Signal RM_ENFR_2.BITS_EST.aCAL_0",
+   "text2": "derived from FC10 network 21",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB862.DBX2.3"
+   },
+   "zone": 0,
+   "area": "Dampers",
+   "severity": "critical",
+   "signals": [
+    "RM_ENFR_2.BITS_EST.aCAL_0"
+   ],
+   "scada_count": 0
+  }
+ ],
+ "groups": [
+  {
+   "n": 1,
+   "title": "Kiln in operation",
+   "area": "Kiln",
+   "auto_run": "M2.3",
+   "manual_run": null,
+   "aux_auto": null,
+   "aux_man": null,
+   "lamp": null,
+   "start_horn": null,
+   "timer": "",
+   "block": "FC1",
+   "line": 0,
+   "status_byte": null,
+   "alarm_groups": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+   ],
+   "problem_bits": [],
+   "local_bit": null,
+   "prod_key": "wagons",
+   "standby": null,
+   "no_stall": true,
+   "note": "M2.3 \"MRC_ON\" from FB1000 BASE (FC1 network 2)"
+  },
+  {
+   "n": 2,
+   "title": "Pusher in automatic",
+   "area": "Pusher",
+   "auto_run": "DB51.DBX3.0",
+   "manual_run": null,
+   "aux_auto": null,
+   "aux_man": null,
+   "lamp": null,
+   "start_horn": null,
+   "timer": "",
+   "block": "FC52",
+   "line": 0,
+   "status_byte": null,
+   "alarm_groups": [
+    2
+   ],
+   "problem_bits": [
+    "DB51.DBX4.3"
+   ],
+   "local_bit": null,
+   "prod_key": "pushes",
+   "standby": null,
+   "no_stall": true,
+   "note": "DB51 IMP_HOR.IMP_AUT (FB300)"
+  }
+ ],
+ "drives": [
+  {
+   "tag": "VT_TIRO",
+   "title": "Draught fans (controller)",
+   "name": "VT_TIRO Draught fans (controller)",
+   "kind": "db_vt",
+   "db": 540,
+   "run_bit": "DB540.DBX3.1",
+   "fault_bit": "DB540.DBX3.6",
+   "ready_bit": "DB540.DBX3.0",
+   "cfm_bit": "DB540.DBX2.7",
+   "overload_bit": "DB540.DBX3.4",
+   "auto_bit": "DB540.DBX3.2",
+   "local_bit": "DB540.DBX3.5",
+   "hz_word": "DB540.DBW4",
+   "hz_sp_word": "DB540.DBW6",
+   "current_word": "DB540.DBW114",
+   "pi": null,
+   "pq": null,
+   "dp_address": null,
+   "fc": "",
+   "maybe_disabled": false,
+   "controller": true,
+   "zone": 0
+  },
+  {
+   "tag": "VT_TIRO_1",
+   "title": "Draught fan 1",
+   "name": "VT_TIRO_1 Draught fan 1",
+   "kind": "db_vt",
+   "db": 541,
+   "run_bit": "DB541.DBX3.1",
+   "fault_bit": "DB541.DBX3.6",
+   "ready_bit": "DB541.DBX3.0",
+   "cfm_bit": "DB541.DBX2.7",
+   "overload_bit": "DB541.DBX3.4",
+   "auto_bit": "DB541.DBX3.2",
+   "local_bit": "DB541.DBX3.5",
+   "hz_word": "DB541.DBW4",
+   "hz_sp_word": "DB541.DBW6",
+   "current_word": null,
+   "pi": null,
+   "pq": null,
+   "dp_address": null,
+   "fc": "",
+   "maybe_disabled": false,
+   "controller": false,
+   "zone": 0
+  },
+  {
+   "tag": "VT_TIRO_2",
+   "title": "Draught fan 2",
+   "name": "VT_TIRO_2 Draught fan 2",
+   "kind": "db_vt",
+   "db": 542,
+   "run_bit": "DB542.DBX3.1",
+   "fault_bit": "DB542.DBX3.6",
+   "ready_bit": "DB542.DBX3.0",
+   "cfm_bit": "DB542.DBX2.7",
+   "overload_bit": "DB542.DBX3.4",
+   "auto_bit": "DB542.DBX3.2",
+   "local_bit": "DB542.DBX3.5",
+   "hz_word": "DB542.DBW4",
+   "hz_sp_word": "DB542.DBW6",
+   "current_word": null,
+   "pi": null,
+   "pq": null,
+   "dp_address": null,
+   "fc": "",
+   "maybe_disabled": false,
+   "controller": false,
+   "zone": 0
+  },
+  {
+   "tag": "VT_RCP",
+   "title": "Recovery fan",
+   "name": "VT_RCP Recovery fan",
+   "kind": "db_vt",
+   "db": 550,
+   "run_bit": "DB550.DBX3.1",
+   "fault_bit": "DB550.DBX3.6",
+   "ready_bit": "DB550.DBX3.0",
+   "cfm_bit": "DB550.DBX2.7",
+   "overload_bit": "DB550.DBX3.4",
+   "auto_bit": "DB550.DBX3.2",
+   "local_bit": "DB550.DBX3.5",
+   "hz_word": "DB550.DBW4",
+   "hz_sp_word": "DB550.DBW6",
+   "current_word": "DB550.DBW114",
+   "pi": null,
+   "pq": null,
+   "dp_address": null,
+   "fc": "",
+   "maybe_disabled": false,
+   "controller": false,
+   "zone": 0
+  },
+  {
+   "tag": "VT_BOV_IMP",
+   "title": "Roof supply fans (controller)",
+   "name": "VT_BOV_IMP Roof supply fans (controller)",
+   "kind": "db_vt",
+   "db": 610,
+   "run_bit": "DB610.DBX3.1",
+   "fault_bit": "DB610.DBX3.6",
+   "ready_bit": "DB610.DBX3.0",
+   "cfm_bit": "DB610.DBX2.7",
+   "overload_bit": "DB610.DBX3.4",
+   "auto_bit": "DB610.DBX3.2",
+   "local_bit": "DB610.DBX3.5",
+   "hz_word": "DB610.DBW4",
+   "hz_sp_word": "DB610.DBW6",
+   "current_word": "DB610.DBW114",
+   "pi": null,
+   "pq": null,
+   "dp_address": null,
+   "fc": "",
+   "maybe_disabled": false,
+   "controller": true,
+   "zone": 0
+  },
+  {
+   "tag": "VT_BOV_IMP_1",
+   "title": "Roof supply fan 1",
+   "name": "VT_BOV_IMP_1 Roof supply fan 1",
+   "kind": "db_vt",
+   "db": 611,
+   "run_bit": "DB611.DBX3.1",
+   "fault_bit": "DB611.DBX3.6",
+   "ready_bit": "DB611.DBX3.0",
+   "cfm_bit": "DB611.DBX2.7",
+   "overload_bit": "DB611.DBX3.4",
+   "auto_bit": "DB611.DBX3.2",
+   "local_bit": "DB611.DBX3.5",
+   "hz_word": "DB611.DBW4",
+   "hz_sp_word": "DB611.DBW6",
+   "current_word": null,
+   "pi": null,
+   "pq": null,
+   "dp_address": null,
+   "fc": "",
+   "maybe_disabled": false,
+   "controller": false,
+   "zone": 0
+  },
+  {
+   "tag": "VT_BOV_IMP_2",
+   "title": "Roof supply fan 2",
+   "name": "VT_BOV_IMP_2 Roof supply fan 2",
+   "kind": "db_vt",
+   "db": 612,
+   "run_bit": "DB612.DBX3.1",
+   "fault_bit": "DB612.DBX3.6",
+   "ready_bit": "DB612.DBX3.0",
+   "cfm_bit": "DB612.DBX2.7",
+   "overload_bit": "DB612.DBX3.4",
+   "auto_bit": "DB612.DBX3.2",
+   "local_bit": "DB612.DBX3.5",
+   "hz_word": "DB612.DBW4",
+   "hz_sp_word": "DB612.DBW6",
+   "current_word": null,
+   "pi": null,
+   "pq": null,
+   "dp_address": null,
+   "fc": "",
+   "maybe_disabled": false,
+   "controller": false,
+   "zone": 0
+  },
+  {
+   "tag": "VT_CTRVEC",
+   "title": "Counter-current fans (controller)",
+   "name": "VT_CTRVEC Counter-current fans (controller)",
+   "kind": "db_vt",
+   "db": 620,
+   "run_bit": "DB620.DBX3.1",
+   "fault_bit": "DB620.DBX3.6",
+   "ready_bit": "DB620.DBX3.0",
+   "cfm_bit": "DB620.DBX2.7",
+   "overload_bit": "DB620.DBX3.4",
+   "auto_bit": "DB620.DBX3.2",
+   "local_bit": "DB620.DBX3.5",
+   "hz_word": "DB620.DBW4",
+   "hz_sp_word": "DB620.DBW6",
+   "current_word": "DB620.DBW114",
+   "pi": null,
+   "pq": null,
+   "dp_address": null,
+   "fc": "",
+   "maybe_disabled": false,
+   "controller": true,
+   "zone": 0
+  },
+  {
+   "tag": "VT_CTRVEC_1",
+   "title": "Counter-current fan 1",
+   "name": "VT_CTRVEC_1 Counter-current fan 1",
+   "kind": "db_vt",
+   "db": 621,
+   "run_bit": "DB621.DBX3.1",
+   "fault_bit": "DB621.DBX3.6",
+   "ready_bit": "DB621.DBX3.0",
+   "cfm_bit": "DB621.DBX2.7",
+   "overload_bit": "DB621.DBX3.4",
+   "auto_bit": "DB621.DBX3.2",
+   "local_bit": "DB621.DBX3.5",
+   "hz_word": "DB621.DBW4",
+   "hz_sp_word": "DB621.DBW6",
+   "current_word": null,
+   "pi": null,
+   "pq": null,
+   "dp_address": null,
+   "fc": "",
+   "maybe_disabled": false,
+   "controller": false,
+   "zone": 0
+  },
+  {
+   "tag": "VT_CTRVEC_2",
+   "title": "Counter-current fan 2",
+   "name": "VT_CTRVEC_2 Counter-current fan 2",
+   "kind": "db_vt",
+   "db": 622,
+   "run_bit": "DB622.DBX3.1",
+   "fault_bit": "DB622.DBX3.6",
+   "ready_bit": "DB622.DBX3.0",
+   "cfm_bit": "DB622.DBX2.7",
+   "overload_bit": "DB622.DBX3.4",
+   "auto_bit": "DB622.DBX3.2",
+   "local_bit": "DB622.DBX3.5",
+   "hz_word": "DB622.DBW4",
+   "hz_sp_word": "DB622.DBW6",
+   "current_word": null,
+   "pi": null,
+   "pq": null,
+   "dp_address": null,
+   "fc": "",
+   "maybe_disabled": false,
+   "controller": false,
+   "zone": 0
+  },
+  {
+   "tag": "VT_CTRVEC_3",
+   "title": "Counter-current fan 3",
+   "name": "VT_CTRVEC_3 Counter-current fan 3",
+   "kind": "db_vt",
+   "db": 623,
+   "run_bit": "DB623.DBX3.1",
+   "fault_bit": "DB623.DBX3.6",
+   "ready_bit": "DB623.DBX3.0",
+   "cfm_bit": "DB623.DBX2.7",
+   "overload_bit": "DB623.DBX3.4",
+   "auto_bit": "DB623.DBX3.2",
+   "local_bit": "DB623.DBX3.5",
+   "hz_word": null,
+   "hz_sp_word": null,
+   "current_word": null,
+   "pi": null,
+   "pq": null,
+   "dp_address": null,
+   "fc": "",
+   "maybe_disabled": false,
+   "controller": false,
+   "zone": 0
+  },
+  {
+   "tag": "VT_CTRVEC_4",
+   "title": "Counter-current fan 4",
+   "name": "VT_CTRVEC_4 Counter-current fan 4",
+   "kind": "db_vt",
+   "db": 624,
+   "run_bit": "DB624.DBX3.1",
+   "fault_bit": "DB624.DBX3.6",
+   "ready_bit": "DB624.DBX3.0",
+   "cfm_bit": "DB624.DBX2.7",
+   "overload_bit": "DB624.DBX3.4",
+   "auto_bit": "DB624.DBX3.2",
+   "local_bit": "DB624.DBX3.5",
+   "hz_word": null,
+   "hz_sp_word": null,
+   "current_word": null,
+   "pi": null,
+   "pq": null,
+   "dp_address": null,
+   "fc": "",
+   "maybe_disabled": false,
+   "controller": false,
+   "zone": 0
+  },
+  {
+   "tag": "VT_FOSO_IMP",
+   "title": "Pit supply fans (controller)",
+   "name": "VT_FOSO_IMP Pit supply fans (controller)",
+   "kind": "db_vt",
+   "db": 630,
+   "run_bit": "DB630.DBX3.1",
+   "fault_bit": "DB630.DBX3.6",
+   "ready_bit": "DB630.DBX3.0",
+   "cfm_bit": "DB630.DBX2.7",
+   "overload_bit": "DB630.DBX3.4",
+   "auto_bit": "DB630.DBX3.2",
+   "local_bit": "DB630.DBX3.5",
+   "hz_word": "DB630.DBW4",
+   "hz_sp_word": "DB630.DBW6",
+   "current_word": "DB630.DBW114",
+   "pi": null,
+   "pq": null,
+   "dp_address": null,
+   "fc": "",
+   "maybe_disabled": false,
+   "controller": true,
+   "zone": 0
+  },
+  {
+   "tag": "VT_FOSO_IMP_1",
+   "title": "Pit supply fan 1",
+   "name": "VT_FOSO_IMP_1 Pit supply fan 1",
+   "kind": "db_vt",
+   "db": 631,
+   "run_bit": "DB631.DBX3.1",
+   "fault_bit": "DB631.DBX3.6",
+   "ready_bit": "DB631.DBX3.0",
+   "cfm_bit": "DB631.DBX2.7",
+   "overload_bit": "DB631.DBX3.4",
+   "auto_bit": "DB631.DBX3.2",
+   "local_bit": "DB631.DBX3.5",
+   "hz_word": "DB631.DBW4",
+   "hz_sp_word": "DB631.DBW6",
+   "current_word": null,
+   "pi": null,
+   "pq": null,
+   "dp_address": null,
+   "fc": "",
+   "maybe_disabled": false,
+   "controller": false,
+   "zone": 0
+  },
+  {
+   "tag": "VT_FOSO_IMP_2",
+   "title": "Pit supply fan 2",
+   "name": "VT_FOSO_IMP_2 Pit supply fan 2",
+   "kind": "db_vt",
+   "db": 632,
+   "run_bit": "DB632.DBX3.1",
+   "fault_bit": "DB632.DBX3.6",
+   "ready_bit": "DB632.DBX3.0",
+   "cfm_bit": "DB632.DBX2.7",
+   "overload_bit": "DB632.DBX3.4",
+   "auto_bit": "DB632.DBX3.2",
+   "local_bit": "DB632.DBX3.5",
+   "hz_word": "DB632.DBW4",
+   "hz_sp_word": "DB632.DBW6",
+   "current_word": null,
+   "pi": null,
+   "pq": null,
+   "dp_address": null,
+   "fc": "",
+   "maybe_disabled": false,
+   "controller": false,
+   "zone": 0
+  },
+  {
+   "tag": "VT_FOSO_EXT",
+   "title": "Pit extraction fan",
+   "name": "VT_FOSO_EXT Pit extraction fan",
+   "kind": "db_vt",
+   "db": 633,
+   "run_bit": "DB633.DBX3.1",
+   "fault_bit": "DB633.DBX3.6",
+   "ready_bit": "DB633.DBX3.0",
+   "cfm_bit": "DB633.DBX2.7",
+   "overload_bit": "DB633.DBX3.4",
+   "auto_bit": "DB633.DBX3.2",
+   "local_bit": "DB633.DBX3.5",
+   "hz_word": null,
+   "hz_sp_word": null,
+   "current_word": null,
+   "pi": null,
+   "pq": null,
+   "dp_address": null,
+   "fc": "",
+   "maybe_disabled": false,
+   "controller": false,
+   "zone": 0
+  },
+  {
+   "tag": "VT_QLAT_IZQ",
+   "title": "Side burners air fan, left",
+   "name": "VT_QLAT_IZQ Side burners air fan, left",
+   "kind": "db_vt",
+   "db": 651,
+   "run_bit": "DB651.DBX3.1",
+   "fault_bit": "DB651.DBX3.6",
+   "ready_bit": "DB651.DBX3.0",
+   "cfm_bit": "DB651.DBX2.7",
+   "overload_bit": "DB651.DBX3.4",
+   "auto_bit": "DB651.DBX3.2",
+   "local_bit": "DB651.DBX3.5",
+   "hz_word": "DB651.DBW4",
+   "hz_sp_word": "DB651.DBW6",
+   "current_word": "DB651.DBW114",
+   "pi": null,
+   "pq": null,
+   "dp_address": null,
+   "fc": "",
+   "maybe_disabled": false,
+   "controller": false,
+   "zone": 0
+  },
+  {
+   "tag": "VT_QLAT_DRC",
+   "title": "Side burners air fan, right",
+   "name": "VT_QLAT_DRC Side burners air fan, right",
+   "kind": "db_vt",
+   "db": 661,
+   "run_bit": "DB661.DBX3.1",
+   "fault_bit": "DB661.DBX3.6",
+   "ready_bit": "DB661.DBX3.0",
+   "cfm_bit": "DB661.DBX2.7",
+   "overload_bit": "DB661.DBX3.4",
+   "auto_bit": "DB661.DBX3.2",
+   "local_bit": "DB661.DBX3.5",
+   "hz_word": "DB661.DBW4",
+   "hz_sp_word": "DB661.DBW6",
+   "current_word": "DB661.DBW114",
+   "pi": null,
+   "pq": null,
+   "dp_address": null,
+   "fc": "",
+   "maybe_disabled": false,
+   "controller": false,
+   "zone": 0
+  },
+  {
+   "tag": "VT_RCL_1",
+   "title": "Recirculation fan 1",
+   "name": "VT_RCL_1 Recirculation fan 1",
+   "kind": "db_vt",
+   "db": 691,
+   "run_bit": "DB691.DBX3.1",
+   "fault_bit": "DB691.DBX3.6",
+   "ready_bit": "DB691.DBX3.0",
+   "cfm_bit": "DB691.DBX2.7",
+   "overload_bit": "DB691.DBX3.4",
+   "auto_bit": "DB691.DBX3.2",
+   "local_bit": "DB691.DBX3.5",
+   "hz_word": null,
+   "hz_sp_word": null,
+   "current_word": null,
+   "pi": null,
+   "pq": null,
+   "dp_address": null,
+   "fc": "",
+   "maybe_disabled": false,
+   "controller": false,
+   "zone": 0
+  },
+  {
+   "tag": "VT_RCL_2",
+   "title": "Recirculation fan 2",
+   "name": "VT_RCL_2 Recirculation fan 2",
+   "kind": "db_vt",
+   "db": 692,
+   "run_bit": "DB692.DBX3.1",
+   "fault_bit": "DB692.DBX3.6",
+   "ready_bit": "DB692.DBX3.0",
+   "cfm_bit": "DB692.DBX2.7",
+   "overload_bit": "DB692.DBX3.4",
+   "auto_bit": "DB692.DBX3.2",
+   "local_bit": "DB692.DBX3.5",
+   "hz_word": null,
+   "hz_sp_word": null,
+   "current_word": null,
+   "pi": null,
+   "pq": null,
+   "dp_address": null,
+   "fc": "",
+   "maybe_disabled": false,
+   "controller": false,
+   "zone": 0
+  },
+  {
+   "tag": "VT_ICV1",
+   "title": "Burner ICV1 combustion air fan",
+   "name": "VT_ICV1 Burner ICV1 combustion air fan",
+   "kind": "db_vt",
+   "db": 711,
+   "run_bit": "DB711.DBX3.1",
+   "fault_bit": "DB711.DBX3.6",
+   "ready_bit": "DB711.DBX3.0",
+   "cfm_bit": "DB711.DBX2.7",
+   "overload_bit": "DB711.DBX3.4",
+   "auto_bit": "DB711.DBX3.2",
+   "local_bit": "DB711.DBX3.5",
+   "hz_word": "DB711.DBW4",
+   "hz_sp_word": "DB711.DBW6",
+   "current_word": null,
+   "pi": null,
+   "pq": null,
+   "dp_address": null,
+   "fc": "",
+   "maybe_disabled": false,
+   "controller": false,
+   "zone": 0
+  },
+  {
+   "tag": "VT_ICV2",
+   "title": "Burner ICV2 combustion air fan",
+   "name": "VT_ICV2 Burner ICV2 combustion air fan",
+   "kind": "db_vt",
+   "db": 712,
+   "run_bit": "DB712.DBX3.1",
+   "fault_bit": "DB712.DBX3.6",
+   "ready_bit": "DB712.DBX3.0",
+   "cfm_bit": "DB712.DBX2.7",
+   "overload_bit": "DB712.DBX3.4",
+   "auto_bit": "DB712.DBX3.2",
+   "local_bit": "DB712.DBX3.5",
+   "hz_word": "DB712.DBW4",
+   "hz_sp_word": "DB712.DBW6",
+   "current_word": null,
+   "pi": null,
+   "pq": null,
+   "dp_address": null,
+   "fc": "",
+   "maybe_disabled": false,
+   "controller": false,
+   "zone": 0
+  },
+  {
+   "tag": "VT_ICV3",
+   "title": "Burner ICV3 combustion air fan",
+   "name": "VT_ICV3 Burner ICV3 combustion air fan",
+   "kind": "db_vt",
+   "db": 713,
+   "run_bit": "DB713.DBX3.1",
+   "fault_bit": "DB713.DBX3.6",
+   "ready_bit": "DB713.DBX3.0",
+   "cfm_bit": "DB713.DBX2.7",
+   "overload_bit": "DB713.DBX3.4",
+   "auto_bit": "DB713.DBX3.2",
+   "local_bit": "DB713.DBX3.5",
+   "hz_word": "DB713.DBW4",
+   "hz_sp_word": "DB713.DBW6",
+   "current_word": null,
+   "pi": null,
+   "pq": null,
+   "dp_address": null,
+   "fc": "",
+   "maybe_disabled": false,
+   "controller": false,
+   "zone": 0
+  },
+  {
+   "tag": "VT_ICV4",
+   "title": "Burner ICV4 combustion air fan",
+   "name": "VT_ICV4 Burner ICV4 combustion air fan",
+   "kind": "db_vt",
+   "db": 714,
+   "run_bit": "DB714.DBX3.1",
+   "fault_bit": "DB714.DBX3.6",
+   "ready_bit": "DB714.DBX3.0",
+   "cfm_bit": "DB714.DBX2.7",
+   "overload_bit": "DB714.DBX3.4",
+   "auto_bit": "DB714.DBX3.2",
+   "local_bit": "DB714.DBX3.5",
+   "hz_word": "DB714.DBW4",
+   "hz_sp_word": "DB714.DBW6",
+   "current_word": null,
+   "pi": null,
+   "pq": null,
+   "dp_address": null,
+   "fc": "",
+   "maybe_disabled": false,
+   "controller": false,
+   "zone": 0
+  },
+  {
+   "tag": "VT_ICV5",
+   "title": "Burner ICV5 combustion air fan",
+   "name": "VT_ICV5 Burner ICV5 combustion air fan",
+   "kind": "db_vt",
+   "db": 715,
+   "run_bit": "DB715.DBX3.1",
+   "fault_bit": "DB715.DBX3.6",
+   "ready_bit": "DB715.DBX3.0",
+   "cfm_bit": "DB715.DBX2.7",
+   "overload_bit": "DB715.DBX3.4",
+   "auto_bit": "DB715.DBX3.2",
+   "local_bit": "DB715.DBX3.5",
+   "hz_word": "DB715.DBW4",
+   "hz_sp_word": "DB715.DBW6",
+   "current_word": null,
+   "pi": null,
+   "pq": null,
+   "dp_address": null,
+   "fc": "",
+   "maybe_disabled": false,
+   "controller": false,
+   "zone": 0
+  },
+  {
+   "tag": "VT_ICV6",
+   "title": "Burner ICV6 combustion air fan",
+   "name": "VT_ICV6 Burner ICV6 combustion air fan",
+   "kind": "db_vt",
+   "db": 716,
+   "run_bit": "DB716.DBX3.1",
+   "fault_bit": "DB716.DBX3.6",
+   "ready_bit": "DB716.DBX3.0",
+   "cfm_bit": "DB716.DBX2.7",
+   "overload_bit": "DB716.DBX3.4",
+   "auto_bit": "DB716.DBX3.2",
+   "local_bit": "DB716.DBX3.5",
+   "hz_word": "DB716.DBW4",
+   "hz_sp_word": "DB716.DBW6",
+   "current_word": null,
+   "pi": null,
+   "pq": null,
+   "dp_address": null,
+   "fc": "",
+   "maybe_disabled": false,
+   "controller": false,
+   "zone": 0
+  },
+  {
+   "tag": "VT_ICV7",
+   "title": "Burner ICV7 combustion air fan",
+   "name": "VT_ICV7 Burner ICV7 combustion air fan",
+   "kind": "db_vt",
+   "db": 717,
+   "run_bit": "DB717.DBX3.1",
+   "fault_bit": "DB717.DBX3.6",
+   "ready_bit": "DB717.DBX3.0",
+   "cfm_bit": "DB717.DBX2.7",
+   "overload_bit": "DB717.DBX3.4",
+   "auto_bit": "DB717.DBX3.2",
+   "local_bit": "DB717.DBX3.5",
+   "hz_word": "DB717.DBW4",
+   "hz_sp_word": "DB717.DBW6",
+   "current_word": null,
+   "pi": null,
+   "pq": null,
+   "dp_address": null,
+   "fc": "",
+   "maybe_disabled": false,
+   "controller": false,
+   "zone": 0
+  },
+  {
+   "tag": "VT_ICV8",
+   "title": "Burner ICV8 combustion air fan",
+   "name": "VT_ICV8 Burner ICV8 combustion air fan",
+   "kind": "db_vt",
+   "db": 718,
+   "run_bit": "DB718.DBX3.1",
+   "fault_bit": "DB718.DBX3.6",
+   "ready_bit": "DB718.DBX3.0",
+   "cfm_bit": "DB718.DBX2.7",
+   "overload_bit": "DB718.DBX3.4",
+   "auto_bit": "DB718.DBX3.2",
+   "local_bit": "DB718.DBX3.5",
+   "hz_word": "DB718.DBW4",
+   "hz_sp_word": "DB718.DBW6",
+   "current_word": null,
+   "pi": null,
+   "pq": null,
+   "dp_address": null,
+   "fc": "",
+   "maybe_disabled": false,
+   "controller": false,
+   "zone": 0
+  },
+  {
+   "tag": "VT_FOCV1",
+   "title": "Vertical burners 1 air fan",
+   "name": "VT_FOCV1 Vertical burners 1 air fan",
+   "kind": "db_vt",
+   "db": 731,
+   "run_bit": "DB731.DBX3.1",
+   "fault_bit": "DB731.DBX3.6",
+   "ready_bit": "DB731.DBX3.0",
+   "cfm_bit": "DB731.DBX2.7",
+   "overload_bit": "DB731.DBX3.4",
+   "auto_bit": "DB731.DBX3.2",
+   "local_bit": "DB731.DBX3.5",
+   "hz_word": "DB731.DBW4",
+   "hz_sp_word": "DB731.DBW6",
+   "current_word": null,
+   "pi": null,
+   "pq": null,
+   "dp_address": null,
+   "fc": "",
+   "maybe_disabled": false,
+   "controller": false,
+   "zone": 0
+  },
+  {
+   "tag": "VT_FOCV2",
+   "title": "Vertical burners 2 air fan",
+   "name": "VT_FOCV2 Vertical burners 2 air fan",
+   "kind": "db_vt",
+   "db": 732,
+   "run_bit": "DB732.DBX3.1",
+   "fault_bit": "DB732.DBX3.6",
+   "ready_bit": "DB732.DBX3.0",
+   "cfm_bit": "DB732.DBX2.7",
+   "overload_bit": "DB732.DBX3.4",
+   "auto_bit": "DB732.DBX3.2",
+   "local_bit": "DB732.DBX3.5",
+   "hz_word": "DB732.DBW4",
+   "hz_sp_word": "DB732.DBW6",
+   "current_word": null,
+   "pi": null,
+   "pq": null,
+   "dp_address": null,
+   "fc": "",
+   "maybe_disabled": false,
+   "controller": false,
+   "zone": 0
+  },
+  {
+   "tag": "VT_ENFR_1",
+   "title": "Rapid-cooling fan 1",
+   "name": "VT_ENFR_1 Rapid-cooling fan 1",
+   "kind": "db_vt",
+   "db": 751,
+   "run_bit": "DB751.DBX3.1",
+   "fault_bit": "DB751.DBX3.6",
+   "ready_bit": "DB751.DBX3.0",
+   "cfm_bit": "DB751.DBX2.7",
+   "overload_bit": "DB751.DBX3.4",
+   "auto_bit": "DB751.DBX3.2",
+   "local_bit": "DB751.DBX3.5",
+   "hz_word": null,
+   "hz_sp_word": null,
+   "current_word": null,
+   "pi": null,
+   "pq": null,
+   "dp_address": null,
+   "fc": "",
+   "maybe_disabled": false,
+   "controller": false,
+   "zone": 0
+  },
+  {
+   "tag": "VT_ENFR_2",
+   "title": "Rapid-cooling fan 2",
+   "name": "VT_ENFR_2 Rapid-cooling fan 2",
+   "kind": "db_vt",
+   "db": 752,
+   "run_bit": "DB752.DBX3.1",
+   "fault_bit": "DB752.DBX3.6",
+   "ready_bit": "DB752.DBX3.0",
+   "cfm_bit": "DB752.DBX2.7",
+   "overload_bit": "DB752.DBX3.4",
+   "auto_bit": "DB752.DBX3.2",
+   "local_bit": "DB752.DBX3.5",
+   "hz_word": null,
+   "hz_sp_word": null,
+   "current_word": null,
+   "pi": null,
+   "pq": null,
+   "dp_address": null,
+   "fc": "",
+   "maybe_disabled": false,
+   "controller": false,
+   "zone": 0
+  },
+  {
+   "tag": "VT_ENFR_3",
+   "title": "Rapid-cooling fan 3",
+   "name": "VT_ENFR_3 Rapid-cooling fan 3",
+   "kind": "db_vt",
+   "db": 753,
+   "run_bit": "DB753.DBX3.1",
+   "fault_bit": "DB753.DBX3.6",
+   "ready_bit": "DB753.DBX3.0",
+   "cfm_bit": "DB753.DBX2.7",
+   "overload_bit": "DB753.DBX3.4",
+   "auto_bit": "DB753.DBX3.2",
+   "local_bit": "DB753.DBX3.5",
+   "hz_word": null,
+   "hz_sp_word": null,
+   "current_word": null,
+   "pi": null,
+   "pq": null,
+   "dp_address": null,
+   "fc": "",
+   "maybe_disabled": false,
+   "controller": false,
+   "zone": 0
+  }
+ ],
+ "cylinders": [],
+ "encoders": [],
+ "robots": [],
+ "timers": [],
+ "network": {
+  "profibus": [],
+  "profibus_symbol_only": [],
+  "profinet": [],
+  "baud": null,
+  "mpi_partners": []
+ },
+ "io": [
+  {
+   "addr": "I0.0",
+   "name": "iQM_VT_FOCL_IZQ",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I0.1",
+   "name": "iQM_VT_FOCL_DRC",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I0.2",
+   "name": "iQM_VT_FOCV1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I0.3",
+   "name": "iQM_VT_FOCV2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I0.4",
+   "name": "iQM_VT_ICV1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I0.5",
+   "name": "iQM_VT_ICV2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I0.6",
+   "name": "iQM_VT_ICV3",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I0.7",
+   "name": "iQM_VT_ICV4",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I1.0",
+   "name": "iQM_VT_ICV5",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I1.1",
+   "name": "iQM_VT_ICV6",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I1.2",
+   "name": "iQM_VT_ICV7",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I1.3",
+   "name": "iQM_VT_ICV8",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I1.4",
+   "name": "iKASEG",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I1.5",
+   "name": "iQM_230VAC_MBR",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I1.6",
+   "name": "iQM_230VAC_RMP_GAS",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I1.7",
+   "name": "iSP_PRES_TIRO",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I2.0",
+   "name": "iCFM_RMP_GAS",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I2.1",
+   "name": "iQM_230VAC_QLAT",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I2.2",
+   "name": "iSP_AIR_FOCL",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I2.3",
+   "name": "iSP_GAS_FOCL",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I2.4",
+   "name": "iBLO_FOCL1_Z1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I2.5",
+   "name": "iBLO_FOCL2_Z1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I2.6",
+   "name": "iBLO_FOCL3_Z1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I2.7",
+   "name": "iBLO_FOCL4_Z1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I3.0",
+   "name": "iBLO_FOCL1_Z2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I3.1",
+   "name": "iBLO_FOCL2_Z2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I3.2",
+   "name": "iBLO_FOCL3_Z2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I3.3",
+   "name": "iBLO_FOCL4_Z2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I3.4",
+   "name": "iCNT_GAS",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I3.5",
+   "name": "iSB_RME_SISTEMA",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I3.6",
+   "name": "ires_3_5",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I3.7",
+   "name": "ires_3_6",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I4.0",
+   "name": "iQM_FOCV1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I4.1",
+   "name": "iSP_AIR_FOCV1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I4.2",
+   "name": "iSP_GAS_FOCV1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I4.3",
+   "name": "iBLO_FOCV1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I4.4",
+   "name": "iQM_FOCV2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I4.5",
+   "name": "iSP_AIR_FOCV2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I4.6",
+   "name": "iSP_GAS_FOCV2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I4.7",
+   "name": "iBLO_FOCV2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I5.0",
+   "name": "i24V_ICV1a4",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I5.1",
+   "name": "i24V_ICV5a8",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I5.2",
+   "name": "iSP_AIR_ICV1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I5.3",
+   "name": "iICV1_24V",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I5.4",
+   "name": "iSP_AIR_ICV2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I5.5",
+   "name": "iICV2_24V",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I5.6",
+   "name": "iSP_AIR_ICV3",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I5.7",
+   "name": "iICV3_24V",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I6.0",
+   "name": "iSP_AIR_ICV4",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I6.1",
+   "name": "iICV4_24V",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I6.2",
+   "name": "iSP_AIR_ICV5",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I6.3",
+   "name": "iICV5_24V",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I6.4",
+   "name": "iSP_AIR_ICV6",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I6.5",
+   "name": "iICV6_24V",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I6.6",
+   "name": "iSP_AIR_ICV7",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I6.7",
+   "name": "iICV7_24V",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I7.0",
+   "name": "iSP_AIR_ICV8",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I7.1",
+   "name": "iICV8_24V",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I7.2",
+   "name": "ires_7_2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I7.3",
+   "name": "ires_7_3",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I7.4",
+   "name": "ires_7_4",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I7.5",
+   "name": "ires_7_5",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I7.6",
+   "name": "ires_7_6",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I7.7",
+   "name": "ires_7_7",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I102.2",
+   "name": "QM_SEV_ICVs",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q0.0",
+   "name": "qYVG_FOCL",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q0.1",
+   "name": "qAB_SV_AIR_FOCL1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q0.2",
+   "name": "qCE_SV_AIR_FOCL1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q0.3",
+   "name": "qMARCHA_QLAT_Z1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q0.4",
+   "name": "qAB_SV_AIR_FOCL2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q0.5",
+   "name": "qCE_SV_AIR_FOCL2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q0.6",
+   "name": "qMARCHA_QLAT_Z2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q0.7",
+   "name": "qAB_SV_AIR_FOCV1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q1.0",
+   "name": "qCE_SV_AIR_FOCV1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q1.1",
+   "name": "qYVG_FOCV1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q1.2",
+   "name": "qAB_SV_AIR_FOCV2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q1.3",
+   "name": "qCE_SV_AIR_FOCV2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q1.4",
+   "name": "qYVG_FOCV2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q1.5",
+   "name": "qEVG_ICV1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q1.6",
+   "name": "qEVR_ICV1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q1.7",
+   "name": "qEVG_ICV2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q2.0",
+   "name": "qEVR_ICV2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q2.1",
+   "name": "qEVG_ICV3",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q2.2",
+   "name": "qEVR_ICV3",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q2.3",
+   "name": "qEVG_ICV4",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q2.4",
+   "name": "qEVR_ICV4",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q2.5",
+   "name": "qEVG_ICV5",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q2.6",
+   "name": "qEVR_ICV5",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q2.7",
+   "name": "qEVG_ICV6",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q3.0",
+   "name": "qEVR_ICV6",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q3.1",
+   "name": "qEVG_ICV7",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q3.2",
+   "name": "qEVR_ICV7",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q3.3",
+   "name": "qEVG_ICV8",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q3.4",
+   "name": "qEVR_ICV8",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q3.5",
+   "name": "qHL_RME_SISTEMA",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q3.6",
+   "name": "qres_3_6",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q3.7",
+   "name": "qres_3_7",
+   "comment": "",
+   "spare": false
+  }
+ ],
+ "not_called_blocks": [
+  "FB0",
+  "FB100",
+  "FB1000",
+  "FB1001",
+  "FB1002",
+  "FB200",
+  "FB201",
+  "FB287",
+  "FB3",
+  "FB4",
+  "FB5",
+  "FB7",
+  "FB700",
+  "FB8",
+  "FC1006",
+  "FC1007",
+  "FC1011",
+  "FC6",
+  "FC7"
+ ],
+ "findings": [
+  {
+   "sev": "critical",
+   "title": "Before connecting: PUT/GET on the kiln CPU",
+   "detail": "CPU properties → Protection & Security → Connection mechanisms → tick \"Permit access with PUT/GET communication from remote partner\" and download. Connection: 10.100.41.1, rack 0, slot 1 (S7-1500). The data blocks used (TEMP DB101, PRES DB100, ALR DB10, AVI DB11, IMP_HOR DB51, CONT_GAS DB12, burner, fan and damper DBs) have standard access, so they can be read."
+  },
+  {
+   "sev": "warning",
+   "title": "Analog values come from the old S7-300 (FC2 → DB19 → GET)",
+   "detail": "The small program \"four2-311\" is an S7-300 in the old cabinet: FC2 copies the analog cards (IW256…) into its DB19, the kiln CPU fetches it with GET into \"ciwH\" (DB19) – FC8 COM_PLC_300. If that link fails (alarm \"communication with the PLC300\"), every temperature and pressure of the kiln freezes at its last value. In the uploaded snapshot of DB19 these used channels read 32767/-32768 (open circuit or no card): iLEC_PRES_RCP_HOR, iLEC_RM_MUX_1, iLEC_RM_MUX_2."
+  },
+  {
+   "sev": "warning",
+   "title": "1 SCADA alarm texts do not match the PLC bit",
+   "detail": "The AVEVA Edge alarm sheet shows these texts for bits that, in the PLC program (FC10/FC11), are fed by other signals – the operators read a wrong text when they appear. BrickMon names them from the PLC signals: #18 \"Fallo Rampa de GAS\" → PLC: ALM_COM_PLC."
+  },
+  {
+   "sev": "info",
+   "title": "Chronic alarms in the SCADA history (2026–2026)",
+   "detail": "Most frequent Four2 alarms in the AVEVA Edge alarm history: Fault rampa gas – 93× (from 2026-06-29 to 2026-09-20). A probe that reports a reading error thousands of times has a loose thermocouple, a damaged compensation cable or a bad terminal – the kiln then regulates on a wrong value. BrickMon shows the raw card value of every probe and counts the reading errors per shift so the repair can be checked."
+  },
+  {
+   "sev": "info",
+   "title": "How this program was read",
+   "detail": "TIA Portal printout (462 pages, LAD + FBD + SCL + STL) and the PLC tag table: 232 blocks, 160 data blocks with 6534 members read with their offsets (standard access – BrickMon can read them). Alarm texts and their history come from the AVEVA Edge SCADA project (alarm history files): 154 of 184 alarms carry the SCADA text (translated to English, Spanish original kept), the rest are named from the signals packed into the alarm word by FC10. LAD/STL logic is traced live; FBD networks (FC1, FC9–FC11, FC55, FC60, burner and fan FCs) are read for their signals only."
+  },
+  {
+   "sev": "info",
+   "title": "Pusher and production",
+   "detail": "FC52 network 4 calls FB300 IMP_HORNO (DB50) with NIMP_VAG = 3 pushes per kiln car, IMP_ON = ciH.iIMP_VAG_AV (push in progress), FIN_IMP = ciH.iFIN_AVANCE (end of push). Push interval = 864000 / (VAGx10 × 3) s. The push itself is done by the handling PLC (S7-300) on the order sent through PUT (FC8). BrickMon counts pushes on the end-of-push signal, kiln cars = pushes ÷ 3, and compares the real interval between pushes with the PLC target."
+  },
+  {
+   "sev": "info",
+   "title": "Pulse-fired burners ICV1–8 (FB2 CONTROL_ICV)",
+   "detail": "Stage 0 = below ignition temperature (no gas), 1 = continuous firing, 2–4 = pulsing (on/off times by distance to the setpoint), 5 = stopped for high temperature. A group that stays in stage 1 cannot reach its setpoint (burner, gas pressure or air); one that stays in 5 is overheated by its neighbours. BrickMon logs the time in each stage and the number of pulses per shift."
+  }
+ ],
+ "sequence_bits": [],
+ "counts": {
+  "alarms": 184,
+  "warnings": 24,
+  "probes": 34,
+  "pressures": 8,
+  "burners": 12,
+  "fans": 33,
+  "dampers": 6,
+  "io": 97,
+  "alarm_texts_from_scada": 154
+ }
+}

@@ -388,3 +388,30 @@ m_max = 400
 
 [machines.limits]
 stall_min = 60
+
+[[machines]]
+id = "FOUR2"
+group = "FOUR"
+name = "Four 2"
+data = "machines/FOUR2"
+database = "var/FOUR2.db"
+enabled = true
+
+[machines.plc]
+# Gas tunnel kiln 2 – S7-1500 (TIA Portal), same program as Four1. Its analog cards are read by an old S7-300
+# (program "four2-311") and passed to this CPU with GET. Allow PUT/GET as for Four1.
+ip = "10.100.41.1"             # Four2 CPU (mask 255.255.0.0, same network as Four1)
+rack = 0
+slot = 1
+poll_ms = 1000
+slow_ms = 5000
+max_chunk = 900
+
+[machines.read]
+m_max = 400
+
+[machines.read.db_slow]
+"3" = [0, 140]
+
+[machines.limits]
+stall_min = 60

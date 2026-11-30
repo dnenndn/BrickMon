@@ -76,7 +76,7 @@ def K(e):
 def test_machine_profile_counts():
     m = json.loads((FOUR1 / 'machine.json').read_text(encoding='utf-8'))
     c = m['counts']
-    assert c['alarms'] >= 200 and c['probes'] >= 30 and c['burners'] == 12 and c['fans'] >= 30 and c['dampers'] == 6
+    assert c['alarms'] >= 180 and c['probes'] >= 30 and c['burners'] == 12 and c['fans'] >= 30 and c['dampers'] == 6
     no_push = next(al for al in m['alarms'] if al['no'] == 29)
     assert no_push['addr'] == 'DB10.DBX2.4' and 'No push' in no_push['text']
 
@@ -190,3 +190,13 @@ def test_summary_includes_figures_not_yet_flushed(tmp_path):
     s = e.kiln.summary(now - 3600, _t.time())          # t1 = the moment of the request, as the API does
     icv2 = next(x for x in s['burners'] if x['key'] == 'ICV2')
     assert icv2['pulses'] == 15 and icv2['stage_pct'].get(3) == 100
+
+
+def test_four2_profile_same_program_own_texts():
+    m2 = json.loads((ROOT / 'app' / 'machines' / 'FOUR2' / 'machine.json').read_text(encoding='utf-8'))
+    m1 = json.loads((FOUR1 / 'machine.json').read_text(encoding='utf-8'))
+    assert m2['machine']['id'] == 'FOUR2' and m2['counts'] == m1['counts']
+    assert {a['addr'] for a in m2['alarms']} == {a['addr'] for a in m1['alarms']}
+    gas = next(a for a in m2['alarms'] if a['no'] == 6)
+    assert 'gas' in gas['text'].lower() and gas['scada_count'] == 93 and gas['text2'].startswith('F2_')
+    assert any('old S7-300' in f['title'] for f in m2['findings'])

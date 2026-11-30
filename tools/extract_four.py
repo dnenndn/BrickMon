@@ -110,6 +110,34 @@ def translate(es):
     return t[:1].upper() + t[1:] if t else t
 
 
+# SCADA text keyword -> fragments that the PLC signals behind the bit must contain (consistency check)
+EXPECT = [      # first matching rule decides (most specific first)
+    (r'selector', ('SA_',)), (r'by-pass', ('SA_', 'VF')), (r'lectura', ('aERR', 'LEC', 'ERR')),
+    (r'no ha hecho la impulsi', ('IMP',)), (r'(?:fallo|falla) del variador', ('aFAULT', 'FAULT')),
+    (r'debajo de la m[ií]nima|inflamaci', ('MIN_ENC', 'INFL')), (r'temperatura alta', ('TEMP_ALTA', 'aSUP', 'SUP')),
+    (r'temperatura baja', ('TEMP_BAJA', 'aINF', 'INF', 'LIM')), (r'presi[oó]n alta|presi[oó]n baja', ('LIM', 'aSUP', 'aINF', 'PRES')),
+    (r'presi[oó]n de aire|presostato de aire', ('SP_AIR',)), (r'presi[oó]n de gas|presostato (?:de )?gas', ('SP_GAS',)),
+    (r'bloque', ('BLO',)), (r'protecci[oó]n del (?:ventilador|registro)', ('QUM', 'aQM', 'QM_')),
+    (r'24 ?vdc', ('24V',)), (r'24 ?vac', ('24VAC',)), (r'rampa', ('RMP',)), (r'comunicaci', ('COM',)),
+]
+
+
+def consistent(es, names):
+    """False when the SCADA text clearly describes something else than the PLC signals packed into the bit."""
+    if not es or not names:
+        return True
+    low, sig = es.lower(), ' '.join(names).upper()
+    for pat, frags in EXPECT:
+        if re.search(pat, low):
+            if not any(f.upper() in sig for f in frags):
+                return False
+            break
+    m = re.search(r'\bicv ?(\d+)', low)
+    if m and re.search(r'ICV\d', sig) and f'ICV{m.group(1)}' not in sig.replace('_', ''):
+        return False
+    return True
+
+
 def strip_prefix(msg):
     return re.sub(r'^(F1_\d+|AH\d+)\s*:?\s*', '', msg or '').strip()
 
@@ -186,7 +214,10 @@ def main():
     ap.add_argument('--scada', required=True)
     ap.add_argument('--out', required=True)
     ap.add_argument('--ip', default='')
+    ap.add_argument('--kiln', type=int, default=1, help='kiln number: 1 = Four1 (SCADA tags H1_), 2 = Four2 (H2_)')
+    ap.add_argument('--plc300', help='text of the old S7-300 program that reads the analog cards (Four2: four2-311)')
     a = ap.parse_args()
+    n_k = a.kiln
     m = json.loads(Path(a.model).read_text(encoding='utf-8'))
     K = json.loads(Path(a.text).read_text(encoding='utf-8'))
     H = json.loads(Path(a.scada).read_text(encoding='utf-8'))
@@ -223,7 +254,7 @@ def main():
         return ads[0] if len(ads) == 1 else ads
 
     # ------------------------------------------------------------------ alarms (DB10 ALR) and warnings (DB11 AVI)
-    alarms, extra, scada_stats = [], [], []
+    alarms, extra, scada_stats, mismatch, retired = [], [], [], [], []
     for fc, db, kind in (('FC10', 10, 'ALR'), ('FC11', 11, 'AVI')):
         for net in K['bitwords'].get(fc, []):
             mw = re.match(rf'DB{db}\.DBW(\d+)', net.get('word') or '')
@@ -233,14 +264,24 @@ def main():
             bits = {b['bit']: b for b in net['bits']}
             for b in range(16):
                 idx = (w - 1) * 16 + b + 1
-                tag = f'H1_{kind}_BIT[{idx}]'
+                tag = f'H{n_k}_{kind}_BIT[{idx}]'
                 es = strip_prefix(H['texts'].get(tag, ''))
                 sig = bits.get(b, {}).get('signals', [])
                 if not es and not sig:
                     continue
                 addr = f'DB{db}.DBX{(w - 1) * 2 + (0 if b >= 8 else 1)}.{b % 8}'
-                names = [s_['sym'] or s_['addr'] for s_ in sig]
-                text = translate(es) if es else 'Signal ' + ' + '.join(names)
+                names = [re.sub(r'(?<=[A-Za-z])0+$', '', re.sub(r'^\d+(?=[A-Za-z])', '', s_['sym'])) or s_['addr'] for s_ in sig]
+                const0 = not sig and bits.get(b, {}).get('const') in ('0', 'false')
+                n_hist0 = int(H['count'].get(tag, 0))
+                if const0:              # bit fixed at 0 in the program: an old SCADA text that can no longer fire
+                    if n_hist0:
+                        retired.append((n_hist0, idx, es))
+                    continue
+                ok = consistent(es, names)
+                if not ok:
+                    mismatch.append((idx, es, names))
+                text = translate(es) if es and ok else ('Signal ' + ' + '.join(names) +
+                                                        (f' (SCADA text "{translate(es)}" does not match)' if es else ''))
                 area = area_of(text, names)
                 n_hist = int(H['count'].get(tag, 0))
                 if n_hist:
@@ -251,8 +292,8 @@ def main():
                 if kind == 'ALR':
                     sev = 'warning' if area == 'Probes & sensors' else 'critical'
                     alarms.append({'no': idx, 'group': w, 'addr': addr, 'fc': fc, 'net': net['net'], 'line': 0,
-                                   'text': text, 'text2': f'F1_{idx:03d} {es}' if es else f'derived from {fc} network {net["net"]}',
-                                   'text_source': 'SCADA' if es else 'program', 'latched': False,
+                                   'text': text, 'text2': f'F{n_k}_{idx:03d} {es}' if es else f'derived from {fc} network {net["net"]}',
+                                   'text_source': 'SCADA' if es and ok else 'program', 'latched': False,
                                    'possibly_disabled': False, 'expr': expr, 'zone': 0, 'area': area,
                                    'severity': sev, 'signals': names, 'scada_count': n_hist})
                 else:
@@ -401,8 +442,10 @@ def main():
                  for ad, v in S.items() if re.match(r'^[IQ]\d+\.\d$', ad)], key=lambda x: (x['addr'][0], float(x['addr'][1:])))
     scada_stats.sort(reverse=True)
     top = scada_stats[:12]
-    finding('critical', 'Chronic alarms in the SCADA history (2022–2026)',
-            'Most frequent Four1 alarms in the AVEVA Edge alarm history: ' +
+    yrs = sorted(v for v in H.get('first', {}).values() if v)
+    span = f'{yrs[0][:4]}–{max(H.get("last", {}).values())[:4]}' if yrs else ''
+    finding('critical' if len(scada_stats) > 5 else 'info', f'Chronic alarms in the SCADA history ({span})',
+            f'Most frequent Four{n_k} alarms in the AVEVA Edge alarm history: ' +
             '; '.join(f'{t} – {n}× (from {f} to {l})' for n, _, t, f, l in top) +
             '. A probe that reports a reading error thousands of times has a loose thermocouple, a damaged compensation '
             'cable or a bad terminal – the kiln then regulates on a wrong value. BrickMon shows the raw card value of every '
@@ -412,6 +455,28 @@ def main():
         finding('warning', f'{len(probe_err)} probes/sensors with reading errors in the history',
                 ', '.join(f'{t.replace("Temperature reading error ", "").replace("Pressure sensor reading error ", "")} '
                           f'({n}×)' for n, _, t, _f, _l in probe_err[:15]) + '.')
+    if a.plc300:
+        txt = Path(a.plc300).read_text(encoding='utf-8')
+        seg = txt[txt.find('DB19 [DB19]'):txt.find('DB44 [DB44]')]
+        snap = {int(o.split('.')[0]): int(v) for o, v in re.findall(r'Static_\d+\s+Int\s+(\d+\.0)\s+(-?\d+)', seg)}
+        ciwn = {x['byte']: x['path'] for x in dbs['19']['members'] if x['section'] == 'Static'}
+        dead = [f'{ciwn.get(b, f"DBW{b}")}' for b, v in sorted(snap.items()) if v in (32767, -32768) and
+                not ciwn.get(b, 'res').startswith(('iwres', 'Libre', 'Static'))]
+        finding('warning', 'Analog values come from the old S7-300 (FC2 → DB19 → GET)',
+                'The small program "four2-311" is an S7-300 in the old cabinet: FC2 copies the analog cards (IW256…) into '
+                'its DB19, the kiln CPU fetches it with GET into "ciwH" (DB19) – FC8 COM_PLC_300. If that link fails '
+                '(alarm "communication with the PLC300"), every temperature and pressure of the kiln freezes at its last '
+                'value. In the uploaded snapshot of DB19 these used channels read 32767/-32768 (open circuit or no '
+                'card): ' + (', '.join(dead) or 'none') + '.')
+    if retired:
+        finding('info', f'{len(retired)} SCADA alarms belong to an older program',
+                'They are in the SCADA alarm history but their bit is fixed at 0 in the current PLC program, so they cannot '
+                'appear any more: ' + '; '.join(f'#{i} "{es}" ({n}×)' for n, i, es in sorted(retired, reverse=True)[:15]) + '.')
+    if mismatch:
+        finding('warning', f'{len(mismatch)} SCADA alarm texts do not match the PLC bit',
+                'The AVEVA Edge alarm sheet shows these texts for bits that, in the PLC program (FC10/FC11), are fed by '
+                'other signals – the operators read a wrong text when they appear. BrickMon names them from the PLC '
+                'signals: ' + '; '.join(f'#{i} "{es}" → PLC: {" + ".join(n)}' for i, es, n in mismatch[:20]) + '.')
     unused = sorted({v['name'] for v in S.values() if 'NoUtiliz' in json.dumps(v)})
     nc = m.get('not_called', [])
     finding('info', 'How this program was read',
@@ -437,12 +502,11 @@ def main():
             'the time in each stage and the number of pulses per shift.')
     if unused:
         finding('info', f'{len(unused)} tags in the "NoUtilizado" (not used) tag table', ', '.join(unused[:40]))
-    if nc:
-        finding('info', 'Blocks not called', ', '.join(nc))
+    # not_called from the LAD/STL reader is meaningless here: most calls sit in FBD networks (FB1000 BASE, FB100, …)
 
     machine = {
-        'machine': {'id': 'FOUR1', 'name': 'Four 1', 'group': 'FOUR', 'type': 'kiln',
-                    'description': 'Gas tunnel kiln 1: preheating (draught fans, probes 1–4), firing with side burners '
+        'machine': {'id': f'FOUR{n_k}', 'name': f'Four {n_k}', 'group': 'FOUR', 'type': 'kiln',
+                    'description': f'Gas tunnel kiln {n_k}: preheating (draught fans, probes 1–4), firing with side burners '
                                    '(FOCL 1–2), vertical burners (FOCV 1–2) and pulse-fired roof burner groups ICV 1–10, '
                                    'rapid cooling and cooling with fans and dampers; kiln-car pusher driven by the handling '
                                    'PLC; gas meter. SCADA: AVEVA Edge.'},

@@ -1,0 +1,209 @@
+index,address,text (English),"text (SCADA, Spanish)",area,text from,occurrences
+6,DB10.DBX1.5,Fault rampa gas,F2_006 Fallo de la rampa de gas,Gas & safety,SCADA,93
+1,DB10.DBX1.0,"Protection tripped: control circuit 220 Vac, in the control cabinet of the burners (Q13,Q14,Q15)","F2_001 Fallo protección de maniobra 220 Vac, en el armario del control de los quemadores (Q13,Q14,Q15)",Power supply,SCADA,0
+2,DB10.DBX1.1,"Supply fault a 220 Vac (1Q12, 1F12, 3F12, 5K10)","F2_002 Fallo de la tensión a 220 Vac (1Q12, 1F12, 3F12, 5K10)",Power supply,SCADA,0
+3,DB10.DBX1.2,"Supply fault a 24 Vac (1Q14, 1F14, 3F14, 4F14, 5F14)","F2_003 Fallo de la tensión a 24 Vac (1Q14, 1F14, 3F14, 4F14, 5F14)",Power supply,SCADA,0
+4,DB10.DBX1.3,"Supply fault a 24 Vdc (1Q13, 1F13)","F2_004 Fallo de la tensión a 24 Vdc (1Q13, 1F13)",Power supply,SCADA,0
+5,DB10.DBX1.4,Signal iQM_230VAC_RMP_GAS,derived from FC10 network 1,Gas & safety,program,0
+16,DB10.DBX0.7,Fault communication profinet with cabinet electrical old. (PLC300),F2_016 Fallo comunicación de profinet con el armario eléctrico viejo. (PLC300),Communication,SCADA,0
+17,DB10.DBX3.0,Signal CFM_POT_CTRL,derived from FC10 network 2,General,program,0
+18,DB10.DBX3.1,"Signal ALM_COM_PLC (SCADA text ""Gas train fault"" does not match)",F2_018 Fallo Rampa de GAS,Gas & safety,program,0
+19,DB10.DBX3.2,Signal VT_TIRO.BITS_EST.CRG,derived from FC10 network 2,Fans,program,0
+20,DB10.DBX3.3,Signal VT_TIRO_1.BITS_EST.CRG,derived from FC10 network 2,Fans,program,0
+21,DB10.DBX3.4,Signal VT_TIRO_2.BITS_EST.CRG,derived from FC10 network 2,Fans,program,0
+22,DB10.DBX3.5,Protection tripped: air servos burner ICV (Q173),F2_022 Fallo protección de los servos de aire de los quemadores ICVs (Q173),Burners ICV,SCADA,0
+23,DB10.DBX3.6,Signal ciH.iCFM_VT_TIRO_1,derived from FC10 network 2,Fans,program,0
+24,DB10.DBX3.7,Signal VT_TIRO_2.BITS_EST.CFM,derived from FC10 network 2,Fans,program,0
+29,DB10.DBX2.4,No push done (too long since the push order),F2_029 No ha hecho la impulsión (Tiempo excesivo transcurrido desde la orden de impulsión),Pusher,SCADA,0
+33,DB10.DBX5.0,High temperature in side burner zone 1,F2_033 Temperatura alta en la zona de quemadores del lateral 1,Side burners,SCADA,0
+34,DB10.DBX5.1,Side burner 1.1 locked out,F2_034 El quemador 1 del lateral 1 esta bloqueado,Side burners,SCADA,0
+35,DB10.DBX5.2,Side burner 1.2 locked out,F2_035 El quemador 2 del lateral 1 esta bloqueado,Side burners,SCADA,0
+41,DB10.DBX4.0,High temperature in side burner zone 2,F2_041 Temperatura alta en la zona de quemadores del lateral 2,Side burners,SCADA,0
+42,DB10.DBX4.1,Side burner 2.1 locked out,F2_042 El quemador 1 del lateral 2 esta bloqueado,Side burners,SCADA,0
+43,DB10.DBX4.2,Side burner 2.2 locked out,F2_043 El quemador 2 del lateral 2 esta bloqueado,Side burners,SCADA,0
+49,DB10.DBX7.0,Protection tripped: 230 Vac in side burners (Q21),F2_049 Fallo protección de 230 Vac en los quemadores laterales (Q21),Side burners,SCADA,0
+50,DB10.DBX7.1,Gas pressure fault in side burners,F2_050 Fallo de la presión de gas en los quemadores laterales,Side burners,SCADA,0
+51,DB10.DBX7.2,Air pressure fault of the side burners,F2_051 Fallo de la presión de aire de los quemadores laterales,Side burners,SCADA,0
+65,DB10.DBX9.0,High temperature in vertical burner 1,F2_065 Temperatura alta en el quemador vertical 1,Vertical burners,SCADA,0
+66,DB10.DBX9.1,A burner is locked out in burner group vertical 1,F2_066 Hay algún quemador bloqueador en el grupo del quemadores vertical 1,Vertical burners,SCADA,0
+67,DB10.DBX9.2,Air pressure fault in vertical burner 1,F2_067 Fallo de la presión de aire en el quemador vertical 1,Vertical burners,SCADA,0
+68,DB10.DBX9.3,Gas pressure fault in vertical burner 1,F2_068 Fallo de la presión de gas en el quemador vertical 1,Vertical burners,SCADA,0
+69,DB10.DBX9.4,Protection tripped: 230 Vac in vertical burner 1 (Q19),F2_069 Fallo de la protección de 230 Vac en el quemador vertical 1 (Q19),Vertical burners,SCADA,0
+73,DB10.DBX8.0,High temperature in vertical burner 2,F2_073 Temperatura alta en el quemador vertical 2,Vertical burners,SCADA,0
+74,DB10.DBX8.1,A burner is locked out in burner group vertical 2,F2_074 Hay algún quemador bloqueador en el grupo del quemadores vertical 2,Vertical burners,SCADA,0
+75,DB10.DBX8.2,Air pressure fault in vertical burner 2,F2_075 Fallo de la presión de aire en el quemador vertical 2,Vertical burners,SCADA,0
+76,DB10.DBX8.3,Gas pressure fault in vertical burner 2,F2_076 Fallo de la presión de gas en el quemador vertical 2,Vertical burners,SCADA,0
+77,DB10.DBX8.4,Protection tripped: 230 Vac in vertical burner 1 (Q20),F2_077 Fallo de la protección de 230 Vac en el quemador vertical 1 (Q20),Vertical burners,SCADA,0
+81,DB10.DBX11.0,High temperature in burner ICV 1,F2_081 Temperatura alta en el quemador ICV 1,Burners ICV,SCADA,0
+82,DB10.DBX11.1,High temperature in burner ICV 2,F2_082 Temperatura alta en el quemador ICV 2,Burners ICV,SCADA,0
+83,DB10.DBX11.2,High temperature in burner ICV 3,F2_083 Temperatura alta en el quemador ICV 3,Burners ICV,SCADA,0
+84,DB10.DBX11.3,High temperature in burner ICV 4,F2_084 Temperatura alta en el quemador ICV 4,Burners ICV,SCADA,0
+85,DB10.DBX11.4,High temperature in burner ICV 5,F2_085 Temperatura alta en el quemador ICV 5,Burners ICV,SCADA,0
+86,DB10.DBX11.5,High temperature in burner ICV 6,F2_086 Temperatura alta en el quemador ICV 6,Burners ICV,SCADA,0
+87,DB10.DBX11.6,High temperature in burner ICV 7,F2_087 Temperatura alta en el quemador ICV 7,Burners ICV,SCADA,0
+88,DB10.DBX11.7,High temperature in burner ICV 8,F2_088 Temperatura alta en el quemador ICV 8,Burners ICV,SCADA,0
+97,DB10.DBX13.0,Air pressure fault in burner ICV 1,F2_097 Fallo de la presión de aire en el quemador ICV 1,Burners ICV,SCADA,0
+98,DB10.DBX13.1,Air pressure fault in burner ICV 2,F2_098 Fallo de la presión de aire en el quemador ICV 2,Burners ICV,SCADA,0
+99,DB10.DBX13.2,Air pressure fault in burner ICV 3,F2_099 Fallo de la presión de aire en el quemador ICV 3,Burners ICV,SCADA,0
+100,DB10.DBX13.3,Air pressure fault in burner ICV 4,F2_100 Fallo de la presión de aire en el quemador ICV 4,Burners ICV,SCADA,0
+101,DB10.DBX13.4,Air pressure fault in burner ICV 5,F2_101 Fallo de la presión de aire en el quemador ICV 5,Burners ICV,SCADA,0
+102,DB10.DBX13.5,Air pressure fault in burner ICV 6,F2_102 Fallo de la presión de aire en el quemador ICV 6,Burners ICV,SCADA,0
+103,DB10.DBX13.6,Air pressure fault in burner ICV 7,F2_103 Fallo de la presión de aire en el quemador ICV 7,Burners ICV,SCADA,0
+104,DB10.DBX13.7,Air pressure fault in burner ICV 8,F2_104 Fallo de la presión de aire en el quemador ICV 8,Burners ICV,SCADA,0
+113,DB10.DBX15.0,Protection tripped: 24 Vdc group burner ICV 1 (Q101-OUT1),F2_113 Fallo protección de 24 Vdc del grupo de quemadores ICV 1 (Q101-OUT1),Burners ICV,SCADA,0
+114,DB10.DBX15.1,Protection tripped: 24 Vdc group burner ICV 2 (Q101-OUT2),F2_114 Fallo protección de 24 Vdc del grupo de quemadores ICV 2 (Q101-OUT2),Burners ICV,SCADA,0
+115,DB10.DBX15.2,Protection tripped: 24 Vdc group burner ICV 3 (Q101-OUT3),F2_115 Fallo protección de 24 Vdc del grupo de quemadores ICV 3 (Q101-OUT3),Burners ICV,SCADA,0
+116,DB10.DBX15.3,Protection tripped: 24 Vdc group burner ICV 4 (Q101-OUT4),F2_116 Fallo protección de 24 Vdc del grupo de quemadores ICV 4 (Q101-OUT4),Burners ICV,SCADA,0
+117,DB10.DBX15.4,Protection tripped: 24 Vdc group burner ICV 5 (Q102-OUT1),F2_117 Fallo protección de 24 Vdc del grupo de quemadores ICV 5 (Q102-OUT1),Burners ICV,SCADA,0
+118,DB10.DBX15.5,Protection tripped: 24 Vdc group burner ICV 6 (Q102-OUT2),F2_118 Fallo protección de 24 Vdc del grupo de quemadores ICV 6 (Q102-OUT2),Burners ICV,SCADA,0
+119,DB10.DBX15.6,Protection tripped: 24 Vdc group burner ICV 7 (Q102-OUT3),F2_119 Fallo protección de 24 Vdc del grupo de quemadores ICV 7 (Q102-OUT3),Burners ICV,SCADA,0
+120,DB10.DBX15.7,Protection tripped: 24 Vdc group burner ICV 8 (Q102-OUT4),F2_120 Fallo protección de 24 Vdc del grupo de quemadores ICV 8 (Q102-OUT4),Burners ICV,SCADA,0
+121,DB10.DBX14.0,"Protection tripped: 24 Vdc ICVs 1,2,3 and 4 (Q16, Q101)","F2_121 Fallo protección de 24 Vdc de los ICVs 1,2,3 y 4 (Q16, Q101)",Burners ICV,SCADA,0
+122,DB10.DBX14.1,"Protection tripped: 24 Vdc ICVs 5,6,7 and 8 (Q17, Q102)","F2_122 Fallo protección de 24 Vdc de los ICVs 5,6,7 y 8 (Q17, Q102)",Burners ICV,SCADA,0
+129,DB10.DBX17.0,"Temperature below minimum ignition temperature, burner ICV 1",F2_129 Temperatura por debajo de la mínima de encendido del quemador ICV 1,Burners ICV,SCADA,0
+130,DB10.DBX17.1,"Temperature below minimum ignition temperature, burner ICV 2",F2_130 Temperatura por debajo de la mínima de encendido del quemador ICV 2,Burners ICV,SCADA,0
+131,DB10.DBX17.2,"Temperature below minimum ignition temperature, burner ICV 3",F2_131 Temperatura por debajo de la mínima de encendido del quemador ICV 3,Burners ICV,SCADA,0
+132,DB10.DBX17.3,"Temperature below minimum ignition temperature, burner ICV 4",F2_132 Temperatura por debajo de la mínima de encendido del quemador ICV 4,Burners ICV,SCADA,0
+133,DB10.DBX17.4,"Temperature below minimum ignition temperature, burner ICV 5",F2_133 Temperatura por debajo de la mínima de encendido del quemador ICV 5,Burners ICV,SCADA,0
+134,DB10.DBX17.5,"Temperature below minimum ignition temperature, burner ICV 6",F2_134 Temperatura por debajo de la mínima de encendido del quemador ICV 6,Burners ICV,SCADA,0
+135,DB10.DBX17.6,"Temperature below minimum ignition temperature, burner ICV 7",F2_135 Temperatura por debajo de la mínima de encendido del quemador ICV 7,Burners ICV,SCADA,0
+136,DB10.DBX17.7,"Temperature below minimum ignition temperature, burner ICV 8",F2_136 Temperatura por debajo de la mínima de encendido del quemador ICV 8,Burners ICV,SCADA,0
+145,DB10.DBX19.0,Temperature reading error draught 1,F2_145 Error de lectura de la temperatura del tiro 1,Probes & sensors,SCADA,0
+146,DB10.DBX19.1,Temperature reading error draught 2,F2_146 Error de lectura de la temperatura del tiro 2,Probes & sensors,SCADA,0
+147,DB10.DBX19.2,Temperature reading error preheating 1,F2_147 Error de lectura de la temperatura del precalentamiento 1,Probes & sensors,SCADA,0
+148,DB10.DBX19.3,Temperature reading error preheating 2,F2_148 Error de lectura de la temperatura del precalentamiento 2,Probes & sensors,SCADA,0
+149,DB10.DBX19.4,Temperature reading error burners side 1,F2_149 Error de lectura de la temperatura de los quemadores del lateral 1,Probes & sensors,SCADA,0
+150,DB10.DBX19.5,Temperature reading error burners side 2,F2_150 Error de lectura de la temperatura de los quemadores del lateral 2,Probes & sensors,SCADA,0
+151,DB10.DBX19.6,Temperature reading error vertical burner 1,F2_151 Error de lectura de la temperatura del quemador vertical 1,Probes & sensors,SCADA,0
+152,DB10.DBX19.7,Temperature reading error vertical burner 2,F2_152 Error de lectura de la temperatura del quemador vertical 2,Probes & sensors,SCADA,0
+153,DB10.DBX18.0,Temperature reading error burner ICV 1,F2_153 Error de lectura de la temperatura del quemador ICV 1,Probes & sensors,SCADA,0
+154,DB10.DBX18.1,Temperature reading error burner ICV 2,F2_154 Error de lectura de la temperatura del quemador ICV 2,Probes & sensors,SCADA,0
+155,DB10.DBX18.2,Temperature reading error burner ICV 3,F2_155 Error de lectura de la temperatura del quemador ICV 3,Probes & sensors,SCADA,0
+156,DB10.DBX18.3,Temperature reading error burner ICV 4,F2_156 Error de lectura de la temperatura del quemador ICV 4,Probes & sensors,SCADA,0
+157,DB10.DBX18.4,Temperature reading error burner ICV 5,F2_157 Error de lectura de la temperatura del quemador ICV 5,Probes & sensors,SCADA,0
+158,DB10.DBX18.5,Temperature reading error burner ICV 6,F2_158 Error de lectura de la temperatura del quemador ICV 6,Probes & sensors,SCADA,0
+159,DB10.DBX18.6,Temperature reading error burner ICV 7,F2_159 Error de lectura de la temperatura del quemador ICV 7,Probes & sensors,SCADA,0
+160,DB10.DBX18.7,Temperature reading error burner ICV 8,F2_160 Error de lectura de la temperatura del quemador ICV 8,Probes & sensors,SCADA,0
+161,DB10.DBX21.0,Temperature reading error rapid cooling 1,F2_161 Error de lectura de la temperatura del enfriamiento rapido 1,Probes & sensors,SCADA,0
+162,DB10.DBX21.1,Temperature reading error roof supply,F2_162 Error de lectura de la temperatura de la impulsión de la boveda,Probes & sensors,SCADA,0
+163,DB10.DBX21.2,Temperature reading error roof,F2_163 Error de lectura de la temperatura de la boveda,Probes & sensors,SCADA,0
+164,DB10.DBX21.3,Temperature reading error cooling 1,F2_164 Error de lectura de la temperatura del enfriamiento 1,Probes & sensors,SCADA,0
+165,DB10.DBX21.4,Temperature reading error cooling 2,F2_165 Error de lectura de la temperatura del enfriamiento 2,Probes & sensors,SCADA,0
+166,DB10.DBX21.5,Temperature reading error cooling 3,F2_166 Error de lectura de la temperatura del enfriamiento 3,Probes & sensors,SCADA,0
+167,DB10.DBX21.6,Temperature reading error cooling 4,F2_167 Error de lectura de la temperatura del enfriamiento 4,Probes & sensors,SCADA,0
+168,DB10.DBX21.7,Temperature reading error 1 recovery duct,F2_168 Error de lectura de la temperatura 1 del conducto de recuperación,Probes & sensors,SCADA,0
+169,DB10.DBX20.0,Temperature reading error 2 recovery duct,F2_169 Error de lectura de la temperatura 2 del conducto de recuperación,Probes & sensors,SCADA,0
+170,DB10.DBX20.1,Temperature reading error roof extraction,F2_170 Error de lectura de la temperatura de extracción de la boveda,Probes & sensors,SCADA,0
+171,DB10.DBX20.2,Temperature reading error pit supply,F2_171 Error de lectura de la temperatura de impulsión del foso,Probes & sensors,SCADA,0
+173,DB10.DBX20.4,Temperature reading error preheating 3,F2_173 Error de lectura de la temperatura del precalentamiento 3,Probes & sensors,SCADA,0
+174,DB10.DBX20.5,Temperature reading error preheating 4,F2_174 Error de lectura de la temperatura del precalentamiento 4,Probes & sensors,SCADA,0
+175,DB10.DBX20.6,Temperature reading error burner ICV 9,F2_175 Error de lectura de la temperatura del quemador ICV 9,Probes & sensors,SCADA,0
+176,DB10.DBX20.7,Temperature reading error cooling 5,F2_176 Error de lectura de la temperatura del enfriamiento 5,Probes & sensors,SCADA,0
+177,DB10.DBX23.0,Pressure sensor reading error draught,F2_177 Error de lectura del sensor de presión de tiro,Probes & sensors,SCADA,0
+178,DB10.DBX23.1,Pressure sensor reading error aire of the side burners left,F2_178 Error de lectura del sensor de presión de aire de los quemadores laterales izquierdo,Probes & sensors,SCADA,0
+179,DB10.DBX23.2,Pressure sensor reading error aire of the side burners right,F2_179 Error de lectura del sensor de presión de aire de los quemadores laterales derechos,Probes & sensors,SCADA,0
+180,DB10.DBX23.3,Pressure sensor reading error balance 1,F2_180 Error de lectura del sensor de presión de equilibrio 1,Probes & sensors,SCADA,0
+182,DB10.DBX23.5,Pressure sensor reading error recovery,F2_182 Error de lectura del sensor de presión recuperación,Probes & sensors,SCADA,0
+183,DB10.DBX23.6,Pressure sensor reading error pit extraction,F2_183 Error de lectura del sensor de presión de la extracción de foso,Probes & sensors,SCADA,0
+184,DB10.DBX23.7,Pressure sensor reading error roof extraction,F2_184 Error de lectura del sensor de presión de la extracción de boveda,Probes & sensors,SCADA,0
+193,DB10.DBX25.0,Low temperature in recovery,F2_193 Temperatura baja en la recuperación,Fans,SCADA,0
+194,DB10.DBX25.1,High temperature in recovery,F2_194 Temperatura alta en la recuperación,Fans,SCADA,0
+195,DB10.DBX25.2,Low temperature in rapid cooling 1,F2_195 Temperatura baja en el enfriamiento rápido 1,Dampers,SCADA,0
+196,DB10.DBX25.3,High temperature in rapid cooling 1,F2_196 Temperatura alta en el enfriamiento rápido 1,Dampers,SCADA,0
+197,DB10.DBX25.4,Low temperature in rapid cooling 2,F2_197 Temperatura baja en el enfriamiento rápido 2,Dampers,SCADA,0
+198,DB10.DBX25.5,High temperature in rapid cooling 2,F2_198 Temperatura alta en el enfriamiento rápido 2,Dampers,SCADA,0
+199,DB10.DBX25.6,Low temperature in rapid cooling 3,F2_199 Temperatura baja en el enfriamiento rápido 3,Dampers,SCADA,0
+200,DB10.DBX25.7,High temperature in rapid cooling 3,F2_200 Temperatura alta en el enfriamiento rápido 3,Dampers,SCADA,0
+201,DB10.DBX24.0,High temperature in draught 1,F2_201 Temperatura alta en el tiro 1,Temperatures,SCADA,0
+202,DB10.DBX24.1,High temperature in draught 2,F2_202 Temperatura alta en el tiro 2,Temperatures,SCADA,0
+203,DB10.DBX24.2,High temperature in recovery duct,F2_203 Temperatura alta en el conducto de recuperación,Temperatures,SCADA,0
+204,DB10.DBX24.3,High temperature in foso,F2_204 Temperatura alta en el foso,Temperatures,SCADA,0
+206,DB10.DBX24.5,High temperature in extraction roof,F2_206 Temperatura alta en la extracción del boveda,Temperatures,SCADA,0
+207,DB10.DBX24.6,Signal ALR.GRUAL.GRUAL[13],derived from FC10 network 13,General,program,0
+210,DB10.DBX27.1,Low pressure in draught 1,F2_210 Presión baja en el tiro 1,Pressures,SCADA,0
+211,DB10.DBX27.2,Low pressure in draught 2,F2_211 Presión baja en en tiro 2,Pressures,SCADA,0
+215,DB10.DBX27.6,High pressure in conducto recovery,F2_215 Presión alta en el conducto de la recuperación,Pressures,SCADA,0
+216,DB10.DBX27.7,Low pressure in conducto recovery,F2_216 Presión baja en el conducto de la recuperación,Pressures,SCADA,0
+224,DB10.DBX26.7,Fault depimómetro draught,F2_224 Fallo  depimómetro del tiro,Fans,SCADA,0
+241,DB10.DBX31.0,"Protection tripped: fan Tiro 1 (Q101,F101)","F2_241 Fallo protección del ventilador de Tiro 1 (Q101,F101)",Fans,SCADA,0
+242,DB10.DBX31.1,"Protection tripped: fan Tiro 2 (Q102,F102)","F2_242 Fallo protección del ventilador de Tiro 2 (Q102,F102)",Fans,SCADA,0
+245,DB10.DBX31.4,Protection tripped: fans left of the side burners (Q1),F2_245 Fallo protección del ventilador izquierdo de los quemadores laterales (Q1),Side burners,SCADA,0
+246,DB10.DBX31.5,Protection tripped: fans left burners right (Q2),F2_246 Fallo protección del ventilador izquierdo de los quemadores derechos (Q2),Side burners,SCADA,0
+247,DB10.DBX31.6,Protection tripped: fan burner Vertical 1 (Q3),F2_247 Fallo protección del ventilador del quemador Vertical 1 (Q3),Vertical burners,SCADA,0
+248,DB10.DBX31.7,Protection tripped: fan burner Vertical 2 (Q4),F2_248 Fallo protección del ventilador del quemador Vertical 2 (Q4),Vertical burners,SCADA,0
+249,DB10.DBX30.0,Protection tripped: fans burner ICV 1 (Q5),F2_249 Fallo protección del ventilador del quemador ICV 1 (Q5),Burners ICV,SCADA,0
+250,DB10.DBX30.1,Protection tripped: fans burner ICV 2 (Q6),F2_250 Fallo protección del ventilador del quemador ICV 2 (Q6),Burners ICV,SCADA,0
+251,DB10.DBX30.2,Protection tripped: fans burner ICV 3 (Q7),F2_251 Fallo protección del ventilador del quemador ICV 3 (Q7),Burners ICV,SCADA,0
+252,DB10.DBX30.3,Protection tripped: fans burner ICV 4 (Q8),F2_252 Fallo protección del ventilador del quemador ICV 4 (Q8),Burners ICV,SCADA,0
+253,DB10.DBX30.4,Protection tripped: fans burner ICV 5 (Q9),F2_253 Fallo protección del ventilador del quemador ICV 5 (Q9),Burners ICV,SCADA,0
+254,DB10.DBX30.5,Protection tripped: fans burner ICV 6 (Q10),F2_254 Fallo protección del ventilador del quemador ICV 6 (Q10),Burners ICV,SCADA,0
+255,DB10.DBX30.6,Protection tripped: fans burner ICV 7 (Q11),F2_255 Fallo protección del ventilador del quemador ICV 7 (Q11),Burners ICV,SCADA,0
+256,DB10.DBX30.7,Protection tripped: fans burner ICV 8 (Q12),F2_256 Fallo protección del ventilador del quemador ICV 8 (Q12),Burners ICV,SCADA,0
+257,DB10.DBX33.0,"Protection tripped: fans rapid cooling (Q115,F115)","F2_257 Fallo protección del ventilador del enfriamiento rapido  (Q115,F115)",Fans,SCADA,0
+260,DB10.DBX33.3,"Protection tripped: fan impulaión foso (Q122,Q122B,Q122C)","F2_260 Fallo protección del ventilador de la impulaión de foso (Q122,Q122B,Q122C)",Pusher,SCADA,0
+261,DB10.DBX33.4,"Protection tripped: fans pit extraction (Q123,F123)","F2_261 Fallo protección del ventilador de la extracción de foso (Q123,F123)",Fans,SCADA,0
+262,DB10.DBX33.5,"Protection tripped: fan impulaión roof (Q120,Q120B,Q120C)","F2_262 Fallo protección del ventilador de la impulaión de boveda (Q120,Q120B,Q120C)",Pusher,SCADA,0
+263,DB10.DBX33.6,"Protection tripped: fans roof extraction (Q121,F121)","F2_263 Fallo protección del ventilador de la extracción de boveda (Q121,F121)",Fans,SCADA,0
+264,DB10.DBX33.7,"Protection tripped: fans drecovery (Q118,F118)","F2_264 Fallo protección del ventilador del recuperación (Q118,F118)",Fans,SCADA,0
+265,DB10.DBX32.0,"Protection tripped: fan counter-current (Q119,Q119B,Q119C,Q119D,Q119E)","F2_265 Fallo protección del ventilador de contravec (Q119,Q119B,Q119C,Q119D,Q119E)",Fans,SCADA,0
+273,DB10.DBX35.0,"Drive fault, fan draught (FC101)",F2_273 Fallo del variador del ventilador de tiro (FC101),Fans,SCADA,0
+274,DB10.DBX35.1,"Drive fault, fan draught (FC102)",F2_274 Fallo del variador del ventilador de tiro (FC102),Fans,SCADA,0
+275,DB10.DBX35.2,"Drive fault, fan left of the side burners (A1)",F2_275 Fallo del variador del ventilador izquierdo de los quemadores laterales (A1),Side burners,SCADA,0
+276,DB10.DBX35.3,"Drive fault, fan left burners right (A2)",F2_276 Fallo del variador del ventilador izquierdo de los quemadores derechos (A2),Side burners,SCADA,0
+277,DB10.DBX35.4,"Drive fault, fan burner Vertical 1 (A3)",F2_277 Fallo del variador del ventilador del quemador Vertical 1 (A3),Vertical burners,SCADA,0
+278,DB10.DBX35.5,"Drive fault, fan burner Vertical 2 (A4)",F2_278 Fallo del variador del ventilador del quemador Vertical 2 (A4),Vertical burners,SCADA,0
+279,DB10.DBX35.6,"Drive fault, fan burner ICV 1 (A5)",F2_279 Fallo del variador del ventilador del quemador ICV 1 (A5),Burners ICV,SCADA,0
+280,DB10.DBX35.7,"Drive fault, fan burner ICV 2 (A6)",F2_280 Fallo del variador del ventilador del quemador ICV 2 (A6),Burners ICV,SCADA,0
+281,DB10.DBX34.0,"Drive fault, fan burner ICV 3 (A7)",F2_281 Fallo del variador del ventilador del quemador ICV 3 (A7),Burners ICV,SCADA,0
+282,DB10.DBX34.1,"Drive fault, fan burner ICV 4 (A8)",F2_282 Fallo del variador del ventilador del quemador ICV 4 (A8),Burners ICV,SCADA,0
+283,DB10.DBX34.2,"Drive fault, fan burner ICV 5 (A9)",F2_283 Fallo del variador del ventilador del quemador ICV 5 (A9),Burners ICV,SCADA,0
+284,DB10.DBX34.3,"Drive fault, fan burner ICV 6 (A10)",F2_284 Fallo del variador del ventilador del quemador ICV 6 (A10),Burners ICV,SCADA,0
+285,DB10.DBX34.4,"Drive fault, fan burner ICV 7 (A11)",F2_285 Fallo del variador del ventilador del quemador ICV 7 (A11),Burners ICV,SCADA,0
+286,DB10.DBX34.5,"Drive fault, fan burner ICV 8 (A12)",F2_286 Fallo del variador del ventilador del quemador ICV 8 (A12),Burners ICV,SCADA,0
+289,DB10.DBX37.0,Signal VT_RCP.BITS_EST.aFAULT,derived from FC10 network 19,Fans,program,0
+290,DB10.DBX37.1,Signal VT_FOSO_IMP.BITS_EST.aFAULT,derived from FC10 network 19,Fans,program,0
+291,DB10.DBX37.2,Signal VT_BOV_IMP.BITS_EST.aFAULT,derived from FC10 network 19,Fans,program,0
+292,DB10.DBX37.3,Signal VT_CTRVEC.BITS_EST.aFAULT,derived from FC10 network 19,Fans,program,0
+305,DB10.DBX39.0,"Motor protection fault, motorised damper draught 1 (Q130)",F2_305 Fallo de la protección del registro motorizado del tiro 1 (Q130),Dampers,SCADA,0
+306,DB10.DBX39.1,Signal RM_TIRO_1.BITS_EST.aTMX,derived from FC10 network 20,Dampers,program,0
+307,DB10.DBX39.2,Signal RM_TIRO_1.BITS_EST.aLEC_POS,derived from FC10 network 20,Dampers,program,0
+308,DB10.DBX39.3,Signal RM_TIRO_1.BITS_EST.aCAL_0,derived from FC10 network 20,Dampers,program,0
+309,DB10.DBX39.4,Signal RM_TIRO_1.BITS_EST.aCAL_100,derived from FC10 network 20,Dampers,program,0
+310,DB10.DBX39.5,"Motor protection fault, motorised damper draught 2 (Q131)",F2_310 Fallo de la protección del registro motorizado del tiro 2 (Q131),Dampers,SCADA,0
+311,DB10.DBX39.6,Signal RM_TIRO_2.BITS_EST.aTMX,derived from FC10 network 20,Dampers,program,0
+312,DB10.DBX39.7,Signal RM_TIRO_2.BITS_EST.aLEC_POS + RM_TIRO_2.BITS_EST.aCAL_0,derived from FC10 network 20,Dampers,program,0
+314,DB10.DBX38.1,Signal ciH.iRM_TIRO_1_AB + RM_TIRO_2.BITS_EST.aCAL_100 + ciH.iRM_TIRO_1_CE,derived from FC10 network 20,Dampers,program,0
+316,DB10.DBX38.3,Signal ciH.iRM_TIRO_2_AB + ciH.iRM_TIRO_2_CE,derived from FC10 network 20,Dampers,program,0
+321,DB10.DBX41.0,Signal RM_ENFR_1.BITS_EST.aQM,derived from FC10 network 21,Dampers,program,0
+322,DB10.DBX41.1,Signal RM_ENFR_1.BITS_EST.aTMX,derived from FC10 network 21,Dampers,program,0
+323,DB10.DBX41.2,Signal RM_ENFR_1.BITS_EST.aLEC_POS,derived from FC10 network 21,Dampers,program,0
+324,DB10.DBX41.3,Signal RM_ENFR_1.BITS_EST.aCAL_0,derived from FC10 network 21,Dampers,program,0
+325,DB10.DBX41.4,Signal RM_ENFR_1.BITS_EST.aCAL_100,derived from FC10 network 21,Dampers,program,0
+326,DB10.DBX41.5,Signal RM_ENFR_2.BITS_EST.aQM,derived from FC10 network 21,Dampers,program,0
+327,DB10.DBX41.6,Signal RM_ENFR_2.BITS_EST.aTMX,derived from FC10 network 21,Dampers,program,0
+328,DB10.DBX41.7,Signal RM_ENFR_2.BITS_EST.aLEC_POS,derived from FC10 network 21,Dampers,program,0
+329,DB10.DBX40.0,Signal RM_ENFR_2.BITS_EST.aCAL_0,derived from FC10 network 21,Dampers,program,0
+AVI001,DB11.DBX1.0,W001 Low temperature in side burners 1,,Side burners,,0
+AVI002,DB11.DBX1.1,W002 Low temperature in side burners 2,,Side burners,,0
+AVI003,DB11.DBX1.2,W003 Low temperature in vertical burner 1,,Vertical burners,,0
+AVI004,DB11.DBX1.3,W004 Signal FOCV2.BITS_EST.aTEMP_BAJA,,Vertical burners,,0
+AVI005,DB11.DBX1.4,W005 Low temperature in burner ICV 1,,Burners ICV,,0
+AVI006,DB11.DBX1.5,W006 Low temperature in burner ICV 2,,Burners ICV,,0
+AVI007,DB11.DBX1.6,W007 Low temperature in burner ICV 3,,Burners ICV,,0
+AVI008,DB11.DBX1.7,W008 Low temperature in burner ICV 4,,Burners ICV,,0
+AVI009,DB11.DBX0.0,W009 Low temperature in burner ICV 5,,Burners ICV,,0
+AVI010,DB11.DBX0.1,W010 Low temperature in burner ICV 6,,Burners ICV,,0
+AVI011,DB11.DBX0.2,W011 Low temperature in burner ICV 7,,Burners ICV,,0
+AVI012,DB11.DBX0.3,W012 Low temperature in burner ICV 8,,Burners ICV,,0
+AVI017,DB11.DBX3.0,W017 Signal ciH.iSA_sinVF_VT_TIRO_1,,Fans,,0
+AVI018,DB11.DBX3.1,W018 Signal ciH.iSA_sinVF_VT_TIRO_2,,Fans,,0
+AVI019,DB11.DBX3.2,W019 Bypass active: fanse recovery,,Fans,,0
+AVI020,DB11.DBX3.3,W020 Bypass active: fan roof supply,,Fans,,0
+AVI021,DB11.DBX3.4,W021 Bypass active: fan pit supply,,Fans,,0
+AVI022,DB11.DBX3.5,W022 Bypass active: fan counter-current,,Fans,,0
+AVI023,DB11.DBX3.6,"W023 Cabinet selector for the drive of fan draught 1, is in position 0",,Fans,,0
+AVI024,DB11.DBX3.7,"W024 Cabinet selector for the drive of fan draught 2, is in position 0",,Fans,,0
+AVI025,DB11.DBX2.0,"W025 Cabinet selector for the drive of fans recovery, is in position 0",,Fans,,0
+AVI026,DB11.DBX2.1,"W026 Cabinet selector for the drive of fan roof supply, is in position 0",,Fans,,0
+AVI027,DB11.DBX2.2,"W027 Cabinet selector for the drive of fan pit supply, is in position 0",,Fans,,0
+AVI028,DB11.DBX2.3,"W028 Cabinet selector for the drive of fan counter-current, is in position 0",,Fans,,0

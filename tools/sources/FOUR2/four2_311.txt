@@ -1,0 +1,758 @@
+  Totally Integrated
+  Automation Portal
+
+
+
+Program blocks
+DB19 [DB19]
+DB19 Properties
+General
+Name            DB19                 Number             19             Type          DB                         Language       DB
+Numbering       Manual
+Information
+Title                                Author                            Comment                                  Family
+Version         0.1                  User-defined ID
+
+Name                     Data type       Offset        Start value   Retain   Accessi‐   Writ Visible in Setpoint Supervi‐ Comment
+                                                                              ble from   able HMI engi‐           sion
+                                                                              HMI/OPC    fro neering
+                                                                              UA/Web     m
+                                                                              API        HMI
+                                                                                         /OP
+                                                                                         C
+                                                                                         UA/
+                                                                                         Web
+                                                                                         API
+   Static
+       Static_0          Int             0.0           676           False    True       True True    False
+       Static_1          Int             2.0           800           False    True       True True    False
+       Static_2          Int             4.0           2316          False    True       True True    False
+       Static_3          Int             6.0           2771          False    True       True True    False
+       Static_4          Int             8.0           3009          False    True       True True    False
+       Static_5          Int             10.0          4158          False    True       True True    False
+       Static_6          Int             12.0          270           False    True       True True    False
+       Static_7          Int             14.0          4513          False    True       True True    False
+       Static_8          Int             16.0          5562          False    True       True True    False
+       Static_9          Int             18.0          6044          False    True       True True    False
+       Static_10         Int             20.0          6837          False    True       True True    False
+       Static_11         Int             22.0          7191          False    True       True True    False
+       Static_12         Int             24.0          7817          False    True       True True    False
+       Static_13         Int             26.0          8303          False    True       True True    False
+       Static_14         Int             28.0          8464          False    True       True True    False
+       Static_15         Int             30.0          8595          False    True       True True    False
+       Static_16         Int             32.0          8657          False    True       True True    False
+       Static_17         Int             34.0          8639          False    True       True True    False
+       Static_18         Int             36.0          8532          False    True       True True    False
+       Static_19         Int             38.0          8290          False    True       True True    False
+       Static_20         Int             40.0          814           False    True       True True    False
+       Static_21         Int             42.0          7914          False    True       True True    False
+       Static_22         Int             44.0          32767         False    True       True True    False
+       Static_23         Int             46.0          7535          False    True       True True    False
+       Static_24         Int             48.0          32767         False    True       True True    False
+       Static_25         Int             50.0          6612          False    True       True True    False
+       Static_26         Int             52.0          5400          False    True       True True    False
+       Static_27         Int             54.0          3485          False    True       True True    False
+       Static_28         Int             56.0          1911          False    True       True True    False
+       Static_29         Int             58.0          384           False    True       True True    False
+       Static_30         Int             60.0          2663          False    True       True True    False
+       Static_31         Int             62.0          334           False    True       True True    False
+       Static_32         Int             64.0          32767         False    True       True True    False
+       Static_33         Int             66.0          32767         False    True       True True    False
+       Static_34         Int             68.0          32767         False    True       True True    False
+       Static_35         Int             70.0          32767         False    True       True True    False
+       Static_36         Int             72.0          32767         False    True       True True    False
+       Static_37         Int             74.0          32767         False    True       True True    False
+       Static_38         Int             76.0          32767         False    True       True True    False
+       Static_39         Int             78.0          32767         False    True       True True    False
+       Static_40         Int             80.0          6600          False    True       True True    False
+       Static_41         Int             82.0          6432          False    True       True True    False
+       Static_42         Int             84.0          14352         False    True       True True    False
+       Static_43         Int             86.0          -32768        False    True       True True    False
+       Static_44         Int             88.0          -32768        False    True       True True    False
+       Static_45         Int             90.0          -32768        False    True       True True    False
+       Static_46         Int             92.0          -32768        False    True       True True    False
+       Static_47         Int             94.0          -32768        False    True       True True    False
+       Static_48         Int             96.0          0             False    True       True True    False
+       Static_49         Int             98.0          0             False    True       True True    False
+       Static_50         Int             100.0         0             False    True       True True    False
+       Static_51         Int             102.0         0             False    True       True True    False
+       Static_52         Int             104.0         0             False    True       True True    False
+       Static_53         Int             106.0         0             False    True       True True    False
+       Static_54         Int             108.0         18408         False    True       True True    False
+       Static_55         Int             110.0         0             False    True       True True    False
+       Static_56         Int             112.0         0             False    True       True True    False
+ Totally Integrated
+ Automation Portal
+
+Name                  Data type   Offset   Start value   Retain   Accessi‐   Writ Visible in Setpoint Supervi‐ Comment
+                                                                  ble from   able HMI engi‐           sion
+                                                                  HMI/OPC    fro neering
+                                                                  UA/Web     m
+                                                                  API        HMI
+                                                                             /OP
+                                                                             C
+                                                                             UA/
+                                                                             Web
+                                                                             API
+       Static_57      Int         114.0    0             False    True       True True       False
+  Totally Integrated
+  Automation Portal
+
+
+
+Program blocks
+DB44 [DB44]
+DB44 Properties
+General
+Name            DB44                 Number             44             Type          DB                         Language       DB
+Numbering       Manual
+Information
+Title                                Author                            Comment                                  Family
+Version         0.1                  User-defined ID
+
+Name                     Data type       Offset        Start value   Retain   Accessi‐   Writ Visible in Setpoint Supervi‐ Comment
+                                                                              ble from   able HMI engi‐           sion
+                                                                              HMI/OPC    fro neering
+                                                                              UA/Web     m
+                                                                              API        HMI
+                                                                                         /OP
+                                                                                         C
+                                                                                         UA/
+                                                                                         Web
+                                                                                         API
+   Static
+       Static_0          Word            0.0           16#0F07       False    True       True True    False
+       Static_1          Word            2.0           16#30A6       False    True       True True    False
+       Static_2          Word            4.0           16#0F07       False    True       True True    False
+       Static_3          Word            6.0           16#30A6       False    True       True True    False
+       Static_4          Word            8.0           16#0F07       False    True       True True    False
+       Static_5          Word            10.0          16#2001       False    True       True True    False
+       Static_6          Word            12.0          16#0F07       False    True       True True    False
+       Static_7          Word            14.0          16#2B87       False    True       True True    False
+       Static_8          Word            16.0          16#0000       False    True       True True    False
+       Static_9          Word            18.0          16#0000       False    True       True True    False
+       Static_10         Word            20.0          16#0F07       False    True       True True    False
+       Static_11         Word            22.0          16#2001       False    True       True True    False
+       Static_12         Word            24.0          16#047C       False    True       True True    False
+       Static_13         Word            26.0          16#30A6       False    True       True True    False
+       Static_14         Word            28.0          16#047C       False    True       True True    False
+       Static_15         Word            30.0          16#30A6       False    True       True True    False
+       Static_16         Word            32.0          16#047C       False    True       True True    False
+       Static_17         Word            34.0          16#2001       False    True       True True    False
+       Static_18         Word            36.0          16#047C       False    True       True True    False
+       Static_19         Word            38.0          16#2B87       False    True       True True    False
+       Static_20         Word            40.0          16#0474       False    True       True True    False
+       Static_21         Word            42.0          16#32F4       False    True       True True    False
+       Static_22         Word            44.0          16#047C       False    True       True True    False
+       Static_23         Word            46.0          16#2001       False    True       True True    False
+  Totally Integrated
+  Automation Portal
+
+
+
+Program blocks
+FC2 [FC2]
+FC2 Properties
+General
+Name             FC2                    Number            2                      Type      FC             Language   LAD
+Numbering        Manual
+Information
+Title                                   Author                                   Comment                  Family
+Version          0.1                    User-defined ID
+
+Name                                    Data type             Offset   Default value            Comment
+  Input
+  Output
+  InOut
+  Temp
+      Temp_0                            Bool                  0.0
+      Temp_1                            Bool                  0.1
+      Temp_2                            Word                  2.0
+      Temp_3                            Int                   4.0
+      Temp_4                            Word                  6.0
+      Temp_5                            Bool                  8.0
+      Temp_6                            Int                   10.0
+      Temp_7                            Bool                  12.0
+      Temp_8                            Bool                  12.1
+      Temp_9                            Bool                  12.2
+      Temp_10                           Word                  14.0
+   Constant
+   Return
+       FC2                              Void
+
+Network 1:
+
+
+0001             L        %IW256:P
+0002             T        "DB19".Static_0
+0003             L        %IW258:P
+0004             T        "DB19".Static_1
+0005             L        %IW260:P
+0006             T        "DB19".Static_2
+0007             L        %IW262:P
+0008             T        "DB19".Static_3
+0009             L        %IW264:P
+0010             T        "DB19".Static_4
+0011             L        %IW266:P
+0012             T        "DB19".Static_5
+0013             L        %IW268:P
+0014             T        "DB19".Static_6
+0015             L        %IW270:P
+0016             T        "DB19".Static_7
+0017             L        %IW272:P
+0018             T        "DB19".Static_8
+0019             L        %IW274:P
+0020             T        "DB19".Static_9
+0021             L        %IW276:P
+0022             T        "DB19".Static_10
+0023             L        %IW278:P
+0024             T        "DB19".Static_11
+0025             L        %IW280:P
+0026             T        "DB19".Static_12
+0027             L        %IW282:P
+0028             T        "DB19".Static_13
+0029             L        %IW284:P
+0030             T        "DB19".Static_14
+0031             L        %IW286:P
+0032             T        "DB19".Static_15
+0033             L        %IW288:P
+0034             T        "DB19".Static_16
+0035             L        %IW290:P
+0036             T        "DB19".Static_17
+0037             L        %IW292:P
+0038             T        "DB19".Static_18
+0039             L        %IW294:P
+0040             T        "DB19".Static_19
+0041             L        %IW296:P
+0042             T        "DB19".Static_20
+0043             L        %IW298:P
+0044             T        "DB19".Static_21
+0045             L        %IW300:P
+0046             T        "DB19".Static_22
+0047             L        %IW302:P
+0048             T        "DB19".Static_23
+0049             L        %IW304:P
+ Totally Integrated
+ Automation Portal
+
+0050         T        "DB19".Static_24
+0051         L        %IW306:P
+0052         T        "DB19".Static_25
+0053         L        %IW308:P
+0054         T        "DB19".Static_26
+0055         L        %IW310:P
+0056         T        "DB19".Static_27
+0057         L        %IW312:P
+0058         T        "DB19".Static_28
+0059         L        %IW314:P
+0060         T        "DB19".Static_29
+0061         L        %IW316:P
+0062         T        "DB19".Static_30
+0063         L        %IW318:P
+0064         T        "DB19".Static_31
+0065         L        %IW320:P
+0066         T        "DB19".Static_32
+0067         L        %IW322:P
+0068         T        "DB19".Static_33
+0069         L        %IW324:P
+0070         T        "DB19".Static_34
+0071         L        %IW326:P
+0072         T        "DB19".Static_35
+0073         L        %IW328:P
+0074         T        "DB19".Static_36
+0075         L        %IW330:P
+0076         T        "DB19".Static_37
+0077         L        %IW332:P
+0078         T        "DB19".Static_38
+0079         L        %IW334:P
+0080         T        "DB19".Static_39
+0081         L        %IW336:P
+0082         T        "DB19".Static_40
+0083         L        %IW338:P
+0084         T        "DB19".Static_41
+0085         L        %IW340:P
+0086         T        "DB19".Static_42
+0087         L        %IW342:P
+0088         T        "DB19".Static_43
+0089         L        %IW344:P
+0090         T        "DB19".Static_44
+0091         L        %IW346:P
+0092         T        "DB19".Static_45
+0093         L        %IW348:P
+0094         T        "DB19".Static_46
+0095         L        %IW350:P
+0096         T        "DB19".Static_47
+
+Network 2:
+
+
+0001         L        %IW600:P
+0002         T        "DB44".Static_0
+0003         L        %IW602:P
+0004         T        "DB44".Static_1
+0005         L        %IW604:P
+0006         T        "DB44".Static_2
+0007         L        %IW606:P
+0008         T        "DB44".Static_3
+0009         L        %IW608:P
+0010         T        "DB44".Static_4
+0011         L        %IW610:P
+0012         T        "DB44".Static_5
+0013         L        %IW612:P
+0014         T        "DB44".Static_6
+0015         L        %IW614:P
+0016         T        "DB44".Static_7
+0017         L        %IW616:P
+0018         T        "DB44".Static_8
+0019         L        %IW618:P
+0020         T        "DB44".Static_9
+0021         L        %IW620:P
+0022         T        "DB44".Static_10
+0023         L        %IW622:P
+0024         T        "DB44".Static_11
+
+Network 3:
+
+
+                                                             %DB3
+                                                             "DB3"
+                                         %MW30               TON
+                                         %MW30               Time
+                                           ==
+                                          Word          IN           Q
+                                                 T#5S   PT           ET   T#0MS
+                                         %MW32
+                                         %MW32
+ Totally Integrated
+ Automation Portal
+
+Network 4:
+
+
+
+                                                       MOVE
+                                                  EN      ENO
+                                          %MW30                  %DB19.DBW108
+                                          %MW30   IN     OUT1    "DB19".Static_54
+
+
+
+
+Network 5:
+
+
+                                    %DB3.DBX6.0                                             %M0.3
+                                      "DB3".Q                                               %M0.3
+                                                                                             S
+
+
+
+
+Network 6:
+
+
+
+                                      %MW30
+                                      %MW30
+                                                                        MOVE
+                                        <>
+                                                                   EN       ENO
+                                       Word
+                                      %MW32              %MW30                      %MW32
+                                      %MW32              %MW30     IN      OUT1     %MW32
+
+
+                                                                                            %M0.3
+                                                                                            %M0.3
+                                                                                             R
+
+
+
+
+Network 7:
+
+
+0001       A     %M0.3
+0002       JC    M002
+0003       L     "DB44".Static_12
+0004       T     %QW600:P
+0005       L     "DB44".Static_13
+0006       T     %QW602:P
+0007       L     "DB44".Static_14
+0008       T     %QW604:P
+0009       L     "DB44".Static_15
+0010       T     %QW606:P
+0011       L     "DB44".Static_16
+0012       T     %QW608:P
+0013       L     "DB44".Static_17
+0014       T     %QW610:P
+0015       L     "DB44".Static_18
+0016       T     %QW612:P
+0017       L     "DB44".Static_19
+0018       T     %QW614:P
+0019       L     "DB44".Static_20
+0020       T     %QW616:P
+0021       L     "DB44".Static_21
+0022       T     %QW618:P
+0023       L     "DB44".Static_22
+0024       T     %QW620:P
+0025       L     "DB44".Static_23
+0026       T     %QW622:P
+0027 M002: NOP 0
+
+Network 8:
+
+
+0001       AN    %M0.3
+0002       JC    M003
+0003       L     0
+0004       T     %QW0
+0005       T     %QW2
+0006       T     %QW124
+0007       T     %QW600:P
+0008       T     %QW602:P
+0009       T     %QW604:P
+0010       T     %QW606:P
+0011       T     %QW608:P
+0012       T     %QW610:P
+0013       T     %QW612:P
+0014       T     %QW614:P
+0015       T     %QW616:P
+0016       T     %QW618:P
+0017       T     %QW620:P
+0018       T     %QW622:P
+0019 M003: NOP 0
+  Totally Integrated
+  Automation Portal
+
+
+
+Program blocks
+OB1 [OB1]
+OB1 Properties
+General
+Name           OB1              Number            1                                       Type                   OB                    Language   LAD
+Numbering      Manual
+Information
+Title                           Author                                                    Comment                                      Family
+Version        0.1              User-defined ID
+
+Name                            Data type              Offset                 Default value                                  Comment
+  Temp
+     Temp_0                     Byte                   0.0
+     Temp_1                     Byte                   1.0
+     Temp_2                     Byte                   2.0
+     Temp_3                     Byte                   3.0
+     Temp_4                     Byte                   4.0
+     Temp_5                     Byte                   5.0
+     Temp_6                     Int                    6.0
+     Temp_7                     Int                    8.0
+     Temp_8                     Int                    10.0
+     Temp_9                     Date_And_Time          12.0
+     Temp_10                    Bool                   20.0
+     Temp_11                    Bool                   20.1
+     Temp_12                    Word                   22.0
+     Temp_13                    Int                    24.0
+     Temp_14                    Word                   26.0
+     Temp_15                    Bool                   28.0
+     Temp_16                    Bool                   28.1
+     Temp_17                    Word                   30.0
+     Temp_18                    Int                    32.0
+     Temp_19                    Bool                   34.0
+     Temp_20                    Bool                   34.1
+     Temp_21                    Bool                   34.2
+     Temp_22                    Bool                   34.3
+     Temp_23                    Bool                   34.4
+     Temp_24                    Bool                   34.5
+     Temp_25                    Bool                   34.6
+     Temp_26                    Bool                   34.7
+     Temp_27                    Bool                   35.0
+   Constant
+
+Network 1:
+
+
+0001           CALL     "FC2"
+
+Network 2:
+
+
+
+                                                                              DPNRM_DG
+                                                                EN                          ENO
+                                                      %M100.7                                      %MW102
+                                                      %M100.7   REQ                      RET_VAL   %MW102
+                                                      16#03FB   LADDR                    RECORD    P#M150.0 INT 1
+                                                                                           BUSY    #Temp_24
+
+
+
+
+Network 3:
+
+
+
+                                              #Temp_24               P_TRIG                               MOVE
+                                                                CLK      Q                           EN       ENO
+                                                                  %M10.0                  %MW102                      %MW8
+                                                                  %M10.0                  %MW102     IN     OUT1      %MW8
+
+
+                                                                                                          MOVE
+                                                                                                     EN      ENO
+                                                                                          %MW150                      %MW12
+                                                                                          %MW150     IN     OUT1      %MW12
+  Totally Integrated
+  Automation Portal
+
+
+
+Program blocks
+OB80 [OB80]
+OB80 Properties
+General
+Name            OB80     Number            80                      Type      OB             Language   LAD
+Numbering       Manual
+Information
+Title                    Author                                    Comment                  Family
+Version         0.1      User-defined ID
+
+Name                     Data type              Offset   Default value            Comment
+  Temp
+     Temp_0              Byte                   0.0
+     Temp_1              Byte                   1.0
+     Temp_2              Byte                   2.0
+     Temp_3              Byte                   3.0
+     Temp_4              Byte                   4.0
+     Temp_5              Byte                   5.0
+     Temp_6              Word                   6.0
+     Temp_7              Byte                   8.0
+     Temp_8              Byte                   9.0
+     Temp_9              Byte                   10.0
+     Temp_10             Byte                   11.0
+     Temp_11             Date_And_Time          12.0
+   Constant
+  Totally Integrated
+  Automation Portal
+
+
+
+Program blocks
+OB82 [OB82]
+OB82 Properties
+General
+Name            OB82     Number            82                      Type      OB             Language   LAD
+Numbering       Manual
+Information
+Title                    Author                                    Comment                  Family
+Version         0.1      User-defined ID
+
+Name                     Data type              Offset   Default value            Comment
+  Temp
+     Temp_0              Byte                   0.0
+     Temp_1              Byte                   1.0
+     Temp_2              Byte                   2.0
+     Temp_3              Byte                   3.0
+     Temp_4              Byte                   4.0
+     Temp_5              Byte                   5.0
+     Temp_6              Word                   6.0
+     Temp_7              Bool                   8.0
+     Temp_8              Bool                   8.1
+     Temp_9              Bool                   8.2
+     Temp_10             Bool                   8.3
+     Temp_11             Bool                   8.4
+     Temp_12             Bool                   8.5
+     Temp_13             Bool                   8.6
+     Temp_14             Bool                   8.7
+     Temp_15             Byte                   9.0
+     Temp_16             Bool                   10.0
+     Temp_17             Bool                   10.1
+     Temp_18             Bool                   10.2
+     Temp_19             Bool                   10.3
+     Temp_20             Bool                   10.4
+     Temp_21             Bool                   10.5
+     Temp_22             Bool                   10.6
+     Temp_23             Bool                   10.7
+     Temp_24             Bool                   11.0
+     Temp_25             Bool                   11.1
+     Temp_26             Bool                   11.2
+     Temp_27             Bool                   11.3
+     Temp_28             Bool                   11.4
+     Temp_29             Bool                   11.5
+     Temp_30             Bool                   11.6
+     Temp_31             Bool                   11.7
+     Temp_32             Date_And_Time          12.0
+   Constant
+  Totally Integrated
+  Automation Portal
+
+
+
+Program blocks
+OB86 [OB86]
+OB86 Properties
+General
+Name            OB86     Number            86                      Type      OB             Language   LAD
+Numbering       Manual
+Information
+Title                    Author                                    Comment                  Family
+Version         0.1      User-defined ID
+
+Name                     Data type              Offset   Default value            Comment
+  Temp
+     Temp_0              Byte                   0.0
+     Temp_1              Byte                   1.0
+     Temp_2              Byte                   2.0
+     Temp_3              Byte                   3.0
+     Temp_4              Byte                   4.0
+     Temp_5              Byte                   5.0
+     Temp_6              Word                   6.0
+     Temp_7              Bool                   8.0
+     Temp_8              Bool                   8.1
+     Temp_9              Bool                   8.2
+     Temp_10             Bool                   8.3
+     Temp_11             Bool                   8.4
+     Temp_12             Bool                   8.5
+     Temp_13             Bool                   8.6
+     Temp_14             Bool                   8.7
+     Temp_15             Byte                   9.0
+     Temp_16             Bool                   10.0
+     Temp_17             Bool                   10.1
+     Temp_18             Bool                   10.2
+     Temp_19             Bool                   10.3
+     Temp_20             Bool                   10.4
+     Temp_21             Bool                   10.5
+     Temp_22             Bool                   10.6
+     Temp_23             Bool                   10.7
+     Temp_24             Bool                   11.0
+     Temp_25             Bool                   11.1
+     Temp_26             Bool                   11.2
+     Temp_27             Bool                   11.3
+     Temp_28             Bool                   11.4
+     Temp_29             Bool                   11.5
+     Temp_30             Bool                   11.6
+     Temp_31             Bool                   11.7
+     Temp_32             Date_And_Time          12.0
+   Constant
+  Totally Integrated
+  Automation Portal
+
+
+
+Program blocks
+OB100 [OB100]
+OB100 Properties
+General
+Name            OB100    Number            100                  Type      OB             Language   LAD
+Numbering       Manual
+Information
+Title                    Author                                 Comment                  Family
+Version         0.1      User-defined ID
+
+Name                     Data type           Offset   Default value            Comment
+  Temp
+     Temp_0              Byte                0.0
+     Temp_1              Byte                1.0
+     Temp_2              Byte                2.0
+     Temp_3              Byte                3.0
+     Temp_4              Byte                4.0
+     Temp_5              Byte                5.0
+     Temp_6              Word                6.0
+     Temp_7              DWord               8.0
+     Temp_8              Date_And_Time       12.0
+   Constant
+  Totally Integrated
+  Automation Portal
+
+
+
+Program blocks
+OB121 [OB121]
+OB121 Properties
+General
+Name            OB121    Number            121                  Type      OB             Language   LAD
+Numbering       Manual
+Information
+Title                    Author                                 Comment                  Family
+Version         0.1      User-defined ID
+
+Name                     Data type           Offset   Default value            Comment
+  Temp
+     Temp_0              Byte                0.0
+     Temp_1              Byte                1.0
+     Temp_2              Byte                2.0
+     Temp_3              Byte                3.0
+     Temp_4              Byte                4.0
+     Temp_5              Byte                5.0
+     Temp_6              Word                6.0
+     Temp_7              Word                8.0
+     Temp_8              Word                10.0
+     Temp_9              Date_And_Time       12.0
+   Constant
+  Totally Integrated
+  Automation Portal
+
+
+
+Program blocks
+OB122 [OB122]
+OB122 Properties
+General
+Name            OB122    Number            122                  Type      OB             Language   LAD
+Numbering       Manual
+Information
+Title                    Author                                 Comment                  Family
+Version         0.1      User-defined ID
+
+Name                     Data type           Offset   Default value            Comment
+  Temp
+     Temp_0              Byte                0.0
+     Temp_1              Byte                1.0
+     Temp_2              Byte                2.0
+     Temp_3              Byte                3.0
+     Temp_4              Byte                4.0
+     Temp_5              Byte                5.0
+     Temp_6              Word                6.0
+     Temp_7              Word                8.0
+     Temp_8              Word                10.0
+     Temp_9              Date_And_Time       12.0
+   Constant
+  Totally Integrated
+  Automation Portal
+
+
+
+Program blocks / System blocks / Program resources
+DB3 [DB3]
+DB3 Properties
+General
+Name             DB3                  Number         3                     Type          DB                         Language       DB
+Numbering        Manual
+Information
+Title                                 Author          SIMATIC              Comment                                  Family         IEC_TC
+Version          1.0                  User-defined ID TON
+
+Name                      Data type       Offset    Start value          Retain   Accessi‐   Writ Visible in Setpoint Supervi‐ Comment
+                                                                                  ble from   able HMI engi‐           sion
+                                                                                  HMI/OPC    fro neering
+                                                                                  UA/Web     m
+                                                                                  API        HMI
+                                                                                             /OP
+                                                                                             C
+                                                                                             UA/
+                                                                                             Web
+                                                                                             API
+   Input
+     IN                   Bool            0.0       TRUE                 True     True       True True    False
+     PT                   Time            2.0       T#5S                 True     True       True True    False
+   Output
+      Q                   Bool            6.0       FALSE                True     True       True True    False
+      ET                  Time            8.0       T#0MS                True     True       True True    False
+   InOut
+   Static
+       STATE              Byte            12.0      16#01                True     True       True True    False
+       STIME              Time            14.0      T#23D_4H_45M_57S_585 True     True       True True    False
+                                                    MS
+       ATIME              Time            18.0      T#23D_4H_45M_57S_576 True     True       True True    False
+                                                    MS
+
