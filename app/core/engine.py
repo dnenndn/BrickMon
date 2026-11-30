@@ -114,6 +114,8 @@ class Engine:
         self.stops_pending = []
         self.event_alarms = {}   # key -> time the one-off alarm ends by itself
         self.pillars = PillarTracker(self)
+        from .kiln import KilnTracker
+        self.kiln = KilnTracker(self) if self.M.get('kiln') else None
 
     # ================================================================ read plan
     def build_plan(self):
@@ -243,6 +245,10 @@ class Engine:
             addrs += [c.get('cnt_word'), c.get('sp_word')]
         addrs += [x['addr'] for x in M.get('extra_alarms', [])]
         addrs += [v for k, v in (M.get('pillars') or {}).items() if k in ('layers', 'target', 'done')]
+        addrs += (M.get('kiln') or {}).get('read', [])
+        for d in M.get('drives', []):
+            if d.get('kind') == 'db_vt':
+                addrs += [v for k, v in d.items() if k.endswith(('_bit', '_word')) and isinstance(v, str)]
         out = {}
         for ad in addrs:
             a = A.parse(ad) if ad else None
@@ -291,7 +297,8 @@ class Engine:
             if al.get('possibly_disabled') and al['expr'] == {'t': 'bit', 'a': 'M1.1'}:
                 continue
             defs[k] = AlarmDef(k, 'plc', f'A{al["no"]:03d} {text}', al.get('severity') or sev_cfg.get('plc_severity', 'critical'),
-                               ag_area.get(al['group'], ''), groups=(al['group'],), addr=al['addr'],
+                               (al.get('area') if al.get('text_source') else None) or ag_area.get(al['group'], ''),
+                               groups=(al['group'],), addr=al['addr'],
                                hint='; '.join(hints), no=al['no'])
         known = {al['addr'] for al in M['alarms']}
         for g in M['alarm_groups']:
@@ -340,6 +347,8 @@ class Engine:
                                          'warning', 'Drives', fn=self._drive_bit_fn(d, b_.get('overtemp_n', 13), neg=True))
                 defs[k + 'C'] = AlarmDef(k + 'C', 'rule', f'Drive {d["tag"]} current/torque limit (ZSW1.11 = 0)', 'warning',
                                          'Drives', fn=self._drive_bit_fn(d, b_.get('currlim_n', 11), neg=True), notify=False)
+                continue
+            if d.get('kind') == 'db_vt':      # kiln fans: their faults are bits of the PLC alarm words (DB10)
                 continue
             if d.get('kind') == 'hardwired':
                 defs[k] = AlarmDef(k, 'rule', f'Drive {d["tag"]} fault – hard-wired input {d["fault_bit"]} ({d["name"]})',
@@ -596,6 +605,11 @@ class Engine:
             self.pillars.update(snap)
         except Exception:
             log.exception('pillar tracker')
+        if self.kiln is not None:
+            try:
+                self.kiln.update(snap)
+            except Exception:
+                log.exception('kiln tracker')
         for k_, until in list(self.event_alarms.items()):
             if now >= until:
                 self.event_alarms.pop(k_, None)
@@ -709,6 +723,24 @@ class Engine:
                                              'overtemp': 1 - ((sw >> b_.get('overtemp_n', 13)) & 1),
                                              'currlim': 1 - ((sw >> b_.get('currlim_n', 11)) & 1),
                                              'run_bit': None, 'source': 'status word ZSW1 (Siemens)'}
+                continue
+            if d.get('kind') == 'db_vt':      # kiln fans (Four1): status bits + 0.1 Hz words in the fan's own DB
+                run = snap.get(d['run_bit']) if d.get('run_bit') else None
+                if run is None:
+                    continue
+                hz = snap.get(d['hz_word']) if d.get('hz_word') else None
+                sp = snap.get(d['hz_sp_word']) if d.get('hz_sp_word') else None
+                cur = snap.get(d['current_word']) if d.get('current_word') else None
+                hz = round(hz / 10, 1) if hz is not None else None
+                out[f'{d["tag"]}.speed_hz'] = hz
+                if cur is not None:
+                    out[f'{d["tag"]}.current'] = cur
+                g = lambda k: (snap.get(d[k]) if d.get(k) else None)   # noqa: E731
+                self.drive_live[d['tag']] = {'speed_hz': hz, 'sp_hz': round(sp / 10, 1) if sp is not None else None,
+                                             'current': cur, 'running': run, 'fault': g('fault_bit') or 0,
+                                             'ready': g('ready_bit'), 'warning': g('overload_bit'),
+                                             'overload': g('overload_bit'), 'confirmed': g('cfm_bit'),
+                                             'auto': g('auto_bit'), 'local': g('local_bit'), 'source': 'fan DB (kiln)'}
                 continue
             if d.get('kind') == 'hardwired':
                 hw = d.get('hw') or {}

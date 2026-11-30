@@ -93,3 +93,15 @@ a{color:var(--accent)}
 .msg.bot h2,.msg.bot h3,.msg.bot h4{margin:8px 0 4px}.msg.bot p{margin:4px 0}.msg.bot ul,.msg.bot ol{margin:4px 0;padding-left:20px}
 .msg.bot table{font-size:12px}.msg.bot code{background:#f1f3f7;padding:0 3px;border-radius:3px}
 textarea{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;resize:vertical}
+
+/* kiln */
+.kprof{width:100%;height:auto;background:var(--card,#fff)}
+.kprof .kpv{fill:none;stroke:#c0392b;stroke-width:2.2}
+.kprof .ksp{fill:none;stroke:#2c3e50;stroke-width:1.4;stroke-dasharray:5 4}
+.kprof .kband{fill:#95a5a6;opacity:.25}
+.kprof .kgrid{stroke:#e3e7ef}
+.kprof .kax{font-size:11px;fill:#6b7385}
+.kprof .kpt{fill:#27ae60;stroke:#fff;stroke-width:1}
+.kprof .kpt.high,.kprof .kpt.low{fill:#e74c3c}
+.kprof .kpt.error{fill:#111}
+.kpi .big{font-size:26px;font-weight:600;margin:4px 0}

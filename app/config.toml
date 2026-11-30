@@ -360,3 +360,31 @@ m_max = 1400                   # ALL.nnn alarm bits live in MB1200..MB1299
 
 [machines.limits]
 stall_min = 15
+
+[[machines]]
+id = "FOUR1"
+group = "FOUR"
+name = "Four 1"
+data = "machines/FOUR1"
+database = "var/FOUR1.db"
+enabled = true
+
+[machines.plc]
+# Gas tunnel kiln 1 – S7-1500 (TIA Portal). In TIA: CPU properties › Protection & Security › Connection mechanisms ›
+# tick "Permit access with PUT/GET communication from remote partner", then download the hardware.
+# The PC needs an address in 10.100.x.x (mask 255.255.0.0) or a route to it.
+ip = "10.100.42.1"
+rack = 0
+slot = 1                       # S7-1500: always slot 1
+poll_ms = 1000                 # a kiln is slow; ~70 small DB reads per cycle
+slow_ms = 5000
+max_chunk = 900
+
+[machines.read]
+m_max = 400
+
+[machines.read.db_slow]
+"3" = [0, 140]                 # firing curve (setpoints per zone, fan limits)
+
+[machines.limits]
+stall_min = 60

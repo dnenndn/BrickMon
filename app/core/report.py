@@ -104,6 +104,11 @@ def compute(engine, start, end):
         g['mttr_min'] = round(pg['fault_dur'] / pg['fault_n'] / 60, 1) if pg['fault_n'] else None
     res['stops'] = stop_list[-200:]
     res['breakdowns'] = _breakdowns(engine, db, stop_list, now)
+    if getattr(engine, 'kiln', None) is not None:
+        try:
+            res['kiln'] = engine.kiln.summary(start, end)
+        except Exception:
+            res['kiln'] = None
     # alarms -----------------------------------------------------------
     al = db.execute('SELECT key, text, severity, area, start, end FROM alarms WHERE start<? AND (end IS NULL OR end>?)',
                     (end, start)).fetchall()
@@ -377,6 +382,32 @@ th{background:#f5f7fb;font-weight:600}.kpis{display:flex;gap:10px;flex-wrap:wrap
         out.append('</table>')
     else:
         out.append('<p class="muted">No stops recorded.</p>')
+    kl = res.get('kiln')
+    if kl:
+        out.append('<h2>Kiln</h2><table>')
+        out.append(f'<tr><td>Kiln cars pushed in</td><td class="num">{kl["wagons"]}</td></tr>'
+                   f'<tr><td>Pushes</td><td class="num">{kl["pushes"]}</td></tr>'
+                   f'<tr><td>Average interval between pushes / PLC target</td><td class="num">'
+                   f'{_fmt_dur(kl["push_avg_s"]) if kl["push_avg_s"] else "–"} / {_fmt_dur(kl["push_target_s"]) if kl["push_target_s"] else "–"}</td></tr>'
+                   f'<tr><td>Late pushes (more than 20 % + 1 min over the target)</td><td class="num">{kl["late_pushes"]}</td></tr>'
+                   f'<tr><td>Longest interval</td><td class="num">{_fmt_dur(kl["push_max_s"]) if kl["push_max_s"] else "–"}</td></tr>'
+                   f'<tr><td>Gas</td><td class="num">{kl["gas_m3"]} m³</td></tr>'
+                   f'<tr><td>Gas per kiln car</td><td class="num">{kl["gas_m3_per_wagon"] if kl["gas_m3_per_wagon"] is not None else "–"} m³</td></tr></table>')
+        bs = [b for b in kl['burners'] if b['stage_pct'] or b['gas_on_h']]
+        if bs:
+            out.append('<p><b>Burners</b> (share of time per stage: 0 below ignition, 1 continuous, 2–4 pulsing, 5 stopped hot)</p>'
+                       '<table><tr><th>Burner</th><th class="num">Gas on h</th><th class="num">Pulses</th>'
+                       + ''.join(f'<th class="num">S{i}</th>' for i in range(6)) + '</tr>')
+            for b in bs:
+                out.append(f'<tr><td>{e(b["label"])}</td><td class="num">{b["gas_on_h"]}</td><td class="num">{b["pulses"]}</td>'
+                           + ''.join(f'<td class="num">{b["stage_pct"].get(i, 0) if b["stage_pct"] else ""}%</td>' for i in range(6)) + '</tr>')
+            out.append('</table>')
+        if kl['probes']:
+            out.append('<p><b>Probes outside their limits or with reading errors</b></p><table><tr><th>Probe</th>'
+                       '<th class="num">Minutes outside limits</th><th class="num">Reading errors</th></tr>')
+            for p in kl['probes'][:15]:
+                out.append(f'<tr><td>{e(p["label"])}</td><td class="num">{p["out_min"]}</td><td class="num">{p["errors"]}</td></tr>')
+            out.append('</table>')
     bd = res.get('breakdowns') or {}
     if bd.get('groups'):
         out.append('<h2>Breakdowns explained</h2>')
@@ -457,6 +488,10 @@ def render_text(res, title):
              ' | '.join(f'{c["label"]} {P.get(c["key"], 0)}' for c in cdefs),
              'Availability: ' + ', '.join(f'G{g["n"]} {g["availability"]}%' for g in res['groups'] if g['states']),
              f'Alarms: {res["alarm_total"]} (critical {res["alarm_critical"]})']
+    kl = res.get('kiln')
+    if kl:
+        lines.append(f'Kiln: {kl["wagons"]} cars, {kl["late_pushes"]} late pushes, gas {kl["gas_m3"]} m³'
+                     + (f' ({kl["gas_m3_per_wagon"]} m³/car)' if kl['gas_m3_per_wagon'] is not None else ''))
     bd = res.get('breakdowns') or {}
     for g in (bd.get('groups') or [])[:3]:
         lines.append(f'Breakdown: {str(g["cause"])[:60]} – {g["n"]}× {g["min"]:g} min. Check: {"; ".join(g["check"][:2])}')

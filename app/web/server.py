@@ -202,6 +202,20 @@ def create_app(ctx):
                         'hint': d.hint, 'notify': d.notify})
         return jsonify(out)
 
+    @app.route('/api/kiln')
+    def kiln_current():
+        if getattr(eng, 'kiln', None) is None:
+            return jsonify({'ok': False, 'error': 'not a kiln'}), 404
+        return jsonify(eng.kiln.current())
+
+    @app.route('/api/kiln/summary')
+    def kiln_summary():
+        if getattr(eng, 'kiln', None) is None:
+            return jsonify({'ok': False, 'error': 'not a kiln'}), 404
+        t1 = float(request.args.get('to') or time.time())
+        t0 = float(request.args.get('from') or eng.shift['start'])
+        return jsonify(eng.kiln.summary(t0, t1))
+
     @app.route('/api/stops/<int:sid>/explain')
     def stop_explain(sid):
         db = hist.reader()
