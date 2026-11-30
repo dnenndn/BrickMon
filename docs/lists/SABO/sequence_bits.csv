@@ -1,0 +1,153 @@
+﻿Address;Symbol;Comment;Blocks
+M1.0;… 1…;;FC3
+M1.1;… 1…;;FC3
+M1.2;… 1…;…;FC3
+M1.3;START … 9… 1…;START … 9/… 1/…;FC52
+M1.4;… 2…;;FC13
+M1.5;… 2…;;FC13
+M1.6;… 2…;…;FC13
+M1.7;START … 10… 2…;;FC55
+M2.0;OMA… 1…;OMA… ETOIMH … 1/…;FC4
+M2.1;… A/K 1…;… /…;FC4
+M2.2;… ok 1…;… /… 1/…;FC4
+M2.3;… 6/K ok 1…;…;FC3
+M2.4;OMA… 2…;ETOIMH OMA… // GROUP READY AT 2st CHAIN;FC14
+M2.5;… A/K 2…;… /…;FC14
+M2.6;… ok 2…;… /… 1/…;FC14
+M2.7;… 7/K ok 2…;…;FC13
+M3.0;… 1;;FC52
+M3.1;M3.1;5/… 1/… (… );FC4
+M3.2;GoDN … 5/… 1…;… 5/… 1/…;FC4
+M3.4;… 2;;FC55
+M3.5;M3.5;… 6/… 2/… (… );FC14
+M3.6;GoDN … 6/… 2…;;FC14
+M4.4;M4.4;… (+) … 1/…;FC57
+M4.5;M4.5;… (+) … 2/…;FC57
+M4.6;1… /…;… 1/…;FC31
+M4.7;2… /…;… 2/…;FC32
+M5.1;START …;MNHMH …;FC37
+M5.2;;;FC37
+M6.0;… -> … /… 1…;… 4/… (… ) … 5/… (… );FC4
+M6.1;K5->K6 … 1;… 5/… (… ) … 6/… (… );FC3, FC4
+M6.2;K6->K7 … 1;… 6/… (… ) … 7/… (… );FC3
+M6.3;K7->K8 … 1;… 7/… (… ) … 8/… (… );FC3
+M6.4;K8->K9 … 1;… 8/… (… ) … 9/… (… );FC3
+M6.5;… /… -> … 1…;… /… 5/… 1/…;FC4
+M6.6;;;FC4
+M7.0;… -> … /… 2…;… 5/… (… ) … 6/… (… );FC14
+M7.1;K6->K7 … 2;… 6/… (… ) … 7/… (… );FC13, FC14
+M7.2;K7->K8 … 2;… 7/… (… ) … 8/… (… );FC13
+M7.3;K8->K9 … 2;… 8/… (… ) … 9/… (… );FC13
+M7.4;K9->K10 … 2;… 9/… (… ) … 10/… (… );FC13
+M7.5;… /… -> … 2…;… /… 5/… 2/…;FC14
+M7.6;;;FC14
+M8.0;Aux go Line_1 Forks;;FC33
+M8.1;Aux go Line_2 Forks;;FC33
+M8.7;AuxSlow_Tap_2P;;FC24
+M9.0;START … 1 RIBALTINA;;FC5
+M9.4;START … 2 RIBALTINA;;FC15
+M11.0;AuxSlow_Tap_1P;;FC22
+M12.0;;;FC4
+M12.1;;;FC4
+M12.2;;;FC4
+M12.3;;;FC4
+M12.4;;;FC4
+M12.5;;;FC3
+M12.6;;;FC3
+M12.7;;;FC3
+M13.0;;;FC3
+M13.1;;;FC3
+M13.2;;;FC3
+M14.0;;;FC14
+M14.1;;;FC14
+M14.2;;;FC14
+M14.3;;;FC14
+M14.4;;;FC14
+M14.5;;;FC13
+M14.6;;;FC13
+M14.7;;;FC13
+M15.0;;;FC13
+M15.1;;;FC13
+M15.2;;;FC13
+M16.0;M16.0;… /… 1…;FC4
+M16.1;M16.1;… /… 2…;FC14
+M17.0;VAGON IN POSITION;… => …;FC37
+M17.1;VAGON EMPTY R1;… A… 1/…;FC37
+M18.1;VAGON EMPTY R2;… A… 2/…;FC37
+M19.0;… R1;… ROBOT 1/…;FC22
+M20.0;… R2;… ROBOT 2/…;FC24
+M20.1;M20.1;… 1 … 2 … 2/…;FC14
+M22.0;M22.0;… 1 … 2 … 2/…;FC4
+M23.5;M23.5;DO_23_Palet_ready;FC21
+M23.7;M23.7;… ROBOT 4 … (?);FC23
+M24.0;STEP TAPARELA 2/…;MNHMH START BHMA …;FC34
+M24.1;TAPARELA 2…;…;FC34
+M25.0;STEP TAPARELA 1/…;MNHMH START BHMA … 1/…;FC22
+M25.1;Aux FAST TAPARELA 1…;Aux … TAPARELA 1/…;FC22
+M25.2;… 1…;… TAPARELAS 1/…;FC22
+M25.3;… 1;;FC22
+M25.4;STEP TAPARELA 2/…;MNHMH START BHMA … 2/…;FC24
+M25.5;Aux FAST TAPARELA 2…;Aux … TAPARELA 2/…;FC24
+M25.6;… 2…;… TAPARELAS 2/…;FC24
+M25.7;… 2;;FC24
+M27.0;M27.0;;FC41
+M27.2;;;FC41
+M27.3;;;FC41
+M27.4;;;FC41
+M27.5;;;FC41
+M27.6;;;FC41
+M27.7;;;FC41
+M28.0;;;FC43
+M28.2;;;FC43
+M28.3;;;FC43
+M28.4;;;FC43
+M28.5;;;FC43
+M28.6;;;FC43
+M28.7;;;FC43
+M60.5;M60.5;… TAPARELA 1/…;FC22
+M61.5;M61.5;… TAPARELA 2/…;FC24
+M62.5;M62.5;… TAPARELA 2/…;FC34
+M65.7;;;FC14
+M76.0;;;FC190
+M92.0;;;FC190
+M92.4;;;FC190
+M96.0;;;FC190
+M99.0;;;FC14
+M115.0;;;FC13
+M115.2;;;FC3
+M255.7;… dp Fault;;OB1
+M270.7;;;FC5
+M272.0;… 5/… 1;;FC51
+M272.2;… 5/… 1 … 0;;FC51
+M275.0;… 1…;;FC52
+M276.7;;;FC15
+M278.0;… 6/… 2;;FC54
+M278.2;… 6/… 2 … 0;;FC54
+M281.0;… 2…;;FC55
+M333.2;1MEM_spinta carro;;FC190
+M360.0;Appel PINCE Vers BANC 1;Appel PINCE Vers BANC 1;FC190
+M360.1;Appel PINCE Vers BANC 2;Appel PINCE Vers BANC 2;FC190
+M360.2;Appel PINCE Vers Wagon;Appel PINCE Vers Wagon;FC190
+M470.0;;;FC34
+M610.0;ALARME AIR PINCE 6T;PRESSOSTAT AIR PINCE 6 TETE;FC190
+M610.1;Alarme EXT_COURSE_HAUT;Alarme EXTRA_COURSE HAUT SOULEVEMENT Pince 6 Tete;FC190
+M610.2;ALARME EXT_COURSE;ALARME EXTRA_COURSE ARRIERE TRANSLATION PINCE 6T;FC190
+M610.3;EXT_COURSE _AV_6T;ALARME EXTRA_COURSE AVANT TRANSLATION PINCE 6T;FC190
+M610.4;MOU_CHAINE_6T;ALARME MOU CHAINE PINCE 6T;FC190
+M610.5;Alarme Variateur SLV;Alarme Variateur Soulevement;FC190
+M610.6;Alarme Variateur TR;Alarme Variateur Translation;FC190
+M610.7;Alarme Encodeur SLV;Alarme Encodeur Soulevement Ferme;FC190
+M611.0;Alarme SLV;Alarme Encodeur Soulevement;FC190
+M624.6;;;FC190
+M624.7;1MEM_ciclo DOPPIO;r… cup… ration de cycle actif et la pourriture. couche sup… rieure;FC190
+M635.0;6MEM_controllo_Su;;FC190
+M635.1;6CH_pinza;;FC190
+M640.3;6MEM_conteggio;memoire de comptage couche;FC190
+M641.4;1MEM_posa DX;Memoria posa pinza su linea DX;FC190
+M641.5;1MEM_posa SX;;FC190
+M660.0;DBX66.0;PINCE SUR BANC 1 Translation;FC190
+M660.1;DBX66.1;PINCE SUR BANC 2 Translation;FC190
+M660.2;DBX66.2;PINCE SUR WAGON Translation;FC190
+M660.3;PINCE_6T_RAL_BANC_1_T;;FC190
+M660.4;PINCE_6T_RAL_BANC_2_T;;FC190
+M660.5;PINCE_6T_RAL_WAGON_T;;FC190

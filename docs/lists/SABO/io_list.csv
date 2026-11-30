@@ -1,0 +1,485 @@
+﻿Address;Symbol;Comment;Spare
+I0.0;module …;secourable module securite curtain cote plein wagon;False
+I0.1;module …;secourable module securite curtain cote vide wagon;False
+I0.2;1/module …;1'module securite region dechargement wagon robot;False
+I0.3;2/module 1…;2'module securite region 1banc (jusque la magasin);False
+I0.4;3/module 1…;3'module securite region 1banc (jusque la magasin);False
+I0.5;4/module 2…;4'module securite region 1banc (jusque la magasin);False
+I0.6;5/module 2…;5'module securite region 1banc (jusque la magasin);False
+I0.7;6/module … 1…;6'module securite region robot pallete et taparela 1banc;False
+I1.0;7/module … 2…;7'module securite region robot pallete et taparela 2banc;False
+I1.1;8/module …;8'module securite region pince doublage et taparela;False
+I1.2;9/module Robot …;9'module securite region robot pallete;False
+I1.3;24V ok …;alimentation plc et hors tableau 5F13;False
+I1.4;24V ok Q PLC;disjoncteur automatique F carte sortie 24 V DC;False
+I1.5;24V ok  … /…;disjoncteur automatique F valve 24 V DC;False
+I1.6;24V ok encoder;disjoncteur automatique (4F13) ENCODER;False
+I1.7;220V ok Rele;disjoncteur automatique (1F12)  220 V AC;False
+I2.0;220V ok …;disjoncteur automatique 220V ac hors tableau (2F12);False
+I2.1;…;control relais d'asymetrie d'elipse et succession phases tableau;False
+I2.2;PB reset alarm …;PB RESET ALARM;False
+I2.3;PB …;FB arret stop sirene (TE tableau desempileuse march);False
+I2.4;… QV104A;thermique q ventilateur culbuteur;False
+I2.5;… QV118A;thermique q ventilateur culbuteur 2banc;False
+I2.6;… Q128A-B;thermique q moteur monte pince doublage pallet 1banc;False
+I2.7;… Q129A-B;thermique q moteur monte pince doublage pallet 2banc;False
+I3.0;Prx FRW …;PRX arret stop devant hydrolique pousseur;False
+I3.1;Prx RVS …;PRX arret stop derriere hydralique pousseur;False
+I3.2;Ft … 1/…;FS wagon TE position vu dechargement;False
+I3.3;Ft …;FS wagon TE attente vu dechargement;False
+I3.4;… QV132;thermique Q132 pompe hydraliquepousseur desempileuse march;False
+I3.5;… 8Q1.12;indicateur thermique Frein 1 groype  8Q1.12;False
+I3.6;… 8Q2.12;indicateur thermique Frein 2/GROUP 8Q2.12;False
+I3.7;… 8Q3.12;indicateur thermique Frein 3/GROUP 8Q3.12;False
+I4.0;I4.0 FT_NC;…;False
+I4.1;I4.1 FT_NC;…;False
+I4.2;Ft … 2/…;FS …;False
+I4.3;I4.3;ARRET LIGNE 1;False
+I4.4;I4.4;;False
+I4.5;I4.5;ARRET LIGNE 2;False
+I4.6;I4.6;;False
+I4.7;I4.7;Thermique Rotation Pince 6T;False
+I5.0;I5.0;Thermique Eloignement Pince 6T;False
+I5.1;I5.1;Contacteur Rotation Tete 1/3/5 Pince 6T;False
+I5.2;I5.2;Contacteur Rotation Tete 2/4/6 Pince 6T;False
+I5.3;I5.3;Contacteur Eloignement Pince 6T;False
+I5.4;I5.4;Thermique Monte Pince 6T;False
+I5.5;I5.5;Thermique Translation Pince 6T;False
+I5.6;I5.6;Contacteur Monte Pince 6T en Marche;False
+I5.7;I5.7;Contacteur Translation Pince 6T en Marche;False
+I6.0;MARCHE AUT/MAN;MARCHE AUT/MAN Pince 6T;False
+I6.1;STOP AUT/MAN;STOP AUT/MAN Pince 6T;False
+I6.2;Selecteur Marche MAN;Selecteur Marche AUT Pince 6T;False
+I6.3;Selecteur Marche AUT;Selecteur Marche AUT Pince 6T;False
+I20.0;…;Interrupteur a cle isolation d'operation de la 1ere region-chargement de wagon;False
+I20.1;… 1…;Interrupteur a cle isolation function 2 region 1banc;False
+I20.2;… 1…;Interrupteur a cle isolation fonction 3' region 1banc;False
+I20.3;… 2…;Interrupteur a cle isolation fonction 4 region 2banc;False
+I20.4;… 2…;Interrupteur a cle isolation fonction 5' region 2banc;False
+I20.5;… 1…;interrupteur clef isolement fonction 6' region robot pallete et taparela 1banc;False
+I20.6;… 2…;interrupteur clef isolement fonction 7' region robot pallete et taparela 2banc;False
+I20.7;…;interrupteur clef isolement fonction 8' region pince doublage et taparela;False
+I21.0;PB …;bouton stop sirene tableau de command central;False
+I21.1;PB Fast … X;Bouton vite mouvement (tableau de command central);False
+I21.2;PB reset alarm …;bouton reinitialisation alarme by pass inverter;False
+I21.3;… .… /… 1…;interrupteur MAN/AUT 1groype 1banc jusque et la magasin;False
+I21.4;PB start 1…;bouton demarrage start 1groype 1banc (jusque et la magasin);False
+I21.5;PB stop 1…;bouton arret stop 1groype 1banc (jusque et la magasin);False
+I21.6;… .… /… 1…;interrupteur MAN/AUT 2groype 1banc (avec la magasin);False
+I21.7;PB start 1…;bouton demarrage start 2groype 1banc avec la magasin;False
+I22.0;PB stop 1…;Bouton arret stop 2groype 1banc avec la magasin;False
+I22.1;… .… /… 2…;interrupteur man/aut 3groype 2banc (jusque et la magasin);False
+I22.2;PB start 2…;bouton demarrage start 3groype 2banc (jusque et la magasin);False
+I22.3;PB stop 2…;bouton arret (stop) 3groype 2banc;False
+I22.4;… .… /… 2…;interrupteur MAN/AUT 4groype 2banc (avec la magasin);False
+I22.5;PB start 2…;bouton demarrage start 4groype 2banc;False
+I22.6;PB stop 2…;bouton arret stop 4 groype 2banc avec la magasin;False
+I22.7;… .… /… 1…;interrupteur MAN/AUT 5groype taparela 1banc;False
+I23.0;PB start … 1…;bouton demarrages (start) 5groype;False
+I23.1;PB stop … 1…;bouton arret stop 5groype taparela 1banc;False
+I23.2;… .… /… 2…;interrupteur MAN/AUT 6groype taparela 2banc;False
+I23.3;PB start … 2…;bouton demarrage (start) 6groype taparela 2banc;False
+I23.4;PB stop … 2…;bouton arret (stop) 6groype taparela 2banc;False
+I23.5;… .… /…;interrupteur MAN/AUT 7groype pince doublage pallet et taparela;False
+I23.6;PB start …;bouton demarrages start 7groype pince doublage pallet et taparela;False
+I23.7;PB stop …;bouton arret stop 7groype pince doublage pallet et taparela;False
+I24.0;PB start 1/robot …;bouton demarrages (start) robot 1 banc dechargement wagon;False
+I24.1;PB stop 1/robot …;bouton arret stop robot 1 banc dechargement wagon;False
+I24.2;PB start 2/robot …;bouton demarragr start robot 2 banc dechargement wagon;False
+I24.3;PB stop 2/robot …;bouton arret (stop) robot 2 banc dechargement wagon;False
+I24.4;PB start 1/robot … _…;bouton demarrages start robot 1 banc configuration pallet;False
+I24.5;PB stop 1/robot … _…;bouton arret stop robot 1 banc configuration pallet;False
+I24.6;PB start 2/robot … _…;bouton demarrrage start robot 2 banc configuration pallet;False
+I24.7;PB stop 2/robot … _…;bouton arret stop robot 2 banc configuration pallet;False
+I30.0;Fs … 1…;FS diagon de queue disposition 1Banc Program;False
+I30.1;Rs up … 1…;RS monte queue disposition 1Banc Program;False
+I30.2;Rs dn … 1…;RS descente queue disposition 1Banc Program;False
+I30.3;Fs … 1… 1…;FS par fin 1chaine 1Banc Program;False
+I30.4;Fs … 2… 1…;FS par fin 2chaine 1Banc Program;False
+I30.5;I30.5;LIBRE;True
+I30.6;Fs … 1…;FS avant je culbuteur 1Banc Program;False
+I30.7;Rs up … 1…;RS monte culbuteur 1Banc Program;False
+I31.0;Rs dn … 1…;RS descente culbuteur 1Banc Program;False
+I31.1;Fs … 3… 1…;FS par fin 3chaine 1Banc Program;False
+I31.2;Rs up forcino 3… 1…;RS monte queue separateur 3chaine 1Banc Program;False
+I31.3;Rs dn forcino 3… 1…;RS descente queue separateur 3chaine 1Banc Program;False
+I31.4;Rs up … 3… 1…;RS monte retention materiel par fin 3chaine 1Banc Program;False
+I31.5;Rs up 1/stop 4… 1…;RS monte 1'barre 4chaine 1Banc Program;False
+I31.6;Fs 1/stop 4… 1…;FS au 1' barre 4chaine 1Banc Program;False
+I31.7;Rs up 2/stop 4… 1…;RS monte 2' barre 4chaine 1Banc Program;False
+I32.0;Fs 2/stop 4… 1…;FS au 2' barre 4chaine 1Banc Program;False
+I32.1;Rs up 3/stop 4… 1…;FS par fin 3chaine 1Banc Program;False
+I32.2;Fs 3/stop 4… 1…;LIBRE;True
+I32.3;Fs … 4… 1…;FS par fin 4chaine 1Banc Program;False
+I32.4;Rs up … 5… 1…;RS monte rouleaux 5chaine 1Banc Program;False
+I32.5;Rs dn … 5… 1…;RS descente rouleaux 5chaine 1Banc Program;False
+I32.6;Rs up … 5… 1…;RS monte barre de rouleaux 5chaine 1Banc Program;False
+I32.7;Fs … 1…;FS au base la rouleaux magasin 5chaine 1Banc Program;False
+I33.0;Fs … 1…;FS diagon de rouleaux magasin 5chaine 1Banc Program;False
+I33.1;Fs stop … 5… 1…;FS arret stop materiel de rouleaux 5chaine 1Banc Program;False
+I33.2;Fs … 5… 1…;FS par fin 5chaine 1Banc Program;False
+I33.3;I33.3;LIBRE;True
+I33.4;Fs … 6… 1…;FS presence avant la barre 6chaine 1Banc Program;False
+I33.5;Rs up … 6… 1…;RS monte barre par fin sa 6 chaine 1Banc Program;False
+I33.6;Rs dn … 6… 1…;RS descente barre par fin sa 6chaine 1Banc Program;False
+I33.7;Rs up … 6… 1…;RS monte libre rouleaux 6chaine 1Banc Program;True
+I34.0;Rs dn … 6… 1…;RS descente libre rouleaux 6chaine 1Banc Program;True
+I34.1;Rs open … 1…;RS ouverture constricteur materiel au 6chaine 1Banc Program;False
+I34.2;Fs … 6… 1…;FS par fin 6chaine 1Banc Program;False
+I34.3;I34.3;LIBRE;True
+I40.0;I40.0;LIBRE;True
+I40.1;I40.1;LIBRE;True
+I40.2;I40.2;LIBRE;True
+I40.3;I40.3;LIBRE;True
+I40.4;I40.4;LIBRE;True
+I40.5;I40.5;LIBRE;True
+I40.6;I40.6;LIBRE;True
+I40.7;Rs up … 7K 1…;RS monte libre rouleaux 7chaine 1Banc program;True
+I41.0;Fs stop … 1…;FS par horizontal cercle ssa 7chaine 1banc program;False
+I41.1;Fs … 1…;FS avant la horizontal cercle sa 7chaine 1banc program;False
+I41.2;Fs … 1…;FS avec la horizontal cercle sa 7chaine 1banc program;False
+I41.3;… 1…;horizontal cercle 7chaine 1banc program TE assuri position;False
+I41.4;… 1…;horizontal cercle 7chaine 1banc program FIN cycle;False
+I41.5;Fs … 8… 1…;FS par FIN 8 chaine 1banc program;False
+I41.6;Rs up forcino 8… 1…;RS monte queue separation 8 chaine 1banc program;False
+I41.7;Rs dn forcino 8… 1…;RS descente queue separation 8 chaine 1banc program;False
+I42.0;Rs up … 8… 1…;RS monte retention materiel par FIN 8 chaine 1banc program;False
+I42.1;Rs up 1/stop 9… 1…;RS monte 1 barre 9chaine 1banc program;False
+I42.2;Fs 1/stop 9… 1…;FS au 1'barre 9 chaine 1banc program;False
+I42.3;Rs up 2/stop 9… 1…;RS monte 2' Barre 9 chaine 1banc program;False
+I42.4;Fs 2/stop 9… 1…;FS au 2' barre 9 chaine 1banc program;False
+I42.5;Fs stop … 9… 1…;sensor stop materiel to 9 chaine 1banc program;False
+I42.6;Rs up … 9… 1…;RS monte rouleaux espacement 9 chaine 1banc program;False
+I42.7;Rs dn … 9… 1…;RS descente rouleaux espacement 9 chaine 1banc program;False
+I43.0;Rs … 9… 1…;RS eloigenement rouleaux espacement 9 chaine 1banc program;False
+I43.1;Fs … 9… 1…;FS securite par fin sa 9 chaine 1banc program N.C;False
+I43.2;Rs up … 9… 1…;RS monte barre de rouleaux espacement 9 chaine 1banc program;False
+I43.3;I43.3;ALARM … 7/… 1/… /…;False
+I43.4;… P1 1…;Fin de course portw P1 en aire 1er banc;False
+I43.5;… P2 1…;Fin de course portw P2 en aire taparela 1er banc;False
+I43.6;I43.6;LIBRE;True
+I43.7;I43.7;LIBRE;True
+I50.0;FS diposition 2 Banc;FS diagon de queue disposition 2Banc program;False
+I50.1;Rs up … 2…;RS monte queue diposition 2Banc program;False
+I50.2;Rs dn … 2…;RS descente queue diposition 2Banc program;False
+I50.3;Fs … 1… 2…;FS par fin 1chaine 2Banc program;False
+I50.4;Fs … 2… 2…;FS par fin 2chaine 2Banc program;False
+I50.5;Fs … 3… 2…;FS par fin 3chaine 2Banc program;False
+I50.6;Fs … 2…;FS avant JE culbuteur 2Banc program;False
+I50.7;Rs up … 2…;RS monte culbuteur 2Banc program;False
+I51.0;Rs dn … 2…;RS descente culbuteur 2banc program;False
+I51.1;Fs … 4… 2…;FS par FIN 4chaine 2banc program;False
+I51.2;Rs up forcino 3… 2…;RS monte queue separateur 4chaine 2banc program;False
+I51.3;Rs dn forcino 3… 2…;RS descente queue separateur 4chaine 2banc program;False
+I51.4;Rs up … 4… 2…;RS monte retention materiel par fin 4chaine 2banc program;False
+I51.5;Rs up 1/stop 5… 2…;RS monte 1'barre 4chaine 2banc program;False
+I51.6;Fs 1/stop 5… 2…;FS au 1'barre 5chaine 2banc program;False
+I51.7;Rs up 2/stop 5… 2…;RS monte 2' barre 5chaine 2banc program;False
+I52.0;Fs 2/stop 5… 2…;FS Au 2 barre 5chaine 2Banc program;False
+I52.1;Rs up 3/stop 5… 2…;RS monte 3 barre 5chaine 2Banc program;False
+I52.2;Fs 3/stop 5… 2…;FS au 3 barre 5chaine 2Banc program;False
+I52.3;Fs … 5… 2…;FS par fin 5chaine 2Banc program;False
+I52.4;Rs up … 6… 2…;RS monte rouleaux 6 chaine 2Banc program;False
+I52.5;Rs dn … 6… 2…;RS descente rouleaux 6chaine 2Banc program;False
+I52.6;Rs up … 6… 2…;RS monte barre de rouleaux 6chaine 2Banc program;False
+I52.7;Fs … 2…;FS au base la rouleaux magasin 6chaine 2Banc program;False
+I53.0;Fs … 2…;FS diagon de rouleaux magasin 6chaine 2banc program;False
+I53.1;Fs stop … 6… 2…;FS arret stop materiel de rouleaux 6chaine 2banc program;False
+I53.2;Fs … 6… 2…;FS par fin 6chaine 2banc program;False
+I53.3;Fs … 2…;FS presence au refiler robot;False
+I53.4;Fs … 7… 2…;FS … 7/… 2/… /…;False
+I53.5;Rs up … 7… 2…;RS … 7/… 2/… /…;False
+I53.6;Rs dn … 7… 2…;RS … 7/… 2/… /…;False
+I53.7;Rs up … 7… 2…;RS … 7/… 2/… /…;False
+I54.0;Rs dn … 7… 2…;RS descente libre rouleaux 7 chaine 2banc program;True
+I54.1;Rs open … 2…;RS ouverture constricteur materiel au 7chaine 2banc program;False
+I54.2;Fs … 7… 2…;FS par fin 7chaine 2banc program;False
+I54.3;I54.3;;False
+I60.0;I60.0;LIBRE;True
+I60.1;I60.1;LIBRE;True
+I60.2;I60.2;LIBRE;True
+I60.3;I60.3;LIBRE;True
+I60.4;I60.4;LIBRE;True
+I60.5;I60.5;LIBRE;True
+I60.6;I60.6;LIBRE;True
+I60.7;Rs up … 8K 2…;RS monte libre rouleaux 8 chaine 2banc program;True
+I61.0;Fs stop … 2…;FS par horizontal cercle sa 8 chaine 2banc program;False
+I61.1;Fs … 2…;FS avant la horizontal cercle sa 8 chaine 2banc program;False
+I61.2;Fs … 2…;FS avec la horizontal cercle sa 8 chaine 2banc program;False
+I61.3;… 2…;horizontal cercle 8 chaine 2banc program TE assuri position;False
+I61.4;… 2…;horizontal cercle 8 chaine 2banc program fin cycle;False
+I61.5;Fs … 9… 2…;FS par fin 9 chaine 2banc program;False
+I61.6;Rs up forcino 8… 2…;RS monte queue separation 9 chaine 2banc program;False
+I61.7;Rs dn forcino 9… 2…;RS descente queue separation 9 chaine 2banc program;False
+I62.0;Rs up … 8… 2…;RS monte retention materiel par fin 9 chaine 2banc program;False
+I62.1;Rs up 1/stop 10… 2…;FS au 1 barre 10 chaine 2banc program;False
+I62.2;Fs 1/stop 10… 2…;FS au 1 barre 10 chaine 2banc program;False
+I62.3;Rs up 2/stop 10… 2…;RS monte 2' barre 10 chaine 2banc program;False
+I62.4;Fs 2/stop 10… 2…;FS au 2' barre 10 chaine 2banc program;False
+I62.5;Fs stop … 10… 2…;FS arret stop materiel au 10 chaine 2banc program;False
+I62.6;Rs up … 10… 2…;RS monte rouleaux espacement 10 chaine 2banc program;False
+I62.7;Rs dn … 10… 2…;RS descente rouleaux espacement 10 chaine 2banc program;False
+I63.0;Rs … 10… 2…;RS eloignement rouleaux espacement 10 chaine 2banc program;False
+I63.1;Fs … 10… 2…;FS securite par fin sa 10 chaine 2banc program N.C;False
+I63.2;Rs up … 10… 2…;RS monte barre de rouleaux espacement 10 chaine 2banc program;False
+I63.3;I63.3;ALARM … 8/… 2/… /…;False
+I63.4;… P1 2…;Fin de course P1 en aire 1er banc;False
+I63.5;… P2 2…;Fin de course P2 en aire 'taparela 1er banc';False
+I63.6;I63.6;LIBRE;True
+I63.7;I63.7;LIBRE;True
+I70.0;… 1…;… 6/… 1/…;False
+I70.1;… .… /… 1…;… /… 5/GROUP … 1/…;False
+I70.2;PB start … 1…;… 5/GROUP … 1/…;False
+I70.3;PB stop … 1…;… 5/GROUP … 1/…;False
+I70.4;… 2…;… 7/… 2/…;False
+I70.5;… .… /… 2…;… /… 6/GROUP … 1/…;False
+I70.6;PB start … 2…;… 6/GROUP … 1/…;False
+I70.7;PB stop … 2…;… 6/GROUP … 1/…;False
+I71.0;…;… 8/…;False
+I71.1;… .… /…;… /… 7/GROUP …;False
+I71.2;PB start …;… 7/GROUP …;False
+I71.3;PB stop …;… 7/GROUP …;False
+I71.4;PB …;… STOP … (… );False
+I71.5;PB Fast …;… (… );False
+I71.6;PB reset alarm …;… RESET ALARM-BY PASS … INVERTER (… );False
+I71.7;Multi sw manual;0-… /… /… 1-… /… /…;False
+I72.0;PB … 1…;PB … 1/… (… );False
+I72.1;PB … 2…;PB … 2/… (… );False
+I72.2;PB UP/DN 1/…;PB … 1/…;False
+I72.3;PB F/R …;PB …;False
+I72.4;PB … 1/…;PB … 1/…;False
+I72.5;PB … 2/…;PB … 2… (… );False
+I72.6;… 1…;… 1/…;False
+I72.7;… 1…;… 1/…;False
+I73.0;Alarm_… 1…;… 1/… ALARM;False
+I73.1;PB UP/DN 2/…;PB … 2/…;False
+I73.2;… 2…;… 2/…;False
+I73.3;… 2…;… 2/…;False
+I73.4;Alarm_… 2…;… 2/… ALARM;False
+I73.5;PB … 2/…;PB … 2/…;False
+I73.6;Fs … 1…;FT … 1/…;False
+I73.7;Fs … 1…;FT … 1/…;False
+I74.0;Fs … 1…;FT … 1/…;False
+I74.1;Fs … 1…;FT … 1/… N.C;False
+I74.2;prx … 1…;PRX … 1/… (… );False
+I74.3;prx stop … 1…;PRX … 1/… (… );False
+I74.4;prx … 1…;PRX … 1/… (… );False
+I74.5;I74.5;;False
+I74.6;Fs … 2…;FT … 2/…;False
+I74.7;Fs … 2…;FT … 2/…;False
+I75.0;Fs … 2…;FT … 2/…;False
+I75.1;Fs … 2…;FT … 2/… N.C;False
+I75.2;prx … 2…;PRX … 2/… (… );False
+I75.3;prx stop … 2…;PRX … 2/… (… );False
+I75.4;prx … 2…;PRX … 2/… (… );False
+I75.5;I75.5;;False
+I75.6;Fs … clark UP;FT …;False
+I75.7;Fs … clark DN;FT …;False
+I76.0;Fs DN … 2_…;FT … (… );False
+I76.1;Fs UP … 2_…;FT … (… );False
+I76.2;Fs … 2/…;FT …;False
+I76.3;Fs … 2/…;FT …;False
+I76.4;PB start 1/robot … _…;… ROBOT 1 … (… );False
+I76.5;PB stop 1/robot … _…;… ROBOT 1 … (… );False
+I76.6;PB start 2/robot … _…;… ROBOT 2 … (… );False
+I76.7;PB stop 2/robot … _…;… ROBOT 2 … (… );False
+I80.0;LS … 1…;LS … /… 1/…;False
+I80.1;prx … C.p … 1…;PRX … /… 1/…;False
+I80.2;prx stop C.p …;PRX … /…;False
+I80.3;prx … C.p … 2…;PRX … /… 2/…;False
+I80.4;LS … 2…;LS … /… 2/…;False
+I80.5;I80.5;;False
+I80.6;prx UP rst enc … 1…;PRX … RESET ENCODER … /… 1/…;False
+I80.7;LS … UP … 1…;LS … /… 1/…;False
+I81.0;prx UP rst enc … 2…;PRX … RESET ENCODER … /… 2/…;False
+I81.1;LS … UP … 2…;LS … /… 2/…;False
+I81.2;LS … DN … 1…;LS … + … /… 1/…;False
+I81.3;LS … DN … 2…;LS … + … /… 2/…;False
+I81.4;RS open … 1…;RS … /… 1/…;False
+I81.5;RS open … 2…;RS … /… 2/…;False
+I81.6;FC_Close_Forks_1…;… 1;False
+I81.7;FC_Close_Forks_2…;… 2;False
+I100.0;RESET SLV PINCE 6T;RESET SOULEVEMENT Pince 6 Tete;False
+I100.1;EXTRA_COURSE HAUT_6T;EXTRA_COURSE HAUT SOULEVEMENT Pince 6 Tete;False
+I100.2;STOP_TR_BANC_1_6T;STOP TRANSLATION BANC 1 PINCE 6T;False
+I100.3;STOP_TR_BANC_2_6T;STOP TRANSLATION BANC 2 PINCE 6T;False
+I100.4;STOP_TR_WAGON_6T;STOP ARRIERE Wagon TRANSLATION PINCE 6T;False
+I100.5;STOP_ RAL_TR_6T;RALLENTISEMENT TRANSLATION PINCE 6T;False
+I100.6;EXTRA_COURSE_ARR_6T;EXTRA_COURSE ARRIERE TRANSLATION PINCE 6T;False
+I100.7;EXTRA_COURSE AV_6T;EXTRA_COURSE AVANT TRANSLATION PINCE 6T;False
+I101.0;Approche;Approche PINCE 6 TETE;False
+I101.1;Eloigner;Eloigner PINCE 6 TETE;False
+I101.2;RATATION 0… TETE 1;RATATION 0… PINCE 6T;False
+I101.3;RATATION 90… TETE 1;RATATION 90… PINCE 6T;False
+I101.4;Tete 1_Ouvert;TETE 1 Ouvert;False
+I101.5;Tete 1 semi_ouvert;TETE 1 semi_ouvert;False
+I101.6;RATATION 0… TETE 2;RATATION 0… PINCE 6T;False
+I101.7;RATATION 90… TETE 2;RATATION 90… PINCE 6T;False
+I102.0;Tete 2_Ouvert;TETE 2 Ouvert;False
+I102.1;Tete 2 semi_ouvert;TETE 2 semi_ouvert;False
+I102.2;RATATION 0… TETE 3;RATATION 0… PINCE 6T;False
+I102.3;RATATION 90… TETE 3;RATATION 90… PINCE 6T;False
+I102.4;Tete 3_Ouvert;TETE 3 Ouvert;False
+I102.5;Tete 3 semi_ouvert;TETE 3 semi_ouvert;False
+I102.6;RATATION 0… TETE 4;RATATION 0… PINCE 6T;False
+I102.7;RATATION 90… TETE 4;RATATION 90… PINCE 6T;False
+I103.0;Tete 4_Ouvert;TETE 4 Ouvert;False
+I103.1;Tete 4 semi_ouvert;TETE 4 semi_ouvert;False
+I103.2;RATATION 0… TETE 5;RATATION 0… PINCE 6T;False
+I103.3;RATATION 90… TETE 5;RATATION 90… PINCE 6T;False
+I103.4;Tete 5_Ouvert;TETE 5 Ouvert;False
+I103.5;Tete 5 semi_ouvert;TETE 5 semi_ouvert;False
+I103.6;RATATION 0… TETE 6;RATATION 0… PINCE 6T;False
+I103.7;RATATION 90… TETE 6;RATATION 90… PINCE 6T;False
+I104.0;Tete 6_Ouvert;TETE 6 Ouvert;False
+I104.1;Tete 6 semi_ouvert;TETE 6 semi_ouvert;False
+I104.3;MOU CHAINE PINCE 6T;MOU CHAINE PINCE 6T;False
+Q0.0;…;phase d'alarme;False
+Q0.1;RESET MODUL;reinitialisation circuit de securite;False
+Q0.2;Q0.2;chaine 2 VITESSE LIGNE 1,CHAINE3;False
+Q0.3;Q0.3;chaine 3 VITESSE LIGNE 1 CHAINE 2;False
+Q0.4;Q0.4;chaine 2 court RALENTI LIGNE 1,CHAINE3;False
+Q0.5;Q0.5;chaine3 court  RALENTI LIGNE 1 CHAINE 2;False
+Q0.6;Q0.6;LIBRE;True
+Q0.7;Q0.7;LIBRE;True
+Q1.0;… 1…;Ventilateur culbuteur 1banc;False
+Q1.1;… 2…;Ventilateur culbuteur 2banc;False
+Q1.2;BY PASS INV …;BY PASS INVERTER pince doublage;False
+Q1.3;… 1…;activation frein soulevement pince doublage pallet 1banc;False
+Q1.4;… 2…;activation frein soulevement pince doublage pallet 2banc;False
+Q1.5;RESET MODULE …;reinitialisation reset curtain cote plein wagon;False
+Q1.6;RESET MODULE …;reinitialisation reset curtain cote vide wagon;False
+Q1.7;…;pompe hydrailique du pousseur de la desempileuse;False
+Q2.0;… /… FRW … /…;Valve devant hydralique pousseur;False
+Q2.1;… /… RVS … /…;Valve derriere hydralique pousseur;False
+Q2.2;Q3.1;Marche Contacteur soulevement Pince 6T;False
+Q2.3;Q3.2;Marche Contacteur Ventilateur soulevement Pince 6T;False
+Q2.4;Q3.3;Marche Contacteur Frein soulevement Pince 6T;False
+Q2.5;Q3.0;Marche Contacteur Translation Pince 6T;False
+Q2.6;Q3.4;Marche Contacteur Frein Translation Pince 6T;False
+Q2.7;Q2.2;Marche Contacteur Rotation Tete 1/3/5 Sens 1 Pince 6T;False
+Q3.0;Q2.3;Marche Contacteur Rotation Tete 1/3/5 Sens 2 Pince 6T;False
+Q3.1;Q2.4;Marche Contacteur Rotation Tete 2/4/6 Sens 1 Pince 6T;False
+Q3.2;Q2.5;Marche Contacteur Rotation Tete 2/4/6 Sens 2 Pince 6T;False
+Q3.3;Q2.6;Marche Contacteur Eloignement Sens 1 Pince 6T;False
+Q3.4;Q2.7;Marche Contacteur Eloignement Sens 2 Pince 6T;False
+Q3.5;Q3.5;LIBRE;True
+Q3.6;Q3.6;LIBRE;True
+Q3.7;Q3.7;LIBRE;True
+Q4.0;A4.0;RATATION 0… PINCE 6T TETE 1;False
+Q4.1;A4.1;RATATION 90… PINCE 6T TETE 1;False
+Q4.4;A4.4;RATATION 0… PINCE 6T TETE 3;False
+Q4.5;A4.5;RATATION 90… PINCE 6T TETE 3;False
+Q5.0;A5.0;RATATION 0… PINCE 6T TETE 5;False
+Q5.1;A5.1;RATATION 90… PINCE 6T TETE 5;False
+Q20.0;… ALARM;indicateur alarme (tableau de command central);False
+Q20.1;…;sirene (P.C.C);False
+Q20.2;… 1/GR;lampe group 1 banc (jusque et la magasin);False
+Q20.3;… 2GR;lampe group 2 1banc (avec la magasin);False
+Q20.4;… 3/GR;lampe group 3 2banc (jusque et la magasin);False
+Q20.5;… 4/GR;lampe group 4 2banc (avec la magasin);False
+Q20.6;… 5/GR;lampe group 5 taparela 1banc;False
+Q20.7;… 6/GR;lampe group 6 taparela 2banc;False
+Q21.0;… 7/GR;lampe group 7 pince doublage pallet et taparela;False
+Q21.1;… 1/ROBOT …;lampe group robot 1 banc dechargement wagon;False
+Q21.2;… 2/ROBOT …;lampe groupe robot 2 banc dechargement wagon;False
+Q21.3;… 1/ROBOT … _…;lampe groupe robot 1 banc configuration pallet;False
+Q21.4;… 2/ROBOT …;Lampe groupe robot 2 banc configuration pallet;False
+Q21.5;Lampe AUT/MAN;Lampe AUT/MAN Pince 6T;False
+Q21.6;Lampe Alarme;Lampe Alarme Pince 6T;False
+Q21.7;Q21.7;LIBRE;True
+Q30.0;… /… UP … 1…;VAlve monte queue disposition 1Banc Program;False
+Q30.1;… /… DN … 1…;Vlave descente queue disposition 1Banc Program;False
+Q30.2;H/B UP RIBALTINA 1…;Valve monte culbuteur 1Banc Program;False
+Q30.3;H/B DN RIBALTINA 1…;Valve descente culbuteur 1Banc Program;False
+Q30.4;… /… UP FORCINO 3K 1…;Valve monte queue separateur 3chaine 1Banc Program;False
+Q30.5;… /… DN … 3K 1…;Valve descente retention materiel 3chaine 1Banc Program;False
+Q30.6;… /… UP 1/… 4… 1…;Valve monte 1barriere separateur 4chaine 1Banc Program;False
+Q30.7;… /… UP 2/… 4… 1…;Valve monte 2barriere separateur 4chaine 1Banc Program;False
+Q31.0;Q31.0;Valve monte 3barriere separateur 4chaine 1Banc Program;False
+Q31.1;H/B UP … 5… 1…;Valve monte barre 5chaine 1Banc Program;False
+Q31.2;H/B UP … 5… 1…;Vamve monte rouleaux 5chaine 1Banc Program;False
+Q31.3;H/B DN … 5… 1…;Valve descente rouleaux 5chaine 1Banc Program;False
+Q31.4;H/B UP … 6… 1…;Valve monte libre rouleaux 6 chaine 1Banc Program;True
+Q31.5;H/B DN … 6… 1…;Valve descente libre rouleaux 6chaine 1Banc Program;True
+Q31.6;H/B OPEN … 1…;LIBRE;True
+Q31.7;H/B CLOSE … 1…;Valve fermeture constricteur 6chaine 1Banc Program;False
+Q32.0;H/B DN … 6… 1…;Vlave descente barriere par fin sa 6chaine 1Banc Program;False
+Q32.1;H/B UP … 6… 1…;Valve monte barriere par fin sa 6chaine 1Banc Program;False
+Q40.0;Q40.0;LIBRE;True
+Q40.1;Q40.1;LIBRE;True
+Q40.2;Q40.2;LIBRE;True
+Q40.3;Q40.3;LIBRE;True
+Q40.4;Q40.4;LIBRE;True
+Q40.5;… /… UP FORCINO 8K 1…;Valve monte queue separateur 8chaine 1banc program;False
+Q40.6;H/B UP … 7… 1…;valve monte libre rouleaux 7chaine 1banc program;True
+Q40.7;H/B DN … 7… 1…;valve descente libre rouleaux 7chaine 1banc program;True
+Q41.0;… /… DN … 8K 1…;… /… 8/… 1/… /…;False
+Q41.1;… /… UP 1/… 9… 1…;Valve monte 1barriere separation 9chaine 1banc program;False
+Q41.2;… /… UP 2/… 9… 1…;Valve monte 2barriere separation 9chaine 1banc program;False
+Q41.3;… /… UP … 9… 1…;valve monte barriere de rouleaux espacement 9chaine 1banc program;False
+Q41.4;H/B UP … 9… 1…;valve monte rouleaux espacement 9chaine 1banc program;False
+Q41.5;H/B DN … 9… 1…;valve descente rouleaux espacement 9chaine 1banc program;False
+Q41.6;H/B … 9… 1…;valve eloignement rouleux espacement 9chaine 1banc program;False
+Q41.7;H/B … 9… 1…;valve approche rouleaux espacement 9chaine 1banc program;False
+Q42.0;… 1…;Commande liage horizontal cercle 7chaine 1banc program;False
+Q42.1;Q42.1;LIBRE;True
+Q50.0;… /… UP … 2…;Valve monte queue diposition 2Banc program;False
+Q50.1;… /… DN … 2…;Valve descente queue diposition 2Banc program;False
+Q50.2;H/B UP RIBALTINA 2…;Valve monte culbuteur 2Banc program;False
+Q50.3;H/B DN RIBALTINA 2…;Valve descente culbuteur 2Banc program;False
+Q50.4;… /… UP FORCINO 4K 2…;Valve monte queue separateur 4chaine 2Banc program;False
+Q50.5;… /… DN … 4K 2…;Valve descente retention materiel 4chaine 2Banc program;False
+Q50.6;… /… UP 1/… 5… 2…;Valve monte 1barriere separateur 5chaine 2Banc program;False
+Q50.7;… /… UP 2/… 5… 2…;Valve monte 2barriere separateur 5chaine 2Banc program;False
+Q51.0;Q51.0;libre electrovalve;True
+Q51.1;H/B UP … 6… 2…;Valve monte barre 6chaine 2banc program;False
+Q51.2;H/B UP … 6… 2…;valve monte rouleaux 6chaine 2banc program;False
+Q51.3;H/B DN … 6… 2…;valve descente rouleaux 6chaine 2banc program;False
+Q51.4;H/B UP … 7… 2…;valve monte libre rouleaux 7chaine 2banc program;True
+Q51.5;H/B DN … 7… 2…;valve descente libre rouleaux 7chaine 2banc program;True
+Q51.6;H/B OPEN … 2…;valve ouverture constricteur 7chaine 2banc program;False
+Q51.7;H/B CLOSE … 2…;valve fermeture constricteur 7chaine 2banc program;False
+Q52.0;H/B DN … 7… 2…;Valve descente barriere par fin SA 7chaine 2Banc program;False
+Q52.1;H/B UP … 7… 2…;Valve monte barriere par fin SA 7chaine 2Banc program;False
+Q60.0;Q60.0;LIBRE;True
+Q60.1;Q60.1;LIBRE;True
+Q60.2;Q60.2;LIBRE;True
+Q60.3;Q60.3;LIBRE;True
+Q60.4;Q60.4;LIBRE;True
+Q60.5;… /… UP FORCINO 9K 2…;valve monte queue separation 9 chaine 2banc program;False
+Q60.6;H/B UP … 8… 2…;valve monte libre rouleaux 8 chaine 2banc program;True
+Q60.7;H/B DN … 8… 2…;valve descente libre rouleaux 8 chaine 2banc program;True
+Q61.0;… /… DN … 9K 2…;valve descente retention materiel 9chaine 2banc program;False
+Q61.1;… /… UP 1/… 10… 2…;valve monte 1barriere separation 10 chaine 2banc program;False
+Q61.2;… /… UP 2/… 10… 2…;valve monte 2 barriere separation 10 chaine 2 banc program;False
+Q61.3;… /… UP … 10… 2…;alve monte barriere de rouleaux espacement 10 chaine 2banc program;False
+Q61.4;H/B UP … 10… 2…;valve monte rouleaux espacement 10 chaine 2banc program;False
+Q61.5;H/B DN … 10… 2…;valve descente rouleaux espacement 10 chaine 2banc program;False
+Q61.6;H/B … 10… 2…;valve eloignement rouleaux espacement 10 chaine 2banc program;False
+Q61.7;H/B … 10… 2…;valve approche rouleaux espacement 10 chaine 2banc program;False
+Q62.0;… 2…;… 7/… 2/… /… /SUS horizontal cercle;False
+Q62.1;Q62.1;LIBRE;True
+Q70.0;… 5/GR …;lampe group 5 taparela 1banc;False
+Q70.1;… 6/GR …;lampe group 6 taparela 1banc;False
+Q70.2;… 7/GR …;lampe group 7 pince doublage pallet et taparela;False
+Q70.3;… ALARM …;lampe indication alarm (local MAN);False
+Q70.4;… .…;SIRENE LP;False
+Q70.5;Q70.5;bit 0 … 1;False
+Q70.6;Q70.6;bit 1 … 1;False
+Q70.7;Q70.7;bit 0 … 2;False
+Q71.0;… 1…;SUS vertical cercle 1' banc;False
+Q71.1;… 2…;SUS vertical cercle 2' banc;False
+Q71.2;Q71.2;bit 1 … 2;False
+Q71.4;… 1/ROBOT … _…;… GROUP ROBOT  1 … (… );False
+Q71.5;… 2/ROBOT … _…;… GROUP ROBOT  2 …;False
+Q80.0;… /… OPEN … 1…;… /… /… 1/…;False
+Q80.1;… /… CLOSE … 1…;… /… /… 1/…;False
+Q80.2;… /… OPEN … 2…;… /… /… 2/…;False
+Q80.3;… /… CLOSE … 2…;… /… /… 2/…;False
+Q90.0;Verin 1 ouveture;Verin 1 ouveture totale PINCE 6 TETE;False
+Q90.1;Verin 1 fermeture;Verin 1 fermeture totale PINCE 6 TETE;False
+Q90.2;Verin 2 ouveture;Verin 2 ouveture Totale PINCE 6 TETE;False
+Q90.3;Verin 2 fermeture;Verin 2 fermeture totale PINCE 6 TETE;False
+Q90.4;Verin Eloignement 3/3;Verin Eloignement 3/3 PINCE 6 TETE;False
+Q90.5;Verin Approchement 3/3;Verin Approchement 3/3 PINCE 6 TETE;False

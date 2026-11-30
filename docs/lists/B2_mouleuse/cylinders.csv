@@ -1,0 +1,4 @@
+﻿Index;Name;Bench;Valve UP;Feedback UP;Valve DN;Feedback DN;Timeout s;Error UP bit;Error DN bit;Counter word
+0;Degasser clutch (YV02 → pressure switch SP02);Degasser;Q12.7;I4.0;;;4.0;monitor;monitor;
+1;Extruder clutch (YV01 → pressure switch SP01);Extruder;Q9.2;I4.7;;;4.0;monitor;monitor;
+2;Vacuum pump contactor (KM07 → feedback);Vacuum pump;Q13.7;I6.3;;;3.0;monitor;monitor;

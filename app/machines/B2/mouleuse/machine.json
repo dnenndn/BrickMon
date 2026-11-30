@@ -1,0 +1,4173 @@
+{
+ "machine": {
+  "id": "B2_MOUL",
+  "name": "Mouleuse",
+  "group": "B2",
+  "type": "extrusion",
+  "description": "Vacuum extruder: degasser (malaxeur, inverter G02) → vacuum chamber + pump → extruder (mouleuse, inverter G01) with cutter-feeders (aspi) and automatic speed regulation; consents to/from clay preparation and the cutter."
+ },
+ "plc": {
+  "cpu": "CPU 314C-2 DP 6ES7 314-6CG03-0AB0 FW V2.6 (\"Mouleuse_B2\")",
+  "ip": "",
+  "rack": 0,
+  "slot": 2,
+  "mpi": "2",
+  "mpi_baud": "187.5_KBPS",
+  "watchdog_ms": "150",
+  "step7": "V5.6 + HF1",
+  "profibus_baud": "1.5_MBPS"
+ },
+ "shifts": {
+  "source": "no shift logic in the PLC – monitor configuration",
+  "starts": [
+   "05:00",
+   "13:00",
+   "21:00"
+  ]
+ },
+ "production": {
+  "db": 8,
+  "counters": [
+   {
+    "key": "extrusion",
+    "label": "Extrusion time (min)",
+    "kind": "time",
+    "addr": "Q9.2",
+    "line": "extruder",
+    "unit": "min",
+    "note": "Extruder clutch command Q9.2 (FC1222, logical)"
+   },
+   {
+    "key": "auto",
+    "label": "AUTO cycle time (min)",
+    "kind": "time",
+    "addr": "M2.2",
+    "line": "line",
+    "unit": "min"
+   }
+  ],
+  "primary": [
+   "extrusion"
+  ],
+  "kpi_label": "Extrusion minutes",
+  "recipe_addr": null,
+  "formats": {},
+  "plc_counters": [
+   {
+    "label": "Energy total kWh (DB8.DBD22)",
+    "addr": "DB8.DBD22",
+    "real": true
+   },
+   {
+    "label": "Energy partial kWh (DB8.DBD18)",
+    "addr": "DB8.DBD18",
+    "real": true
+   },
+   {
+    "label": "Degasser hours – customer (DB96.DBD12)",
+    "addr": "DB96.DBD12"
+   },
+   {
+    "label": "Degasser hours – BM (DB97.DBD12)",
+    "addr": "DB97.DBD12"
+   },
+   {
+    "label": "Extruder hours – customer (DB98.DBD12)",
+    "addr": "DB98.DBD12"
+   },
+   {
+    "label": "Extruder hours – BM (DB99.DBD12)",
+    "addr": "DB99.DBD12"
+   },
+   {
+    "label": "Pressure max set-point (DB22.DBD188)",
+    "addr": "DB22.DBD188",
+    "real": true
+   },
+   {
+    "label": "Cutter-feeder current (DB30.DBD0)",
+    "addr": "DB30.DBD0",
+    "real": true
+   }
+  ]
+ },
+ "clock": {
+  "plc_dt": "DB500 (HMI time sync)"
+ },
+ "clock_bytes": [
+  1,
+  4,
+  5
+ ],
+ "ob_faults": [],
+ "log_dbs": [
+  "100",
+  "21",
+  "22",
+  "900"
+ ],
+ "scan_time": {},
+ "energy": {
+  "kwh_total": "DB8.DBD22",
+  "pulses_total": "DB8.DBD6",
+  "kwh_per_pulse": "DB8.DBD14",
+  "note": "Energy meter pulses P1 (I124.0, 1 pulse = 100 Wh) counted by FC8/FC308 into DB8; BrickMon integrates DB8.DBD22 (kWh) – power = kWh per minute × 60."
+ },
+ "power_safety": [
+  {
+   "addr": "I124.1",
+   "what": "24 V DC SITOP select"
+  },
+  {
+   "addr": "I124.2",
+   "what": "24 V DC cabinet internal"
+  },
+  {
+   "addr": "I124.3",
+   "what": "24 V DC extruder"
+  },
+  {
+   "addr": "I124.4",
+   "what": "24 V DC desk / push-buttons"
+  },
+  {
+   "addr": "I124.5",
+   "what": "24 V DC consents"
+  }
+ ],
+ "extra_alarms": [
+  {
+   "key": "TEMPCAB",
+   "addr": "I124.6",
+   "neg": true,
+   "text": "Cabinet temperature alarm (KST1)",
+   "area": "General",
+   "severity": "warning"
+  },
+  {
+   "key": "BYPASS",
+   "addr": "I2.2",
+   "text": "Vacuum chamber door safety bypass switch ON (SA10)",
+   "area": "Safety",
+   "severity": "critical"
+  },
+  {
+   "key": "PMAX",
+   "addr": "Q13.6",
+   "text": "Extrusion pressure maximum lamp (HL80)",
+   "area": "Extruder",
+   "severity": "warning",
+   "debounce": 2
+  }
+ ],
+ "cycle_counters": {
+  "degasser_clutch": "Q12.7",
+  "extruder_clutch": "Q9.2",
+  "vacuum_pump_starts": "Q13.7",
+  "wetting_valve": "Q13.5",
+  "aspi_right": "Q13.3",
+  "aspi_left": "Q13.4"
+ },
+ "trend_points": {
+  "aspi.current": [
+   "DB30.DBD0",
+   "real"
+  ],
+  "degasser.g02_pcd_x0_01": [
+   "DB21.DBD132",
+   "real"
+  ]
+ },
+ "alarm_groups": [
+  {
+   "index": 0,
+   "first": 1,
+   "last": 32,
+   "fc": "FC1/FC11",
+   "title": "",
+   "prefix": "DB100.DBX",
+   "byte0": 72,
+   "dword": "DB100.DBD72",
+   "problem_bit": null,
+   "new_bit": null,
+   "area": "General / degasser"
+  },
+  {
+   "index": 1,
+   "first": 33,
+   "last": 64,
+   "fc": "FC12/FC13",
+   "title": "",
+   "prefix": "DB100.DBX",
+   "byte0": 76,
+   "dword": "DB100.DBD76",
+   "problem_bit": null,
+   "new_bit": null,
+   "area": "Extruder / vacuum pump"
+  },
+  {
+   "index": 2,
+   "first": 101,
+   "last": 148,
+   "fc": "FC1/FC12/FC30/FC60",
+   "title": "messages",
+   "prefix": "DB100.DBX",
+   "byte0": 122,
+   "dword": "DB100.DBD122",
+   "problem_bit": null,
+   "new_bit": null,
+   "area": "Messages"
+  }
+ ],
+ "alarms": [
+  {
+   "no": 1,
+   "group": 0,
+   "addr": "DB100.DBX73.0",
+   "fc": "FC1",
+   "net": 3,
+   "line": 9722,
+   "text": "24 V DC SITOP select supply missing (GD2 I124.1)",
+   "text2": "24Vdc Sitop Select",
+   "latched": true,
+   "possibly_disabled": false,
+   "severity": "critical",
+   "expr": {
+    "t": "not",
+    "e": {
+     "t": "bit",
+     "a": "I124.1"
+    }
+   },
+   "area": "General"
+  },
+  {
+   "no": 2,
+   "group": 0,
+   "addr": "DB100.DBX73.1",
+   "fc": "FC1",
+   "net": 4,
+   "line": 9730,
+   "text": "24 V DC cabinet internal supply missing (I124.2)",
+   "text2": "24Vdc interne armoire",
+   "latched": true,
+   "possibly_disabled": false,
+   "severity": "critical",
+   "expr": {
+    "t": "not",
+    "e": {
+     "t": "bit",
+     "a": "I124.2"
+    }
+   },
+   "area": "General"
+  },
+  {
+   "no": 3,
+   "group": 0,
+   "addr": "DB100.DBX73.2",
+   "fc": "FC1",
+   "net": 5,
+   "line": 9738,
+   "text": "24 V DC extruder supply missing (13A I124.3)",
+   "text2": "24Vdc mouleuse",
+   "latched": true,
+   "possibly_disabled": false,
+   "severity": "critical",
+   "expr": {
+    "t": "not",
+    "e": {
+     "t": "bit",
+     "a": "I124.3"
+    }
+   },
+   "area": "General"
+  },
+  {
+   "no": 4,
+   "group": 0,
+   "addr": "DB100.DBX73.3",
+   "fc": "FC1",
+   "net": 6,
+   "line": 9746,
+   "text": "24 V DC desk / push-button boxes missing (13P I124.4)",
+   "text2": "24Vdc pupitre",
+   "latched": true,
+   "possibly_disabled": false,
+   "severity": "critical",
+   "expr": {
+    "t": "not",
+    "e": {
+     "t": "bit",
+     "a": "I124.4"
+    }
+   },
+   "area": "General"
+  },
+  {
+   "no": 5,
+   "group": 0,
+   "addr": "DB100.DBX73.4",
+   "fc": "FC1",
+   "net": 7,
+   "line": 9754,
+   "text": "24 V DC consents supply missing (13CON I124.5)",
+   "text2": "24Vdc consentement",
+   "latched": true,
+   "possibly_disabled": false,
+   "severity": "critical",
+   "expr": {
+    "t": "not",
+    "e": {
+     "t": "bit",
+     "a": "I124.5"
+    }
+   },
+   "area": "General"
+  },
+  {
+   "no": 6,
+   "group": 0,
+   "addr": "DB100.DBX73.5",
+   "fc": "FC1",
+   "net": 8,
+   "line": 9762,
+   "text": "Cabinet temperature alarm (KST1 I124.6)",
+   "text2": "Alarme température armoire",
+   "latched": true,
+   "possibly_disabled": false,
+   "severity": "critical",
+   "expr": {
+    "t": "not",
+    "e": {
+     "t": "bit",
+     "a": "I124.6"
+    }
+   },
+   "area": "General"
+  },
+  {
+   "no": 7,
+   "group": 0,
+   "addr": "DB100.DBX73.6",
+   "fc": "FC1",
+   "net": 2,
+   "line": 9715,
+   "text": "General controls not switched on (K1 I124.7)",
+   "text2": "Commandes générales non enclenchées",
+   "latched": false,
+   "possibly_disabled": false,
+   "severity": "warning",
+   "expr": {
+    "t": "not",
+    "e": {
+     "t": "bit",
+     "a": "I124.7"
+    }
+   },
+   "area": "General"
+  },
+  {
+   "no": 9,
+   "group": 0,
+   "addr": "DB100.DBX72.0",
+   "fc": "FC1",
+   "net": 10,
+   "line": 9789,
+   "text": "Clay preparation line in alarm / not ready while extruder in AUTO (E2.4/E2.5)",
+   "text2": "Travaux préparation en alarme",
+   "latched": true,
+   "possibly_disabled": false,
+   "severity": "critical",
+   "expr": {
+    "t": "or",
+    "c": [
+     {
+      "t": "and",
+      "c": [
+       {
+        "t": "bit",
+        "a": "M2.0"
+       },
+       {
+        "t": "bit",
+        "a": "I1.1"
+       },
+       {
+        "t": "not",
+        "e": {
+         "t": "bit",
+         "a": "I2.5"
+        }
+       }
+      ]
+     },
+     {
+      "t": "not",
+      "e": {
+       "t": "bit",
+       "a": "I2.4"
+      }
+     }
+    ]
+   },
+   "area": "General"
+  },
+  {
+   "no": 10,
+   "group": 0,
+   "addr": "DB100.DBX72.1",
+   "fc": "FC1",
+   "net": 11,
+   "line": 9799,
+   "text": "Extruder supply contactors pos.47 not closed (E1.5)",
+   "text2": "Contacteurs alim. mouleuse pos.47",
+   "latched": true,
+   "possibly_disabled": true,
+   "severity": "critical",
+   "expr": {
+    "t": "and",
+    "c": [
+     {
+      "t": "bit",
+      "a": "I124.7"
+     },
+     {
+      "t": "bit",
+      "a": "M0.0"
+     },
+     {
+      "t": "not",
+      "e": {
+       "t": "bit",
+       "a": "I1.5"
+      }
+     }
+    ]
+   },
+   "area": "General"
+  },
+  {
+   "no": 11,
+   "group": 0,
+   "addr": "DB100.DBX72.2",
+   "fc": "FC1",
+   "net": 12,
+   "line": 9807,
+   "text": "Emergency stop – main cabinet (SBE100 I125.2)",
+   "text2": "Sécurité générale armoire",
+   "latched": true,
+   "possibly_disabled": false,
+   "severity": "critical",
+   "expr": {
+    "t": "bit",
+    "a": "I125.2"
+   },
+   "area": "General"
+  },
+  {
+   "no": 12,
+   "group": 0,
+   "addr": "DB100.DBX72.3",
+   "fc": "FC1",
+   "net": 13,
+   "line": 9815,
+   "text": "Emergency stop – operator desk (SBE101 I125.3)",
+   "text2": "Sécurité générale pupitre",
+   "latched": true,
+   "possibly_disabled": false,
+   "severity": "critical",
+   "expr": {
+    "t": "bit",
+    "a": "I125.3"
+   },
+   "area": "General"
+  },
+  {
+   "no": 13,
+   "group": 0,
+   "addr": "DB100.DBX72.4",
+   "fc": "FC1",
+   "net": 14,
+   "line": 9823,
+   "text": "Emergency stop – JP20 box (SBE01 I125.4)",
+   "text2": "Sécurité générale JP20",
+   "latched": true,
+   "possibly_disabled": false,
+   "severity": "critical",
+   "expr": {
+    "t": "bit",
+    "a": "I125.4"
+   },
+   "area": "General"
+  },
+  {
+   "no": 14,
+   "group": 0,
+   "addr": "DB100.DBX72.5",
+   "fc": "FC1",
+   "net": 15,
+   "line": 9831,
+   "text": "Emergency stop SBE20 (I0.0)",
+   "text2": "Sécurité générale",
+   "latched": true,
+   "possibly_disabled": false,
+   "severity": "critical",
+   "expr": {
+    "t": "bit",
+    "a": "I0.0"
+   },
+   "area": "General"
+  },
+  {
+   "no": 15,
+   "group": 0,
+   "addr": "DB100.DBX72.6",
+   "fc": "FC1",
+   "net": 16,
+   "line": 9839,
+   "text": "Emergency stop SBE21 (I0.1)",
+   "text2": "Sécurité générale",
+   "latched": true,
+   "possibly_disabled": false,
+   "severity": "critical",
+   "expr": {
+    "t": "bit",
+    "a": "I0.1"
+   },
+   "area": "General"
+  },
+  {
+   "no": 16,
+   "group": 0,
+   "addr": "DB100.DBX72.7",
+   "fc": "FC1",
+   "net": 17,
+   "line": 9847,
+   "text": "Emergency stop SBE22 (I0.2)",
+   "text2": "Sécurité générale",
+   "latched": true,
+   "possibly_disabled": false,
+   "severity": "critical",
+   "expr": {
+    "t": "bit",
+    "a": "I0.2"
+   },
+   "area": "General"
+  },
+  {
+   "no": 17,
+   "group": 0,
+   "addr": "DB100.DBX75.0",
+   "fc": "FC11",
+   "net": 3,
+   "line": 10523,
+   "text": "Degasser inverter G02 not present on PROFIBUS (DP20)",
+   "text2": "Variateur malaxeur absent",
+   "latched": true,
+   "possibly_disabled": false,
+   "severity": "critical",
+   "expr": {
+    "t": "and",
+    "c": [
+     {
+      "t": "bit",
+      "a": "M2.0"
+     },
+     {
+      "t": "not",
+      "e": {
+       "t": "bit",
+       "a": "M10.0"
+      }
+     },
+     {
+      "t": "bit",
+      "a": "DB400.DBX133.0"
+     }
+    ]
+   },
+   "area": "Degasser"
+  },
+  {
+   "no": 18,
+   "group": 0,
+   "addr": "DB100.DBX75.1",
+   "fc": "FC11",
+   "net": 4,
+   "line": 10534,
+   "text": "Degasser inverter G02 fault / not ready",
+   "text2": "Défaut variateur malaxeur",
+   "latched": true,
+   "possibly_disabled": false,
+   "severity": "critical",
+   "expr": {
+    "t": "and",
+    "c": [
+     {
+      "t": "bit",
+      "a": "M2.0"
+     },
+     {
+      "t": "not",
+      "e": {
+       "t": "bit",
+       "a": "M10.0"
+      }
+     },
+     {
+      "t": "bit",
+      "a": "T19"
+     },
+     {
+      "t": "not",
+      "e": {
+       "t": "bit",
+       "a": "DB21.DBX0.1"
+      }
+     }
+    ]
+   },
+   "area": "Degasser"
+  },
+  {
+   "no": 19,
+   "group": 0,
+   "addr": "DB100.DBX75.2",
+   "fc": "FC11",
+   "net": 5,
+   "line": 10543,
+   "text": "Degasser motor PTC over-temperature (E126.0)",
+   "text2": "PTC malaxeur",
+   "latched": true,
+   "possibly_disabled": false,
+   "severity": "critical",
+   "expr": {
+    "t": "and",
+    "c": [
+     {
+      "t": "bit",
+      "a": "M2.0"
+     },
+     {
+      "t": "bit",
+      "a": "I126.0"
+     }
+    ]
+   },
+   "area": "Degasser"
+  },
+  {
+   "no": 20,
+   "group": 0,
+   "addr": "DB100.DBX75.3",
+   "fc": "FC11",
+   "net": 6,
+   "line": 10558,
+   "text": "Degasser start mode mismatch (direct selected, panel switch on inverter)",
+   "text2": "Démarrage malaxeur incohérent",
+   "latched": true,
+   "possibly_disabled": false,
+   "severity": "critical",
+   "expr": {
+    "t": "and",
+    "c": [
+     {
+      "t": "bit",
+      "a": "M2.0"
+     },
+     {
+      "t": "or",
+      "c": [
+       {
+        "t": "and",
+        "c": [
+         {
+          "t": "bit",
+          "a": "M10.0"
+         },
+         {
+          "t": "not",
+          "e": {
+           "t": "bit",
+           "a": "I126.2"
+          }
+         }
+        ]
+       },
+       {
+        "t": "and",
+        "c": [
+         {
+          "t": "not",
+          "e": {
+           "t": "bit",
+           "a": "M10.0"
+          }
+         },
+         {
+          "t": "bit",
+          "a": "I126.2"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "area": "Degasser"
+  },
+  {
+   "no": 21,
+   "group": 0,
+   "addr": "DB100.DBX75.4",
+   "fc": "FC11",
+   "net": 7,
+   "line": 10568,
+   "text": "Degasser motor thermal trip – direct start (E126.3)",
+   "text2": "Thermique malaxeur",
+   "latched": true,
+   "possibly_disabled": false,
+   "severity": "critical",
+   "expr": {
+    "t": "and",
+    "c": [
+     {
+      "t": "bit",
+      "a": "M2.0"
+     },
+     {
+      "t": "bit",
+      "a": "M10.0"
+     },
+     {
+      "t": "bit",
+      "a": "I126.3"
+     }
+    ]
+   },
+   "area": "Degasser"
+  },
+  {
+   "no": 22,
+   "group": 0,
+   "addr": "DB100.DBX75.5",
+   "fc": "FC11",
+   "net": 8,
+   "line": 10586,
+   "text": "Degasser clutch pressure missing (SP02 I4.0)",
+   "text2": "Pression embrayage malaxeur",
+   "latched": true,
+   "possibly_disabled": false,
+   "severity": "critical",
+   "expr": {
+    "t": "and",
+    "c": [
+     {
+      "t": "bit",
+      "a": "T55"
+     },
+     {
+      "t": "not",
+      "e": {
+       "t": "bit",
+       "a": "I4.0"
+      }
+     }
+    ]
+   },
+   "area": "Degasser"
+  },
+  {
+   "no": 23,
+   "group": 0,
+   "addr": "DB100.DBX75.6",
+   "fc": "FC11",
+   "net": 9,
+   "line": 10595,
+   "text": "Degasser fan thermal trip (QM02A I3.4)",
+   "text2": "Thermique ventilateur malaxeur",
+   "latched": true,
+   "possibly_disabled": false,
+   "severity": "critical",
+   "expr": {
+    "t": "and",
+    "c": [
+     {
+      "t": "bit",
+      "a": "M2.0"
+     },
+     {
+      "t": "bit",
+      "a": "I3.4"
+     }
+    ]
+   },
+   "area": "Degasser"
+  },
+  {
+   "no": 24,
+   "group": 0,
+   "addr": "DB100.DBX75.7",
+   "fc": "FC11",
+   "net": 10,
+   "line": 10605,
+   "text": "Vacuum chamber door open (SC10 I2.3)",
+   "text2": "Porte chambre à vide ouverte",
+   "latched": true,
+   "possibly_disabled": false,
+   "severity": "critical",
+   "expr": {
+    "t": "and",
+    "c": [
+     {
+      "t": "bit",
+      "a": "M2.0"
+     },
+     {
+      "t": "not",
+      "e": {
+       "t": "bit",
+       "a": "I2.2"
+      }
+     },
+     {
+      "t": "bit",
+      "a": "I2.3"
+     }
+    ]
+   },
+   "area": "Degasser"
+  },
+  {
+   "no": 25,
+   "group": 0,
+   "addr": "DB100.DBX74.0",
+   "fc": "FC11",
+   "net": 11,
+   "line": 10614,
+   "text": "Vacuum chamber door safety BYPASSED (SA10 I2.2)",
+   "text2": "By-pass sécurité chambre vide",
+   "latched": true,
+   "possibly_disabled": false,
+   "severity": "critical",
+   "expr": {
+    "t": "and",
+    "c": [
+     {
+      "t": "bit",
+      "a": "M2.0"
+     },
+     {
+      "t": "bit",
+      "a": "I2.2"
+     }
+    ]
+   },
+   "area": "Degasser"
+  },
+  {
+   "no": 26,
+   "group": 0,
+   "addr": "DB100.DBX74.1",
+   "fc": "FC11",
+   "net": 12,
+   "line": 10623,
+   "text": "Degasser oil pressure (SP03 – prepared, not installed)",
+   "text2": "Pression huile malaxeur",
+   "latched": true,
+   "possibly_disabled": true,
+   "severity": "critical",
+   "expr": {
+    "t": "and",
+    "c": [
+     {
+      "t": "bit",
+      "a": "I6.0"
+     },
+     {
+      "t": "bit",
+      "a": "M0.0"
+     }
+    ]
+   },
+   "area": "Degasser"
+  },
+  {
+   "no": 27,
+   "group": 0,
+   "addr": "DB100.DBX74.2",
+   "fc": "FC11",
+   "net": 13,
+   "line": 10648,
+   "text": "Degasser motor did not start (inverter, T13)",
+   "text2": "Moteur malaxeur non démarré",
+   "latched": true,
+   "possibly_disabled": false,
+   "severity": "critical",
+   "expr": {
+    "t": "and",
+    "c": [
+     {
+      "t": "bit",
+      "a": "T13"
+     },
+     {
+      "t": "not",
+      "e": {
+       "t": "bit",
+       "a": "M10.0"
+      }
+     },
+     {
+      "t": "not",
+      "e": {
+       "t": "bit",
+       "a": "DB21.DBX0.0"
+      }
+     }
+    ]
+   },
+   "area": "Degasser"
+  },
+  {
+   "no": 28,
+   "group": 0,
+   "addr": "DB100.DBX74.3",
+   "fc": "FC11",
+   "net": 14,
+   "line": 10658,
+   "text": "Degasser direct start not confirmed (E126.4, T13)",
+   "text2": "Démarrage direct malaxeur non confirmé",
+   "latched": true,
+   "possibly_disabled": false,
+   "severity": "critical",
+   "expr": {
+    "t": "and",
+    "c": [
+     {
+      "t": "bit",
+      "a": "T13"
+     },
+     {
+      "t": "bit",
+      "a": "M10.0"
+     },
+     {
+      "t": "not",
+      "e": {
+       "t": "bit",
+       "a": "I126.4"
+      }
+     }
+    ]
+   },
+   "area": "Degasser"
+  },
+  {
+   "no": 34,
+   "group": 1,
+   "addr": "DB100.DBX77.1",
+   "fc": "FC1222",
+   "net": 5,
+   "line": 14019,
+   "text": "Extruder inverter G01 fault / not ready",
+   "text2": "Défaut variateur mouleuse",
+   "latched": true,
+   "possibly_disabled": false,
+   "severity": "critical",
+   "expr": {
+    "t": "and",
+    "c": [
+     {
+      "t": "bit",
+      "a": "M2.0"
+     },
+     {
+      "t": "not",
+      "e": {
+       "t": "bit",
+       "a": "M20.0"
+      }
+     },
+     {
+      "t": "bit",
+      "a": "T29"
+     },
+     {
+      "t": "not",
+      "e": {
+       "t": "bit",
+       "a": "I7.3"
+      }
+     }
+    ]
+   },
+   "area": "Extruder"
+  },
+  {
+   "no": 35,
+   "group": 1,
+   "addr": "DB100.DBX77.2",
+   "fc": "FC1222",
+   "net": 6,
+   "line": 14028,
+   "text": "Extruder motor PTC over-temperature (E126.1)",
+   "text2": "PTC mouleuse",
+   "latched": true,
+   "possibly_disabled": true,
+   "severity": "critical",
+   "expr": {
+    "t": "and",
+    "c": [
+     {
+      "t": "bit",
+      "a": "M2.0"
+     },
+     {
+      "t": "bit",
+      "a": "M0.0"
+     }
+    ]
+   },
+   "area": "Extruder"
+  },
+  {
+   "no": 36,
+   "group": 1,
+   "addr": "DB100.DBX77.3",
+   "fc": "FC1222",
+   "net": 7,
+   "line": 14043,
+   "text": "Extruder start mode mismatch (direct selected, panel switch on inverter)",
+   "text2": "Démarrage mouleuse incohérent",
+   "latched": true,
+   "possibly_disabled": false,
+   "severity": "critical",
+   "expr": {
+    "t": "and",
+    "c": [
+     {
+      "t": "bit",
+      "a": "M2.0"
+     },
+     {
+      "t": "or",
+      "c": [
+       {
+        "t": "and",
+        "c": [
+         {
+          "t": "bit",
+          "a": "M20.0"
+         },
+         {
+          "t": "bit",
+          "a": "M0.0"
+         }
+        ]
+       },
+       {
+        "t": "and",
+        "c": [
+         {
+          "t": "not",
+          "e": {
+           "t": "bit",
+           "a": "M20.0"
+          }
+         },
+         {
+          "t": "bit",
+          "a": "M0.0"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "area": "Extruder"
+  },
+  {
+   "no": 37,
+   "group": 1,
+   "addr": "DB100.DBX77.4",
+   "fc": "FC1222",
+   "net": 8,
+   "line": 14053,
+   "text": "Extruder motor thermal trip – direct start (E126.6)",
+   "text2": "Thermique mouleuse",
+   "latched": true,
+   "possibly_disabled": true,
+   "severity": "critical",
+   "expr": {
+    "t": "and",
+    "c": [
+     {
+      "t": "bit",
+      "a": "M2.0"
+     },
+     {
+      "t": "bit",
+      "a": "M20.0"
+     },
+     {
+      "t": "bit",
+      "a": "M0.0"
+     }
+    ]
+   },
+   "area": "Extruder"
+  },
+  {
+   "no": 38,
+   "group": 1,
+   "addr": "DB100.DBX77.5",
+   "fc": "FC1222",
+   "net": 9,
+   "line": 14074,
+   "text": "Extruder clutch pressure missing (SP01 I4.7)",
+   "text2": "Pression embrayage mouleuse",
+   "latched": true,
+   "possibly_disabled": false,
+   "severity": "critical",
+   "expr": {
+    "t": "bit",
+    "a": "T13"
+   },
+   "area": "Extruder"
+  },
+  {
+   "no": 39,
+   "group": 1,
+   "addr": "DB100.DBX77.6",
+   "fc": "FC1222",
+   "net": 3,
+   "line": 13997,
+   "text": "Extruder fan thermal trip (QM01A I4.3)",
+   "text2": "Thermique ventilateur mouleuse",
+   "latched": true,
+   "possibly_disabled": false,
+   "severity": "critical",
+   "expr": {
+    "t": "and",
+    "c": [
+     {
+      "t": "bit",
+      "a": "M2.0"
+     },
+     {
+      "t": "bit",
+      "a": "I4.3"
+     }
+    ]
+   },
+   "area": "Extruder"
+  },
+  {
+   "no": 40,
+   "group": 1,
+   "addr": "DB100.DBX77.7",
+   "fc": "FC1222",
+   "net": 4,
+   "line": 14008,
+   "text": "Extruder inverter G01 not present on PROFIBUS (DP21)",
+   "text2": "Variateur mouleuse absent",
+   "latched": true,
+   "possibly_disabled": true,
+   "severity": "critical",
+   "expr": {
+    "t": "and",
+    "c": [
+     {
+      "t": "bit",
+      "a": "M2.0"
+     },
+     {
+      "t": "not",
+      "e": {
+       "t": "bit",
+       "a": "M20.0"
+      }
+     },
+     {
+      "t": "bit",
+      "a": "DB400.DBX133.1"
+     },
+     {
+      "t": "bit",
+      "a": "M0.0"
+     }
+    ]
+   },
+   "area": "Extruder"
+  },
+  {
+   "no": 41,
+   "group": 1,
+   "addr": "DB100.DBX76.0",
+   "fc": "FC1222",
+   "net": 11,
+   "line": 14101,
+   "text": "Right cutter-feeder (aspi) thermal trip (QM03 I5.2)",
+   "text2": "Thermique piocheur droit",
+   "latched": true,
+   "possibly_disabled": false,
+   "severity": "critical",
+   "expr": {
+    "t": "and",
+    "c": [
+     {
+      "t": "bit",
+      "a": "M2.0"
+     },
+     {
+      "t": "bit",
+      "a": "I5.2"
+     }
+    ]
+   },
+   "area": "Extruder"
+  },
+  {
+   "no": 43,
+   "group": 1,
+   "addr": "DB100.DBX76.2",
+   "fc": "FC1222",
+   "net": 13,
+   "line": 14130,
+   "text": "Extrusion pressure MAXIMUM (SP11B I5.6, T25)",
+   "text2": "Pression maxi mouleuse",
+   "latched": true,
+   "possibly_disabled": false,
+   "severity": "critical",
+   "expr": {
+    "t": "bit",
+    "a": "T25"
+   },
+   "area": "Extruder"
+  },
+  {
+   "no": 44,
+   "group": 1,
+   "addr": "DB100.DBX76.3",
+   "fc": "FC1222",
+   "net": 10,
+   "line": 14092,
+   "text": "Extruder gearbox oil level low (SL02 I5.7, T27)",
+   "text2": "Niveau huile mouleuse",
+   "latched": true,
+   "possibly_disabled": false,
+   "severity": "critical",
+   "expr": {
+    "t": "bit",
+    "a": "T27"
+   },
+   "area": "Extruder"
+  },
+  {
+   "no": 45,
+   "group": 1,
+   "addr": "DB100.DBX76.4",
+   "fc": "FC1222",
+   "net": 14,
+   "line": 14147,
+   "text": "Hardness meter (durometer) not working (T39)",
+   "text2": "Duromètre hors service",
+   "latched": true,
+   "possibly_disabled": false,
+   "severity": "critical",
+   "expr": {
+    "t": "bit",
+    "a": "T39"
+   },
+   "area": "Extruder"
+  },
+  {
+   "no": 49,
+   "group": 1,
+   "addr": "DB100.DBX79.0",
+   "fc": "FC13",
+   "net": 1,
+   "line": 11958,
+   "text": "Vacuum pump thermal trip (FR07/QM08/QM09 I6.4)",
+   "text2": "Thermique pompe à vide",
+   "latched": true,
+   "possibly_disabled": false,
+   "severity": "critical",
+   "expr": {
+    "t": "and",
+    "c": [
+     {
+      "t": "bit",
+      "a": "M2.0"
+     },
+     {
+      "t": "bit",
+      "a": "I6.4"
+     }
+    ]
+   },
+   "area": "Vacuum pump / extruder"
+  },
+  {
+   "no": 50,
+   "group": 1,
+   "addr": "DB100.DBX79.1",
+   "fc": "FC13",
+   "net": 2,
+   "line": 11967,
+   "text": "Vacuum pump alarm (K10 I6.6)",
+   "text2": "Alarme pompe à vide",
+   "latched": true,
+   "possibly_disabled": false,
+   "severity": "critical",
+   "expr": {
+    "t": "and",
+    "c": [
+     {
+      "t": "bit",
+      "a": "M2.0"
+     },
+     {
+      "t": "bit",
+      "a": "I6.6"
+     }
+    ]
+   },
+   "area": "Vacuum pump / extruder"
+  },
+  {
+   "no": 51,
+   "group": 1,
+   "addr": "DB100.DBX79.2",
+   "fc": "FC1222",
+   "net": 12,
+   "line": 14110,
+   "text": "Left cutter-feeder (aspi) thermal trip (QM04 I5.3)",
+   "text2": "Thermique piocheur gauche",
+   "latched": true,
+   "possibly_disabled": false,
+   "severity": "critical",
+   "expr": {
+    "t": "and",
+    "c": [
+     {
+      "t": "bit",
+      "a": "M2.0"
+     },
+     {
+      "t": "bit",
+      "a": "I5.3"
+     }
+    ]
+   },
+   "area": "Vacuum pump / extruder"
+  },
+  {
+   "no": 52,
+   "group": 1,
+   "addr": "DB100.DBX79.3",
+   "fc": "FC11",
+   "net": 33,
+   "line": 11029,
+   "text": "Wetting: input I8.0 (spare in the symbol table) missing",
+   "text2": "Entrée I8.0 absente (mouillage)",
+   "latched": true,
+   "possibly_disabled": false,
+   "severity": "critical",
+   "expr": {
+    "t": "not",
+    "e": {
+     "t": "bit",
+     "a": "I8.0"
+    }
+   },
+   "area": "Vacuum pump / extruder"
+  },
+  {
+   "no": 56,
+   "group": 1,
+   "addr": "DB100.DBX79.7",
+   "fc": "FC11",
+   "net": 29,
+   "line": 10993,
+   "text": "Degasser overload – G02 value DB21.DBD132 > 210 for 10 s and > 230 for 6 s",
+   "text2": "Surcharge malaxeur",
+   "latched": true,
+   "possibly_disabled": false,
+   "severity": "critical",
+   "expr": {
+    "t": "and",
+    "c": [
+     {
+      "t": "bit",
+      "a": "M50.0"
+     },
+     {
+      "t": "bit",
+      "a": "M50.1"
+     }
+    ]
+   },
+   "area": "Vacuum pump / extruder"
+  },
+  {
+   "no": 57,
+   "group": 1,
+   "addr": "DB100.DBX78.0",
+   "fc": "FC11",
+   "net": 30,
+   "line": 11001,
+   "text": "Degasser overload – G02 value DB21.DBD132 > 230 for 6 s (stops AUTO)",
+   "text2": "Surcharge malaxeur",
+   "latched": true,
+   "possibly_disabled": false,
+   "severity": "critical",
+   "expr": {
+    "t": "bit",
+    "a": "M50.1"
+   },
+   "area": "Vacuum pump / extruder"
+  },
+  {
+   "no": 103,
+   "group": 2,
+   "addr": "DB100.DBX123.2",
+   "fc": "FC1",
+   "net": 21,
+   "line": 9892,
+   "text": "JP20 box in LOCAL",
+   "text2": "JP20 en local",
+   "latched": false,
+   "possibly_disabled": false,
+   "severity": "warning",
+   "expr": {
+    "t": "bit",
+    "a": "T5"
+   },
+   "area": "Messages"
+  },
+  {
+   "no": 105,
+   "group": 2,
+   "addr": "DB100.DBX123.4",
+   "fc": "FC60",
+   "net": 1,
+   "line": 13499,
+   "text": "No clay on the feed belt (E2.6)",
+   "text2": "Pas d'argile sur tapis",
+   "latched": false,
+   "possibly_disabled": false,
+   "severity": "warning",
+   "expr": {
+    "t": "not",
+    "e": {
+     "t": "bit",
+     "a": "I2.6"
+    }
+   },
+   "area": "Messages"
+  },
+  {
+   "no": 107,
+   "group": 2,
+   "addr": "DB100.DBX123.6",
+   "fc": "FC1",
+   "net": 9,
+   "line": 9776,
+   "text": "Contactor opening check failed when switching controls on (RIP I125.0)",
+   "text2": "Contrôle ouverture contacteurs",
+   "latched": true,
+   "possibly_disabled": false,
+   "severity": "warning",
+   "expr": {
+    "t": "and",
+    "c": [
+     {
+      "t": "not",
+      "e": {
+       "t": "bit",
+       "a": "I124.7"
+      }
+     },
+     {
+      "t": "bit",
+      "a": "I125.1"
+     },
+     {
+      "t": "not",
+      "e": {
+       "t": "bit",
+       "a": "I125.0"
+      }
+     }
+    ]
+   },
+   "area": "Messages"
+  },
+  {
+   "no": 117,
+   "group": 2,
+   "addr": "DB100.DBX125.0",
+   "fc": "FC1",
+   "net": 18,
+   "line": 9856,
+   "text": "AUTO start: vacuum pump not started",
+   "text2": "Pompe à vide non démarrée",
+   "latched": false,
+   "possibly_disabled": false,
+   "severity": "warning",
+   "expr": {
+    "t": "and",
+    "c": [
+     {
+      "t": "bit",
+      "a": "I1.2"
+     },
+     {
+      "t": "not",
+      "e": {
+       "t": "bit",
+       "a": "T30"
+      }
+     },
+     {
+      "t": "not",
+      "e": {
+       "t": "bit",
+       "a": "I6.3"
+      }
+     },
+     {
+      "t": "not",
+      "e": {
+       "t": "bit",
+       "a": "M32.6"
+      }
+     }
+    ]
+   },
+   "area": "Messages"
+  },
+  {
+   "no": 120,
+   "group": 2,
+   "addr": "DB100.DBX125.3",
+   "fc": "FC1",
+   "net": 19,
+   "line": 9863,
+   "text": "AUTO start: degasser motor not started",
+   "text2": "Moteur malaxeur non démarré",
+   "latched": false,
+   "possibly_disabled": false,
+   "severity": "warning",
+   "expr": {
+    "t": "and",
+    "c": [
+     {
+      "t": "bit",
+      "a": "I1.2"
+     },
+     {
+      "t": "not",
+      "e": {
+       "t": "bit",
+       "a": "T10"
+      }
+     },
+     {
+      "t": "bit",
+      "a": "M10.0"
+     }
+    ]
+   },
+   "area": "Messages"
+  },
+  {
+   "no": 121,
+   "group": 2,
+   "addr": "DB100.DBX125.4",
+   "fc": "FC1",
+   "net": 20,
+   "line": 9870,
+   "text": "AUTO start: extruder motor not started",
+   "text2": "Moteur mouleuse non démarré",
+   "latched": false,
+   "possibly_disabled": false,
+   "severity": "warning",
+   "expr": {
+    "t": "and",
+    "c": [
+     {
+      "t": "bit",
+      "a": "I1.2"
+     },
+     {
+      "t": "not",
+      "e": {
+       "t": "bit",
+       "a": "T20"
+      }
+     },
+     {
+      "t": "bit",
+      "a": "M20.0"
+     }
+    ]
+   },
+   "area": "Messages"
+  },
+  {
+   "no": 125,
+   "group": 2,
+   "addr": "DB100.DBX124.0",
+   "fc": "FC1222",
+   "net": 13,
+   "line": 14121,
+   "text": "Extruder running with clutch in and pressure ≥ max set-point (DB22.DBD196 ≥ DBD188)",
+   "text2": "Pression ≥ consigne maxi",
+   "latched": false,
+   "possibly_disabled": false,
+   "severity": "warning",
+   "expr": {
+    "t": "and",
+    "c": [
+     {
+      "t": "bit",
+      "a": "T20"
+     },
+     {
+      "t": "bit",
+      "a": "Q9.2"
+     },
+     {
+      "t": "bit",
+      "a": "I5.6"
+     }
+    ]
+   },
+   "area": "Messages"
+  },
+  {
+   "no": 126,
+   "group": 2,
+   "addr": "DB100.DBX124.1",
+   "fc": "FC1222",
+   "net": 15,
+   "line": 14161,
+   "text": "Extrusion pressure MINIMUM (SP11A I5.5, T26)",
+   "text2": "Pression mini mouleuse",
+   "latched": false,
+   "possibly_disabled": false,
+   "severity": "warning",
+   "expr": {
+    "t": "bit",
+    "a": "T26"
+   },
+   "area": "Messages"
+  },
+  {
+   "no": 127,
+   "group": 2,
+   "addr": "DB100.DBX124.2",
+   "fc": "FC30",
+   "net": 14,
+   "line": 13146,
+   "text": "Cutter-feeder current above maximum zone (T52)",
+   "text2": "Courant piocheurs au-dessus du maxi",
+   "latched": false,
+   "possibly_disabled": false,
+   "severity": "warning",
+   "expr": {
+    "t": "bit",
+    "a": "T52"
+   },
+   "area": "Messages"
+  },
+  {
+   "no": 128,
+   "group": 2,
+   "addr": "DB100.DBX124.3",
+   "fc": "FC30",
+   "net": 15,
+   "line": 13160,
+   "text": "Automatic speed regulation (R.A.V.) alarm – AUTO 2 (T71)",
+   "text2": "Alarme R.A.V. automatique 2",
+   "latched": true,
+   "possibly_disabled": false,
+   "severity": "warning",
+   "expr": {
+    "t": "bit",
+    "a": "T71"
+   },
+   "area": "Messages"
+  },
+  {
+   "no": 130,
+   "group": 2,
+   "addr": "DB100.DBX124.5",
+   "fc": "FC60",
+   "net": 3,
+   "line": 13517,
+   "text": "Die emptying (svuotamento trafilatura) selected (SA16 I3.0)",
+   "text2": "Vidange tréfilage",
+   "latched": false,
+   "possibly_disabled": false,
+   "severity": "warning",
+   "expr": {
+    "t": "bit",
+    "a": "I3.0"
+   },
+   "area": "Messages"
+  },
+  {
+   "no": 133,
+   "group": 2,
+   "addr": "DB100.DBX127.0",
+   "fc": "FC21",
+   "net": 3,
+   "line": 12878,
+   "text": "AUTO conditions OK but no start consent from the cutter (E7.3)",
+   "text2": "Pas de consentement coupeur",
+   "latched": false,
+   "possibly_disabled": false,
+   "severity": "warning",
+   "expr": {
+    "t": "and",
+    "c": [
+     {
+      "t": "bit",
+      "a": "M3.2"
+     },
+     {
+      "t": "not",
+      "e": {
+       "t": "bit",
+       "a": "M9.7"
+      }
+     }
+    ]
+   },
+   "area": "Messages"
+  },
+  {
+   "no": 137,
+   "group": 2,
+   "addr": "DB100.DBX127.4",
+   "fc": "FC1",
+   "net": 27,
+   "line": 9995,
+   "text": "Clay preparation line not ready (T48)",
+   "text2": "Travaux préparation pas prêts",
+   "latched": false,
+   "possibly_disabled": false,
+   "severity": "warning",
+   "expr": {
+    "t": "bit",
+    "a": "T48"
+   },
+   "area": "Messages"
+  }
+ ],
+ "groups": [
+  {
+   "n": 1,
+   "title": "Extrusion line (AUTO cycle)",
+   "area": "Extrusion line – AUTO cycle",
+   "auto_run": "M2.2",
+   "manual_run": "M2.1",
+   "aux_auto": "M2.4",
+   "aux_man": null,
+   "lamp": "Q12.0",
+   "start_horn": "M2.3",
+   "timer": "T1",
+   "block": "FC1",
+   "line": null,
+   "status_byte": "MB2",
+   "alarm_groups": [
+    0,
+    1
+   ],
+   "problem_bits": [
+    "M2.6"
+   ],
+   "prod_key": "extrusion",
+   "start_pb": "I1.2",
+   "stop_pb": "I1.3",
+   "auto_sel": "I1.1",
+   "note": "COM M2.0 = controls on; M2.4 ready/auto requested; M2.3 pre-warning horn; M2.2 AUTO"
+  },
+  {
+   "n": 2,
+   "title": "Degasser (malaxeur)",
+   "area": "Degasser (malaxeur)",
+   "auto_run": "M8.0",
+   "manual_run": null,
+   "aux_auto": "Q12.7",
+   "aux_man": null,
+   "lamp": "Q12.5",
+   "block": "FC11",
+   "alarm_groups": [
+    0
+   ],
+   "problem_bits": [
+    "M6.0"
+   ],
+   "prod_key": "extrusion",
+   "no_stall": true,
+   "note": "RUN = clutch engaged M8.0 (YV02 Q12.7 + pressure SP02)"
+  },
+  {
+   "n": 3,
+   "title": "Extruder (mouleuse)",
+   "area": "Extruder (mouleuse)",
+   "auto_run": "Q9.2",
+   "manual_run": null,
+   "aux_auto": null,
+   "aux_man": null,
+   "lamp": null,
+   "block": "FC1222",
+   "alarm_groups": [
+    1
+   ],
+   "problem_bits": [
+    "M6.1"
+   ],
+   "prod_key": "extrusion",
+   "no_stall": true,
+   "note": "RUN = extruder clutch command Q9.2 computed by FC1222 (no output module at Q9 – logical state only)"
+  },
+  {
+   "n": 4,
+   "title": "Vacuum pump",
+   "area": "Vacuum pump",
+   "auto_run": "I6.3",
+   "manual_run": null,
+   "aux_auto": "Q13.7",
+   "aux_man": null,
+   "block": "FC13",
+   "alarm_groups": [
+    1
+   ],
+   "problem_bits": [
+    "M6.2"
+   ],
+   "prod_key": "extrusion",
+   "no_stall": true,
+   "note": "RUN = contactor feedback KM07 I6.3"
+  }
+ ],
+ "drives": [
+  {
+   "tag": "G02",
+   "title": "Degasser (malaxeur) motor",
+   "name": "G02 Degasser (malaxeur) motor",
+   "fc": "FB215 FC300Danfoss_DP_v1",
+   "kind": "danfoss",
+   "instance": "InvG02Deg",
+   "pi": 256,
+   "pq": 256,
+   "pcd": 264,
+   "cmd_byte": null,
+   "run_bit": "DB21.DBX0.0",
+   "fault_bit": "DB21.DBX0.1",
+   "fault_neg": true,
+   "ready_bit": "DB21.DBX0.2",
+   "dp_address": 20,
+   "dp_missing_bit": "DB400.DBX133.0",
+   "dp_error_bit": null,
+   "caller": "FC11",
+   "line": 10926,
+   "maybe_disabled": false,
+   "cmd": {},
+   "reason": "",
+   "speed_ref": "DB21.DBW8",
+   "actual_word": null,
+   "analog": {
+    "pcd_dint": [
+     "DB21.DBD124",
+     "dint"
+    ],
+    "pcd_x0_1": [
+     "DB21.DBD128",
+     "real"
+    ],
+    "pcd_x0_01": [
+     "DB21.DBD132",
+     "real"
+    ],
+    "pcd_b_x0_1": [
+     "DB21.DBD136",
+     "real"
+    ],
+    "pcd_x1e7": [
+     "DB21.DBD140",
+     "real"
+    ],
+    "pcd_c_x1": [
+     "DB21.DBD144",
+     "real"
+    ],
+    "speed_ref_raw": [
+     "DB21.DBW8",
+     "int"
+    ]
+   },
+   "direct_start_bit": "M10.0",
+   "reset_timer": "T60"
+  },
+  {
+   "tag": "G01",
+   "title": "Extruder (mouleuse) motor",
+   "name": "G01 Extruder (mouleuse) motor",
+   "fc": "FB215 FC300Danfoss_DP_v1",
+   "kind": "danfoss",
+   "instance": "InvG01Estr",
+   "pi": 284,
+   "pq": 284,
+   "pcd": 292,
+   "cmd_byte": null,
+   "run_bit": "DB22.DBX0.0",
+   "fault_bit": "DB22.DBX0.1",
+   "fault_neg": true,
+   "ready_bit": "DB22.DBX0.2",
+   "dp_address": null,
+   "dp_missing_bit": "DB400.DBX133.1",
+   "dp_error_bit": null,
+   "caller": "FC12",
+   "line": 11795,
+   "maybe_disabled": true,
+   "cmd": {},
+   "reason": "FB215 only called from FC12, which is not called from OB1; PI 284 not in the hardware config",
+   "speed_ref": "DB22.DBW8",
+   "actual_word": null,
+   "analog": {
+    "pcd_dint": [
+     "DB22.DBD124",
+     "dint"
+    ],
+    "pcd_x0_1": [
+     "DB22.DBD128",
+     "real"
+    ],
+    "pcd_x0_01": [
+     "DB22.DBD132",
+     "real"
+    ],
+    "pcd_b_x0_1": [
+     "DB22.DBD136",
+     "real"
+    ],
+    "pcd_x1e7": [
+     "DB22.DBD140",
+     "real"
+    ],
+    "pcd_c_x1": [
+     "DB22.DBD144",
+     "real"
+    ],
+    "speed_ref_raw": [
+     "DB22.DBW8",
+     "int"
+    ]
+   },
+   "direct_start_bit": "M20.0",
+   "reset_timer": "T61"
+  }
+ ],
+ "cylinders": [
+  {
+   "index": 0,
+   "title": "Degasser clutch (YV02 → pressure switch SP02)",
+   "area": "Degasser",
+   "Q_UP": {
+    "addr": "Q12.7",
+    "alt": [],
+    "neg": false,
+    "name": "YV02"
+   },
+   "I_UP": {
+    "addr": "I4.0",
+    "alt": [],
+    "neg": false,
+    "name": "SP02"
+   },
+   "Q_DN": null,
+   "I_DN": null,
+   "timeout_s": 4.0,
+   "name": "Degasser clutch (YV02 → pressure switch SP02)",
+   "bench": "Degasser",
+   "err_up": null,
+   "err_dn": null,
+   "sp_word": null,
+   "cnt_word": null,
+   "timeout_src": "monitor default"
+  },
+  {
+   "index": 1,
+   "title": "Extruder clutch (YV01 → pressure switch SP01)",
+   "area": "Extruder",
+   "Q_UP": {
+    "addr": "Q9.2",
+    "alt": [],
+    "neg": false,
+    "name": ""
+   },
+   "I_UP": {
+    "addr": "I4.7",
+    "alt": [],
+    "neg": false,
+    "name": "SP01"
+   },
+   "Q_DN": null,
+   "I_DN": null,
+   "timeout_s": 4.0,
+   "name": "Extruder clutch (YV01 → pressure switch SP01)",
+   "bench": "Extruder",
+   "err_up": null,
+   "err_dn": null,
+   "sp_word": null,
+   "cnt_word": null,
+   "timeout_src": "monitor default"
+  },
+  {
+   "index": 2,
+   "title": "Vacuum pump contactor (KM07 → feedback)",
+   "area": "Vacuum pump",
+   "Q_UP": {
+    "addr": "Q13.7",
+    "alt": [],
+    "neg": false,
+    "name": "KM07L_KM07S_K"
+   },
+   "I_UP": {
+    "addr": "I6.3",
+    "alt": [],
+    "neg": false,
+    "name": "KM07T_KM07L"
+   },
+   "Q_DN": null,
+   "I_DN": null,
+   "timeout_s": 3.0,
+   "name": "Vacuum pump contactor (KM07 → feedback)",
+   "bench": "Vacuum pump",
+   "err_up": null,
+   "err_dn": null,
+   "sp_word": null,
+   "cnt_word": null,
+   "timeout_src": "monitor default"
+  }
+ ],
+ "encoders": [],
+ "robots": [],
+ "timers": [
+  {
+   "timer": "T0",
+   "type": "SE",
+   "preset": "S5T#5S",
+   "block": "FC1",
+   "net": 1,
+   "title": "",
+   "name": "T0",
+   "comment": "presenza comandi / auxiliaires insérés"
+  },
+  {
+   "timer": "T1",
+   "type": "SE",
+   "preset": "DB11.DBW2",
+   "block": "FC1",
+   "net": 26,
+   "title": "",
+   "name": "T1",
+   "comment": "preavviso lavoro/preavis pre-travail"
+  },
+  {
+   "timer": "T2",
+   "type": "SE",
+   "preset": "DB11.DBW4",
+   "block": "FC1",
+   "net": 35,
+   "title": "",
+   "name": "T2",
+   "comment": "Tacitazione allarmi /Arret alarme"
+  },
+  {
+   "timer": "T4",
+   "type": "SE",
+   "preset": "S5T#1S",
+   "block": "FC1",
+   "net": 21,
+   "title": "",
+   "name": "T4",
+   "comment": "JP20 in remoto / JP20 en distance"
+  },
+  {
+   "timer": "T5",
+   "type": "SE",
+   "preset": "S5T#1S",
+   "block": "FC1",
+   "net": 21,
+   "title": "",
+   "name": "T5",
+   "comment": "JP20 in locale/JP20 en local"
+  },
+  {
+   "timer": "T6",
+   "type": "SE",
+   "preset": "DB11.DBW   12",
+   "block": "FC7",
+   "net": 5,
+   "title": "",
+   "name": "T6",
+   "comment": "Preavviso Lavoro per Manovre Manuali / Pre-travail des commandes manuels"
+  },
+  {
+   "timer": "T9",
+   "type": "SE",
+   "preset": "DB11.DBW18",
+   "block": "FC30",
+   "net": 16,
+   "title": "",
+   "name": "T9",
+   "comment": "TPreav.lav.dopo stop soglia all. corr.aspi/T.Preav. trav.après alar. cour.pioch."
+  },
+  {
+   "timer": "T10",
+   "type": "SE",
+   "preset": "DB11.DBW20",
+   "block": "FC11",
+   "net": 20,
+   "title": "",
+   "name": "T10",
+   "comment": "Motore degasatore avviato/Moteur malaxeur demarré"
+  },
+  {
+   "timer": "T11",
+   "type": "SE",
+   "preset": "DB11.DBW22",
+   "block": "FC11",
+   "net": 24,
+   "title": "",
+   "name": "T11",
+   "comment": "frizione degasatore inserita/embrayage malaxeur insérée"
+  },
+  {
+   "timer": "T12",
+   "type": "SV",
+   "preset": "DB11.DBW24",
+   "block": "FC11",
+   "net": 25,
+   "title": "",
+   "name": "T12",
+   "comment": "Esclusione frizione degasatore/Exclusion embrayage malaxeur"
+  },
+  {
+   "timer": "T13",
+   "type": "SE",
+   "preset": "DB11.DBW26",
+   "block": "FC11",
+   "net": 13,
+   "title": "",
+   "name": "T13",
+   "comment": "Controllo motore degasatore avviato//Temps pour contrôle moteur malaxeur demare"
+  },
+  {
+   "timer": "T13",
+   "type": "SE",
+   "preset": "S5T#5S",
+   "block": "FC1222",
+   "net": 9,
+   "title": "",
+   "name": "T13",
+   "comment": "Controllo motore degasatore avviato//Temps pour contrôle moteur malaxeur demare"
+  },
+  {
+   "timer": "T14",
+   "type": "SE",
+   "preset": "DB11.DBW28",
+   "block": "FC8",
+   "net": 1,
+   "title": "",
+   "name": "T14",
+   "comment": "Tempo per reset contatore energia/Temps pour reset compteur énergie"
+  },
+  {
+   "timer": "T15",
+   "type": "SA",
+   "preset": "DB11.DBW30",
+   "block": "FC12",
+   "net": 31,
+   "title": "",
+   "name": "T15",
+   "comment": "Rit. spegni vent. estrusore/Retard arret ventilateur mouleuse"
+  },
+  {
+   "timer": "T15",
+   "type": "SA",
+   "preset": "DB11.DBW30",
+   "block": "FC15",
+   "net": 22,
+   "title": "",
+   "name": "T15",
+   "comment": "Rit. spegni vent. estrusore/Retard arret ventilateur mouleuse"
+  },
+  {
+   "timer": "T15",
+   "type": "SA",
+   "preset": "DB11.DBW30",
+   "block": "FC1222",
+   "net": 20,
+   "title": "",
+   "name": "T15",
+   "comment": "Rit. spegni vent. estrusore/Retard arret ventilateur mouleuse"
+  },
+  {
+   "timer": "T16",
+   "type": "SA",
+   "preset": "DB11.DBW32",
+   "block": "FC11",
+   "net": 19,
+   "title": "",
+   "name": "T16",
+   "comment": "Rit. spegni vent degasatore/Retard arret ventilateur malaxeur"
+  },
+  {
+   "timer": "T17",
+   "type": "SE",
+   "preset": "S5T#9S",
+   "block": "FC40",
+   "net": 4,
+   "title": "",
+   "name": "",
+   "comment": ""
+  },
+  {
+   "timer": "T18",
+   "type": "SE",
+   "preset": "S5T#4S",
+   "block": "FC15",
+   "net": 20,
+   "title": "",
+   "name": "",
+   "comment": ""
+  },
+  {
+   "timer": "T19",
+   "type": "SE",
+   "preset": "DB11.DBW38",
+   "block": "FC11",
+   "net": 2,
+   "title": "",
+   "name": "T19",
+   "comment": "degasatore: inverter avviato /Malaxeur: inverter en demarre"
+  },
+  {
+   "timer": "T20",
+   "type": "SE",
+   "preset": "DB11.DBW40",
+   "block": "FC12",
+   "net": 32,
+   "title": "",
+   "name": "T20",
+   "comment": "motore estrusore avviato/moteur mouleuse en marche"
+  },
+  {
+   "timer": "T20",
+   "type": "SE",
+   "preset": "DB11.DBW40",
+   "block": "FC15",
+   "net": 23,
+   "title": "",
+   "name": "T20",
+   "comment": "motore estrusore avviato/moteur mouleuse en marche"
+  },
+  {
+   "timer": "T20",
+   "type": "SE",
+   "preset": "DB11.DBW40",
+   "block": "FC1222",
+   "net": 21,
+   "title": "",
+   "name": "T20",
+   "comment": "motore estrusore avviato/moteur mouleuse en marche"
+  },
+  {
+   "timer": "T21",
+   "type": "SE",
+   "preset": "DB11.DBW42",
+   "block": "FC12",
+   "net": 36,
+   "title": "",
+   "name": "T21",
+   "comment": "frizione estrusore inserita/embrayage mouleuse insérée"
+  },
+  {
+   "timer": "T21",
+   "type": "SE",
+   "preset": "DB11.DBW42",
+   "block": "FC15",
+   "net": 27,
+   "title": "",
+   "name": "T21",
+   "comment": "frizione estrusore inserita/embrayage mouleuse insérée"
+  },
+  {
+   "timer": "T21",
+   "type": "SE",
+   "preset": "DB11.DBW42",
+   "block": "FC1222",
+   "net": 25,
+   "title": "",
+   "name": "T21",
+   "comment": "frizione estrusore inserita/embrayage mouleuse insérée"
+  },
+  {
+   "timer": "T22",
+   "type": "SV",
+   "preset": "DB11.DBW44",
+   "block": "FC11",
+   "net": 15,
+   "title": "",
+   "name": "T22",
+   "comment": "esclusione frizione estrusore/exclusion embrayage mouleuse"
+  },
+  {
+   "timer": "T23",
+   "type": "SE",
+   "preset": "DB11.DBW46",
+   "block": "FC40",
+   "net": 2,
+   "title": "",
+   "name": "T23",
+   "comment": "Presenza argilla/Présence argile"
+  },
+  {
+   "timer": "T24",
+   "type": "SE",
+   "preset": "DB11.DBW48",
+   "block": "FC12",
+   "net": 38,
+   "title": "",
+   "name": "T24",
+   "comment": "Aspi destro estrusore/Piocheurs droit mouleuse"
+  },
+  {
+   "timer": "T24",
+   "type": "SE",
+   "preset": "DB11.DBW48",
+   "block": "FC15",
+   "net": 29,
+   "title": "",
+   "name": "T24",
+   "comment": "Aspi destro estrusore/Piocheurs droit mouleuse"
+  },
+  {
+   "timer": "T24",
+   "type": "SE",
+   "preset": "DB11.DBW48",
+   "block": "FC1222",
+   "net": 27,
+   "title": "",
+   "name": "T24",
+   "comment": "Aspi destro estrusore/Piocheurs droit mouleuse"
+  },
+  {
+   "timer": "T25",
+   "type": "SE",
+   "preset": "DB11.DBW50",
+   "block": "FC12",
+   "net": 15,
+   "title": "",
+   "name": "T25",
+   "comment": "max pressione estrusione/max pression mouleuse"
+  },
+  {
+   "timer": "T25",
+   "type": "SE",
+   "preset": "DB11.DBW50",
+   "block": "FC15",
+   "net": 15,
+   "title": "",
+   "name": "T25",
+   "comment": "max pressione estrusione/max pression mouleuse"
+  },
+  {
+   "timer": "T25",
+   "type": "SE",
+   "preset": "DB11.DBW50",
+   "block": "FC1222",
+   "net": 13,
+   "title": "",
+   "name": "T25",
+   "comment": "max pressione estrusione/max pression mouleuse"
+  },
+  {
+   "timer": "T26",
+   "type": "SE",
+   "preset": "DB11.DBW52",
+   "block": "FC12",
+   "net": 17,
+   "title": "",
+   "name": "T26",
+   "comment": "minima pressione estrusione / minime pression mouleuse"
+  },
+  {
+   "timer": "T26",
+   "type": "SE",
+   "preset": "DB11.DBW52",
+   "block": "FC15",
+   "net": 17,
+   "title": "",
+   "name": "T26",
+   "comment": "minima pressione estrusione / minime pression mouleuse"
+  },
+  {
+   "timer": "T26",
+   "type": "SE",
+   "preset": "DB11.DBW52",
+   "block": "FC1222",
+   "net": 15,
+   "title": "",
+   "name": "T26",
+   "comment": "minima pressione estrusione / minime pression mouleuse"
+  },
+  {
+   "timer": "T27",
+   "type": "SE",
+   "preset": "DB11.DBW54",
+   "block": "FC12",
+   "net": 12,
+   "title": "",
+   "name": "T27",
+   "comment": "minimo livello olio estrusore/ minime niveau d'huile mouleuse"
+  },
+  {
+   "timer": "T27",
+   "type": "SE",
+   "preset": "DB11.DBW54",
+   "block": "FC15",
+   "net": 12,
+   "title": "",
+   "name": "T27",
+   "comment": "minimo livello olio estrusore/ minime niveau d'huile mouleuse"
+  },
+  {
+   "timer": "T27",
+   "type": "SE",
+   "preset": "DB11.DBW54",
+   "block": "FC1222",
+   "net": 10,
+   "title": "",
+   "name": "T27",
+   "comment": "minimo livello olio estrusore/ minime niveau d'huile mouleuse"
+  },
+  {
+   "timer": "T28",
+   "type": "SE",
+   "preset": "DB11.DBW56",
+   "block": "FC40",
+   "net": 1,
+   "title": "",
+   "name": "T28",
+   "comment": "Ritardo per attivazione bagnatura/Retard activation mouillage"
+  },
+  {
+   "timer": "T29",
+   "type": "SE",
+   "preset": "DB11.DBW58",
+   "block": "FC12",
+   "net": 2,
+   "title": "",
+   "name": "T29",
+   "comment": "estrusore: inverter avviato /mouleuse: inverter en demarre"
+  },
+  {
+   "timer": "T29",
+   "type": "SE",
+   "preset": "DB11.DBW58",
+   "block": "FC15",
+   "net": 2,
+   "title": "",
+   "name": "T29",
+   "comment": "estrusore: inverter avviato /mouleuse: inverter en demarre"
+  },
+  {
+   "timer": "T29",
+   "type": "SE",
+   "preset": "DB11.DBW58",
+   "block": "FC1222",
+   "net": 2,
+   "title": "",
+   "name": "T29",
+   "comment": "estrusore: inverter avviato /mouleuse: inverter en demarre"
+  },
+  {
+   "timer": "T30",
+   "type": "SE",
+   "preset": "DB11.DBW60",
+   "block": "FC13",
+   "net": 4,
+   "title": "",
+   "name": "T30",
+   "comment": "pompa vuoto avviata / pompe du vide demarre"
+  },
+  {
+   "timer": "T31",
+   "type": "SE",
+   "preset": "DB11.DBW62",
+   "block": "FC13",
+   "net": 3,
+   "title": "",
+   "name": "T31",
+   "comment": "Arresto pompa vuoto/Arret pompe du vide"
+  },
+  {
+   "timer": "T32",
+   "type": "SE",
+   "preset": "DB11.DBW64",
+   "block": "FC40",
+   "net": 2,
+   "title": "",
+   "name": "T32",
+   "comment": "Assenza argilla/Absence argile"
+  },
+  {
+   "timer": "T33",
+   "type": "SE",
+   "preset": "DB11.DBW66",
+   "block": "FC11",
+   "net": 21,
+   "title": "",
+   "name": "T33",
+   "comment": "Degasatore: motore fermo/Malaxeur: moteur arrêté"
+  },
+  {
+   "timer": "T34",
+   "type": "SE",
+   "preset": "DB11.DBW68",
+   "block": "FC11",
+   "net": 23,
+   "title": "",
+   "name": "T34",
+   "comment": "Degasatore: stop frizione/Malaxeur: arret embrayage"
+  },
+  {
+   "timer": "T35",
+   "type": "SE",
+   "preset": "DB11.DBW70",
+   "block": "FC12",
+   "net": 33,
+   "title": "",
+   "name": "T35",
+   "comment": "estrusore: motore fermo/mouleuse: moteur arrêté"
+  },
+  {
+   "timer": "T35",
+   "type": "SE",
+   "preset": "DB11.DBW70",
+   "block": "FC15",
+   "net": 24,
+   "title": "",
+   "name": "T35",
+   "comment": "estrusore: motore fermo/mouleuse: moteur arrêté"
+  },
+  {
+   "timer": "T35",
+   "type": "SE",
+   "preset": "DB11.DBW70",
+   "block": "FC1222",
+   "net": 22,
+   "title": "",
+   "name": "T35",
+   "comment": "estrusore: motore fermo/mouleuse: moteur arrêté"
+  },
+  {
+   "timer": "T36",
+   "type": "SE",
+   "preset": "S5T#200MS",
+   "block": "FC12",
+   "net": 35,
+   "title": "",
+   "name": "T36",
+   "comment": "Estrusore: stop frizione/Mouleuse: arret embroyage"
+  },
+  {
+   "timer": "T36",
+   "type": "SE",
+   "preset": "DB11.DBW72",
+   "block": "FC15",
+   "net": 26,
+   "title": "",
+   "name": "T36",
+   "comment": "Estrusore: stop frizione/Mouleuse: arret embroyage"
+  },
+  {
+   "timer": "T36",
+   "type": "SE",
+   "preset": "DB11.DBW72",
+   "block": "FC1222",
+   "net": 24,
+   "title": "",
+   "name": "T36",
+   "comment": "Estrusore: stop frizione/Mouleuse: arret embroyage"
+  },
+  {
+   "timer": "T37",
+   "type": "SE",
+   "preset": "DB11.DBW74",
+   "block": "FC12",
+   "net": 5,
+   "title": "",
+   "name": "T37",
+   "comment": "Controllo motore estrusore avviato//Temps pour contrôle moteur mouleuse demare"
+  },
+  {
+   "timer": "T37",
+   "type": "SE",
+   "preset": "DB11.DBW74",
+   "block": "FC15",
+   "net": 5,
+   "title": "",
+   "name": "T37",
+   "comment": "Controllo motore estrusore avviato//Temps pour contrôle moteur mouleuse demare"
+  },
+  {
+   "timer": "T39",
+   "type": "SE",
+   "preset": "DB11.DBW78",
+   "block": "FC12",
+   "net": 16,
+   "title": "",
+   "name": "T39",
+   "comment": "Durometro non funzionante"
+  },
+  {
+   "timer": "T39",
+   "type": "SE",
+   "preset": "DB11.DBW78",
+   "block": "FC15",
+   "net": 16,
+   "title": "",
+   "name": "T39",
+   "comment": "Durometro non funzionante"
+  },
+  {
+   "timer": "T39",
+   "type": "SE",
+   "preset": "DB11.DBW78",
+   "block": "FC1222",
+   "net": 14,
+   "title": "",
+   "name": "T39",
+   "comment": "Durometro non funzionante"
+  },
+  {
+   "timer": "T40",
+   "type": "SE",
+   "preset": "DB11.DBW80",
+   "block": "FC30",
+   "net": 4,
+   "title": "",
+   "name": "T40",
+   "comment": "Clock campionamento assorbimento corrente aspi/Clock échantillonnage courant"
+  },
+  {
+   "timer": "T41",
+   "type": "SE",
+   "preset": "DB11.DBW82",
+   "block": "FC30",
+   "net": 5,
+   "title": "",
+   "name": "T41",
+   "comment": "clock raggiungi velocita' in manuale (rampa)/clock pour vitesse en manual"
+  },
+  {
+   "timer": "T42",
+   "type": "SE",
+   "preset": "DB11.DBW84",
+   "block": "FC30",
+   "net": 6,
+   "title": "",
+   "name": "T42",
+   "comment": "clock regolazione lenta/clock régulation lente"
+  },
+  {
+   "timer": "T43",
+   "type": "SE",
+   "preset": "DB11.DBW86",
+   "block": "FC30",
+   "net": 7,
+   "title": "",
+   "name": "T43",
+   "comment": "clock regolazione veloce / clock régulation rapide"
+  },
+  {
+   "timer": "T44",
+   "type": "SE",
+   "preset": "DB11.DBW88",
+   "block": "FC30",
+   "net": 8,
+   "title": "",
+   "name": "T44",
+   "comment": "Clock allarme massima corrente/ Clock alarme courant"
+  },
+  {
+   "timer": "T45",
+   "type": "SE",
+   "preset": "DB11.DBW90",
+   "block": "FC12",
+   "net": 39,
+   "title": "",
+   "name": "T45",
+   "comment": "Aspi sinistro estrusore/Piocheurs gauche mouleuse"
+  },
+  {
+   "timer": "T45",
+   "type": "SE",
+   "preset": "DB11.DBW90",
+   "block": "FC15",
+   "net": 30,
+   "title": "",
+   "name": "T45",
+   "comment": "Aspi sinistro estrusore/Piocheurs gauche mouleuse"
+  },
+  {
+   "timer": "T45",
+   "type": "SE",
+   "preset": "DB11.DBW90",
+   "block": "FC1222",
+   "net": 29,
+   "title": "",
+   "name": "T45",
+   "comment": "Aspi sinistro estrusore/Piocheurs gauche mouleuse"
+  },
+  {
+   "timer": "T46",
+   "type": "SE",
+   "preset": "DB11.DBW92",
+   "block": "FC60",
+   "net": 2,
+   "title": "",
+   "name": "",
+   "comment": ""
+  },
+  {
+   "timer": "T48",
+   "type": "SE",
+   "preset": "S5T#1S",
+   "block": "FC1",
+   "net": 27,
+   "title": "",
+   "name": "T48",
+   "comment": "Ritardo allarme lav. non pronta / Retard alarme Trav. pas prêt"
+  },
+  {
+   "timer": "T50",
+   "type": "SE",
+   "preset": "DB11.DBW100",
+   "block": "FC30",
+   "net": 12,
+   "title": "",
+   "name": "T50",
+   "comment": "corrente aspi inferiore zona lavoro / current under work level"
+  },
+  {
+   "timer": "T51",
+   "type": "SE",
+   "preset": "DB11.DBW102",
+   "block": "FC30",
+   "net": 13,
+   "title": "",
+   "name": "T51",
+   "comment": "corrente aspi sopra zona lavoro / current over work level"
+  },
+  {
+   "timer": "T52",
+   "type": "SE",
+   "preset": "S5T#7S",
+   "block": "FC30",
+   "net": 14,
+   "title": "",
+   "name": "T52",
+   "comment": "corrente sopra zona massima / current over max level"
+  },
+  {
+   "timer": "T53",
+   "type": "SE",
+   "preset": "S5T#5S",
+   "block": "FC98",
+   "net": 2,
+   "title": "",
+   "name": "T53",
+   "comment": "T.per reset contaore lavoro degasatore (cliente)/T compt.malaxeur"
+  },
+  {
+   "timer": "T54",
+   "type": "SE",
+   "preset": "S5T#5S",
+   "block": "FC98",
+   "net": 6,
+   "title": "",
+   "name": "T54",
+   "comment": "T.per reset contaore lavoro estrusore (cliente)/T.compt.mouleuse"
+  },
+  {
+   "timer": "T55",
+   "type": "SE",
+   "preset": "S5T#2S",
+   "block": "FC11",
+   "net": 8,
+   "title": "",
+   "name": "",
+   "comment": ""
+  },
+  {
+   "timer": "T56",
+   "type": "SE",
+   "preset": "S5T#4S",
+   "block": "FC30",
+   "net": 15,
+   "title": "",
+   "name": "",
+   "comment": ""
+  },
+  {
+   "timer": "T57",
+   "type": "SE",
+   "preset": "S5T#2S",
+   "block": "FC12",
+   "net": 36,
+   "title": "",
+   "name": "",
+   "comment": ""
+  },
+  {
+   "timer": "T60",
+   "type": "SV",
+   "preset": "DB11.DBW  120",
+   "block": "FC11",
+   "net": 27,
+   "title": "",
+   "name": "T60",
+   "comment": "Tempo reset inverter G02 degasatore/T. Reset inverter G02"
+  },
+  {
+   "timer": "T61",
+   "type": "SV",
+   "preset": "DB11.DBW  122",
+   "block": "FC12",
+   "net": 41,
+   "title": "",
+   "name": "T61",
+   "comment": "Tempo reset inverter G01 Estrusore /T. Reset G01"
+  },
+  {
+   "timer": "T61",
+   "type": "SV",
+   "preset": "DB11.DBW  122",
+   "block": "FC15",
+   "net": 32,
+   "title": "",
+   "name": "T61",
+   "comment": "Tempo reset inverter G01 Estrusore /T. Reset G01"
+  },
+  {
+   "timer": "T63",
+   "type": "SA",
+   "preset": "S5T#2S",
+   "block": "FC12",
+   "net": 35,
+   "title": "",
+   "name": "",
+   "comment": ""
+  },
+  {
+   "timer": "T64",
+   "type": "SE",
+   "preset": "S5T#2S",
+   "block": "FC12",
+   "net": 11,
+   "title": "",
+   "name": "",
+   "comment": ""
+  },
+  {
+   "timer": "T65",
+   "type": "SE",
+   "preset": "S5T#1S",
+   "block": "FC12",
+   "net": 35,
+   "title": "",
+   "name": "",
+   "comment": ""
+  },
+  {
+   "timer": "T66",
+   "type": "SE",
+   "preset": "S5T#10S",
+   "block": "FC11",
+   "net": 28,
+   "title": "",
+   "name": "",
+   "comment": ""
+  },
+  {
+   "timer": "T67",
+   "type": "SE",
+   "preset": "S5T#6S",
+   "block": "FC11",
+   "net": 28,
+   "title": "",
+   "name": "",
+   "comment": ""
+  },
+  {
+   "timer": "T68",
+   "type": "SE",
+   "preset": "S5T#10S",
+   "block": "FC12",
+   "net": 44,
+   "title": "",
+   "name": "",
+   "comment": ""
+  },
+  {
+   "timer": "T68",
+   "type": "SE",
+   "preset": "S5T#20S",
+   "block": "FC15",
+   "net": 42,
+   "title": "",
+   "name": "",
+   "comment": ""
+  },
+  {
+   "timer": "T69",
+   "type": "SE",
+   "preset": "S5T#2S",
+   "block": "FC12",
+   "net": 44,
+   "title": "",
+   "name": "",
+   "comment": ""
+  },
+  {
+   "timer": "T69",
+   "type": "SE",
+   "preset": "S5T#5S",
+   "block": "FC15",
+   "net": 42,
+   "title": "",
+   "name": "",
+   "comment": ""
+  },
+  {
+   "timer": "T70",
+   "type": "SA",
+   "preset": "DB11.DBW140",
+   "block": "FC13",
+   "net": 5,
+   "title": "",
+   "name": "T70",
+   "comment": "Rit.per stop ventola pompa vuoto/Retard pour arret ventilateur pompe du vide"
+  },
+  {
+   "timer": "T71",
+   "type": "SE",
+   "preset": "S5T#1S",
+   "block": "FC30",
+   "net": 15,
+   "title": "",
+   "name": "T71",
+   "comment": "Allarme per Automatico 2 R.A.V. / R.A.V. Automatic 2 Alarm"
+  },
+  {
+   "timer": "T72",
+   "type": "SE",
+   "preset": "S5T#2S500MS",
+   "block": "FC12",
+   "net": 23,
+   "title": "",
+   "name": "",
+   "comment": ""
+  },
+  {
+   "timer": "T73",
+   "type": "SE",
+   "preset": "S5T#2S500MS",
+   "block": "FC12",
+   "net": 24,
+   "title": "",
+   "name": "",
+   "comment": ""
+  },
+  {
+   "timer": "T74",
+   "type": "SE",
+   "preset": "S5T#25S",
+   "block": "FC12",
+   "net": 25,
+   "title": "",
+   "name": "",
+   "comment": ""
+  },
+  {
+   "timer": "T75",
+   "type": "SE",
+   "preset": "S5T#1S",
+   "block": "FC12",
+   "net": 26,
+   "title": "",
+   "name": "",
+   "comment": ""
+  },
+  {
+   "timer": "T76",
+   "type": "SE",
+   "preset": "S5T#1S",
+   "block": "FC12",
+   "net": 27,
+   "title": "",
+   "name": "",
+   "comment": ""
+  },
+  {
+   "timer": "T77",
+   "type": "SE",
+   "preset": "S5T#1S",
+   "block": "FC12",
+   "net": 28,
+   "title": "",
+   "name": "",
+   "comment": ""
+  },
+  {
+   "timer": "T78",
+   "type": "SE",
+   "preset": "S5T#3S",
+   "block": "FC12",
+   "net": 21,
+   "title": "",
+   "name": "",
+   "comment": ""
+  }
+ ],
+ "network": {
+  "profibus": [
+   {
+    "dp": 20,
+    "name": "G02 Danfoss FC300 (PPO5)",
+    "order_no": "DA02040A.GSD",
+    "missing_bit": "DB400.DBX133.0",
+    "error_bit": null,
+    "symbol_comment": "",
+    "source": "hardware config",
+    "io": "IB256..263, IB264..283"
+   },
+   {
+    "dp": 22,
+    "name": "ACDP01 device (status IB20 / control QB20, parameter channels PQW552–574 / PIW552–564) – only read by the uncalled FC22",
+    "order_no": "ACDP01.GSD",
+    "missing_bit": "DB400.DBX133.2",
+    "error_bit": null,
+    "symbol_comment": "",
+    "source": "hardware config",
+    "io": "IB20..20, IB552..555, IB556..559, IB560..563, IB564..565"
+   }
+  ],
+  "profibus_symbol_only": [],
+  "profinet": [],
+  "baud": "1.5_MBPS",
+  "mpi_partners": []
+ },
+ "io": [
+  {
+   "addr": "I0.0",
+   "name": "SBE20",
+   "comment": "Emergenza generale/Securites generale",
+   "spare": false
+  },
+  {
+   "addr": "I0.1",
+   "name": "SBE21",
+   "comment": "Emergenza generale/Securites generale",
+   "spare": false
+  },
+  {
+   "addr": "I0.2",
+   "name": "SBE22",
+   "comment": "Emergenza generale/Securites generale",
+   "spare": false
+  },
+  {
+   "addr": "I0.3",
+   "name": "E0.3",
+   "comment": "SCORTA EMERGENZA GENERALE//RESERVE SECURITES GENERALE",
+   "spare": true
+  },
+  {
+   "addr": "I0.4",
+   "name": "E0.4",
+   "comment": "SCORTA EMERGENZA GENERALE//RESERVE SECURITES GENERALE",
+   "spare": true
+  },
+  {
+   "addr": "I0.5",
+   "name": "E0.5",
+   "comment": "SCORTA EMERGENZA GENERALE//RESERVE SECURITES GENERALE",
+   "spare": true
+  },
+  {
+   "addr": "I0.6",
+   "name": "SH17",
+   "comment": "Tacitazione allarmi prelav./Arret alarmes pre-travail",
+   "spare": false
+  },
+  {
+   "addr": "I0.7",
+   "name": "SH18",
+   "comment": "Reset allarmi prelavorazione/Reset alarmes pre-travail",
+   "spare": false
+  },
+  {
+   "addr": "I1.0",
+   "name": "SA13_MAN",
+   "comment": "Impianto in manuale//Installation en manuel",
+   "spare": false
+  },
+  {
+   "addr": "I1.1",
+   "name": "SA13_AUTO",
+   "comment": "Impianto automatico//Installation en automatique",
+   "spare": false
+  },
+  {
+   "addr": "I1.2",
+   "name": "SH14",
+   "comment": "Marcia Ciclo Automatico//Demarrage Cycle Automatique",
+   "spare": false
+  },
+  {
+   "addr": "I1.3",
+   "name": "SB15",
+   "comment": "Stop Ciclo Automatico//Stop Cycle Automatique",
+   "spare": false
+  },
+  {
+   "addr": "I1.4",
+   "name": "SA20",
+   "comment": "R.A.V.:0=Esc./1=INC.//R.A.V.:0=EXC./INC.",
+   "spare": false
+  },
+  {
+   "addr": "I1.5",
+   "name": "E1.5",
+   "comment": "Contattori alim. estrusore pos.47/Contacteur de alim. pos.47",
+   "spare": false
+  },
+  {
+   "addr": "I1.6",
+   "name": "SB300",
+   "comment": "Manovra manuale +//Commande manuel +",
+   "spare": false
+  },
+  {
+   "addr": "I1.7",
+   "name": "SB301",
+   "comment": "Manovra manuale -//Commande manuel -",
+   "spare": false
+  },
+  {
+   "addr": "I2.0",
+   "name": "SB302",
+   "comment": "Stop manovra selezionata//Arret commande manuel",
+   "spare": false
+  },
+  {
+   "addr": "I2.1",
+   "name": "SB303",
+   "comment": "Arresto generale manovre manuali//Arret general commande manuel",
+   "spare": false
+  },
+  {
+   "addr": "I2.2",
+   "name": "SA10",
+   "comment": "By-pass portella camera vuoto/By-pass securite chambre vide",
+   "spare": false
+  },
+  {
+   "addr": "I2.3",
+   "name": "SC10",
+   "comment": "Portella camera vuoto/Securite chambre vide",
+   "spare": false
+  },
+  {
+   "addr": "I2.4",
+   "name": "E2.4",
+   "comment": "Cons.Lav.: 1=Pronta per automatico/Cons.Trav.:prêt pour automatique",
+   "spare": false
+  },
+  {
+   "addr": "I2.5",
+   "name": "E2.5",
+   "comment": "Cons.Lav.:0=Allarme/Cons.Trav.:0=Alarme",
+   "spare": false
+  },
+  {
+   "addr": "I2.6",
+   "name": "E2.6",
+   "comment": "Cons.Lav.:1=Arg. su nastro/Cons.Trav.:1=Arg. sur tapis",
+   "spare": false
+  },
+  {
+   "addr": "I2.7",
+   "name": "E2.7",
+   "comment": "Cons.Lav.RISERVA/Cons.Trav.RESERVE",
+   "spare": true
+  },
+  {
+   "addr": "I3.0",
+   "name": "SA16",
+   "comment": "Svuotamento trafilatura/Vidange Trefilage",
+   "spare": false
+  },
+  {
+   "addr": "I3.1",
+   "name": "E3.1",
+   "comment": "SCORTA//RESERVE",
+   "spare": true
+  },
+  {
+   "addr": "I3.2",
+   "name": "SH50",
+   "comment": "Start degasatore/Start malaxeur",
+   "spare": false
+  },
+  {
+   "addr": "I3.3",
+   "name": "SB51",
+   "comment": "Arresto degasatore//Arret malaxeur",
+   "spare": false
+  },
+  {
+   "addr": "I3.4",
+   "name": "QM02A",
+   "comment": "Termico ventilatore degasatore/Termique ventilateur malaxeur",
+   "spare": false
+  },
+  {
+   "addr": "I3.5",
+   "name": "SA52",
+   "comment": "Frizione degasatore INC/ESC//Embrayage malaxeure INC/EXC",
+   "spare": false
+  },
+  {
+   "addr": "I3.6",
+   "name": "SH53",
+   "comment": "Start frizione degasatore/Start embrayage malaxeur",
+   "spare": false
+  },
+  {
+   "addr": "I3.7",
+   "name": "SB54",
+   "comment": "Stop frizione degasatore//Arret embrayage malaxeur",
+   "spare": false
+  },
+  {
+   "addr": "I4.0",
+   "name": "SP02",
+   "comment": "Pressostato frizione degasatore/Pression embrayage malaxeur",
+   "spare": false
+  },
+  {
+   "addr": "I4.1",
+   "name": "SH60",
+   "comment": "Start estrusore/Start mouleuse",
+   "spare": false
+  },
+  {
+   "addr": "I4.2",
+   "name": "SB61",
+   "comment": "Stop estrusore//Arret mouleuse",
+   "spare": false
+  },
+  {
+   "addr": "I4.3",
+   "name": "QM01A",
+   "comment": "Termico ventilatore estrusore/Thermique ventilateur mouleuse",
+   "spare": false
+  },
+  {
+   "addr": "I4.4",
+   "name": "SA62",
+   "comment": "Frizione estrusore INC/ESC//Embrayage mouleuse INC/EXC",
+   "spare": false
+  },
+  {
+   "addr": "I4.5",
+   "name": "SH63",
+   "comment": "Start frizione estrusore/Start embrayage mouleuse",
+   "spare": false
+  },
+  {
+   "addr": "I4.6",
+   "name": "SB64",
+   "comment": "Stop frizione estrusore//Arret embrayage mouleuse",
+   "spare": false
+  },
+  {
+   "addr": "I4.7",
+   "name": "SP01",
+   "comment": "Pressostato frizione estrusore/Pression embrayage mouleuse",
+   "spare": false
+  },
+  {
+   "addr": "I5.0",
+   "name": "SH70",
+   "comment": "Start Aspi/Start piocheurs",
+   "spare": false
+  },
+  {
+   "addr": "I5.1",
+   "name": "SB71",
+   "comment": "Stop Aspi/Arret Piocheurs",
+   "spare": false
+  },
+  {
+   "addr": "I5.2",
+   "name": "QM03",
+   "comment": "Termico aspi destro estrusore/Thermique piocheurs droit mouleuse",
+   "spare": false
+  },
+  {
+   "addr": "I5.3",
+   "name": "QM04",
+   "comment": "Termico aspi sinistro/Thermique piocheurs gauche mouleuse",
+   "spare": false
+  },
+  {
+   "addr": "I5.4",
+   "name": "SA80",
+   "comment": "Bagnatura ESC./INC.//System de mouillage EXC./INC.",
+   "spare": false
+  },
+  {
+   "addr": "I5.5",
+   "name": "SP11A",
+   "comment": "Min. pressione estrusione/Min. pression mouleuse",
+   "spare": false
+  },
+  {
+   "addr": "I5.6",
+   "name": "SP11B",
+   "comment": "Max pressione estrusione/Max. pression mouleuse",
+   "spare": false
+  },
+  {
+   "addr": "I5.7",
+   "name": "SL02",
+   "comment": "Livello olio mattoniera/Niveau d'huile mouleuse",
+   "spare": false
+  },
+  {
+   "addr": "I6.0",
+   "name": "SP03",
+   "comment": "Pressostato olio degasatore(predisposizione)/Pression huile malaxeur(prédisposé)",
+   "spare": false
+  },
+  {
+   "addr": "I6.1",
+   "name": "SH90",
+   "comment": "Start pompa vuoto/Start pompe du vide",
+   "spare": false
+  },
+  {
+   "addr": "I6.2",
+   "name": "SB91",
+   "comment": "Stop pompa vuoto//Arret pompe du vide",
+   "spare": false
+  },
+  {
+   "addr": "I6.3",
+   "name": "KM07T_KM07L",
+   "comment": "Pompa vuoto avviata/Pompe du vide demarre",
+   "spare": false
+  },
+  {
+   "addr": "I6.4",
+   "name": "FR07_QM08_QM09",
+   "comment": "Termici scattati pompa vuoto/Thermique pompe du vide",
+   "spare": false
+  },
+  {
+   "addr": "I6.5",
+   "name": "Q10",
+   "comment": "Comando ventola pompa vuoto/Commande vent. pumpe du vide",
+   "spare": false
+  },
+  {
+   "addr": "I6.6",
+   "name": "K10",
+   "comment": "Allarme pompa vuoto/Alarme pompe du vide",
+   "spare": false
+  },
+  {
+   "addr": "I6.7",
+   "name": "SA100",
+   "comment": "Comando Locale/Remoto//Commande Local/Distance (JP20)",
+   "spare": false
+  },
+  {
+   "addr": "I7.0",
+   "name": "SB101",
+   "comment": "Prova spinta estrusore/Epreuve poussee mouleuse",
+   "spare": false
+  },
+  {
+   "addr": "I7.1",
+   "name": "SH114",
+   "comment": "Marcia Ciclo Automatico(JP20)//Demarrage Cycle Automatique(JP20)",
+   "spare": false
+  },
+  {
+   "addr": "I7.2",
+   "name": "SB115",
+   "comment": "Stop Ciclo Automatico (JP20)//Stop Cycle Automatique (JP20)",
+   "spare": false
+  },
+  {
+   "addr": "I7.3",
+   "name": "E7.3",
+   "comment": "Cons.tagl.:1=tagl. in auto./Cons.Coup.:1=Coupeur en automatique",
+   "spare": false
+  },
+  {
+   "addr": "I7.4",
+   "name": "E7.4",
+   "comment": "Cons.tagl.RISERVA./Cons.Coup.RESERVE",
+   "spare": true
+  },
+  {
+   "addr": "I7.5",
+   "name": "E7.5",
+   "comment": "SCORTA//RESERVE",
+   "spare": true
+  },
+  {
+   "addr": "I7.6",
+   "name": "E7.6",
+   "comment": "SCORTA//RESERVE",
+   "spare": true
+  },
+  {
+   "addr": "I7.7",
+   "name": "E7.7",
+   "comment": "SCORTA//RESERVE",
+   "spare": true
+  },
+  {
+   "addr": "I8.0",
+   "name": "E8.0",
+   "comment": "SCORTA//RESERVE",
+   "spare": true
+  },
+  {
+   "addr": "I8.1",
+   "name": "E8.1",
+   "comment": "SCORTA//RESERVE",
+   "spare": true
+  },
+  {
+   "addr": "I8.2",
+   "name": "E8.2",
+   "comment": "SCORTA//RESERVE",
+   "spare": true
+  },
+  {
+   "addr": "I8.3",
+   "name": "E8.3",
+   "comment": "SCORTA//RESERVE",
+   "spare": true
+  },
+  {
+   "addr": "I8.4",
+   "name": "E8.4",
+   "comment": "SCORTA//RESERVE",
+   "spare": true
+  },
+  {
+   "addr": "I8.5",
+   "name": "E8.5",
+   "comment": "SCORTA//RESERVE",
+   "spare": true
+  },
+  {
+   "addr": "I8.6",
+   "name": "E8.6",
+   "comment": "SCORTA//RESERVE",
+   "spare": true
+  },
+  {
+   "addr": "I8.7",
+   "name": "E8.7",
+   "comment": "SCORTA//RESERVE",
+   "spare": true
+  },
+  {
+   "addr": "I9.0",
+   "name": "E9.0",
+   "comment": "SCORTA//RESERVE",
+   "spare": true
+  },
+  {
+   "addr": "I9.1",
+   "name": "E9.1",
+   "comment": "SCORTA//RESERVE",
+   "spare": true
+  },
+  {
+   "addr": "I9.2",
+   "name": "E9.2",
+   "comment": "SCORTA//RESERVE",
+   "spare": true
+  },
+  {
+   "addr": "I9.3",
+   "name": "E9.3",
+   "comment": "SCORTA//RESERVE",
+   "spare": true
+  },
+  {
+   "addr": "I9.4",
+   "name": "E9.4",
+   "comment": "SCORTA//RESERVE",
+   "spare": true
+  },
+  {
+   "addr": "I9.5",
+   "name": "E9.5",
+   "comment": "SCORTA//RESERVE",
+   "spare": true
+  },
+  {
+   "addr": "I9.6",
+   "name": "E9.6",
+   "comment": "SCORTA//RESERVE",
+   "spare": true
+  },
+  {
+   "addr": "I9.7",
+   "name": "E9.7",
+   "comment": "SCORTA//RESERVE",
+   "spare": true
+  },
+  {
+   "addr": "I124.0",
+   "name": "P1",
+   "comment": "CONTAT. ENERGIA 1imp=100W/h//COMPTEUR ENERGIE 1imp=100W/h",
+   "spare": false
+  },
+  {
+   "addr": "I124.1",
+   "name": "GD2",
+   "comment": "24Vdc Sitop Select//24Vdc Sitop Select",
+   "spare": false
+  },
+  {
+   "addr": "I124.2",
+   "name": "13",
+   "comment": "24Vdc interno quadro//24Vdc interne armoire general enclanchees",
+   "spare": false
+  },
+  {
+   "addr": "I124.3",
+   "name": "13A",
+   "comment": "24Vdc Mattoniera//24Vdc Mouleuse",
+   "spare": false
+  },
+  {
+   "addr": "I124.4",
+   "name": "13P",
+   "comment": "24Vdc Pulpito-Pulsantiere//24Vdc Pupitre-Boite a boutons",
+   "spare": false
+  },
+  {
+   "addr": "I124.5",
+   "name": "13CON",
+   "comment": "24Vdc Consensi//24Vdc Consentement",
+   "spare": false
+  },
+  {
+   "addr": "I124.6",
+   "name": "KST1",
+   "comment": "ALLARME TEMPERATURA QUADRO//ALARME TEMPERATURE ARMOIRE",
+   "spare": false
+  },
+  {
+   "addr": "I124.7",
+   "name": "K1",
+   "comment": "Comandi generali inseriti//Commandes generales enclanchees",
+   "spare": false
+  },
+  {
+   "addr": "I125.0",
+   "name": "RIP",
+   "comment": "Controllo apertura contattori//Controle ouverture contacteurs",
+   "spare": false
+  },
+  {
+   "addr": "I125.1",
+   "name": "SH11",
+   "comment": "Inserzione comandi generali/Insertion commande general",
+   "spare": false
+  },
+  {
+   "addr": "I125.2",
+   "name": "SBE100",
+   "comment": "Emergenza generale Q.E.//Securites generale A.E.",
+   "spare": false
+  },
+  {
+   "addr": "I125.3",
+   "name": "SBE101",
+   "comment": "Emergenza generale pulpito//Securite generale pupitre",
+   "spare": false
+  },
+  {
+   "addr": "I125.4",
+   "name": "SBE01",
+   "comment": "Emergenza generale JP20//Securite generale JP20",
+   "spare": false
+  },
+  {
+   "addr": "I125.5",
+   "name": "E125.5",
+   "comment": "SCORTA EMERGENZA GENERALE//RESERVE SECURITES GENERALE",
+   "spare": true
+  },
+  {
+   "addr": "I125.6",
+   "name": "E125.6",
+   "comment": "SCORTA EMERGENZA GENERALE//RESERVE SECURITES GENERALE",
+   "spare": true
+  },
+  {
+   "addr": "I125.7",
+   "name": "E125.7",
+   "comment": "SCORTA EMERGENZA GENERALE//RESERVE SECURITES GENERALE",
+   "spare": true
+  },
+  {
+   "addr": "I126.0",
+   "name": "E126.0",
+   "comment": "ALLARME PTC DEGASATORE//ALARME PTC MALAXEUR",
+   "spare": false
+  },
+  {
+   "addr": "I126.1",
+   "name": "E126.1",
+   "comment": "ALLARME PTC ESTRUSORE//ALARME PTC MOULEUSE",
+   "spare": false
+  },
+  {
+   "addr": "I126.2",
+   "name": "E126.2",
+   "comment": "AVVIAMENTO DEGASATORE 0=INVERTER 1=DIRETTO//DÉMAR. MALAXEUR 0=VARIATEUR 1=DIRECT",
+   "spare": false
+  },
+  {
+   "addr": "I126.3",
+   "name": "E126.3",
+   "comment": "ALLARME TERMICO DEGASATORE//ALARME TERMIQUE MALAXEUR",
+   "spare": false
+  },
+  {
+   "addr": "I126.4",
+   "name": "E126.4",
+   "comment": "AVVIAMENTO DIRETTO DEGASATORE AVVIATO//DÉMARRAGE DIRECT MALAXEUR LANCEE",
+   "spare": false
+  },
+  {
+   "addr": "I126.5",
+   "name": "E126.5",
+   "comment": "AVV. ESTR. 0=INVERTER 1=DIRETTO//DÉMARRAGE MOULEUSE 0=VARIATEUR 1=DIRECT",
+   "spare": false
+  },
+  {
+   "addr": "I126.6",
+   "name": "E126.6",
+   "comment": "ALLARME TERMICO ESTRUSORE//ALARME TERMIQUE MOULEUSE",
+   "spare": false
+  },
+  {
+   "addr": "I126.7",
+   "name": "E126.7",
+   "comment": "AVVIAMENTO DIRETTO ESTRUSORE AVVIATO//DÉMARRAGE DIRECT MOULEUSE LANCEE",
+   "spare": false
+  },
+  {
+   "addr": "Q12.0",
+   "name": "SH14_L",
+   "comment": "Lampada marcia automatico/Lampe demarrage automatique",
+   "spare": false
+  },
+  {
+   "addr": "Q12.1",
+   "name": "KA81",
+   "comment": "Cons.Lav.:1=Start arg.in auto./Cons.Trav.:1=Demarre arg.en automatique",
+   "spare": false
+  },
+  {
+   "addr": "Q12.2",
+   "name": "KA82",
+   "comment": "Cons.Lav.:1=Svuot.nastri attivato/Cons.Trav.:1=Vidage tapis activé",
+   "spare": false
+  },
+  {
+   "addr": "Q12.3",
+   "name": "A8.3",
+   "comment": "Cons.Lav.RISERVA/Cons.Trav.RESERVE",
+   "spare": true
+  },
+  {
+   "addr": "Q12.4",
+   "name": "A8.4",
+   "comment": "Cons.Lav.RISERVA/Cons.Trav.RESERVE",
+   "spare": true
+  },
+  {
+   "addr": "Q12.5",
+   "name": "SH50_L",
+   "comment": "Luce puls.inverter degasatore avviato/Lampe boutons inverter malaxeur demarre",
+   "spare": false
+  },
+  {
+   "addr": "Q12.6",
+   "name": "KM02A",
+   "comment": "Ventilatore motore degasatore/Ventilateur moteur malaxeur",
+   "spare": false
+  },
+  {
+   "addr": "Q12.7",
+   "name": "YV02",
+   "comment": "Frizione degasatore/Embrayage malaxeur",
+   "spare": false
+  },
+  {
+   "addr": "Q13.0",
+   "name": "SH60_L",
+   "comment": "Luce puls.inverter estrusore/Lampe bouton inverter mouleuse",
+   "spare": false
+  },
+  {
+   "addr": "Q13.1",
+   "name": "KM01A",
+   "comment": "Ventilatore estrusore/Ventilateur mouleuse",
+   "spare": false
+  },
+  {
+   "addr": "Q13.2",
+   "name": "YV01",
+   "comment": "Frizione estrusore/Embrayage mouleuse",
+   "spare": false
+  },
+  {
+   "addr": "Q13.3",
+   "name": "KM03",
+   "comment": "Aspi destro estrusore/Piocheurs droit mouleuse",
+   "spare": false
+  },
+  {
+   "addr": "Q13.4",
+   "name": "KM04",
+   "comment": "Aspi sinistro estrusore/Piocheurs gauche mouleuse",
+   "spare": false
+  },
+  {
+   "addr": "Q13.5",
+   "name": "YV05",
+   "comment": "Elettrovalvola generale acqua/Electrovanne generale eau",
+   "spare": false
+  },
+  {
+   "addr": "Q13.6",
+   "name": "HL80",
+   "comment": "Max. pressione estrusore/Max. pression mouleuse",
+   "spare": false
+  },
+  {
+   "addr": "Q13.7",
+   "name": "KM07L_KM07S_K",
+   "comment": "Marcia Pompa vuoto/Demarrage pompe de vide",
+   "spare": false
+  },
+  {
+   "addr": "Q14.0",
+   "name": "KM08",
+   "comment": "Ventilatore pompa vuoto/Ventilateur pompe du vide",
+   "spare": false
+  },
+  {
+   "addr": "Q14.1",
+   "name": "KM09",
+   "comment": "Lubrificazione pompa vuoto/Lubrification pompe du vide",
+   "spare": false
+  },
+  {
+   "addr": "Q14.2",
+   "name": "SH114_A",
+   "comment": "Lampada marcia automatico(JP20)/Lampe demarrage automatique(JP20)",
+   "spare": false
+  },
+  {
+   "addr": "Q14.3",
+   "name": "KA103",
+   "comment": "Cons.tagl.:1=estr.in auto./Cons.coup.:1=mouleuse en automatique",
+   "spare": false
+  },
+  {
+   "addr": "Q14.4",
+   "name": "A10.4",
+   "comment": "Cons.tagl.SCORTA/Cons.coup. RESERVE",
+   "spare": true
+  },
+  {
+   "addr": "Q14.5",
+   "name": "A10.5",
+   "comment": "SCORTA//RESERVE",
+   "spare": true
+  },
+  {
+   "addr": "Q14.6",
+   "name": "A10.6",
+   "comment": "SCORTA//RESERVE",
+   "spare": true
+  },
+  {
+   "addr": "Q14.7",
+   "name": "A10.7",
+   "comment": "SCORTA//RESERVE",
+   "spare": true
+  },
+  {
+   "addr": "Q15.0",
+   "name": "A11.0",
+   "comment": "SCORTA//RESERVE",
+   "spare": true
+  },
+  {
+   "addr": "Q15.1",
+   "name": "A11.1",
+   "comment": "SCORTA//RESERVE",
+   "spare": true
+  },
+  {
+   "addr": "Q15.2",
+   "name": "A11.2",
+   "comment": "SCORTA//RESERVE",
+   "spare": true
+  },
+  {
+   "addr": "Q15.3",
+   "name": "A11.3",
+   "comment": "SCORTA//RESERVE",
+   "spare": true
+  },
+  {
+   "addr": "Q15.4",
+   "name": "A11.4",
+   "comment": "SCORTA//RESERVE",
+   "spare": true
+  },
+  {
+   "addr": "Q15.5",
+   "name": "A11.5",
+   "comment": "SCORTA//RESERVE",
+   "spare": true
+  },
+  {
+   "addr": "Q15.6",
+   "name": "A11.6",
+   "comment": "SCORTA//RESERVE",
+   "spare": true
+  },
+  {
+   "addr": "Q15.7",
+   "name": "A11.7",
+   "comment": "SCORTA//RESERVE",
+   "spare": true
+  },
+  {
+   "addr": "Q124.0",
+   "name": "HA10",
+   "comment": "Allarme sonoro prelav./Alarme sonore pre-travail",
+   "spare": false
+  },
+  {
+   "addr": "Q124.1",
+   "name": "SH17_A",
+   "comment": "Tacitazione allarmi prelav./Arret alarmes pre-travail",
+   "spare": false
+  },
+  {
+   "addr": "Q124.2",
+   "name": "SH18_A",
+   "comment": "Reset allarmi prelavorazione/Reset alarmes pre-travail",
+   "spare": false
+  },
+  {
+   "addr": "Q124.3",
+   "name": "HL12",
+   "comment": "Presenza allarmi prelav./Présence alarmes pre-travail",
+   "spare": false
+  },
+  {
+   "addr": "Q124.4",
+   "name": "HA12",
+   "comment": "Preavviso lavoro prelav./Preavis travail pre-travail",
+   "spare": false
+  },
+  {
+   "addr": "Q124.5",
+   "name": "A124.5",
+   "comment": "AVVIAMENTO DIRETTO DEGASATORE POS.47//DÉMARRAGE DIRECT MALAXEUR POS.47",
+   "spare": false
+  },
+  {
+   "addr": "Q124.6",
+   "name": "A124.6",
+   "comment": "AVVIAMENTO DIRETTO ESTRUSORE POS.47//DÉMARRAGE DIRECT MOULEUSE POS.47",
+   "spare": false
+  },
+  {
+   "addr": "Q124.7",
+   "name": "A124.7",
+   "comment": "SCORTA//RESERVE",
+   "spare": true
+  },
+  {
+   "addr": "Q125.0",
+   "name": "A125.0",
+   "comment": "SCORTA//RESERVE",
+   "spare": true
+  },
+  {
+   "addr": "Q125.1",
+   "name": "A125.1",
+   "comment": "SCORTA//RESERVE",
+   "spare": true
+  },
+  {
+   "addr": "Q125.2",
+   "name": "A125.2",
+   "comment": "SCORTA//RESERVE",
+   "spare": true
+  },
+  {
+   "addr": "Q125.3",
+   "name": "A125.3",
+   "comment": "SCORTA//RESERVE",
+   "spare": true
+  },
+  {
+   "addr": "Q125.4",
+   "name": "A125.4",
+   "comment": "SCORTA//RESERVE",
+   "spare": true
+  },
+  {
+   "addr": "Q125.5",
+   "name": "A125.5",
+   "comment": "SCORTA//RESERVE",
+   "spare": true
+  },
+  {
+   "addr": "Q125.6",
+   "name": "A125.6",
+   "comment": "SCORTA//RESERVE",
+   "spare": true
+  },
+  {
+   "addr": "Q125.7",
+   "name": "A125.7",
+   "comment": "SCORTA//RESERVE",
+   "spare": true
+  }
+ ],
+ "not_called_blocks": [
+  "FC12",
+  "FC140",
+  "FC15",
+  "FC22",
+  "FC80"
+ ],
+ "findings": [
+  {
+   "sev": "critical",
+   "title": "Extruder control removed from this PLC: FC12 is no longer called",
+   "detail": "OB1 no longer calls FC12 \"estrusore\"; the new FC1222 replaces it but without the inverter call (FB215 InvG01Estr, now only in the uncalled FC15) and it writes the extruder commands to Q9.0 (motor started), Q9.1 (fan), Q9.2 (clutch) and Q9.6 – addresses with NO output module in this hardware (DO only at Q12–15 and Q124–125). The real outputs SH60_L Q13.0 (lamp), KM01A Q13.1 (extruder fan), YV01 Q13.2 (extruder clutch), HL80 Q13.6 (max-pressure lamp) and A124.6 Q124.6 (direct start) are written by nobody any more. Either the extruder is now driven from somewhere else, or this is an intermediate version. BrickMon follows the logical clutch state Q9.2 for extrusion time and the extruder group."
+  },
+  {
+   "sev": "warning",
+   "title": "CPU has no Ethernet port",
+   "detail": "CPU 314C-2 DP: MPI (address 2, 187.5 kbit/s) + PROFIBUS DP master (1.5 Mbit/s). Use an Ethernet→MPI gateway (S7/RFC1006). If the déchargeur (MPI 12) and the mouleuse (MPI 2) are on the same MPI cable, ONE gateway serves both: same IP, slot/target 12 for the déchargeur and 2 for the mouleuse."
+  },
+  {
+   "sev": "warning",
+   "title": "Hardware: extruder inverter G01 (DP21) removed, new ACDP01 slave DP22",
+   "detail": "PROFIBUS now has DP20 (G02 degasser, Danfoss) and DP22 \"ACDP01\" (status byte IB20, control byte QB20, 4 write channels PQW552–566 and 4 read channels PIW552–565). DP22 is read only by FC22, which is not called – the PLC does not use this device yet. Extruder speed, current and pressure values (DB22.DBD124–144, DBD196) are no longer written."
+  },
+  {
+   "sev": "warning",
+   "title": "Extruder protections switched off in FC1222",
+   "detail": "Alarms \"inverter G01 absent\" (77.7), \"PTC over-temperature\" (77.2), \"thermal trip direct start\" (77.4), \"direct start\" (77.3), \"clutch pressure SP01\" (77.5) and \"hardness meter\" (76.4) are ANDed with \"OFF\". The extruder motor PTC / thermal inputs (E126.1, E126.6) are therefore no longer alarmed – BrickMon evaluates them as shadow alarms where the signal is still wired."
+  },
+  {
+   "sev": "warning",
+   "title": "Extrusion pressure no longer measured",
+   "detail": "DB22.DBD196 (pressure, scaled from PEW754 by the old FC12) is not written any more but FC1222 still uses it for the max/min pressure alarms (76.2 / 124.0 / 124.1 with SP11A/SP11B). The pressure trend was removed from BrickMon."
+  },
+  {
+   "sev": "warning",
+   "title": "Manual \"stop selected manoeuvre\" push-button disabled",
+   "detail": "FC7: \"UN SB302; UN ON = #TEMP0\" – the stop button of the selected manual manoeuvre (SB302, I2.0) is ignored; only the general stop SB303 still works."
+  },
+  {
+   "sev": "info",
+   "title": "Alarm 10, 26, 35, 37, 40 disabled with \"OFF\" (M0.0)",
+   "detail": "Degasser oil-pressure switch SP03 is marked \"predisposizione\" (prepared, not installed); its alarm is ANDed with OFF. Nothing to monitor until the switch is fitted."
+  },
+  {
+   "sev": "info",
+   "title": "Inverter process data are read with SFC14 into FB215 instances",
+   "detail": "G02 degasser (DP20, PPO5 at 256/264) is read with DPRD_DAT – outside the 128-byte process image. FB215 publishes run (DBX0.0), no-fault (DBX0.1), ready (DBX0.2) and six scaled PCD values (DBD124…144) in DB21 / DB22; BrickMon trends them. Their meaning depends on Danfoss parameter 9-16 (PCD read configuration) – check it on the drives to label current / power / torque."
+  },
+  {
+   "sev": "info",
+   "title": "Each motor can run direct-on-line instead of via its inverter",
+   "detail": "E126.2 / E126.5 select \"direct start\" for the degasser / extruder (M10.0 / M20.0); outputs A124.5 / A124.6 then start them through contactors pos.47. In that mode the inverter values are meaningless and BrickMon uses the contactor feedback E126.4 / E126.7."
+  },
+  {
+   "sev": "info",
+   "title": "Energy is counted from meter pulses in the PLC",
+   "detail": "FC8 counts the P1 pulses (100 Wh each) on a rising edge every scan. If the scan ever exceeds the pulse width pulses are lost; at 100 Wh per pulse and a few hundred kW the pulse rate is ~1 Hz, fine for this CPU."
+  },
+  {
+   "sev": "info",
+   "title": "No production counter in this PLC",
+   "detail": "The extruder does not count bricks (the cutter does). BrickMon measures extrusion time (clutch engaged), AUTO time, stops with their cause, energy and kWh per extrusion hour; the hour meters DB96–DB99 are shown as is."
+  },
+  {
+   "sev": "info",
+   "title": "Pressure and current analogs",
+   "detail": "Extrusion pressure PEW754 is scaled 0–85 into DB22.DBD196 (compared with the max set-point DB22.DBD188); cutter-feeder (aspi) current PEW752 is scaled into DB30.DBD0 and drives the automatic speed regulation REG_MAT (FC30). Both are trended every poll."
+  },
+  {
+   "sev": "info",
+   "title": "New degasser overload supervision",
+   "detail": "FC11 compares the G02 value DB21.DBD132 with 210 (10 s, M50.0) and 230 (6 s, M50.1) → alarms 79.7 and 78.0; 78.0 also removes the AUTO conditions (M3.2 now also needs no alarm 78.0 / 78.2 / 77.2). BrickMon trends DB21.DBD132."
+  },
+  {
+   "sev": "info",
+   "title": "Other changes in this version",
+   "detail": "REG_MAT (FC30): automatic speed regulation is forced on in AUTO (\"M30.0 OR ON\"); the aspi max-current alarm timer T52 is now 7 s fixed and T71 1 s fixed. FC1: the \"supply contactors pos.47 not closed\" alarm (72.1) is disabled; a RESET now also re-arms the contactor-opening check. FC40 wetting: new timer T17 (9 s) and a second water output Q14.5 driven with spare input I8.0 (alarm 79.3 when missing). FC98: hour meters copied to the new DB1 on three fixed dates (DB500.DBW13 = 4697 / 8281 / 1113). Uncalled: FC12, FC15, FC22, FC80, FC140."
+  }
+ ],
+ "sequence_bits": [
+  {
+   "addr": "M10.0",
+   "name": "M10.0",
+   "comment": "1=marcia diretta motore degasatore / 1=Demarrage Direct moteur Malaxeur",
+   "blocks": [
+    "FC11"
+   ]
+  },
+  {
+   "addr": "M10.2",
+   "name": "M10.2",
+   "comment": "Degasatore: frizione con inverter/Malaxeur: demarrage embrayage (avec inverter)",
+   "blocks": [
+    "FC11"
+   ]
+  },
+  {
+   "addr": "M10.4",
+   "name": "M10.4",
+   "comment": "Degasatore: frizione chiusa in automatico/Malaxeur: embrayage en automatique",
+   "blocks": [
+    "FC11"
+   ]
+  },
+  {
+   "addr": "M15.0",
+   "name": "M15.0",
+   "comment": "Abilita acqua/Activation mouillage",
+   "blocks": [
+    "FC40"
+   ]
+  },
+  {
+   "addr": "M20.0",
+   "name": "M20.0",
+   "comment": "1=marcia diretta motore estrusore / 1=Demarrage Direct moteur Mouleuse",
+   "blocks": [
+    "FC12",
+    "FC1222",
+    "FC15"
+   ]
+  },
+  {
+   "addr": "M20.2",
+   "name": "M20.2",
+   "comment": "Estrusore: frizione con inverter / Mouleuse: embrayage (avec inverter)",
+   "blocks": [
+    "FC12",
+    "FC1222",
+    "FC15"
+   ]
+  },
+  {
+   "addr": "M20.4",
+   "name": "M20.4",
+   "comment": "Estrusore: frizione in automatico / Mouleuse: embrayage en automatique",
+   "blocks": [
+    "FC12",
+    "FC1222",
+    "FC15"
+   ]
+  },
+  {
+   "addr": "M3.1",
+   "name": "M3.1",
+   "comment": "Tacitazione allarmi /Arret alarmes",
+   "blocks": [
+    "FC1"
+   ]
+  },
+  {
+   "addr": "M32.4",
+   "name": "M32.4",
+   "comment": "Stop Degas. e Sirena Interm / Arret malaxeur+Sirene",
+   "blocks": [
+    "FC30"
+   ]
+  },
+  {
+   "addr": "M80.0",
+   "name": "",
+   "comment": "",
+   "blocks": [
+    "FC98"
+   ]
+  }
+ ],
+ "counts": {
+  "alarms": 57,
+  "drives": 2,
+  "cylinders": 3,
+  "timers": 99,
+  "io": 152
+ }
+}

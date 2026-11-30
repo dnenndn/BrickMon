@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BRICKMON – line monitor</title>
+<link rel="stylesheet" href="/static/vendor/uPlot.min.css">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">▦</span> BRICKMON <select id="machine" class="hidden" title="Machine"></select> <span id="site" class="muted"></span></div>
+  <nav id="nav">
+    <a href="#/plant" id="navplant" class="hidden">Plant</a>
+    <a href="#/overview">Overview</a>
+    <a href="#/alarms">Alarms</a>
+    <a href="#/production">Production</a>
+    <a href="#/maintenance">Maintenance</a>
+    <a href="#/trends">Trends</a>
+    <a href="#/events">Event log</a>
+    <a href="#/insights">Insights</a>
+    <a href="#/ai">AI</a>
+    <a href="#/diagnose">Diagnose</a>
+    <a href="#/watch">Watch &amp; Force</a>
+    <a href="#/network">Network</a>
+    <a href="#/system">System</a>
+  </nav>
+  <div class="hdr-right">
+    <span id="conn" class="pill">…</span>
+    <span id="clock" class="muted"></span>
+    <button id="loginBtn" class="ghost">🔒 PIN</button>
+  </div>
+</header>
+<div id="banner"></div>
+<main id="view"></main>
+<div id="modal" class="modal hidden"><div class="modal-box"><button class="modal-x" onclick="closeModal()">✕</button><div id="modal-body"></div></div></div>
+<script src="/static/vendor/uPlot.iife.min.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+﻿Index;Name;Bench;Valve UP;Feedback UP;Valve DN;Feedback DN;Timeout s;Error UP bit;Error DN bit;Counter word
+0;Entrance rollers lift – short bench;Short bench;Q30.0;I30.5;Q30.1;I30.6;5.0;monitor;monitor;
+1;Entrance rollers lift – long bench;Long bench;Q30.2;I30.7;Q30.3;I31.0;5.0;monitor;monitor;
+2;Barrier at rollers – short bench;Short bench;Q30.4;I31.3;Q30.5;I31.4;5.0;monitor;monitor;
+3;Barrier end of 2nd entrance rollers;Entrance rollers;Q30.6;I31.6;Q30.7;I31.7;5.0;monitor;monitor;
+4;Input pusher – short bench;Short bench;Q31.0;I32.3;Q31.1;I32.4;5.0;monitor;monitor;
+5;Input pusher – long bench;Long bench;Q31.2;I33.3;Q31.3;I33.4;5.0;monitor;monitor;
+6;Gripper entrance rollers (open);Entrance rollers;Q31.5;I34.1;Q31.4;;5.0;monitor;monitor;
+7;Hold-material barrier on rakes – short bench;Short bench;Q40.0;I40.3;Q40.1;I40.4;5.0;monitor;monitor;
+8;Rakes – short bench;Short bench;NOT Q40.2;I40.2;Q40.2;I40.1;5.0;monitor;monitor;
+9;1st stop after rakes – short bench;Short bench;Q40.3;I40.6;NOT Q40.3;I40.5;5.0;monitor;monitor;
+10;Output pusher – short bench;Short bench;Q40.4;I39.1;Q40.5;I39.2;5.0;monitor;monitor;
+11;Servo pusher lift – short bench;Short bench;Q41.4;I42.4;Q41.5;I42.5;5.0;monitor;monitor;
+12;Rakes – long bench;Long bench;NOT Q50.2;I50.2;Q50.2;I50.1;5.0;monitor;monitor;
+13;1st stop after rakes – long bench;Long bench;Q50.3;I50.6;NOT Q50.3;I50.5;5.0;monitor;monitor;
+14;Output pusher – long bench;Long bench;Q50.4;I49.1;Q50.5;I49.2;5.0;monitor;monitor;
+15;Ribaltina (tilting) – long bench;Long bench;Q51.2;I51.7;Q51.3;I52.0;5.0;monitor;monitor;
+16;Servo pusher lift – long bench;Long bench;Q51.4;I52.4;Q51.5;I52.5;5.0;monitor;monitor;
+17;Hydraulic wagon pusher under robots;Wagon / kiln;Q2.1;I1.5;Q2.2;I1.4;25.0;monitor;monitor;
+18;Gripper head 1 rotation 90° / 0°;Line gripper;Q103.2;I104.0;Q103.3;I103.6;5.0;monitor;monitor;
+19;Gripper head 2 rotation 90° / 0°;Line gripper;Q103.5;I104.6;Q103.6;I104.4;5.0;monitor;monitor;
+20;Gripper head 3 rotation 90° / 0°;Line gripper;Q104.0;I105.4;Q104.1;I105.2;5.0;monitor;monitor;
+21;Gripper head 4 rotation 90° / 0°;Line gripper;Q104.3;I106.2;Q104.4;I106.0;5.0;monitor;monitor;
+22;Gripper head 5 rotation 90° / 0°;Line gripper;Q104.6;I107.0;Q104.7;I106.6;5.0;monitor;monitor;
+23;Gripper head 6 rotation 90° / 0°;Line gripper;Q105.1;I107.6;Q105.2;I107.4;5.0;monitor;monitor;
+24;Gripper heads approach / move apart;Line gripper;Q101.6;I103.4;Q101.7;I103.5;5.0;monitor;monitor;

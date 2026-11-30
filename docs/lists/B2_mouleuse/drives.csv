@@ -1,0 +1,3 @@
+﻿Tag;Name;PIW/PQW;DP address;Command byte;Run bit;Fault bit;Driver FC;Called in;Disabled in PLC
+G02;G02 Degasser (malaxeur) motor;256;20;;DB21.DBX0.0;DB21.DBX0.1;FB215 FC300Danfoss_DP_v1;FC11;False
+G01;G01 Extruder (mouleuse) motor;284;;;DB22.DBX0.0;DB22.DBX0.1;FB215 FC300Danfoss_DP_v1;FC12;True

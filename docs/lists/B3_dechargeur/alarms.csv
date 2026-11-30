@@ -1,0 +1,300 @@
+﻿No;Group;Alarm bit;Latched (S);Disabled in PLC;Monitored as shadow alarm;Text;Block;Network;Signals in condition (address = comment)
+1;0;M1201.0;True;False;;T201_R24V, BATTERIA = 0;FC6;1;T201 = T201_R24V | I0.0 = BATTERIA
+2;0;M1201.1;True;False;;24V_PT1 = 0;FC6;2;I0.1 = 24V_PT1
+3;0;M1201.2;True;False;;24V_PT2 = 0;FC6;3;I0.2 = 24V_PT2
+4;0;M1201.3;True;True;;E0.3 = 0;FC6;4;I0.3 = E0.3 | M1.3 = OFF
+5;0;M1201.4;True;False;;24V_ELETTROV. = 0;FC6;5;I0.4 = 24V_ELETTROV.
+6;0;M1201.5;True;False;;24V_COMANDI = 0;FC6;6;I0.5 = 24V_COMANDI
+7;0;M1201.6;True;False;;EMERG_GENERALE = 0;FC6;7;I0.6 = EMERG_GENERALE
+8;0;M1201.7;True;False;;E2.7 = 0;FC6;9;I2.7 = E2.7
+10;0;M1200.1;False;False;;24V_SENSORI ZONA 1 = 0;FC6;8;I7.3 = 24V_SENSORI ZONA 1
+11;0;M1200.2;False;False;;24V_SENSORI ZONA 2 = 0;FC6;8;I7.4 = 24V_SENSORI ZONA 2
+12;0;M1200.3;False;False;;24V_SENSORI ZONA 3 = 0;FC6;8;I7.5 = 24V_SENSORI ZONA 3
+13;0;M1200.4;False;False;;24V_SENSORI ZONA 4 = 0;FC6;8;I7.6 = 24V_SENSORI ZONA 4
+14;0;M1200.5;False;False;;24V_SENSORI ZONA 5 = 0;FC6;8;I7.7 = 24V_SENSORI ZONA 5
+20;0;M1203.3;True;False;;PROFINET device 20 missing (FB35 DP_ALLARMI[20]);FC110;6;DB400.DBX8.4 = 
+21;0;M1203.4;True;False;;PROFINET device 21 missing (FB35 DP_ALLARMI[21]);FC110;6;DB400.DBX8.5 = 
+22;0;M1203.5;True;False;;PROFINET device 22 missing (FB35 DP_ALLARMI[22]);FC110;6;DB400.DBX8.6 = 
+23;0;M1203.6;True;False;;PROFINET device 23 missing (FB35 DP_ALLARMI[23]);FC110;6;DB400.DBX8.7 = 
+24;0;M1203.7;True;False;;PROFINET device 24 missing (FB35 DP_ALLARMI[24]);FC110;6;DB400.DBX9.0 = 
+25;0;M1202.0;True;False;;PROFINET device 25 missing (FB35 DP_ALLARMI[25]);FC110;6;DB400.DBX9.1 = 
+26;0;M1202.1;True;False;;PROFINET device 26 missing (FB35 DP_ALLARMI[26]);FC110;6;DB400.DBX9.2 = 
+27;0;M1202.2;True;False;;PROFINET device 27 missing (FB35 DP_ALLARMI[27]);FC110;6;DB400.DBX9.3 = 
+28;0;M1202.3;True;False;;PROFINET device 28 missing (FB35 DP_ALLARMI[28]);FC110;6;DB400.DBX9.4 = 
+29;0;M1202.4;True;False;;PROFINET device 29 missing (FB35 DP_ALLARMI[29]);FC110;6;DB400.DBX9.5 = 
+32;0;M1202.7;True;False;;PROFINET device 32 missing (FB35 DP_ALLARMI[32]);FC110;6;DB400.DBX10.0 = 
+33;1;M1205.0;True;False;;PROFINET device 33 missing (FB35 DP_ALLARMI[33]);FC110;6;DB400.DBX10.1 = 
+34;1;M1205.1;True;False;;PROFINET device 34 missing (FB35 DP_ALLARMI[34]);FC110;6;DB400.DBX10.2 = 
+35;1;M1205.2;True;False;;PROFINET device 35 missing (FB35 DP_ALLARMI[35]);FC110;6;DB400.DBX10.3 = 
+36;1;M1205.3;True;False;;PROFINET device 36 missing (FB35 DP_ALLARMI[36]);FC110;6;DB400.DBX10.4 = 
+37;1;M1205.4;True;False;;PROFINET device 37 missing (FB35 DP_ALLARMI[37]);FC110;6;DB400.DBX10.5 = 
+38;1;M1205.5;True;False;;PROFINET device 38 missing (FB35 DP_ALLARMI[38]);FC110;7;DB400.DBX10.6 = 
+39;1;M1205.6;True;False;;PROFINET device 39 missing (FB35 DP_ALLARMI[39]);FC110;7;DB400.DBX10.7 = 
+40;1;M1205.7;True;False;;PROFINET device 40 missing (FB35 DP_ALLARMI[40]);FC110;7;DB400.DBX11.0 = 
+41;1;M1204.0;True;False;;PROFINET device 41 missing (FB35 DP_ALLARMI[41]);FC110;7;DB400.DBX11.1 = 
+42;1;M1204.1;True;False;;PROFINET device 42 missing (FB35 DP_ALLARMI[42]);FC110;7;DB400.DBX11.2 = 
+43;1;M1204.2;True;False;;PROFINET device 43 missing (FB35 DP_ALLARMI[43]);FC110;7;DB400.DBX11.3 = 
+44;1;M1204.3;True;False;;PROFINET device 44 missing (FB35 DP_ALLARMI[44]);FC110;7;DB400.DBX11.4 = 
+45;1;M1204.4;True;False;;PROFINET device 45 missing (FB35 DP_ALLARMI[45]);FC110;7;DB400.DBX11.5 = 
+46;1;M1204.5;True;False;;PROFINET device 46 missing (FB35 DP_ALLARMI[46]);FC110;6;DB400.DBX11.6 = 
+47;1;M1204.6;True;False;;PROFINET device 47 missing (FB35 DP_ALLARMI[47]);FC110;8;DB400.DBX11.7 = 
+48;1;M1204.7;True;False;;PROFINET device 48 missing (FB35 DP_ALLARMI[48]);FC110;8;DB400.DBX12.0 = 
+49;1;M1207.0;True;False;;PROFINET device 49 missing (FB35 DP_ALLARMI[49]);FC110;8;DB400.DBX12.1 = 
+50;1;M1207.1;True;False;;PROFINET device 50 missing (FB35 DP_ALLARMI[50]);FC110;8;DB400.DBX12.2 = 
+51;1;M1207.2;True;False;;PROFINET device 51 missing (FB35 DP_ALLARMI[51]);FC110;8;DB400.DBX12.3 = 
+52;1;M1207.3;True;False;;PROFINET device 52 missing (FB35 DP_ALLARMI[52]);FC110;8;DB400.DBX12.4 = 
+53;1;M1207.4;True;False;;PROFINET device 53 missing (FB35 DP_ALLARMI[53]);FC110;8;DB400.DBX12.5 = 
+54;1;M1207.5;True;False;;PROFINET device 54 missing (FB35 DP_ALLARMI[54]);FC110;8;DB400.DBX12.6 = 
+55;1;M1207.6;True;False;;PROFINET device 55 missing (FB35 DP_ALLARMI[55]);FC110;9;DB400.DBX12.7 = 
+56;1;M1207.7;True;False;;PROFINET device 56 missing (FB35 DP_ALLARMI[56]);FC110;9;DB400.DBX13.0 = 
+57;1;M1206.0;True;False;;PROFINET device 57 missing (FB35 DP_ALLARMI[57]);FC110;9;DB400.DBX13.1 = 
+58;1;M1206.1;True;False;;PROFINET device 58 missing (FB35 DP_ALLARMI[58]);FC110;9;DB400.DBX13.2 = 
+59;1;M1206.2;True;False;;PROFINET device 59 missing (FB35 DP_ALLARMI[59]);FC110;9;DB400.DBX13.3 = 
+60;1;M1206.3;True;False;;PROFINET device 60 missing (FB35 DP_ALLARMI[60]);FC110;9;DB400.DBX13.4 = 
+61;1;M1206.4;True;False;;PROFINET device 61 missing (FB35 DP_ALLARMI[61]);FC110;9;DB400.DBX13.5 = 
+62;1;M1206.5;True;False;;PROFINET device 62 missing (FB35 DP_ALLARMI[62]);FC110;9;DB400.DBX13.6 = 
+63;1;M1206.6;True;False;;PROFINET device 63 missing (FB35 DP_ALLARMI[63]);FC110;9;DB400.DBX13.7 = 
+64;1;M1206.7;True;False;;PROFINET device 64 missing (FB35 DP_ALLARMI[64]);FC110;9;DB400.DBX14.0 = 
+65;2;M1209.0;True;False;;PROFINET device 65 missing (FB35 DP_ALLARMI[65]);FC110;10;DB400.DBX14.1 = 
+66;2;M1209.1;True;False;;PROFINET device 66 missing (FB35 DP_ALLARMI[66]);FC110;6;DB400.DBX14.2 = 
+70;2;M1209.5;True;False;;PROFINET device 70 missing (FB35 DP_ALLARMI[70]);FC110;6;DB400.DBX14.6 = 
+71;2;M1209.6;True;False;;PROFINET device 71 missing (FB35 DP_ALLARMI[71]);FC110;7;DB400.DBX14.7 = 
+72;2;M1209.7;True;False;;PROFINET device 72 missing (FB35 DP_ALLARMI[72]);FC110;8;DB400.DBX15.0 = 
+73;2;M1208.0;True;False;;PROFINET device 73 missing (FB35 DP_ALLARMI[73]);FC110;9;DB400.DBX15.1 = 
+74;2;M1208.1;True;False;;PROFINET device 74 missing (FB35 DP_ALLARMI[74]);FC110;9;DB400.DBX15.2 = 
+78;2;M1208.5;True;False;;PROFINET device 78 missing (FB35 DP_ALLARMI[78]);FC110;5;DB400.DBX15.6 = 
+79;2;M1208.6;True;False;;PROFINET device 79 missing (FB35 DP_ALLARMI[79]);FC110;5;DB400.DBX15.7 = 
+90;2;M1210.1;True;False;;PROFINET device 90 missing (FB35 DP_ALLARMI[90]);FC110;6;DB400.DBX17.2 = 
+92;2;M1210.3;True;False;;PROFINET device 92 missing (FB35 DP_ALLARMI[92]);FC110;7;DB400.DBX17.4 = 
+93;2;M1210.4;True;False;;PROFINET device 93 missing (FB35 DP_ALLARMI[93]);FC110;7;DB400.DBX17.5 = 
+94;2;M1210.5;True;False;;PROFINET device 94 missing (FB35 DP_ALLARMI[94]);FC110;7;DB400.DBX17.6 = 
+95;2;M1210.6;True;False;;PROFINET device 95 missing (FB35 DP_ALLARMI[95]);FC110;8;DB400.DBX17.7 = 
+96;2;M1210.7;True;False;;PROFINET device 96 missing (FB35 DP_ALLARMI[96]);FC110;8;DB400.DBX18.0 = 
+97;3;M1213.0;True;False;;PROFINET device 97 missing (FB35 DP_ALLARMI[97]);FC110;8;DB400.DBX18.1 = 
+98;3;M1213.1;True;False;;PROFINET device 98 missing (FB35 DP_ALLARMI[98]);FC110;9;DB400.DBX18.2 = 
+99;3;M1213.2;True;False;;PROFINET device 99 missing (FB35 DP_ALLARMI[99]);FC110;9;DB400.DBX18.3 = 
+100;3;M1213.3;False;False;;Inverter M330 fault (FC181, I/O address 3300);FC13;7;
+101;3;M1213.4;False;False;;Inverter M319 fault (FC181, I/O address 3190);FC13;11;
+102;3;M1213.5;False;False;;Inverter M318 fault (FC181, I/O address 3180);FC13;15;
+103;3;M1213.6;False;False;;Inverter M317 fault (FC181, I/O address 3170);FC13;19;
+104;3;M1213.7;False;False;;Inverter M316 fault (FC181, I/O address 3160);FC13;23;
+105;3;M1212.0;False;False;;Inverter M315 fault (FC181, I/O address 3150);FC14;10;
+106;3;M1212.1;False;False;;Inverter M313 fault (FC181, I/O address 3130);FC14;17;
+107;3;M1212.2;False;False;;Inverter M312 fault (FC181, I/O address 3120);FC14;23;
+108;3;M1212.3;False;False;;Inverter M311 fault (FC181, I/O address 3100);FC14;28;
+109;3;M1212.4;False;False;;Inverter M310 fault (FC181, I/O address 3110);FC14;33;
+110;3;M1212.5;False;False;;Inverter M309 fault (FC181, I/O address 3090);FC14;39;
+111;3;M1212.6;False;False;;Inverter @3080 fault (FC181, I/O address 3080);FC14;44;
+112;3;M1212.7;False;False;;Inverter M307 fault (FC181, I/O address 3070);FC14;49;
+113;3;M1215.0;False;False;;Inverter @3060 fault (FC181, I/O address 3060);FC14;56;
+114;3;M1215.1;False;False;;Inverter M305 fault (FC181, I/O address 3050);FC14;62;
+115;3;M1215.2;False;False;;Inverter @3030 fault (FC181, I/O address 3030);FC15;8;
+116;3;M1215.3;False;False;;Inverter M302 fault (FC181, I/O address 3020);FC15;14;
+117;3;M1215.4;False;False;;Inverter M301 fault (FC181, I/O address 3010);FC15;19;
+118;3;M1215.5;False;False;;Inverter M300 fault (FC181, I/O address 3000);FC15;27;
+119;3;M1215.6;False;False;;Inverter @3140 fault (FC181, I/O address 3140);FC14;67;M1.2 = ON
+120;3;M1215.7;False;True;;Encoder DB213 ALL_Movimento;FC11;4;M1.3 = OFF
+121;3;M1214.0;False;True;;Encoder DB213 ALL_Direzione;FC11;4;M1.3 = OFF
+122;3;M1214.1;False;True;;Encoder DB213 ALL_ZERO;FC11;4;M1.3 = OFF
+123;3;M1214.2;False;True;;Encoder DB213 ALL_LIMITI;FC11;4;M1.3 = OFF
+130;4;M1217.1;True;False;;T201_R24V, EMER_Z1 = 0;FC16;2;T201 = T201_R24V | I1.0 = EMER_Z1
+131;4;M1217.2;True;False;;T201_R24V, MAGN_Z1 = 0;FC16;3;T201 = T201_R24V | I2.0 = MAGN_Z1
+132;4;M1217.3;True;True;;T201_R24V, 24V SENSORI Z1 = 0;FC16;4;T201 = T201_R24V | I54.2 = 24V SENSORI Z1 | M1.3 = OFF
+133;4;M1217.4;True;True;;T201_R24V, 24V ELETR.Z1 = 0, EMER_Z1;FC16;5;T201 = T201_R24V | I54.3 = 24V ELETR.Z1 | M1.3 = OFF | I1.0 = EMER_Z1
+134;4;M1217.5;False;False;;Time-out ON (set 100 – FC176);FC16;6;
+135;4;M1217.6;False;False;;Time-out ON (set 100 – FC176);FC16;7;
+136;4;M1217.7;False;False;;Time-out ON (set 100 – FC176);FC16;8;
+137;4;M1216.0;False;False;;Time-out ON (set 60 – FC176);FC16;9;
+138;4;M1216.1;False;False;;Time-out ON (set 300 – FC176);FC16;10;
+139;4;M1216.2;False;False;;Time-out ON (set 100 – FC176);FC16;11;
+140;4;M1216.3;False;False;;Time-out ON (set 200 – FC176);FC16;12;
+141;4;M1216.4;False;False;;Time-out ON (set 200 – FC176);FC16;13;
+142;4;M1216.5;True;False;;1KSU BARRIERA CENTR., 1KGIU BARRIERA CENTR.;FC16;14;I53.5 = 1KSU BARRIERA CENTR. | I53.6 = 1KGIU BARRIERA CENTR.
+143;4;M1216.6;True;False;;1KSU BARRIERA SELEZIONATRICE, 1KGIU BARRIERA SELEZIONATRICE;FC16;15;I53.7 = 1KSU BARRIERA SELEZIONATRICE | I54.0 = 1KGIU BARRIERA SELEZIONATRICE
+150;4;M1219.5;False;False;;Inverter @3290 fault (FC181, I/O address 3290);FC24;11;
+151;4;M1219.6;False;False;;Inverter @3270 fault (FC181, I/O address 3270);FC24;20;
+152;4;M1219.7;False;False;;Inverter @3260 fault (FC181, I/O address 3260);FC24;30;
+153;4;M1218.0;False;False;;Inverter @3240 fault (FC181, I/O address 3240);FC24;35;
+154;4;M1218.1;False;False;;Inverter @3230 fault (FC181, I/O address 3230);FC24;40;
+155;4;M1218.2;False;False;;Inverter @3220 fault (FC181, I/O address 3220);FC24;45;
+156;4;M1218.3;False;False;;Inverter @3210 fault (FC181, I/O address 3210);FC24;50;
+157;4;M1218.4;False;False;;Inverter @3200 fault (FC181, I/O address 3200);FC24;55;
+160;4;M1218.7;False;False;;Encoder DB220 ALL_Movimento;FC20;2;
+161;5;M1221.0;False;False;;Encoder DB220 ALL_Direzione;FC20;2;
+162;5;M1221.1;False;False;;Encoder DB220 ALL_ZERO;FC20;2;
+163;5;M1221.2;False;False;;Encoder DB220 ALL_LIMITI;FC20;2;
+164;5;M1221.3;False;False;;Encoder DB221 ALL_Movimento;FC20;3;
+165;5;M1221.4;False;False;;Encoder DB221 ALL_Direzione;FC20;3;
+166;5;M1221.5;False;False;;Encoder DB221 ALL_ZERO;FC20;3;
+167;5;M1221.6;False;False;;Encoder DB221 ALL_LIMITI;FC20;3;
+168;5;M1221.7;False;True;;Encoder DB226 ALL_Movimento;FC23;5;M1.3 = OFF
+169;5;M1220.0;False;True;;Encoder DB2 ALL_max;FC23;5;M1.3 = OFF
+171;5;M1220.2;False;True;;Encoder DB2 ALL_min;FC23;5;M1.3 = OFF
+180;5;M1223.3;True;False;;T201_R24V, EMER_Z2 = 0;FC25;2;T201 = T201_R24V | I1.1 = EMER_Z2
+181;5;M1223.4;True;False;;T201_R24V, MAGN_Z2 = 0;FC25;3;T201 = T201_R24V | I2.1 = MAGN_Z2
+182;5;M1223.5;True;True;;T201_R24V, 24V SENSORI Z2 = 0;FC25;4;T201 = T201_R24V | I62.2 = 24V SENSORI Z2 | M1.3 = OFF
+183;5;M1223.6;True;True;;T201_R24V, 24V ELETR.Z2 = 0, EMER_Z2;FC25;5;T201 = T201_R24V | I62.3 = 24V ELETR.Z2 | M1.3 = OFF | I1.1 = EMER_Z2
+184;5;M1223.7;True;False;;Alarm 184;FC25;6;
+185;5;M1222.0;True;False;;2KSU PAL.PROGR, 2KGIU_PAL.PROGR;FC25;7;I61.3 = 2KSU PAL.PROGR | I61.4 = 2KGIU_PAL.PROGR
+186;5;M1222.1;False;False;;Time-out ON (set 300 – FC176);FC25;8;
+187;5;M1222.2;False;False;;Time-out ON (set 50 – FC176);FC25;9;
+188;5;M1222.3;False;False;;Time-out ON (set 300 – FC176);FC25;10;
+189;5;M1222.4;False;False;;Time-out ON (set 50 – FC176);FC25;11;
+190;5;M1222.5;False;False;;Time-out ON (set 50 – FC176);FC25;12;
+191;5;M1222.6;False;False;;Time-out ON (set 50 – FC176);FC25;13;
+200;6;M1225.7;False;False;;Inverter @3400 fault (FC181, I/O address 3400);FC34;11;
+201;6;M1224.0;False;False;;Inverter @3380 fault (FC181, I/O address 3380);FC34;20;
+202;6;M1224.1;False;False;;Inverter @3370 fault (FC181, I/O address 3370);FC34;30;
+203;6;M1224.2;False;False;;Inverter @3350 fault (FC181, I/O address 3350);FC34;35;
+204;6;M1224.3;False;False;;Inverter @3340 fault (FC181, I/O address 3340);FC34;40;
+205;6;M1224.4;False;False;;Inverter @3330 fault (FC181, I/O address 3330);FC34;45;
+206;6;M1224.5;False;False;;Inverter @3320 fault (FC181, I/O address 3320);FC34;50;
+207;6;M1224.6;False;False;;Inverter @3310 fault (FC181, I/O address 3310);FC34;55;
+210;6;M1227.1;False;False;;Encoder DB230 ALL_Movimento;FC30;2;
+211;6;M1227.2;False;False;;Encoder DB230 ALL_Direzione;FC30;2;
+212;6;M1227.3;False;False;;Encoder DB230 ALL_ZERO;FC30;2;
+213;6;M1227.4;False;False;;Encoder DB230 ALL_LIMITI;FC30;2;
+214;6;M1227.5;False;False;;Encoder DB231 ALL_Movimento;FC30;3;
+215;6;M1227.6;False;False;;Encoder DB231 ALL_Direzione;FC30;3;
+217;6;M1226.0;False;False;;Encoder DB231 ALL_LIMITI;FC30;3;
+218;6;M1226.1;False;True;;Encoder DB236 ALL_Movimento;FC33;5;M1.3 = OFF
+219;6;M1226.2;False;True;;Encoder DB336 ALL_max;FC33;5;M1.3 = OFF
+221;6;M1226.4;False;True;;Encoder DB336 ALL_min;FC33;5;M1.3 = OFF
+230;7;M1229.5;True;False;;T201_R24V, EMER_Z3 = 0;FC35;2;T201 = T201_R24V | I1.2 = EMER_Z3
+231;7;M1229.6;True;False;;T201_R24V, MAGN_Z3 = 0;FC35;3;T201 = T201_R24V | I2.2 = MAGN_Z3
+232;7;M1229.7;True;True;;T201_R24V, 24V SENSORI Z3 = 0;FC35;4;T201 = T201_R24V | I72.2 = 24V SENSORI Z3 | M1.3 = OFF
+233;7;M1228.0;True;True;;T201_R24V, 24V ELETR.Z3 = 0, EMER_Z3;FC35;5;T201 = T201_R24V | I72.3 = 24V ELETR.Z3 | I1.2 = EMER_Z3 | M1.3 = OFF
+234;7;M1228.1;True;False;;Alarm 234;FC35;6;
+235;7;M1228.2;True;False;;3KSU PAL.PROGR, 3KGIU_PAL.PROGR;FC35;7;I71.3 = 3KSU PAL.PROGR | I71.4 = 3KGIU_PAL.PROGR
+236;7;M1228.3;False;False;;Time-out ON (set 300 – FC176);FC35;8;
+237;7;M1228.4;False;False;;Time-out ON (set 50 – FC176);FC35;9;
+238;7;M1228.5;False;False;;Time-out ON (set 300 – FC176);FC35;10;
+239;7;M1228.6;False;False;;Time-out ON (set 50 – FC176);FC35;11;
+240;7;M1228.7;False;False;;Time-out ON (set 50 – FC176);FC35;12;
+241;7;M1231.0;False;False;;Time-out ON (set 50 – FC176);FC35;13;
+260;8;M1233.3;False;False;;Inverter @3410 fault (FC181, I/O address 3410);FC41;39;
+261;8;M1233.4;False;False;;Inverter @3420 fault (FC181, I/O address 3420);FC41;50;
+262;8;M1233.5;False;False;;Inverter @3440 fault (FC181, I/O address 3440);FC42;57;
+263;8;M1233.6;False;False;;Inverter @3450 fault (FC181, I/O address 3450);FC42;31;
+264;8;M1233.7;False;False;;Inverter @3460 fault (FC181, I/O address 3460);FC42;35;
+265;8;M1232.0;False;False;;Inverter @3470 fault (FC181, I/O address 3470);FC42;39;
+266;8;M1232.1;False;False;;Inverter @3480 fault (FC181, I/O address 3480);FC42;62;
+267;8;M1232.2;False;False;;Inverter @3490 fault (FC181, I/O address 3490);FC42;43;
+268;8;M1232.3;False;False;;Inverter @3500 fault (FC181, I/O address 3500);FC42;47;
+269;8;M1232.4;False;False;;Inverter @3510 fault (FC181, I/O address 3510);FC42;51;
+280;8;M1235.7;False;True;;Encoder DB241 ALL_Movimento;FC40;3;M1.3 = OFF
+281;8;M1234.0;False;True;;Encoder DB241 ALL_Direzione;FC40;3;M1.3 = OFF
+282;8;M1234.1;False;False;;Encoder DB341 ALL_max;FC40;3;
+283;8;M1234.2;False;False;;Encoder DB341 ALL_min;FC40;3;
+284;8;M1234.3;False;False;;Encoder DB240 ALL_Movimento;FC40;2;
+285;8;M1234.4;False;False;;Encoder DB240 ALL_Direzione;FC40;2;
+286;8;M1234.5;False;False;;Encoder DB240 ALL_ZERO;FC40;2;
+287;8;M1234.6;False;False;;Encoder DB240 ALL_LIMITI;FC40;2;
+300;9;M1236.3;True;False;;T201_R24V, EMER_Z4 = 0;FC43;2;T201 = T201_R24V | I1.3 = EMER_Z4
+301;9;M1236.4;True;False;;T201_R24V, MAGN_Z4 = 0;FC43;3;T201 = T201_R24V | I2.3 = MAGN_Z4
+302;9;M1236.5;True;False;;T201_R24V, 24V SENSORI Z4 ST.8 = 0;FC43;4;T201 = T201_R24V | I82.2 = 24V SENSORI Z4 ST.8
+303;9;M1236.6;True;False;;T201_R24V, 24V ELETR.Z4 ST.8 = 0, EMER_Z4;FC43;5;T201 = T201_R24V | I82.3 = 24V ELETR.Z4 ST.8 | I1.3 = EMER_Z4
+304;9;M1236.7;True;False;;T201_R24V, 24V SENSORI Z4 ST.9 = 0;FC43;6;T201 = T201_R24V | I92.2 = 24V SENSORI Z4 ST.9
+305;9;M1239.0;True;False;;T201_R24V, 24V ELETR.Z4 ST.9 = 0, EMER_Z4;FC43;7;T201 = T201_R24V | I92.3 = 24V ELETR.Z4 ST.9 | I1.3 = EMER_Z4
+306;9;M1239.1;True;False;;T201_R24V, 4KEX_SU = 0;FC43;8;T201 = T201_R24V | I82.4 = 4KEX_SU
+307;9;M1239.2;True;False;;T201_R24V, 4KCAT.1 = 0;FC43;9;T201 = T201_R24V | I81.6 = 4KCAT.1
+308;9;M1239.3;True;False;;T201_R24V, 4KCAT.2 = 0, 4KCAT.2;FC43;10;T201 = T201_R24V | I91.6 = 4KCAT.2
+309;9;M1239.4;True;False;;4KROT90_TESTA 1, 4KROT0_TESTA 1;FC43;11;I80.7 = 4KROT90_TESTA 1 | I80.6 = 4KROT0_TESTA 1
+310;9;M1239.5;True;False;;4KROT90_TESTA 2, 4KROT0_TESTA 2;FC43;12;I81.1 = 4KROT90_TESTA 2 | I81.0 = 4KROT0_TESTA 2
+311;9;M1239.6;True;False;;4KROT90_TESTA 3, 4KROT0_TESTA 3;FC43;13;I81.3 = 4KROT90_TESTA 3 | I81.2 = 4KROT0_TESTA 3
+312;9;M1239.7;True;False;;4KROT90_TESTA 4, 4KROT0_TESTA 4;FC43;14;I90.7 = 4KROT90_TESTA 4 | I90.6 = 4KROT0_TESTA 4
+313;9;M1238.0;True;False;;4KROT90_TESTA 5, 4KROT0_TESTA 5;FC43;15;I91.1 = 4KROT90_TESTA 5 | I91.0 = 4KROT0_TESTA 5
+314;9;M1238.1;True;False;;4KROT90_TESTA 6, 4KROT0_TESTA 6;FC43;16;I91.3 = 4KROT90_TESTA 6 | I91.2 = 4KROT0_TESTA 6
+315;9;M1238.2;True;False;;4KLON.L1, 4KVIC.L1;FC43;17;I81.4 = 4KLON.L1 | I81.5 = 4KVIC.L1
+316;9;M1238.3;True;False;;4KLON.L2, 4KVIC.L2;FC43;18;I91.4 = 4KLON.L2 | I91.5 = 4KVIC.L2
+317;9;M1238.4;False;False;;Time-out ON (set 200 – FC176);FC43;19;
+318;9;M1238.5;False;False;;Time-out ON (set 200 – FC176);FC43;20;
+319;9;M1238.6;False;False;;Time-out ON (set 200 – FC176);FC43;21;
+320;9;M1238.7;False;False;;Time-out ON (set 200 – FC176);FC43;22;
+321;10;M1241.0;False;False;;Time-out ON (set 200 – FC176);FC43;23;
+322;10;M1241.1;False;False;;Time-out ON (set 200 – FC176);FC43;24;
+323;10;M1241.2;False;False;;Time-out ON (set 200 – FC176);FC43;25;
+324;10;M1241.3;False;False;;Time-out ON (set 200 – FC176);FC43;26;
+325;10;M1241.4;False;False;;Time-out ON (set 80 – FC176);FC43;27;
+326;10;M1241.5;False;False;;Time-out ON (set 80 – FC176);FC43;28;
+327;10;M1241.6;False;False;;Time-out ON (set 80 – FC176);FC43;29;
+328;10;M1241.7;False;False;;Time-out ON (set 80 – FC176);FC43;30;
+329;10;M1240.0;False;False;;Time-out ON (set 80 – FC176);FC43;31;
+330;10;M1240.1;False;False;;Time-out ON (set 80 – FC176);FC43;32;
+331;10;M1240.2;False;False;;Time-out ON (set 80 – FC176);FC43;33;
+332;10;M1240.3;False;False;;Time-out ON (set 80 – FC176);FC43;34;
+333;10;M1240.4;False;False;;Time-out ON (set 80 – FC176);FC43;35;
+334;10;M1240.5;False;False;;Time-out ON (set 80 – FC176);FC43;36;
+335;10;M1240.6;False;False;;Time-out ON (set 80 – FC176);FC43;37;
+336;10;M1240.7;False;False;;Time-out ON (set 80 – FC176);FC43;38;
+337;10;M1243.0;True;False;;T201_R24V, 4KRES_M342 = 0;FC43;39;T201 = T201_R24V | I3.7 = 4KRES_M342
+338;10;M1243.1;True;False;;T201_R24V, %E82.7;FC43;40;T201 = T201_R24V | I82.7 = %E82.7
+339;10;M1243.2;True;False;;T201_R24V, 4RALL_TRASL.PRESA = 0, 4MEM_FINE CICLO = 0, 4KFOT_SIC.TRASL.PINZA;FC43;41;T201 = T201_R24V | M400.0 = 4RALL_TRASL.PRESA | M410.3 = 4MEM_FINE CICLO | I62.5 = 4KFOT_SIC.TRASL.PINZA
+360;11;M1245.7;False;False;;FB50.ALL_CONTEMPOR;FC51;4;
+361;11;M1244.0;False;False;;FB50.ALL_TO_CONTR_GIRI;FC51;4;
+364;11;M1244.3;False;False;;Inverter @3610 fault (FC181, I/O address 3610);FC51;17;
+370;11;M1247.1;True;False;;T201_R24V, EMER_Z5 = 0;FC52;2;T201 = T201_R24V | I1.4 = EMER_Z5
+371;11;M1247.2;True;False;;T201_R24V, MAGN_Z5 = 0;FC52;3;T201 = T201_R24V | I2.4 = MAGN_Z5
+375;11;M1247.6;True;False;;5KAV_SPINTORE, 5KIND_SPINTORE;FC52;4;I6.0 = 5KAV_SPINTORE | I6.1 = 5KIND_SPINTORE
+376;11;M1247.7;False;False;;Time-out ON (set 5000 – FC176);FC52;5;
+377;11;M1246.0;False;False;;Time-out ON (set 1200 – FC176);FC52;6;
+378;11;M1246.1;True;True;;T201_R24V, 5MEM.AV_SPINTORE = 0, %E6.2 = 0;FC52;7;T201 = T201_R24V | M500.0 = 5MEM.AV_SPINTORE | I6.2 = %E6.2 | M1.3 = OFF
+379;11;M1246.2;True;True;;T201_R24V, 5MEM.AV_SPINTORE = 0, %E6.3 = 0;FC52;8;T201 = T201_R24V | M500.0 = 5MEM.AV_SPINTORE | I6.3 = %E6.3 | M1.3 = OFF
+400;12;M1248.7;False;False;;Inverter M330 fault (FC181, I/O address 3300);FC13;7;
+401;12;M1251.0;False;False;;Inverter M319 fault (FC181, I/O address 3190);FC13;11;
+402;12;M1251.1;False;False;;Inverter M318 fault (FC181, I/O address 3180);FC13;15;
+403;12;M1251.2;False;False;;Inverter M317 fault (FC181, I/O address 3170);FC13;19;
+404;12;M1251.3;False;False;;Inverter M316 fault (FC181, I/O address 3160);FC13;23;
+405;12;M1251.4;False;False;;Inverter M315 fault (FC181, I/O address 3150);FC14;10;
+406;12;M1251.5;False;False;;Inverter M313 fault (FC181, I/O address 3130);FC14;17;
+407;12;M1251.6;False;False;;Inverter M312 fault (FC181, I/O address 3120);FC14;23;
+408;12;M1251.7;False;False;;Inverter M311 fault (FC181, I/O address 3100);FC14;28;
+409;12;M1250.0;False;False;;Inverter M310 fault (FC181, I/O address 3110);FC14;33;
+410;12;M1250.1;False;False;;Inverter M309 fault (FC181, I/O address 3090);FC14;39;
+411;12;M1250.2;False;False;;Inverter @3080 fault (FC181, I/O address 3080);FC14;44;
+412;12;M1250.3;False;False;;Inverter M307 fault (FC181, I/O address 3070);FC14;49;
+413;12;M1250.4;False;False;;Inverter @3060 fault (FC181, I/O address 3060);FC14;56;
+414;12;M1250.5;False;False;;Inverter M305 fault (FC181, I/O address 3050);FC14;62;
+415;12;M1250.6;False;False;;Inverter @3030 fault (FC181, I/O address 3030);FC15;8;
+416;12;M1250.7;False;False;;Inverter M302 fault (FC181, I/O address 3020);FC15;14;
+417;13;M1253.0;False;False;;Inverter M301 fault (FC181, I/O address 3010);FC15;19;
+418;13;M1253.1;False;False;;Inverter M300 fault (FC181, I/O address 3000);FC15;27;
+419;13;M1253.2;False;False;;Inverter @3140 fault (FC181, I/O address 3140);FC14;67;M1.2 = ON
+420;13;M1253.3;False;False;;Inverter @3290 fault (FC181, I/O address 3290);FC24;11;
+421;13;M1253.4;False;False;;Inverter @3270 fault (FC181, I/O address 3270);FC24;20;
+422;13;M1253.5;False;False;;Inverter @3260 fault (FC181, I/O address 3260);FC24;30;
+423;13;M1253.6;False;False;;Inverter @3240 fault (FC181, I/O address 3240);FC24;35;
+424;13;M1253.7;False;False;;Inverter @3230 fault (FC181, I/O address 3230);FC24;40;
+425;13;M1252.0;False;False;;Inverter @3220 fault (FC181, I/O address 3220);FC24;45;
+426;13;M1252.1;False;False;;Inverter @3210 fault (FC181, I/O address 3210);FC24;50;
+427;13;M1252.2;False;False;;Inverter @3200 fault (FC181, I/O address 3200);FC24;55;
+430;13;M1252.5;False;False;;Inverter @3400 fault (FC181, I/O address 3400);FC34;11;
+431;13;M1252.6;False;False;;Inverter @3380 fault (FC181, I/O address 3380);FC34;20;
+432;13;M1252.7;False;False;;Inverter @3370 fault (FC181, I/O address 3370);FC34;30;
+433;13;M1255.0;False;False;;Inverter @3350 fault (FC181, I/O address 3350);FC34;35;
+434;13;M1255.1;False;False;;Inverter @3340 fault (FC181, I/O address 3340);FC34;40;
+435;13;M1255.2;False;False;;Inverter @3330 fault (FC181, I/O address 3330);FC34;45;
+436;13;M1255.3;False;False;;Inverter @3320 fault (FC181, I/O address 3320);FC34;50;
+437;13;M1255.4;False;False;;Inverter @3310 fault (FC181, I/O address 3310);FC34;55;
+440;13;M1255.7;False;False;;Inverter @3410 fault (FC181, I/O address 3410);FC41;39;
+441;13;M1254.0;False;False;;Inverter @3420 fault (FC181, I/O address 3420);FC41;50;
+442;13;M1254.1;False;False;;Inverter @3440 fault (FC181, I/O address 3440);FC42;57;
+443;13;M1254.2;False;False;;Inverter @3450 fault (FC181, I/O address 3450);FC42;31;
+444;13;M1254.3;False;False;;Inverter @3460 fault (FC181, I/O address 3460);FC42;35;
+445;13;M1254.4;False;False;;Inverter @3470 fault (FC181, I/O address 3470);FC42;39;
+446;13;M1254.5;False;False;;Inverter @3480 fault (FC181, I/O address 3480);FC42;62;
+447;13;M1254.6;False;False;;Inverter @3490 fault (FC181, I/O address 3490);FC42;43;
+448;13;M1254.7;False;False;;Inverter @3500 fault (FC181, I/O address 3500);FC42;47;
+449;14;M1257.0;False;False;;Inverter @3510 fault (FC181, I/O address 3510);FC42;51;
+450;14;M1257.1;False;False;;Inverter @3610 fault (FC181, I/O address 3610);FC51;17;
+465;14;M1259.0;False;False;;T201_R24V, PA1_RULLI;FC16;16;T201 = T201_R24V | I54.1 = PA1_RULLI
+466;14;M1259.1;False;True;;T201_R24V, PA6_PT2 = 0;FC16;17;T201 = T201_R24V | I140.6 = PA6_PT2 | M1.3 = OFF
+467;14;M1259.2;False;True;;T201_R24V, PA1_PT2 = 0;FC16;18;T201 = T201_R24V | I140.7 = PA1_PT2 | M1.3 = OFF
+468;14;M1259.3;False;False;;T201_R24V, PA2_REM = 0;FC25;14;T201 = T201_R24V | I62.4 = PA2_REM
+469;14;M1259.4;False;False;;T201_R24V, PA3_REM = 0;FC35;14;T201 = T201_R24V | I72.1 = PA3_REM
+500;15;M1263.3;False;False;;Inverter M310 fault (FC181, I/O address 3110);FC14;33;
+501;15;M1263.4;False;False;;Inverter M309 fault (FC181, I/O address 3090);FC14;39;
+502;15;M1263.5;False;False;;Inverter @3080 fault (FC181, I/O address 3080);FC14;44;
+503;15;M1263.6;False;False;;Inverter M307 fault (FC181, I/O address 3070);FC14;49;
+504;15;M1263.7;False;False;;Inverter @3060 fault (FC181, I/O address 3060);FC14;56;
+505;15;M1262.0;False;False;;Inverter M305 fault (FC181, I/O address 3050);FC14;62;

@@ -1,0 +1,1521 @@
+"""
+Runtime engine: polls the PLC, logs every bit change, records trends, runs the
+alarm engine (416 PLC alarms + derived rules), tracks production / group states /
+stops / OEE per shift, maintenance counters (motor hours, cylinder cycles and
+travel times, contactor operations, robot cycles), flight-recorder incidents
+with automatic root-cause trace, and triggers shift reports.
+"""
+import json
+import logging
+import re
+import statistics
+import threading
+import time
+from collections import defaultdict, deque
+from datetime import datetime, timedelta
+
+from . import addr as A
+from .plc import ReadPlan
+from .pillars import PillarTracker
+
+log = logging.getLogger('engine')
+
+CLOCK_BYTES = {50, 51, 52, 230}  # default CPU clock / pulse bytes: never log (machine.json clock_bytes overrides)
+
+
+class AlarmDef:
+    __slots__ = ('key', 'source', 'no', 'text', 'severity', 'area', 'groups', 'addr', 'fn', 'notify', 'hint', 'debounce')
+
+    def __init__(self, key, source, text, severity='critical', area='', groups=(), addr=None, fn=None, notify=True,
+                 hint='', no=None, debounce=1.0):
+        self.key, self.source, self.text, self.severity, self.area = key, source, text, severity, area
+        self.groups, self.addr, self.fn, self.notify, self.hint, self.no = tuple(groups), addr, fn, notify, hint, no
+        self.debounce = debounce
+
+
+class Engine:
+    def __init__(self, cfg, model, plc, hist, notifier):
+        self.cfg = cfg
+        self.model = model
+        self.M = model.machine
+        if cfg.get('var_dir') and cfg.get('id'):        # movements found in the data and confirmed by an engineer
+            from .movements import load_learned, merge
+            self.M['cylinders'] = merge(self.M.get('cylinders', []), load_learned(cfg['var_dir'], cfg['id']))
+        if not self.robots_in_use():        # robots taken out of service: no robot alarms / counters
+            for r in self.M.get('robots', []):
+                r['active'] = False
+            self.M['extra_alarms'] = [x for x in self.M.get('extra_alarms', [])
+                                      if not x.get('robot') and x.get('area') != 'Robots']
+        self.plc = plc
+        self.hist = hist
+        self.notifier = notifier
+        self.snap = None
+        self.prev = None
+        self.slow_cache = {}
+        self.status = {'connected': False, 'cpu': 'unknown', 'last_poll': 0, 'poll_ms': 0, 'cycles': 0,
+                       'started': time.time(), 'errors': 0}
+        self.lock = threading.RLock()
+        self.stop_flag = False
+        self.build_plan()
+        self.build_alarms()
+        self.active = {}        # key -> dict(row id, start, def)
+        self.pending_on = {}    # key -> first seen time (debounce)
+        self.pending_off = {}
+        self.counters = defaultdict(float, hist.load_counters())
+        for mg in self.M.get('production', {}).get('migrate', []):     # e.g. B2: 'wagons' were really pillars
+            if not hist.kv_get(f'migrated.{mg["id"]}'):
+                for a_, b_ in mg['items'].items():
+                    hist.execute('UPDATE production SET item=? WHERE item=?', (b_, a_))
+                    if f'prod.{a_}' in self.counters:
+                        self.counters[f'prod.{b_}'] += self.counters.pop(f'prod.{a_}')
+                        hist.execute('DELETE FROM counters WHERE key=?', (f'prod.{a_}',))
+                hist.save_counters(dict(self.counters))
+                hist.kv_set(f'migrated.{mg["id"]}', time.time())
+                log.info('production history migrated: %s', mg['id'])
+        self.last_counter_save = time.time()
+        self.event_ring = deque(maxlen=20000)   # (ts, addr, v) for flight recorder
+        self.analog_ring = deque(maxlen=3000)   # (ts, {tag: value})
+        self.pending_incidents = []
+        self.group_state = {}
+        self.group_state_since = {}
+        self.open_stops = {}
+        self.prod_last = {}
+        self.prod_last_ts = {}
+        self.cyl_state = {}
+        self.cyl_hist = defaultdict(lambda: deque(maxlen=50))
+        self.cyl_flags = {}
+        self.cyl_timeouts = {}
+        self.bd_last = 0.0
+        self.idle_since = None
+        self.notrun_sent = False
+        self._kwh_win = deque()
+        self.prod_time_acc = defaultdict(float)
+        self.drive_live = {}
+        self.clock_bytes = set(self.M.get('clock_bytes', CLOCK_BYTES))
+        self.mid = self.M.get('machine', {}).get('id', '')
+        self.trend_last = {}
+        self.noisy = {}
+        self.toggle_count = defaultdict(int)
+        self.toggle_window = time.time()
+        self.energy_valid = False
+        self.last_cpu_check = 0
+        self.last_purge = 0
+        self.last_flush = 0
+        self.last_slow = 0
+        self.holds = {}          # addr -> (value, until, user)
+        self.force_mgr = None
+        self.report_cb = None
+        self.shift = self.current_shift(datetime.now())
+        self.hist.kv_set('engine_started', time.time())
+        if not self.hist.kv_get('first_seen'):
+            self.hist.kv_set('first_seen', time.time())
+        if self.hist.kv_get(f'cnt@{int(self.shift["start"])}') is None:
+            self.hist.kv_set(f'cnt@{int(self.shift["start"])}', dict(self.counters, _ts=time.time()))
+        self.stops_pending = []
+        self.event_alarms = {}   # key -> time the one-off alarm ends by itself
+        self.pillars = PillarTracker(self)
+
+    # ================================================================ read plan
+    def build_plan(self):
+        p = ReadPlan()
+        mc = self.cfg.get('plc', {}).get('max_chunk', 200)
+        hw = self.M['network']
+        rd = self.cfg.get('read', {})
+        # inputs/outputs: all configured module ranges (central rack + DP + PN)
+        in_r, out_r = [], []
+        base = self.model.base['hardware']
+        for mod in base['rack']:
+            if mod['io'].get('in'):
+                s, n = mod['io']['in']; in_r.append((s, s + max(n, 1)))
+            if mod['io'].get('out'):
+                s, n = mod['io']['out']; out_r.append((s, s + max(n, 1)))
+        for sl in base['dp_slaves']:
+            for mod in sl['modules']:
+                for k, lst in (('in', in_r), ('out', out_r)):
+                    if mod['io'].get(k):
+                        s, n = mod['io'][k]
+                        if 0 < n <= 64 and s < 2048:
+                            lst.append((s, s + n))
+        for dev in base['profinet']:
+            for mod in dev['modules']:
+                for k, lst in (('in', in_r), ('out', out_r)):
+                    if mod['io'].get(k):
+                        s, n = mod['io'][k]
+                        if 0 < n <= 64 and s < 1900:
+                            lst.append((s, s + n))
+        # symbol-table I/O (covers anything the HW parse missed)
+        for ad in self.model.symbols:
+            a = A.parse(ad)
+            if a and a.area in ('I', 'Q') and a.byte < 16384:
+                (in_r if a.area == 'I' else out_r).append((a.byte, a.byte + a.size))
+        for d in self.M['drives']:
+            if d.get('kind') == 'hardwired' or d.get('maybe_disabled') or not d.get('pi'):
+                continue
+            in_r.append((d['pi'], d['pi'] + 8)); out_r.append((d['pq'], d['pq'] + 8))
+        # I/O bits the machine profile relies on (e.g. a process-image-only output like Q9.2 with no module)
+        prof = [g.get(k) for g in self.M.get('groups', []) for k in ('auto_run', 'manual_run', 'lamp')]
+        prof += [c.get('addr') for c in (self.M.get('production') or {}).get('counters', [])]
+        prof += [(c.get(k) or {}).get('addr') for c in self.M.get('cylinders', []) for k in ('Q_UP', 'Q_DN', 'I_UP', 'I_DN')]
+        prof += list((self.M.get('cycle_counters') or {}).values())
+        for ad in prof:
+            a = A.parse(ad) if isinstance(ad, str) else None
+            if a and a.area in ('I', 'Q') and a.byte < 16384:
+                (in_r if a.area == 'I' else out_r).append((a.byte, a.byte + max(a.size, 1)))
+        in_r += [tuple(x) for x in rd.get('extra_inputs', [])]
+        out_r += [tuple(x) for x in rd.get('extra_outputs', [])]
+        p.add('I', None, in_r, 'fast', mc)
+        p.add('Q', None, out_r, 'fast', mc)
+        # merkers: everything referenced by the program
+        m_bytes = set()
+        for ad in self.model.all_addresses():
+            a = A.parse(ad)
+            if a and a.area == 'M':
+                m_bytes.update(range(a.byte, a.byte + a.size))
+        for ad in self.model.symbols:
+            a = A.parse(ad)
+            if a and a.area == 'M':
+                m_bytes.update(range(a.byte, a.byte + a.size))
+        m_max = int(rd.get('m_max', 1300))
+        p.add('M', None, [(b, b + 1) for b in sorted(m_bytes) if b < m_max], 'fast', mc)
+        # data blocks: config ranges + every DB address the machine model uses
+        dbs_fast = {k: list(v) for k, v in rd.get('db_fast', {}).items()}
+        dbs_slow = {k: list(v) for k, v in rd.get('db_slow', {}).items()}
+        for db, (s0, e0) in self.auto_db_ranges().items():
+            if db in dbs_slow:
+                continue
+            if db in dbs_fast:
+                dbs_fast[db] = [min(dbs_fast[db][0], s0), max(dbs_fast[db][1], e0)]
+            else:
+                dbs_fast[db] = [s0, e0]
+        dbs_slow.setdefault('900', [0, 526])
+        # never read past the end of a DB (the CPU refuses the whole request) – but keep what the program addresses
+        maxref = {}
+        for ad in self.model.all_addresses():
+            a = A.parse(ad)
+            if a and a.area == 'DB' and a.db is not None:
+                maxref[str(a.db)] = max(maxref.get(str(a.db), 0), a.byte + a.size)
+        for rng in (dbs_fast, dbs_slow):
+            for db, r in rng.items():
+                size = int(self.model.base['dbs'].get(db, {}).get('size') or 0)
+                if size and db != '900':
+                    r[1] = max(r[0] + 2, min(r[1], max(size, maxref.get(db, 0))))
+        # optimized-access DBs (TIA) cannot be read by absolute address – never request them
+        for rng in (dbs_fast, dbs_slow):
+            for db in [d for d in rng if self.model.base['dbs'].get(d, {}).get('optimized')]:
+                log.warning('DB%s uses optimized access – skipped (cannot be read)', db)
+                rng.pop(db)
+        self.slow_dbs = set(dbs_slow)
+        self.db_ranges = {'fast': dbs_fast, 'slow': dbs_slow}
+        for db, (s, e) in dbs_fast.items():
+            p.add('DB', int(db), [(s, e)], 'fast', mc)
+        for db, (s, e) in dbs_slow.items():
+            p.add('DB', int(db), [(s, e)], 'slow', mc)
+        # timers (2 bytes each) – slow group
+        tmax = max([int(t[1:]) for t in self.model.timer_cfg] + [0]) + 1
+        p.add('T', None, [(0, 2 * int(rd.get('timers', tmax)))], 'slow', mc - (mc % 2))
+        self.plan = p
+        log.info('read plan: %s', p.summary())
+
+    def auto_db_ranges(self):
+        M = self.M
+        addrs = []
+        addrs += [a['addr'] for a in M['alarms']]
+        P = M.get('production', {})
+        for c in P.get('counters', []):
+            addrs += [c.get('addr'), c.get('recipe'), c.get('alt_total')]
+        addrs += [c.get('addr') for c in P.get('plc_counters', [])] + [P.get('recipe_addr')]
+        addrs += list(P.get('per_material', {}).values())
+        addrs += [v for k, v in M.get('scan_time', {}).items() if k != 'note']
+        if M.get('energy'):
+            addrs += list(M['energy'].get('fields', {}).values())
+        for e in M.get('encoders', []):
+            addrs += [e.get(k) for k in ('value', 'alarm_stop', 'alarm_max', 'alarm_min', 'alarm_jump', 'alarm_pos')]
+        for d in M.get('drives', []):
+            addrs += [d.get(k) for k in ('actual_word', 'run_bit', 'fault_bit', 'ready_bit', 'speed_ref', 'dp_missing_bit')]
+            addrs += [v[0] for v in (d.get('analog') or {}).values()]
+        addrs += [v[0] for v in (M.get('trend_points') or {}).values()]
+        addrs += [v for k, v in (M.get('energy') or {}).items() if isinstance(v, str) and re.match(r'^DB\d+\.DB', v)]
+        for g in M.get('groups', []):
+            addrs += [g.get(k) for k in ('auto_run', 'manual_run', 'aux_auto')] + list(g.get('problem_bits') or [])
+        for sl in M.get('network', {}).get('profibus', []):
+            addrs += [sl.get('missing_bit'), sl.get('error_bit')]
+        for c in M.get('cylinders', []):
+            addrs += [c.get('cnt_word'), c.get('sp_word')]
+        addrs += [x['addr'] for x in M.get('extra_alarms', [])]
+        addrs += [v for k, v in (M.get('pillars') or {}).items() if k in ('layers', 'target', 'done')]
+        out = {}
+        for ad in addrs:
+            a = A.parse(ad) if ad else None
+            if a and a.area == 'DB' and a.db is not None:
+                k = str(a.db)
+                s0, e0 = out.get(k, (a.byte, a.byte + a.size))
+                out[k] = (min(s0, a.byte), max(e0, a.byte + max(a.size, 1)))
+        # small gaps are cheaper to read in one go
+        return {k: (max(0, s0 - (s0 % 2)), e0 + (e0 % 2)) for k, (s0, e0) in out.items()}
+
+    # ================================================================ alarm catalogue
+    def build_alarms(self):
+        defs = {}
+        M = self.M
+        sev_cfg = self.cfg.get('alarms', {})
+        ag_area = {g['index']: g.get('area', '') for g in M['alarm_groups']}
+        # --- PLC alarms (DB7.DBD80.., 13 groups x 32)
+        for al in M['alarms']:
+            leaves = []
+
+            def walk(e):
+                if not isinstance(e, dict):
+                    return
+                if e.get('t') == 'bit':
+                    leaves.append(e['a'])
+                for c in e.get('c', []):
+                    walk(c)
+                if isinstance(e.get('e'), dict):
+                    walk(e['e'])
+            walk(al['expr'])
+            hints = []
+            for lf in leaves[:4]:
+                c = self.model.comment(lf)
+                if c and '�' not in c:
+                    hints.append(f'{lf}: {c}')
+            text = al['text'] or f'PLC alarm {al["no"]}'
+            k = f'PLC{al["no"]}'
+            if al.get('possibly_disabled') and al.get('shadow_expr'):
+                # alarm switched off in the PLC ("AND OFF"): evaluate the original condition here
+                ks = f'S{al["no"]:03d}'
+                defs[ks] = AlarmDef(ks, 'shadow', f'S{al["no"]:03d} {text} (disabled in PLC – monitor only)',
+                                    sev_cfg.get('shadow_severity', 'warning'), ag_area.get(al['group'], ''),
+                                    groups=(al['group'],), fn=self._expr_fn(al['shadow_expr']),
+                                    hint='; '.join(hints), no=al['no'], debounce=2)
+                continue
+            if al.get('possibly_disabled') and al['expr'] == {'t': 'bit', 'a': 'M1.1'}:
+                continue
+            defs[k] = AlarmDef(k, 'plc', f'A{al["no"]:03d} {text}', al.get('severity') or sev_cfg.get('plc_severity', 'critical'),
+                               ag_area.get(al['group'], ''), groups=(al['group'],), addr=al['addr'],
+                               hint='; '.join(hints), no=al['no'])
+        known = {al['addr'] for al in M['alarms']}
+        for g in M['alarm_groups']:
+            if g.get('prefix', 'DB7.DBX') != 'DB7.DBX':
+                continue   # M-area alarm words: unused bits carry no meaning
+            for i in range(32):
+                no = g['first'] + i
+                byte = g.get('byte0', g.get('dbd')) + {0: 1, 1: 0, 2: 3, 3: 2}[i // 8]
+                ad = f'{g.get("prefix", "DB7.DBX")}{byte}.{i % 8}'
+                if ad not in known:
+                    k = f'PLC{no}'
+                    defs[k] = AlarmDef(k, 'plc', f'A{no:03d} PLC alarm bit (not set by the exported logic)', 'warning',
+                                       ag_area.get(g['index'], ''), groups=(g['index'],), addr=ad, no=no)
+        # --- PROFIBUS slaves
+        for s in M['network']['profibus']:
+            if not s.get('missing_bit'):
+                continue
+            k = f'DP{s["dp"]}'
+            defs[k + 'M'] = AlarmDef(k + 'M', 'rule', f'PROFIBUS slave {s["dp"]} ({s["name"]}) missing', 'critical',
+                                     'Network', addr=s['missing_bit'], hint=s.get('symbol_comment', ''))
+            if s.get('error_bit'):
+                defs[k + 'E'] = AlarmDef(k + 'E', 'rule', f'PROFIBUS slave {s["dp"]} ({s["name"]}) diagnostic error',
+                                         'warning', 'Network', addr=s['error_bit'])
+        # --- PROFINET IO devices without diagnosis in the program: every input byte at 0 = device probably lost
+        for dv in (M.get('network') or {}).get('profinet', []) or []:
+            if not dv.get('watch_inputs') or not dv.get('in_bytes'):
+                continue
+            k = f'PN{dv["device"]}'
+            defs[k] = AlarmDef(k, 'rule', f'PROFINET device {dv["device"]} {dv["name"]} ({dv.get("ip") or ""}): no input '
+                                          f'signal – all inputs 0, device lost?', 'critical', 'Network',
+                               fn=self._pn_zero_fn(dv['in_bytes']), debounce=15)
+        # --- drives
+        for d in M['drives']:
+            if d.get('maybe_disabled') or not d.get('fault_bit') or d.get('kind') == 'acdp':
+                continue
+            k = f'DRV{d["tag"]}'
+            if d.get('kind') == 'siemens':
+                b_ = d.get('sw_bits') or {}
+                if not any(al.get('addr') == d['fault_bit'] for al in M['alarms']):
+                    defs[k] = AlarmDef(k, 'rule', f'Drive {d["tag"]} fault ({d["name"]})', 'critical', 'Drives', addr=d['fault_bit'])
+                defs[k + 'S'] = AlarmDef(k + 'S', 'rule', f'Drive {d["tag"]} fault in status word ZSW1.3', 'critical', 'Drives',
+                                         fn=self._drive_bit_fn(d, b_.get('fault', 3)), debounce=2)
+                defs[k + 'W'] = AlarmDef(k + 'W', 'rule', f'Drive {d["tag"]} warning (ZSW1.7)', 'warning', 'Drives',
+                                         fn=self._drive_bit_fn(d, b_.get('warning', 7)), notify=False)
+                defs[k + 'T'] = AlarmDef(k + 'T', 'rule', f'Drive {d["tag"]} motor over-temperature warning (ZSW1.13 = 0)',
+                                         'warning', 'Drives', fn=self._drive_bit_fn(d, b_.get('overtemp_n', 13), neg=True))
+                defs[k + 'C'] = AlarmDef(k + 'C', 'rule', f'Drive {d["tag"]} current/torque limit (ZSW1.11 = 0)', 'warning',
+                                         'Drives', fn=self._drive_bit_fn(d, b_.get('currlim_n', 11), neg=True), notify=False)
+                continue
+            if d.get('kind') == 'hardwired':
+                defs[k] = AlarmDef(k, 'rule', f'Drive {d["tag"]} fault – hard-wired input {d["fault_bit"]} ({d["name"]})',
+                                   'critical', 'Drives', addr=d['fault_bit'])
+                continue
+            if d.get('fault_neg'):
+                defs[k] = AlarmDef(k, 'rule', f'Drive {d["tag"]} fault / not ready ({d["name"]})', 'critical', 'Drives',
+                                   fn=self._drive_fault_neg_fn(d))
+            else:
+                defs[k] = AlarmDef(k, 'rule', f'Drive {d["tag"]} fault ({d["name"]})', 'critical', 'Drives',
+                                   addr=d['fault_bit'])
+            defs[k + 'W'] = AlarmDef(k + 'W', 'rule', f'Drive {d["tag"]} warning (status word bit 7)', 'warning', 'Drives',
+                                     fn=self._drive_bit_fn(d, 7), notify=False)
+            defs[k + 'T'] = AlarmDef(k + 'T', 'rule', f'Drive {d["tag"]} thermal warning (motor/drive temperature)',
+                                     'warning', 'Drives', fn=self._drive_bit_fn(d, 15))
+            defs[k + 'C'] = AlarmDef(k + 'C', 'rule', f'Drive {d["tag"]} current/torque limit', 'warning', 'Drives',
+                                     fn=self._drive_bit_fn(d, 14), notify=False)
+        # --- robots
+        for r in M['robots']:
+            if not r.get('active', True):
+                continue
+            k = f'ROB{r["n"]}'
+            defs[k] = AlarmDef(k, 'rule', f'{r["name"]} in FAULT', 'critical', 'Robots', addr=r['fault'])
+            if r.get('held'):
+                defs[k + 'H'] = AlarmDef(k + 'H', 'rule', f'{r["name"]} motion held', 'warning', 'Robots', addr=r['held'],
+                                         notify=False, debounce=10)
+        # --- cylinders: PLC reed-switch timeouts (SABO FC77); without PLC supervision the monitor times them itself
+        for c in M['cylinders']:
+            if c.get('confirmed') is False:      # a movement nobody confirmed yet must never raise an alarm
+                continue
+            for d_ in ('up', 'dn'):
+                k = f'CYL{c["index"]}{d_.upper()}'
+                area = c.get('area') or f'Bench {c.get("bench")}'
+                if c.get('err_' + d_):
+                    defs[k] = AlarmDef(k, 'rule', f'Cylinder {c["index"]} ({c["name"]}) {d_.upper()} feedback timeout '
+                                       f'(> {c.get("timeout_s")} s)', 'warning', area, addr=c['err_' + d_], notify=False)
+                elif c.get('Q_' + d_.upper()) and c.get('I_' + d_.upper()):
+                    defs[k] = AlarmDef(k, 'rule', f'Cylinder {c["index"]} ({c["name"]}) {d_.upper()}: reed switch not '
+                                       f'reached within {c.get("timeout_s")} s (monitor supervision)', 'warning', area,
+                                       fn=lambda s, i=c['index'], d=d_.upper(): self.cyl_timeouts.get((i, d), 0),
+                                       notify=True, debounce=0)
+        # --- encoders
+        for e in M['encoders']:
+            for kk, lab in (('alarm_stop', 'not moving / stopped'), ('alarm_max', 'above max'), ('alarm_min', 'below min'),
+                            ('alarm_jump', 'value jump (> 50 increments – noise / loose coupling)'),
+                            ('alarm_pos', 'position error')):
+                if e.get(kk):
+                    k = f'ENC{e["value"]}{kk[6:]}'
+                    defs[k] = AlarmDef(k, 'rule', f'Encoder {e["name"]} ({e["value"]}) {lab}', 'warning', 'Encoders',
+                                       addr=e[kk])
+        # --- power / safety supervision
+        for ps in M['power_safety']:
+            if ps['addr'].startswith('I') or ps.get('alarm'):
+                k = f'PWR{ps["addr"]}'
+                defs[k] = AlarmDef(k, 'rule', f'{ps["what"]} – signal OFF', 'critical', 'Power & safety',
+                                   fn=self._not_fn(ps['addr']), debounce=2)
+        # --- machine specific extra alarm bits (SABO: 6-head gripper M610..M612; B2: OB faults, servo faults ...)
+        extra = M.get('extra_alarms')
+        if extra is None and M.get('gripper6t'):
+            extra = [{'key': f'G6T{ad}', 'addr': ad, 'text': f'6-head gripper: {self.model.comment(ad) or self.model.sym(ad)}',
+                      'area': 'Doubling gripper', 'severity': 'critical'} for ad in M['gripper6t']['alarms']]
+        for x in extra or []:
+            fn = self._expr_fn(x['expr']) if x.get('expr') else self._not_fn(x['addr']) if x.get('neg') else None
+            defs[x['key']] = AlarmDef(x['key'], 'rule', x['text'], x.get('severity', 'warning'), x.get('area', ''),
+                                      addr=None if fn else x['addr'], fn=fn, notify=x.get('notify', True),
+                                      debounce=x.get('debounce', 1.0))
+        # --- system
+        defs['SYS_COMM'] = AlarmDef('SYS_COMM', 'system', 'No communication with the PLC', 'critical', 'System',
+                                    fn=lambda s: None, debounce=0)
+        defs['SYS_CPU'] = AlarmDef('SYS_CPU', 'system', 'PLC CPU not in RUN', 'critical', 'System', fn=lambda s: None)
+        if self.M.get('scan_time', {}).get('last'):
+            defs['SYS_SCAN'] = AlarmDef('SYS_SCAN', 'system',
+                                    f'PLC scan time above {self.cfg.get("limits", {}).get("scan_ms", 100)} ms',
+                                        'warning', 'System', fn=self._scan_fn, debounce=5)
+        defs['SYS_FORCE'] = AlarmDef('SYS_FORCE', 'system', 'Forcing active in the PLC (CPU force table or monitor force block)',
+                                     'warning', 'System', fn=lambda s: None, debounce=0)
+        for g in self.groups():
+            if g.get('no_stall'):
+                continue
+            k = f'STALL{g["n"]}'
+            defs[k] = AlarmDef(k, 'rule', f'Group {g["n"]} ({g["area"]}) in AUTO but no production for '
+                               f'{self.cfg.get("limits", {}).get("stall_min", 10)} min', 'warning', g['area'],
+                               fn=lambda s, g=g: self._stall(g), debounce=0)
+        if (M.get('energy') or {}).get('fields'):
+            defs['NRG_V'] = AlarmDef('NRG_V', 'rule', 'Supply voltage out of range or unbalanced (> 2 %)', 'warning',
+                                     'Energy', fn=self._voltage_fn, debounce=10)
+        # disabled by config
+        for k in self.cfg.get('alarms', {}).get('disabled', []):
+            defs.pop(k, None)
+        self.alarm_defs = defs
+
+    def _drive_fault_neg_fn(self, d):
+        def fn(s):
+            v = s.get(d['fault_bit'])
+            if v is None:
+                return None
+            if d.get('direct_start_bit') and s.get(d['direct_start_bit']):
+                return 0          # motor runs direct-on-line: inverter not used
+            run = s.get(d['run_bit']) if d.get('run_bit') else None
+            return int(not v and bool(run))
+        return fn
+
+    def groups(self):
+        return [g for g in self.M['groups'] if g.get('area')]
+
+    def _pn_zero_fn(self, in_bytes):
+        addrs = [A.parse(f'IB{b0 + i}') for b0, n in in_bytes for i in range(n)]
+        addrs = [a for a in addrs if a]
+
+        def fn(s):
+            vals = [s.get(a) for a in addrs]
+            if not vals or any(v is None for v in vals):
+                return None
+            return int(all(v == 0 for v in vals))
+        return fn
+
+    def _expr_fn(self, e):
+        def fn(s):
+            try:
+                return self.model.eval(e, s)
+            except Exception:
+                return None
+        return fn
+
+    def _drive_bit_fn(self, d, bit, neg=False):
+        a = A.parse(f'IW{d["pi"]}')
+
+        def fn(s):
+            w = s.get_uword(a) if a else None
+            if w is None:
+                return None
+            v = (w >> bit) & 1
+            return 1 - v if neg else v
+        return fn
+
+    @staticmethod
+    def _not_fn(ad):
+        def fn(s):
+            v = s.get(ad)
+            return None if v is None else 1 - v
+        return fn
+
+    def _scan_fn(self, s):
+        v = s.get(self.M['scan_time']['last'])
+        lim = self.cfg.get('limits', {}).get('scan_ms', 100)
+        return None if v is None else int(0 < v < 30000 and v > lim)
+
+    def _voltage_fn(self, s):
+        if not self.energy_valid:
+            return None
+        f = self.M['energy']['fields']
+        u = [s.get_real(f[k]) for k in ('U12', 'U23', 'U31')]
+        if None in u:
+            return None
+        lo, hi = self.cfg.get('limits', {}).get('voltage', [360, 440])
+        avg = sum(u) / 3
+        unb = max(abs(x - avg) for x in u) / avg * 100 if avg else 0
+        return int(min(u) < lo or max(u) > hi or unb > 2)
+
+    def _stall(self, g):
+        st = self.group_state.get(g['n'])
+        if st != 'RUN':
+            return 0
+        key = g.get('prod_key') or {1: 'pallets_l1', 2: 'pallets_l2'}.get(g.get('line'), 'wagons')
+        last = self.prod_last_ts.get(key, self.status['started'])
+        since = self.group_state_since.get(g['n'], time.time())
+        ref = max(last, since)
+        return int(time.time() - ref > 60 * self.cfg.get('limits', {}).get('stall_min', 10))
+
+    # ================================================================ shifts
+    def shift_starts(self):
+        return self.cfg.get('shifts', {}).get('starts', self.M['shifts']['starts'])
+
+    def current_shift(self, now):
+        starts = sorted(datetime.strptime(x, '%H:%M').time() for x in self.shift_starts())
+        names = self.cfg.get('shifts', {}).get('names', [f'Shift {i + 1}' for i in range(len(starts))])
+        cands = []
+        for dd in (-1, 0):
+            day = (now + timedelta(days=dd)).date()
+            for i, st in enumerate(starts):
+                cands.append((datetime.combine(day, st), i))
+        cands = [c for c in cands if c[0] <= now]
+        start, idx = max(cands)
+        nxt_idx = (idx + 1) % len(starts)
+        end = datetime.combine(start.date() + (timedelta(days=1) if nxt_idx == 0 else timedelta()), starts[nxt_idx])
+        return {'start': start.timestamp(), 'end': end.timestamp(), 'name': names[idx] if idx < len(names) else f'Shift {idx + 1}',
+                'label': f'{names[idx] if idx < len(names) else idx + 1} {start:%Y-%m-%d %H:%M}–{end:%H:%M}'}
+
+    # ================================================================ main loop
+    def run(self):
+        poll = self.cfg.get('plc', {}).get('poll_ms', 300) / 1000
+        slow = self.cfg.get('plc', {}).get('slow_ms', 1000) / 1000
+        while not self.stop_flag:
+            t0 = time.time()
+            groups = ('fast', 'slow') if t0 - self.last_slow >= slow else ('fast',)
+            snap = self.plc.read_snapshot(self.plan, groups)
+            if snap is None:
+                self.status['connected'] = False
+                self.status['errors'] += 1
+                self._system_alarm('SYS_COMM', True)
+                time.sleep(min(5, poll * 5))
+                continue
+            self._system_alarm('SYS_COMM', False)
+            if 'slow' in groups:
+                self.last_slow = t0
+                for k, v in snap.areas.items():
+                    if k[0] in ('T', 'C') or (k[0] == 'DB' and str(k[1]) in self.slow_dbs):
+                        self.slow_cache[k] = v
+            else:
+                for k, v in self.slow_cache.items():
+                    snap.areas.setdefault(k, v)
+            self.status['connected'] = True
+            try:
+                self.process(snap)
+            except Exception:
+                log.exception('process failed')
+            self.status['last_poll'] = snap.ts
+            self.status['poll_ms'] = round((time.time() - t0) * 1000)
+            self.status['cycles'] += 1
+            dt = poll - (time.time() - t0)
+            if dt > 0:
+                time.sleep(dt)
+
+    def _system_alarm(self, key, on):
+        d = self.alarm_defs.get(key)
+        if not d:
+            return
+        now = time.time()
+        if on and key not in self.active:
+            self._alarm_start(d, now)
+        elif not on and key in self.active:
+            self._alarm_end(key, now)
+
+    # ================================================================ processing
+    def process(self, snap):
+        now = snap.ts
+        prev = self.prev
+        with self.lock:
+            self.snap = snap
+        self._apply_holds(now)
+        if now - self.last_cpu_check > 10:
+            self.last_cpu_check = now
+            st = self.plc.cpu_state()
+            self.status['cpu'] = st
+            self._system_alarm('SYS_CPU', st == 'STOP')
+            if self.force_mgr:
+                self._system_alarm('SYS_FORCE', self.force_mgr.any_force_active(snap))
+        if prev is not None:
+            self._log_changes(prev, snap)
+        self._trends(snap)
+        self._alarms(snap)
+        self._production(snap, prev)
+        try:
+            self.pillars.update(snap)
+        except Exception:
+            log.exception('pillar tracker')
+        for k_, until in list(self.event_alarms.items()):
+            if now >= until:
+                self.event_alarms.pop(k_, None)
+                self._alarm_end(k_, now)
+        if self.stops_pending:
+            self._refine_stops(now)
+        try:
+            self._breakdown_live(now)
+        except Exception:
+            log.exception('breakdown live message')
+        try:
+            self._not_running_check(now)
+        except Exception:
+            log.exception('not running message')
+        self._maintenance(snap, prev)
+        self._incidents(now)
+        if now - self.last_flush > 2:
+            self.hist.flush()
+            self.last_flush = now
+        if now - self.last_counter_save > 30:
+            self.hist.save_counters(dict(self.counters))
+            self.last_counter_save = now
+        if now - self.last_purge > 3600:
+            self.last_purge = now
+            r = self.cfg.get('retention', {})
+            self.hist.purge(r.get('events_days', 60), r.get('trend_days', 365))
+        if now >= self.shift['end']:
+            old = self.shift
+            self.shift = self.current_shift(datetime.fromtimestamp(now))
+            self._close_shift_states(old['end'])
+            self.pillars.shift_change(old, self.shift)
+            self.hist.save_counters(dict(self.counters))
+            self.hist.kv_set(f'cnt@{int(self.shift["start"])}', dict(self.counters, _ts=now))
+            if self.report_cb:
+                threading.Thread(target=self.report_cb, args=(old,), daemon=True).start()
+        self.prev = snap
+
+    # ---------------------------------------------------------------- event log
+    def _log_changes(self, prev, snap):
+        now = snap.ts
+        if now - self.toggle_window > 60:
+            limit = self.cfg.get('logging', {}).get('noisy_toggles_per_min', 120)
+            for k, n in self.toggle_count.items():
+                if n > limit:
+                    self.noisy[k] = now
+            self.toggle_count.clear()
+            self.toggle_window = now
+        log_db = self.cfg.get('logging', {}).get('db_bits') or self.M.get('log_dbs', ['7', '8', '900'])
+        for key, (buf, valid) in snap.areas.items():
+            area, db = key
+            if area in ('T', 'C'):
+                continue
+            if area == 'DB' and str(db) not in log_db:
+                continue
+            pe = prev.areas.get(key)
+            if not pe:
+                continue
+            pbuf, pvalid = pe
+            n = min(len(buf), len(pbuf))
+            if buf[:n] == pbuf[:n]:
+                continue
+            for i in range(n):
+                if buf[i] != pbuf[i] and valid[i] and pvalid[i]:
+                    if area == 'M' and i in self.clock_bytes:
+                        continue
+                    x = buf[i] ^ pbuf[i]
+                    for bit in range(8):
+                        if x >> bit & 1:
+                            ad = f'{area}{i}.{bit}' if area != 'DB' else f'DB{db}.DBX{i}.{bit}'
+                            v = buf[i] >> bit & 1
+                            self.toggle_count[ad] += 1
+                            self.event_ring.append((now, ad, v))
+                            if ad in self.noisy and now - self.noisy[ad] < 3600:
+                                continue
+                            if area in ('I', 'Q') and ad not in self.model.symbols and not self.cfg.get('logging', {}).get(
+                                    'log_unnamed_io', True):
+                                continue
+                            self.hist.event(now, ad, v)
+
+    # ---------------------------------------------------------------- analog trends
+    def analog_tags(self, snap):
+        """Current analog values (name -> value)."""
+        out = {}
+        for d in self.M['drives']:
+            if d.get('maybe_disabled'):
+                continue
+            if d.get('kind') == 'acdp':
+                v = d.get('values', {})
+                hz = snap.get(v['o_VFD_HZ']) if v.get('o_VFD_HZ') else None
+                amp = snap.get(v['o_VFD_AMP']) if v.get('o_VFD_AMP') else None
+                out[f'{d["tag"]}.speed_hz'] = hz / 100 if hz is not None else None
+                out[f'{d["tag"]}.current'] = amp
+                self.drive_live[d['tag']] = {'speed_hz': out[f'{d["tag"]}.speed_hz'], 'current': amp,
+                                             'running': int(bool(hz)) if hz is not None else None, 'fault': 0,
+                                             'ready': 1, 'warning': 0}
+                continue
+            if d.get('kind') == 'siemens':
+                pi = d['pi']
+                sw = snap.get_uword(A.parse(f'IW{pi}'))
+                if sw is None:
+                    continue
+                b_ = d.get('sw_bits') or {}
+                spd = snap.get(f'IW{pi + 2}')
+                cur = snap.get(f'IW{pi + 4}')
+                pct = round(spd * 100 / float(d.get('speed_scale') or 16384), 1) if spd is not None else None
+                out[f'{d["tag"]}.speed_pct'] = pct
+                out[f'{d["tag"]}.current'] = cur
+                self.drive_live[d['tag']] = {'sw': sw, 'speed_hz': None, 'speed_pct': pct, 'current': cur,
+                                             'running': (sw >> b_.get('running', 2)) & 1, 'fault': (sw >> b_.get('fault', 3)) & 1,
+                                             'warning': (sw >> b_.get('warning', 7)) & 1, 'ready': (sw >> b_.get('ready', 1)) & 1,
+                                             'overtemp': 1 - ((sw >> b_.get('overtemp_n', 13)) & 1),
+                                             'currlim': 1 - ((sw >> b_.get('currlim_n', 11)) & 1),
+                                             'run_bit': None, 'source': 'status word ZSW1 (Siemens)'}
+                continue
+            if d.get('kind') == 'hardwired':
+                hw = d.get('hw') or {}
+                fw = snap.get(hw['fwd']) if hw.get('fwd') else None
+                rv = snap.get(hw['rev']) if hw.get('rev') else None
+                s2 = snap.get(hw['sp2']) if hw.get('sp2') else None
+                flt = snap.get(d['fault_bit']) if d.get('fault_bit') else None
+                if fw is None and rv is None:
+                    continue
+                self.drive_live[d['tag']] = {'speed_hz': None, 'current': None, 'running': int(bool(fw or rv)),
+                                             'fault': flt, 'warning': None, 'ready': None, 'cmd_fwd': fw, 'cmd_rev': rv,
+                                             'speed2': s2, 'source': 'hard-wired outputs'}
+                continue
+            pi = d['pi']
+            sw = snap.get_uword(A.parse(f'IW{pi}'))
+            if sw is None:
+                # drive words outside the CPU process image (read by the program with L PED): use what the
+                # program copies to memory – run / fault bits and the actual-speed word (MAV, 0x4000 = 100 %)
+                run = snap.get(d['run_bit']) if d.get('run_bit') else None
+                flt = snap.get(d['fault_bit']) if d.get('fault_bit') else None
+                mav = snap.get(d['actual_word']) if d.get('actual_word') else None
+                if d.get('fault_neg') and flt is not None:
+                    flt = int(not flt and bool(run))
+                for nm_, (ad_, typ_) in (d.get('analog') or {}).items():
+                    v_ = snap.get_real(ad_) if typ_ == 'real' else snap.get(ad_)
+                    if v_ is not None and v_ == v_ and abs(v_) < 1e9:
+                        out[f'{d["tag"]}.{nm_}'] = round(v_, 3)
+                if run is None and flt is None and mav is None:
+                    continue
+                out[f'{d["tag"]}.speed_pct'] = round(mav * 100 / 16384, 1) if mav is not None else None
+                self.drive_live[d['tag']] = {'speed_hz': None, 'speed_pct': out[f'{d["tag"]}.speed_pct'], 'current': None,
+                                             'running': run, 'fault': flt, 'warning': None, 'ready': None,
+                                             'run_bit': run, 'source': 'program memory (no PIW access)'}
+                continue
+            spd = snap.get(f'IW{pi + 2}')
+            cur = snap.get(f'IW{pi + 4}')
+            dcv = snap.get(f'IW{pi + 6}')
+            sc = self.cfg.get('drives', {}).get('scale', {})
+            out[f'{d["tag"]}.speed_hz'] = round(spd * 100 / 16384, 2) if spd is not None else None
+            out[f'{d["tag"]}.current'] = cur * float(sc.get('current', 1)) if cur is not None else None
+            out[f'{d["tag"]}.dclink'] = dcv
+            self.drive_live[d['tag']] = {'sw': sw, 'speed_hz': out[f'{d["tag"]}.speed_hz'], 'current': out[f'{d["tag"]}.current'],
+                                         'dclink': dcv, 'running': (sw >> 11) & 1, 'fault': (sw >> 3) & 1,
+                                         'warning': (sw >> 7) & 1, 'ready': (sw >> 1) & 1, 'bus': (sw >> 9) & 1,
+                                         'overtemp': (sw >> 15) & 1, 'currlim': (sw >> 14) & 1, 'overvolt': (sw >> 13) & 1,
+                                         'run_bit': snap.get(d['run_bit']) if d.get('run_bit') else None,
+                                         'cmd_fwd': snap.get(d['cmd'].get('fwd')) if d.get('cmd') else None,
+                                         'cmd_rev': snap.get(d['cmd'].get('rev')) if d.get('cmd') else None,
+                                         'setpoint_raw': snap.get(f'QW{pi + 2}')}
+        for e in self.M['encoders']:
+            v = snap.get(e['value'])
+            if v is not None:
+                out[f'ENC.{e["value"]}'] = v
+        st = self.M.get('scan_time', {})
+        for k, kk in (('scan.last', 'last'), ('scan.max', 'max')):
+            v = snap.get(st[kk]) if st.get(kk) else None
+            if v is not None:
+                out[k] = v
+        ef = (self.M.get('energy') or {}).get('fields')
+        u = [snap.get_real(ef[k]) for k in ('U12', 'U23', 'U31', 'I1', 'I2', 'I3', 'P')] if ef else [None]
+        if None not in u:
+            self.energy_valid = all(250 < x < 600 for x in u[:3]) and all(-1 <= x < 5000 for x in u[3:6])
+            if self.energy_valid:
+                for k, v in zip(('U12', 'U23', 'U31', 'I1', 'I2', 'I3', 'P_kW'), u):
+                    out[f'energy.{k}'] = round(v / 1000, 3) if k == 'P_kW' else round(v, 1)
+        for c in self.M['cylinders']:
+            v = snap.get(c['cnt_word']) if c.get('cnt_word') else None
+            if v is not None:
+                out[f'cyl{c["index"]}.cnt'] = v
+        for k, (ad, typ) in (self.M.get('trend_points') or {}).items():
+            v = snap.get_real(ad) if typ == 'real' else snap.get(ad)
+            if v is not None and v == v and abs(v) < 1e9:
+                out[k] = round(v, 3)
+        kt = (self.M.get('energy') or {}).get('kwh_total')
+        if kt:
+            v = snap.get_real(kt)
+            if v is not None and v == v and 0 <= v < 1e12:
+                self.energy_valid = True
+                out['energy.kWh_meter'] = round(v, 1)
+                last = self.trend_last.get('_kwh')
+                now = snap.ts
+                if last is not None:
+                    dv = v - last[1]
+                    if 0 <= dv < 50:
+                        self.counters['energy.kWh'] += dv
+                        self._kwh_win.append((now, dv))
+                while self._kwh_win and now - self._kwh_win[0][0] > 120:
+                    self._kwh_win.popleft()
+                if last is not None and now - self.status['started'] > 120:
+                    out['energy.P_kW_avg2min'] = round(sum(x[1] for x in self._kwh_win) * 30, 1)
+                self.trend_last['_kwh'] = (now, v)
+        for k, ad in self.cfg.get('trend_extra', {}).items():
+            v = snap.get(ad)
+            if v is not None:
+                out[k] = v
+        return out
+
+    def _trends(self, snap):
+        now = snap.ts
+        vals = self.analog_tags(snap)
+        self.analog_ring.append((now, vals))
+        db = self.cfg.get('logging', {}).get('trend_deadband', {})
+        period = self.cfg.get('logging', {}).get('trend_max_interval_s', 60)
+        for k, v in vals.items():
+            if v is None:
+                continue
+            last = self.trend_last.get(k)
+            band = db.get(k.split('.')[-1], 0)
+            if last is None or abs(v - last[1]) > band or now - last[0] > period:
+                if last is None or v != last[1] or now - last[0] > period:
+                    self.hist.trend(now, k, v)
+                    self.trend_last[k] = (now, v)
+        # energy integration (kWh) from a power measurement (meters with U/I/P)
+        if self.energy_valid and 'energy.P_kW' in vals and self.prev is not None:
+            dt = now - self.prev.ts
+            if 0 < dt < 10:
+                self.counters['energy.kWh'] += vals['energy.P_kW'] * dt / 3600
+
+    # ---------------------------------------------------------------- alarms
+    def _alarm_value(self, d, snap):
+        if d.fn:
+            return d.fn(snap)
+        if d.addr:
+            return snap.get(d.addr)
+        return None
+
+    def _alarms(self, snap):
+        now = snap.ts
+        for k, d in self.alarm_defs.items():
+            if d.source == 'system' and d.fn is not self._scan_fn:
+                continue
+            v = self._alarm_value(d, snap)
+            if v is None:
+                continue
+            if v:
+                self.pending_off.pop(k, None)
+                if k not in self.active:
+                    t0 = self.pending_on.setdefault(k, now)
+                    if now - t0 >= d.debounce:
+                        self.pending_on.pop(k, None)
+                        self._alarm_start(d, t0)
+            else:
+                self.pending_on.pop(k, None)
+                if k in self.active:
+                    t0 = self.pending_off.setdefault(k, now)
+                    if now - t0 >= 1.5:
+                        self.pending_off.pop(k, None)
+                        self._alarm_end(k, t0)
+
+    def _alarm_start(self, d, ts):
+        cur = self.hist.execute('INSERT INTO alarms(key,source,no,text,severity,area,start,details) VALUES(?,?,?,?,?,?,?,?)',
+                                (d.key, d.source, d.no, d.text, d.severity, d.area, ts,
+                                 json.dumps({'addr': d.addr, 'hint': d.hint})))
+        self.active[d.key] = {'id': cur.lastrowid, 'start': ts, 'def': d}
+        if d.severity == 'critical':
+            self.pending_incidents.append({'key': d.key, 'ts': ts, 'due': ts + self.cfg.get('recorder', {}).get('post_s', 20),
+                                           'alarm_id': cur.lastrowid, 'title': d.text,
+                                           'trace': self._auto_trace(d)})
+        if d.notify and self.cfg.get('notify', {}).get('enabled', True):
+            sev_ok = d.severity in self.cfg.get('notify', {}).get('severities', ['critical'])
+            if sev_ok:
+                body = f'{datetime.fromtimestamp(ts):%Y-%m-%d %H:%M:%S}  area: {d.area}'
+                if d.hint:
+                    body += f'\nSignals: {d.hint}'
+                tr = self.pending_incidents[-1]['trace'] if d.severity == 'critical' and self.pending_incidents else None
+                if tr and tr.get('root_causes'):
+                    rc = tr['root_causes'][:3]
+                    body += '\nLikely cause: ' + '; '.join(f'{r["addr"]} {r.get("comment") or r.get("name")} = {r["v"]} '
+                                                         f'(needs {r["want"]})' for r in rc)
+                self.notifier.alert(d.text, body, d.severity, key=d.key)
+
+    def _alarm_end(self, key, ts):
+        a = self.active.pop(key, None)
+        if a:
+            self.hist.execute('UPDATE alarms SET end=? WHERE id=?', (ts, a['id']))
+
+    def _auto_trace(self, d):
+        """At alarm time: why did the affected group's AUTO drop / why is the alarm condition true."""
+        try:
+            if d.addr and d.addr in self.model.writers:
+                return self.model.trace(d.addr, self.snap, want=0, max_depth=5)
+        except Exception:
+            log.exception('trace failed')
+        return None
+
+    def ack(self, ids, user):
+        for i in ids:
+            self.hist.execute('UPDATE alarms SET ack=?, ack_by=? WHERE id=? AND ack IS NULL', (time.time(), user, i))
+
+    def event_alarm(self, key, text, severity='warning', area='', hint='', hold_s=600, notify=True):
+        """One-off alarm for an event (e.g. a pillar left incomplete): shown as active for hold_s, kept in the
+        alarm history and sent like the other alerts (notify=True sends it whatever its severity)."""
+        if key in self.active:
+            self._alarm_end(key, time.time())
+        d = AlarmDef(key, 'rule', text, severity, area, hint=hint, notify=False)
+        self._alarm_start(d, time.time())
+        self.event_alarms[key] = time.time() + hold_s
+        if notify and self.cfg.get('notify', {}).get('enabled', True):
+            try:
+                self.notifier.alert(text, f'{datetime.now():%Y-%m-%d %H:%M:%S}  area: {area}' + (f'\n{hint}' if hint else ''),
+                                    severity, key=key)
+            except Exception:
+                log.exception('notify')
+
+    def active_list(self):
+        out = []
+        for k, a in sorted(self.active.items(), key=lambda x: -x[1]['start']):
+            d = a['def']
+            out.append({'id': a['id'], 'key': k, 'text': d.text, 'severity': d.severity, 'area': d.area,
+                        'start': a['start'], 'addr': d.addr, 'hint': d.hint, 'source': d.source})
+        return out
+
+    # ---------------------------------------------------------------- flight recorder
+    def _incidents(self, now):
+        keep = []
+        pre = self.cfg.get('recorder', {}).get('pre_s', 60)
+        for inc in self.pending_incidents:
+            if now < inc['due']:
+                keep.append(inc)
+                continue
+            t0, t1 = inc['ts'] - pre, inc['due']
+            ev = [(ts, ad, v) for ts, ad, v in self.event_ring if t0 <= ts <= t1]
+            evs = [{'ts': ts, 'addr': ad, 'v': v, 'name': self.model.sym(ad), 'comment': self.model.comment(ad)}
+                   for ts, ad, v in ev]
+            series = defaultdict(list)
+            for ts, vals in self.analog_ring:
+                if t0 <= ts <= t1:
+                    for k, v in vals.items():
+                        if v is not None:
+                            series[k].append((round(ts, 2), v))
+            # keep only series that moved
+            series = {k: v for k, v in series.items() if len({x[1] for x in v}) > 1}
+            others = [{'key': k, 'text': a['def'].text, 'start': a['start']} for k, a in self.active.items()
+                      if abs(a['start'] - inc['ts']) < 10]
+            others.sort(key=lambda r: r['start'])
+            data = {'alarm': inc['key'], 'title': inc['title'], 'ts': inc['ts'], 'window': [t0, t1], 'events': evs[-3000:],
+                    'series': series, 'first_out': others, 'trace': inc.get('trace')}
+            cur = self.hist.execute('INSERT INTO incidents(ts,alarm_key,title,data) VALUES(?,?,?,?)',
+                                    (inc['ts'], inc['key'], inc['title'], json.dumps(data)))
+            self.hist.execute('UPDATE alarms SET incident=? WHERE id=?', (cur.lastrowid, inc['alarm_id']))
+        self.pending_incidents = keep
+
+    # ---------------------------------------------------------------- production & states
+    def robots_in_use(self):
+        v = self.cfg.get('robots', {}).get('in_use')
+        return bool(self.M.get('robots_in_use', True) if v is None else v) and bool(self.M.get('robots'))
+
+    def prod_counters(self):
+        P = self.M['production']
+        if P.get('counters'):
+            out = [dict(c) for c in P['counters']]
+        else:   # older machine.json (SABO before the multi-machine version)
+            out = [{'key': 'wagons', 'kind': 'edge', 'addr': P.get('wagon_edge'), 'line': 'wagon',
+                    'recipe': P.get('recipe_db_common'), 'alt_total': P.get('wagons_total')},
+                   {'key': 'pallets_l1', 'kind': 'total', 'addr': P.get('pallets_l1_total'), 'line': 'L1', 'recipe': P.get('recipe_db_l1')},
+                   {'key': 'pallets_l2', 'kind': 'total', 'addr': P.get('pallets_l2_total'), 'line': 'L2', 'recipe': P.get('recipe_db_l2')}]
+        pc = self.cfg.get('production', {})
+        for c in out:
+            if c['key'] == 'wagons' and pc.get('wagon_source') == 'plc' and c.get('alt_total'):
+                c.update(kind='total', addr=c['alt_total'])
+            if c['kind'] == 'edge' and c['key'] == 'wagons' and pc.get('wagon_edge'):
+                c['addr'] = pc['wagon_edge']
+            # pillar arithmetic from config.toml ([machines.production] pillars_per_push / pushes_per_wagon /
+            # pillars_per_wagon / wagons_per_count) – machine.json gives the defaults
+            f = {k: float(pc.get(k, P.get(k, d)) or d) for k, d in (('pillars_per_push', 1), ('pushes_per_wagon', 1),
+                                                                    ('pillars_per_wagon', 0), ('wagons_per_count', 1))}
+            if not f['pillars_per_wagon']:
+                f['pillars_per_wagon'] = f['pillars_per_push'] * f['pushes_per_wagon']
+            if c.get('div_by'):
+                c['div'] = f.get(c['div_by'], 1)
+            sb = c.get('scale_by')
+            if sb:
+                sc = 1.0
+                for k in ([sb] if isinstance(sb, str) else sb):
+                    sc *= f.get(k, 1)
+                c['scale'] = sc
+        if not self.robots_in_use():
+            out = [c for c in out if not c.get('robot')]
+        return [c for c in out if c.get('addr')]
+
+    def _production(self, snap, prev):
+        now = snap.ts
+        fmt = self.M['production'].get('formats', {})
+        for c in self.prod_counters():
+            key, ad = c['key'], c['addr']
+            v = snap.get(ad)
+            if v is None:
+                continue
+            delta = 0
+            if c['kind'] == 'time':
+                if prev is not None and v == 1:
+                    dt = now - prev.ts
+                    if 0 < dt < 10:
+                        self.prod_time_acc[key] += dt
+                if self.prod_time_acc[key] >= 60:
+                    mins = int(self.prod_time_acc[key] // 60)
+                    self.prod_time_acc[key] -= mins * 60
+                    self.hist.execute('INSERT INTO production VALUES(?,?,?,?,?,?)', (now, c.get('line', key), key, mins, '', None))
+                    self.prod_last_ts[key] = now
+                    self.counters[f'prod.{key}'] += mins
+                continue
+            if c['kind'] == 'edge':
+                if prev is not None and v == 1 and prev.get(ad) == 0:
+                    delta = 1
+            elif c['kind'] == 'coded':
+                # B3 FB190: value = wagons × base + pillars on the wagon in progress (base 10, 3 pillars per wagon)
+                base, per = int(c.get('base', 10)), int(c.get('per_wagon', 3))
+                try:
+                    v = int(v)
+                except (TypeError, ValueError):
+                    continue
+                val = v // base if c.get('part') == 'wagons' else (v // base) * per + v % base
+                last = self.prod_last.get(key)
+                if last is not None and val != last:
+                    d = val - last if val > last else (val if val < 50 else 0)   # day / shift reset
+                    delta = d if 0 < d < 50 else 0
+                self.prod_last[key] = val
+            else:
+                last = self.prod_last.get(key)
+                if last is not None and v != last:
+                    d = v - last if v > last else (v if v < 1000 else 0)  # reset handling
+                    delta = d if 0 < d < 50 else 0
+                self.prod_last[key] = v
+            if delta and c.get('scale'):
+                delta *= c['scale']
+            if delta and c.get('div') and c['div'] > 1:
+                rk = f'prod_rem.{key}'          # remainder kept with the counters (survives a restart)
+                self.counters[rk] += delta
+                delta = int(self.counters[rk] // c['div'])
+                self.counters[rk] -= delta * c['div']
+            if delta:
+                rdb = snap.get(c['recipe']) if c.get('recipe') else None
+                fname = fmt.get(str(rdb), str(rdb) if rdb else '')
+                lt = self.prod_last_ts.get(key)
+                cyc = round(now - lt, 1) if lt else None
+                self.hist.execute('INSERT INTO production VALUES(?,?,?,?,?,?)',
+                                  (now, c.get('line', key), key, delta, fname, cyc))
+                self.prod_last_ts[key] = now
+                self.counters[f'prod.{key}'] += delta
+        # group states
+        for g in self.groups():
+            run = snap.get(g['auto_run'])
+            man = snap.get(g['manual_run']) if g.get('manual_run') else None
+            aux_a = snap.get(g['aux_auto']) if g.get('aux_auto') else None
+            aux_m = snap.get(g['aux_man']) if g.get('aux_man') else None
+            pbits = g.get('problem_bits') or [f'M{100 + i}.7' for i in g.get('alarm_groups', [])]
+            prob = any(snap.get(b) for b in pbits) or any(
+                a['def'].source == 'plc' and a['def'].severity == 'critical' and set(a['def'].groups) & set(g.get('alarm_groups', []))
+                for a in self.active.values())
+            local = snap.get(g['local_bit']) if g.get('local_bit') else None
+            if run is None:
+                continue
+            if run:
+                st = 'RUN'
+            elif prob:
+                st = 'FAULT'
+            elif man or aux_m or local:
+                st = 'MANUAL'
+            elif aux_a:
+                st = 'STARTING'
+            else:
+                st = 'STOPPED'
+            old = self.group_state.get(g['n'])
+            if st != old:
+                since = self.group_state_since.get(g['n'])
+                if old is not None and since is not None:
+                    self.hist.execute('INSERT INTO states VALUES(?,?,?,?)', (since, now, g['n'], old))
+                self.group_state[g['n']] = st
+                self.group_state_since[g['n']] = now
+                if old == 'RUN' and st != 'RUN':
+                    self._stop_begin(g, now, st)
+                if st == 'RUN' and g['n'] in self.open_stops:
+                    self._stop_end(g['n'], now)
+        self._idle_update(snap, now)
+
+    def _idle_update(self, snap, now):
+        """Machine idle period: no operating group in RUN. No PLC data → unchanged (offline has its own alarm)."""
+        if not any(snap.get(g['auto_run']) is not None for g in self.groups()):
+            return
+        running = any(self.group_state.get(g['n']) == 'RUN' for g in self.groups())
+        if running:
+            if self.idle_since is not None and self.notrun_sent is True:
+                self.notifier.alert(f'{self.machine_name()} running again after {round((now - self.idle_since) / 60)} min',
+                                    f'Not running since {datetime.fromtimestamp(self.idle_since):%H:%M}.', severity='info',
+                                    key=f'NOTRUNEND{int(self.idle_since)}')
+            self.idle_since, self.notrun_sent = None, False
+        elif self.idle_since is None:
+            self.idle_since, self.notrun_sent = now, False
+
+    def _not_running_check(self, now):
+        if self.idle_since is None or self.notrun_sent:
+            return
+        thr = float(self._bd_cfg().get('not_running_after_min', 20)) * 60
+        if thr <= 0 or now - self.idle_since < thr:
+            return
+        db = self.hist.db
+        with self.hist.lock:
+            ann = db.execute('SELECT COUNT(*) FROM breakdowns b JOIN stops s ON s.id=b.stop_id '
+                             'WHERE b.announced IS NOT NULL AND s.start>=?', (self.idle_since - 60,)).fetchone()[0]
+            last = db.execute('SELECT b.data FROM stops s LEFT JOIN breakdowns b ON b.stop_id=s.id '
+                              'ORDER BY s.start DESC LIMIT 1').fetchone()
+        if ann:
+            self.notrun_sent = 'skip'          # a breakdown message already covers this stoppage
+            return
+        states = ', '.join(f'{g.get("title") or g["area"]}: {self.group_state.get(g["n"], "?")}' for g in self.groups())
+        body = f'Not running since {datetime.fromtimestamp(self.idle_since):%H:%M}. {states}.'
+        if last and last[0]:
+            try:
+                body += '\nLast stop: ' + json.loads(last[0]).get('text', '')
+            except ValueError:
+                pass
+        self.notifier.alert(f'{self.machine_name()} not running for {round((now - self.idle_since) / 60)} min', body,
+                            severity='info', key=f'NOTRUN{int(self.idle_since)}')
+        self.notrun_sent = True
+
+    def _stop_begin(self, g, now, st):
+        cands = []
+        for k, a in self.active.items():
+            d = a['def']
+            if d.severity != 'critical':
+                continue
+            if set(d.groups) & set(g.get('alarm_groups', []) + [0]) or d.source in ('rule', 'system'):
+                cands.append((a['start'], k, d.text))
+        cands.sort()
+        recent = [c for c in cands if now - 15 <= c[0] <= now + 2]
+        cause = (recent or cands or [(None, '', '')])[0]
+        mv = self._stop_movement(g, now)
+        if not cause[1] and mv and mv['timed_out']:     # BrickMon's own movement time-out counts as an alarm
+            cause = (now, f'CYL{mv["index"]}{mv["dir"]}', f'{mv["name"]} {mv["dir"]}: end sensor {mv["sensor"]} not reached')
+        kind = 'fault' if cause[1] else ('manual' if st == 'MANUAL' else 'operator/no alarm')
+        text = cause[2]
+        if not cause[1]:
+            try:
+                tr = self.model.trace(g['auto_run'], self.snap, want=1, max_depth=6)
+                rc = [r for r in tr['root_causes'] if r['v'] is not None][:3]
+                if rc:
+                    text = 'No alarm. Missing: ' + '; '.join(f'{r["addr"]} {r.get("comment") or r.get("name")}' for r in rc)
+            except Exception:
+                pass
+        cur = self.hist.execute('INSERT INTO stops(grp,start,kind,cause_key,cause_text) VALUES(?,?,?,?,?)',
+                                (g['n'], now, kind, cause[1], text))
+        self.open_stops[g['n']] = cur.lastrowid
+        if not cause[1]:
+            self.stops_pending.append((cur.lastrowid, g, now, st))
+        try:
+            self.explain_stop(cur.lastrowid, now, movement=mv)
+        except Exception:
+            log.exception('breakdown explanation')
+
+    def _refine_stops(self, now):
+        """An alarm may appear a moment after the group stopped (debounce): re-attribute the cause."""
+        keep = []
+        for sid, g, t0, st in self.stops_pending:
+            if now - t0 < 6:
+                keep.append((sid, g, t0, st))
+                continue
+            db = self.hist.db
+            row = db.execute("SELECT key, text FROM alarms WHERE severity='critical' AND start BETWEEN ? AND ? "
+                             "ORDER BY start LIMIT 1", (t0 - 15, t0 + 6)).fetchone()
+            if row:
+                ok = True
+                d = self.alarm_defs.get(row[0])
+                if d and d.groups and not (set(d.groups) & set(g.get('alarm_groups', []) + [0])):
+                    ok = False
+                if ok:
+                    self.hist.execute("UPDATE stops SET kind='fault', cause_key=?, cause_text=? WHERE id=?", (row[0], row[1], sid))
+                    try:
+                        self.explain_stop(sid, now)
+                    except Exception:
+                        log.exception('breakdown explanation')
+        self.stops_pending = keep
+
+    # ---------------------------------------------------------------- breakdown explanation
+    def _bd_cfg(self):
+        return self.cfg.get('breakdowns', {}) or {}
+
+    def machine_name(self):
+        return self.cfg.get('name') or self.M.get('machine', {}).get('name') or self.cfg.get('id', '')
+
+    def movement_status(self, now):
+        """Watched movements that are moving, timed out or flagged slow right now."""
+        out = []
+        for c in self.M.get('cylinders', []):
+            if c.get('confirmed') is False:
+                continue
+            i = c['index']
+            st = self.cyl_state.get(f'cyl{i}') or {}
+            for d_ in ('UP', 'DN'):
+                if not c.get('Q_' + d_):
+                    continue
+                moving = st.get('move') == d_ and st.get('t0')
+                timed_out = self.cyl_timeouts.get((i, d_)) == 1
+                fl = self.cyl_flags.get((i, d_), {})
+                if not (moving or timed_out or fl.get('slow')):
+                    continue
+                out.append({'index': i, 'name': c.get('name') or c.get('title'), 'dir': d_, 'area': c.get('area') or '',
+                            'valve': (c.get('Q_' + d_) or {}).get('addr'), 'sensor': (c.get('I_' + d_) or {}).get('addr'),
+                            'elapsed': round(now - st['t0'], 1) if moving else fl.get('recent'),
+                            'baseline': self.counters.get(f'cyl:{i}:{d_.lower()}:baseline'), 'limit': c.get('timeout_s'),
+                            'timed_out': timed_out, 'slow': bool(fl.get('slow')), 'moving': bool(moving)})
+        return out
+
+    def _stop_movement(self, g, now):
+        ms = self.movement_status(now)
+        for m in ms:
+            if m['timed_out']:
+                return m
+        for m in ms:
+            if m['moving'] and m['elapsed'] is not None and (
+                    (m['limit'] and m['elapsed'] > 0.7 * m['limit']) or (m['baseline'] and m['elapsed'] > 1.5 * m['baseline'])):
+                return m
+        for m in ms:
+            if m['slow'] and m['area'] and m['area'] == g.get('area'):
+                return m
+        return None
+
+    def _bd_row(self, sid):
+        r = self.hist.db.execute('SELECT data, announced, ended_sent FROM breakdowns WHERE stop_id=?', (sid,)).fetchone()
+        return (json.loads(r[0]) if r and r[0] else {}), (r[1] if r else None), (r[2] if r else None)
+
+    def _first_signal(self, t):
+        for ts, ad, v in reversed(self.event_ring):
+            if ts > t:
+                continue
+            if ts < t - 10:
+                break
+            if ad.startswith('I'):
+                return f'{ad} {self.model.comment(ad) or self.model.sym(ad) or ""} → {v}'.strip()
+        return None
+
+    def explain_stop(self, sid, now, movement=None, also=None):
+        with self.hist.lock:      # also called from web threads: one user of the shared connection at a time
+            return self._explain_stop_locked(sid, now, movement, also)
+
+    def _explain_stop_locked(self, sid, now, movement=None, also=None):
+        from core import breakdowns as BD
+        db = self.hist.db
+        r = db.execute('SELECT id, grp, start, end, kind, cause_key, cause_text FROM stops WHERE id=?', (sid,)).fetchone()
+        if not r:
+            return None
+        stop = dict(zip(('id', 'grp', 'start', 'end', 'kind', 'cause_key', 'cause_text'), r))
+        old, _, _ = self._bd_row(sid)
+        g = next((x for x in self.M['groups'] if x['n'] == stop['grp']), {})
+        mv = movement if movement is not None else old.get('movement')
+        if mv is None and (stop['cause_key'] or '').startswith('CYL'):
+            mv = next((m for m in self.movement_status(now) if f'CYL{m["index"]}{m["dir"]}' == stop['cause_key']), None)
+        first = old.get('first_out')
+        if first is None:
+            fs = self._first_signal(stop['start']) if stop['kind'] == 'fault' else None
+            first = [fs] if fs else []
+        cfg = self._bd_cfg()
+        days = float(cfg.get('history_days', 7))
+        facts = {'machine': self.machine_name(), 'group': g.get('title') or g.get('area') or f'group {stop["grp"]}',
+                 'movement': mv, 'first_out': first,
+                 'history': BD.history(db, stop['cause_key'], stop['cause_text'], now, days),
+                 'also': also if also is not None else old.get('also', [])}
+        ad = self.alarm_defs.get(stop['cause_key'] or '')
+        if ad is not None and ad.addr:
+            facts['alarm'] = {'addr': ad.addr if isinstance(ad.addr, str) else str(ad.addr), 'hint': (ad.hint or '')[:200]}
+        e = BD.explain(stop, facts, now, advice=cfg.get('advice'), days=days)
+        e['lead'] = old.get('lead')
+        e['parts'] = old.get('parts', [])
+        self.hist.execute('INSERT INTO breakdowns(stop_id, data) VALUES(?,?) '
+                          'ON CONFLICT(stop_id) DO UPDATE SET data=excluded.data', (sid, json.dumps(e)))
+        return e
+
+    def _breakdown_live(self, now):
+        with self.hist.lock:      # also called from web threads: one user of the shared connection at a time
+            return self._breakdown_live_locked(now)
+
+    def _breakdown_live_locked(self, now):
+        cfg = self._bd_cfg()
+        if not cfg.get('live', True) or now - self.bd_last < 1:
+            return
+        self.bd_last = now
+        thr = float(cfg.get('live_after_min', 10)) * 60
+        win = float(cfg.get('group_window_s', 60))
+        db = self.hist.db
+        opn = []
+        for n, sid in self.open_stops.items():
+            r = db.execute('SELECT start, kind FROM stops WHERE id=?', (sid,)).fetchone()
+            if r and r[1] == 'fault':
+                opn.append((r[0], sid, n))
+        opn.sort()
+        for start, sid, n in opn:
+            if now - start < thr:
+                continue
+            data, ann, _ = self._bd_row(sid)
+            if ann:
+                continue
+            parts = [(s2, n2) for st2, s2, n2 in opn if s2 != sid and abs(st2 - start) <= win and not self._bd_row(s2)[1]]
+            names = [next((g.get('title') or g.get('area') for g in self.M['groups'] if g['n'] == n2), f'group {n2}')
+                     for _, n2 in parts]
+            for s2, _ in parts:
+                self.hist.execute('INSERT INTO breakdowns(stop_id, announced) VALUES(?,?) '
+                                  'ON CONFLICT(stop_id) DO UPDATE SET announced=excluded.announced', (s2, now))
+                d2, _, _ = self._bd_row(s2)
+                d2['lead'] = sid
+                self.hist.execute('UPDATE breakdowns SET data=? WHERE stop_id=?', (json.dumps(d2), s2))
+            e = self.explain_stop(sid, now, also=names)
+            e['parts'] = [s2 for s2, _ in parts]
+            self.hist.execute('UPDATE breakdowns SET data=?, announced=? WHERE stop_id=?', (json.dumps(e), now, sid))
+            self.notifier.alert(f'{self.machine_name()} stopped – {e["cause"][:80]}', e['text'], severity='breakdown',
+                                key=f'BD{sid}')
+
+    def _stop_end(self, n, now):
+        with self.hist.lock:      # also called from web threads: one user of the shared connection at a time
+            return self._stop_end_locked(n, now)
+
+    def _stop_end_locked(self, n, now):
+        sid = self.open_stops.pop(n, None)
+        if sid is None:
+            return
+        self.hist.execute('UPDATE stops SET end=? WHERE id=?', (now, sid))
+        try:
+            self.explain_stop(sid, now)
+            data, ann, _ = self._bd_row(sid)
+            if not ann:
+                return
+            lead = data.get('lead') or sid
+            ld, _, lend = self._bd_row(lead)
+            if lend:
+                return
+            ids = [lead] + list(ld.get('parts', []))
+            db = self.hist.db
+            if any(db.execute('SELECT end FROM stops WHERE id=?', (i,)).fetchone()[0] is None for i in ids):
+                return          # the breakdown is over only when all its groups run again
+            st0 = db.execute('SELECT start FROM stops WHERE id=?', (lead,)).fetchone()[0]
+            self.hist.execute('UPDATE breakdowns SET ended_sent=? WHERE stop_id=?', (now, lead))
+            self.notifier.alert(f'{self.machine_name()} running again after {round((now - st0) / 60)} min',
+                                f'Cause: {ld.get("cause", "")}', severity='breakdown', key=f'BDEND{lead}')
+        except Exception:
+            log.exception('breakdown end')
+
+    def _close_shift_states(self, ts):
+        for n, st in self.group_state.items():
+            since = self.group_state_since.get(n)
+            if since and since < ts:
+                self.hist.execute('INSERT INTO states VALUES(?,?,?,?)', (since, ts, n, st))
+                self.group_state_since[n] = ts
+
+    # ---------------------------------------------------------------- maintenance counters
+    def _maintenance(self, snap, prev):
+        if prev is None:
+            return
+        now = snap.ts
+        dt = now - prev.ts
+        if not (0 < dt < 10):
+            return
+        C = self.counters
+        # every output bit: on-time and operations
+        qa = snap.areas.get(('Q', None))
+        pq = prev.areas.get(('Q', None))
+        if qa and pq:
+            buf, valid = qa
+            pbuf = pq[0]
+            for i in range(min(len(buf), len(pbuf), 128)):
+                if not valid[i]:
+                    continue
+                b, pb = buf[i], pbuf[i]
+                if b:
+                    for bit in range(8):
+                        if b >> bit & 1:
+                            C[f'q:Q{i}.{bit}:on_s'] += dt
+                if b != pb:
+                    r = b & ~pb
+                    for bit in range(8):
+                        if r >> bit & 1:
+                            C[f'q:Q{i}.{bit}:ops'] += 1
+        ia = snap.areas.get(('I', None))
+        pi = prev.areas.get(('I', None))
+        if ia and pi:
+            buf, valid = ia
+            pbuf = pi[0]
+            for i in range(min(len(buf), len(pbuf), 128)):
+                if valid[i] and buf[i] != pbuf[i]:
+                    r = buf[i] & ~pbuf[i]
+                    for bit in range(8):
+                        if r >> bit & 1:
+                            C[f'in:I{i}.{bit}:ops'] += 1
+                            self.counters[f'in:I{i}.{bit}:last'] = now
+        # drives
+        for d in self.M['drives']:
+            lv = self.drive_live.get(d['tag'])
+            if not lv:
+                continue
+            run = lv.get('running')
+            key = f'drv:{d["tag"]}'
+            if run:
+                C[key + ':run_s'] += dt
+                if lv.get('current') is not None:
+                    C[key + ':max_i'] = max(C[key + ':max_i'], lv['current'])
+                    C[key + ':sum_i'] += lv['current'] * dt
+            prevrun = self.cyl_state.get('drv' + d['tag'])
+            if run and not prevrun:
+                C[key + ':starts'] += 1
+            if lv.get('fault') and not self.cyl_state.get('drvf' + d['tag']):
+                C[key + ':faults'] += 1
+            self.cyl_state['drv' + d['tag']] = run
+            self.cyl_state['drvf' + d['tag']] = lv.get('fault')
+        # robots: running time, faults, cycles
+        robot_cycle_bits = self.cfg.get('robots', {}).get('cycle_bits', {})
+        for r in self.M['robots']:
+            if not r.get('active', True):
+                continue
+            k = f'rob:{r["n"]}'
+            if r.get('running') and snap.get(r['running']):
+                C[k + ':run_s'] += dt
+            f, pf = snap.get(r['fault']), prev.get(r['fault'])
+            if f and not pf:
+                C[k + ':faults'] += 1
+            if f:
+                C[k + ':fault_s'] += dt
+            cb = robot_cycle_bits.get(str(r['n'])) or r.get('cycle_bit')
+            if cb and snap.get(cb) and not prev.get(cb):
+                C[k + ':cycles'] += 1
+        for name, ad in self.cfg.get('maintenance', {}).get('cycle_counters', self.M.get('cycle_counters', {})).items():
+            if snap.get(ad) and not prev.get(ad):
+                C[f'cyc:{name}'] += 1
+        # cylinders: cycles + travel time
+        for c in self.M['cylinders']:
+            self._cylinder(c, snap, prev, now)
+
+    def _sig(self, snap, s):
+        if not s or not s.get('addr'):
+            return None
+        v = snap.get(s['addr'])
+        if v is None:
+            return None
+        return 1 - v if s.get('neg') else v
+
+    def _cylinder(self, c, snap, prev, now):
+        i = c['index']
+        st = self.cyl_state.setdefault(f'cyl{i}', {'move': None, 't0': None, 'peak': 0})
+        cnt = (snap.get(c['cnt_word']) if c.get('cnt_word') else 0) or 0
+        for d_ in ('UP', 'DN'):
+            q = self._sig(snap, c.get('Q_' + d_))
+            pq_ = self._sig(prev, c.get('Q_' + d_))
+            fb = self._sig(snap, c.get('I_' + d_))
+            if q is None or pq_ is None or fb is None:
+                continue
+            if q and not pq_:
+                self.counters[f'cyl:{i}:{d_.lower()}'] += 1
+                st['move'] = d_
+                st['t0'] = (now + prev.ts) / 2
+                st['peak'] = cnt
+                st['fb0'] = fb
+            if st['move'] == d_:
+                st['peak'] = max(st['peak'], cnt)
+                to = c.get('timeout_s')
+                if not c.get('err_' + d_.lower()) and to and q and not fb and st['t0'] and now - st['t0'] > to:
+                    self.cyl_timeouts[(i, d_)] = 1
+                if fb and q:
+                    self.cyl_timeouts[(i, d_)] = 0
+                    poll_t = now - st['t0'] if not st.get('fb0') else None
+                    cnt_t = st['peak'] * 0.1 + 0.05 if st['peak'] else None
+                    travel = cnt_t if cnt_t is not None else poll_t
+                    if travel is not None and 0 < travel < 120:
+                        travel = round(travel, 2)
+                        self.hist.execute('INSERT INTO cyl VALUES(?,?,?,?)', (now, i, d_, travel))
+                        h = self.cyl_hist[(i, d_)]
+                        h.append(travel)
+                        bk = f'cyl:{i}:{d_.lower()}:baseline'
+                        n_base = self.counters.get(f'cyl:{i}:{d_.lower()}:nbase', 0)
+                        if n_base < 200:
+                            old = self.counters.get(bk, travel)
+                            self.counters[bk] = old + (travel - old) / (n_base + 1)
+                            self.counters[f'cyl:{i}:{d_.lower()}:nbase'] = n_base + 1
+                        self._cyl_health(c, d_, h)
+                    st['move'] = None
+                elif not q:
+                    st['move'] = None
+                    self.cyl_timeouts[(i, d_)] = 0
+
+    def _cyl_health(self, c, d_, h):
+        if len(h) < 10 or c.get('confirmed') is False:
+            return
+        i = c['index']
+        recent = statistics.median(list(h)[-10:])
+        base = self.counters.get(f'cyl:{i}:{d_.lower()}:baseline')
+        to = c.get('timeout_s') or 0
+        lim = self.cfg.get('maintenance', {})
+        slow = (to and recent > to * lim.get('cyl_warn_ratio_timeout', 0.7)) or \
+               (base and self.counters.get(f'cyl:{i}:{d_.lower()}:nbase', 0) >= 200 and
+                recent > base * lim.get('cyl_warn_ratio_baseline', 1.5) and recent - base > 0.3)
+        key = f'CYLSLOW{i}{d_}'
+        if slow and key not in self.active:
+            if key not in self.alarm_defs:
+                self.alarm_defs[key] = AlarmDef(key, 'pm', f'Cylinder {i} ({c["name"]}) {d_} getting slow: {recent:.2f} s '
+                                                f'(baseline {base or 0:.2f} s, PLC timeout {to} s) – check air pressure, '
+                                                f'valve, cylinder seals, reed-switch position', 'warning',
+                                                c.get('area') or f'Bench {c.get("bench")}', fn=lambda s: None, notify=True)
+            self._alarm_start(self.alarm_defs[key], time.time())
+        elif not slow and key in self.active:
+            self._alarm_end(key, time.time())
+        self.cyl_flags[(i, d_)] = {'recent': recent, 'baseline': base, 'slow': bool(slow)}
+
+    # ================================================================ holds (cyclic modify)
+    def _apply_holds(self, now):
+        for ad, (v, until, user) in list(self.holds.items()):
+            if now > until:
+                self.holds.pop(ad, None)
+                self.hist.execute('INSERT INTO audit VALUES(?,?,?,?,?,?)', (now, user, 'hold-expired', ad, str(v), ''))
+                continue
+            try:
+                cur = self.snap.get(ad) if self.snap else None
+                if cur is None or cur != v:
+                    self.plc.write(ad, v)
+            except Exception as e:
+                log.warning('hold write %s failed: %s', ad, e)

@@ -1,0 +1,11 @@
+﻿Address;Symbol;Comment;Blocks
+M10.0;M10.0;1=marcia diretta motore degasatore / 1=Demarrage Direct moteur Malaxeur;FC11
+M10.2;M10.2;Degasatore: frizione con inverter/Malaxeur: demarrage embrayage (avec inverter);FC11
+M10.4;M10.4;Degasatore: frizione chiusa in automatico/Malaxeur: embrayage en automatique;FC11
+M15.0;M15.0;Abilita acqua/Activation mouillage;FC40
+M20.0;M20.0;1=marcia diretta motore estrusore / 1=Demarrage Direct moteur Mouleuse;FC12, FC1222, FC15
+M20.2;M20.2;Estrusore: frizione con inverter / Mouleuse: embrayage (avec inverter);FC12, FC1222, FC15
+M20.4;M20.4;Estrusore: frizione in automatico / Mouleuse: embrayage en automatique;FC12, FC1222, FC15
+M3.1;M3.1;Tacitazione allarmi /Arret alarmes;FC1
+M32.4;M32.4;Stop Degas. e Sirena Interm / Arret malaxeur+Sirene;FC30
+M80.0;;;FC98

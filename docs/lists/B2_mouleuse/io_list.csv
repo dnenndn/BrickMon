@@ -1,0 +1,153 @@
+﻿Address;Symbol;Comment;Spare
+I0.0;SBE20;Emergenza generale/Securites generale;False
+I0.1;SBE21;Emergenza generale/Securites generale;False
+I0.2;SBE22;Emergenza generale/Securites generale;False
+I0.3;E0.3;SCORTA EMERGENZA GENERALE//RESERVE SECURITES GENERALE;True
+I0.4;E0.4;SCORTA EMERGENZA GENERALE//RESERVE SECURITES GENERALE;True
+I0.5;E0.5;SCORTA EMERGENZA GENERALE//RESERVE SECURITES GENERALE;True
+I0.6;SH17;Tacitazione allarmi prelav./Arret alarmes pre-travail;False
+I0.7;SH18;Reset allarmi prelavorazione/Reset alarmes pre-travail;False
+I1.0;SA13_MAN;Impianto in manuale//Installation en manuel;False
+I1.1;SA13_AUTO;Impianto automatico//Installation en automatique;False
+I1.2;SH14;Marcia Ciclo Automatico//Demarrage Cycle Automatique;False
+I1.3;SB15;Stop Ciclo Automatico//Stop Cycle Automatique;False
+I1.4;SA20;R.A.V.:0=Esc./1=INC.//R.A.V.:0=EXC./INC.;False
+I1.5;E1.5;Contattori alim. estrusore pos.47/Contacteur de alim. pos.47;False
+I1.6;SB300;Manovra manuale +//Commande manuel +;False
+I1.7;SB301;Manovra manuale -//Commande manuel -;False
+I2.0;SB302;Stop manovra selezionata//Arret commande manuel;False
+I2.1;SB303;Arresto generale manovre manuali//Arret general commande manuel;False
+I2.2;SA10;By-pass portella camera vuoto/By-pass securite chambre vide;False
+I2.3;SC10;Portella camera vuoto/Securite chambre vide;False
+I2.4;E2.4;Cons.Lav.: 1=Pronta per automatico/Cons.Trav.:prêt pour automatique;False
+I2.5;E2.5;Cons.Lav.:0=Allarme/Cons.Trav.:0=Alarme;False
+I2.6;E2.6;Cons.Lav.:1=Arg. su nastro/Cons.Trav.:1=Arg. sur tapis;False
+I2.7;E2.7;Cons.Lav.RISERVA/Cons.Trav.RESERVE;True
+I3.0;SA16;Svuotamento trafilatura/Vidange Trefilage;False
+I3.1;E3.1;SCORTA//RESERVE;True
+I3.2;SH50;Start degasatore/Start malaxeur;False
+I3.3;SB51;Arresto degasatore//Arret malaxeur;False
+I3.4;QM02A;Termico ventilatore degasatore/Termique ventilateur malaxeur;False
+I3.5;SA52;Frizione degasatore INC/ESC//Embrayage malaxeure INC/EXC;False
+I3.6;SH53;Start frizione degasatore/Start embrayage malaxeur;False
+I3.7;SB54;Stop frizione degasatore//Arret embrayage malaxeur;False
+I4.0;SP02;Pressostato frizione degasatore/Pression embrayage malaxeur;False
+I4.1;SH60;Start estrusore/Start mouleuse;False
+I4.2;SB61;Stop estrusore//Arret mouleuse;False
+I4.3;QM01A;Termico ventilatore estrusore/Thermique ventilateur mouleuse;False
+I4.4;SA62;Frizione estrusore INC/ESC//Embrayage mouleuse INC/EXC;False
+I4.5;SH63;Start frizione estrusore/Start embrayage mouleuse;False
+I4.6;SB64;Stop frizione estrusore//Arret embrayage mouleuse;False
+I4.7;SP01;Pressostato frizione estrusore/Pression embrayage mouleuse;False
+I5.0;SH70;Start Aspi/Start piocheurs;False
+I5.1;SB71;Stop Aspi/Arret Piocheurs;False
+I5.2;QM03;Termico aspi destro estrusore/Thermique piocheurs droit mouleuse;False
+I5.3;QM04;Termico aspi sinistro/Thermique piocheurs gauche mouleuse;False
+I5.4;SA80;Bagnatura ESC./INC.//System de mouillage EXC./INC.;False
+I5.5;SP11A;Min. pressione estrusione/Min. pression mouleuse;False
+I5.6;SP11B;Max pressione estrusione/Max. pression mouleuse;False
+I5.7;SL02;Livello olio mattoniera/Niveau d'huile mouleuse;False
+I6.0;SP03;Pressostato olio degasatore(predisposizione)/Pression huile malaxeur(prédisposé);False
+I6.1;SH90;Start pompa vuoto/Start pompe du vide;False
+I6.2;SB91;Stop pompa vuoto//Arret pompe du vide;False
+I6.3;KM07T_KM07L;Pompa vuoto avviata/Pompe du vide demarre;False
+I6.4;FR07_QM08_QM09;Termici scattati pompa vuoto/Thermique pompe du vide;False
+I6.5;Q10;Comando ventola pompa vuoto/Commande vent. pumpe du vide;False
+I6.6;K10;Allarme pompa vuoto/Alarme pompe du vide;False
+I6.7;SA100;Comando Locale/Remoto//Commande Local/Distance (JP20);False
+I7.0;SB101;Prova spinta estrusore/Epreuve poussee mouleuse;False
+I7.1;SH114;Marcia Ciclo Automatico(JP20)//Demarrage Cycle Automatique(JP20);False
+I7.2;SB115;Stop Ciclo Automatico (JP20)//Stop Cycle Automatique (JP20);False
+I7.3;E7.3;Cons.tagl.:1=tagl. in auto./Cons.Coup.:1=Coupeur en automatique;False
+I7.4;E7.4;Cons.tagl.RISERVA./Cons.Coup.RESERVE;True
+I7.5;E7.5;SCORTA//RESERVE;True
+I7.6;E7.6;SCORTA//RESERVE;True
+I7.7;E7.7;SCORTA//RESERVE;True
+I8.0;E8.0;SCORTA//RESERVE;True
+I8.1;E8.1;SCORTA//RESERVE;True
+I8.2;E8.2;SCORTA//RESERVE;True
+I8.3;E8.3;SCORTA//RESERVE;True
+I8.4;E8.4;SCORTA//RESERVE;True
+I8.5;E8.5;SCORTA//RESERVE;True
+I8.6;E8.6;SCORTA//RESERVE;True
+I8.7;E8.7;SCORTA//RESERVE;True
+I9.0;E9.0;SCORTA//RESERVE;True
+I9.1;E9.1;SCORTA//RESERVE;True
+I9.2;E9.2;SCORTA//RESERVE;True
+I9.3;E9.3;SCORTA//RESERVE;True
+I9.4;E9.4;SCORTA//RESERVE;True
+I9.5;E9.5;SCORTA//RESERVE;True
+I9.6;E9.6;SCORTA//RESERVE;True
+I9.7;E9.7;SCORTA//RESERVE;True
+I124.0;P1;CONTAT. ENERGIA 1imp=100W/h//COMPTEUR ENERGIE 1imp=100W/h;False
+I124.1;GD2;24Vdc Sitop Select//24Vdc Sitop Select;False
+I124.2;13;24Vdc interno quadro//24Vdc interne armoire general enclanchees;False
+I124.3;13A;24Vdc Mattoniera//24Vdc Mouleuse;False
+I124.4;13P;24Vdc Pulpito-Pulsantiere//24Vdc Pupitre-Boite a boutons;False
+I124.5;13CON;24Vdc Consensi//24Vdc Consentement;False
+I124.6;KST1;ALLARME TEMPERATURA QUADRO//ALARME TEMPERATURE ARMOIRE;False
+I124.7;K1;Comandi generali inseriti//Commandes generales enclanchees;False
+I125.0;RIP;Controllo apertura contattori//Controle ouverture contacteurs;False
+I125.1;SH11;Inserzione comandi generali/Insertion commande general;False
+I125.2;SBE100;Emergenza generale Q.E.//Securites generale A.E.;False
+I125.3;SBE101;Emergenza generale pulpito//Securite generale pupitre;False
+I125.4;SBE01;Emergenza generale JP20//Securite generale JP20;False
+I125.5;E125.5;SCORTA EMERGENZA GENERALE//RESERVE SECURITES GENERALE;True
+I125.6;E125.6;SCORTA EMERGENZA GENERALE//RESERVE SECURITES GENERALE;True
+I125.7;E125.7;SCORTA EMERGENZA GENERALE//RESERVE SECURITES GENERALE;True
+I126.0;E126.0;ALLARME PTC DEGASATORE//ALARME PTC MALAXEUR;False
+I126.1;E126.1;ALLARME PTC ESTRUSORE//ALARME PTC MOULEUSE;False
+I126.2;E126.2;AVVIAMENTO DEGASATORE 0=INVERTER 1=DIRETTO//DÉMAR. MALAXEUR 0=VARIATEUR 1=DIRECT;False
+I126.3;E126.3;ALLARME TERMICO DEGASATORE//ALARME TERMIQUE MALAXEUR;False
+I126.4;E126.4;AVVIAMENTO DIRETTO DEGASATORE AVVIATO//DÉMARRAGE DIRECT MALAXEUR LANCEE;False
+I126.5;E126.5;AVV. ESTR. 0=INVERTER 1=DIRETTO//DÉMARRAGE MOULEUSE 0=VARIATEUR 1=DIRECT;False
+I126.6;E126.6;ALLARME TERMICO ESTRUSORE//ALARME TERMIQUE MOULEUSE;False
+I126.7;E126.7;AVVIAMENTO DIRETTO ESTRUSORE AVVIATO//DÉMARRAGE DIRECT MOULEUSE LANCEE;False
+Q12.0;SH14_L;Lampada marcia automatico/Lampe demarrage automatique;False
+Q12.1;KA81;Cons.Lav.:1=Start arg.in auto./Cons.Trav.:1=Demarre arg.en automatique;False
+Q12.2;KA82;Cons.Lav.:1=Svuot.nastri attivato/Cons.Trav.:1=Vidage tapis activé;False
+Q12.3;A8.3;Cons.Lav.RISERVA/Cons.Trav.RESERVE;True
+Q12.4;A8.4;Cons.Lav.RISERVA/Cons.Trav.RESERVE;True
+Q12.5;SH50_L;Luce puls.inverter degasatore avviato/Lampe boutons inverter malaxeur demarre;False
+Q12.6;KM02A;Ventilatore motore degasatore/Ventilateur moteur malaxeur;False
+Q12.7;YV02;Frizione degasatore/Embrayage malaxeur;False
+Q13.0;SH60_L;Luce puls.inverter estrusore/Lampe bouton inverter mouleuse;False
+Q13.1;KM01A;Ventilatore estrusore/Ventilateur mouleuse;False
+Q13.2;YV01;Frizione estrusore/Embrayage mouleuse;False
+Q13.3;KM03;Aspi destro estrusore/Piocheurs droit mouleuse;False
+Q13.4;KM04;Aspi sinistro estrusore/Piocheurs gauche mouleuse;False
+Q13.5;YV05;Elettrovalvola generale acqua/Electrovanne generale eau;False
+Q13.6;HL80;Max. pressione estrusore/Max. pression mouleuse;False
+Q13.7;KM07L_KM07S_K;Marcia Pompa vuoto/Demarrage pompe de vide;False
+Q14.0;KM08;Ventilatore pompa vuoto/Ventilateur pompe du vide;False
+Q14.1;KM09;Lubrificazione pompa vuoto/Lubrification pompe du vide;False
+Q14.2;SH114_A;Lampada marcia automatico(JP20)/Lampe demarrage automatique(JP20);False
+Q14.3;KA103;Cons.tagl.:1=estr.in auto./Cons.coup.:1=mouleuse en automatique;False
+Q14.4;A10.4;Cons.tagl.SCORTA/Cons.coup. RESERVE;True
+Q14.5;A10.5;SCORTA//RESERVE;True
+Q14.6;A10.6;SCORTA//RESERVE;True
+Q14.7;A10.7;SCORTA//RESERVE;True
+Q15.0;A11.0;SCORTA//RESERVE;True
+Q15.1;A11.1;SCORTA//RESERVE;True
+Q15.2;A11.2;SCORTA//RESERVE;True
+Q15.3;A11.3;SCORTA//RESERVE;True
+Q15.4;A11.4;SCORTA//RESERVE;True
+Q15.5;A11.5;SCORTA//RESERVE;True
+Q15.6;A11.6;SCORTA//RESERVE;True
+Q15.7;A11.7;SCORTA//RESERVE;True
+Q124.0;HA10;Allarme sonoro prelav./Alarme sonore pre-travail;False
+Q124.1;SH17_A;Tacitazione allarmi prelav./Arret alarmes pre-travail;False
+Q124.2;SH18_A;Reset allarmi prelavorazione/Reset alarmes pre-travail;False
+Q124.3;HL12;Presenza allarmi prelav./Présence alarmes pre-travail;False
+Q124.4;HA12;Preavviso lavoro prelav./Preavis travail pre-travail;False
+Q124.5;A124.5;AVVIAMENTO DIRETTO DEGASATORE POS.47//DÉMARRAGE DIRECT MALAXEUR POS.47;False
+Q124.6;A124.6;AVVIAMENTO DIRETTO ESTRUSORE POS.47//DÉMARRAGE DIRECT MOULEUSE POS.47;False
+Q124.7;A124.7;SCORTA//RESERVE;True
+Q125.0;A125.0;SCORTA//RESERVE;True
+Q125.1;A125.1;SCORTA//RESERVE;True
+Q125.2;A125.2;SCORTA//RESERVE;True
+Q125.3;A125.3;SCORTA//RESERVE;True
+Q125.4;A125.4;SCORTA//RESERVE;True
+Q125.5;A125.5;SCORTA//RESERVE;True
+Q125.6;A125.6;SCORTA//RESERVE;True
+Q125.7;A125.7;SCORTA//RESERVE;True

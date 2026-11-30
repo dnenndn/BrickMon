@@ -1,0 +1,58 @@
+﻿No;Group;Alarm bit;Latched (S);Disabled in PLC;Monitored as shadow alarm;Text;Block;Network;Signals in condition (address = comment)
+1;0;DB100.DBX73.0;True;False;;24 V DC SITOP select supply missing (GD2 I124.1);FC1;3;I124.1 = 24Vdc Sitop Select//24Vdc Sitop Select
+2;0;DB100.DBX73.1;True;False;;24 V DC cabinet internal supply missing (I124.2);FC1;4;I124.2 = 24Vdc interno quadro//24Vdc interne armoire general enclanchees
+3;0;DB100.DBX73.2;True;False;;24 V DC extruder supply missing (13A I124.3);FC1;5;I124.3 = 24Vdc Mattoniera//24Vdc Mouleuse
+4;0;DB100.DBX73.3;True;False;;24 V DC desk / push-button boxes missing (13P I124.4);FC1;6;I124.4 = 24Vdc Pulpito-Pulsantiere//24Vdc Pupitre-Boite a boutons
+5;0;DB100.DBX73.4;True;False;;24 V DC consents supply missing (13CON I124.5);FC1;7;I124.5 = 24Vdc Consensi//24Vdc Consentement
+6;0;DB100.DBX73.5;True;False;;Cabinet temperature alarm (KST1 I124.6);FC1;8;I124.6 = ALLARME TEMPERATURA QUADRO//ALARME TEMPERATURE ARMOIRE
+7;0;DB100.DBX73.6;False;False;;General controls not switched on (K1 I124.7);FC1;2;I124.7 = Comandi generali inseriti//Commandes generales enclanchees
+9;0;DB100.DBX72.0;True;False;;Clay preparation line in alarm / not ready while extruder in AUTO (E2.4/E2.5);FC1;10;M2.0 = marcia comandi / auxiliaires demarrent | I1.1 = Impianto automatico//Installation en automatique | I2.5 = Cons.Lav.:0=Allarme/Cons.Trav.:0=Alarme | I2.4 = Cons.Lav.: 1=Pronta per automatico/Cons.Trav.:prêt pour automatique
+10;0;DB100.DBX72.1;True;True;;Extruder supply contactors pos.47 not closed (E1.5);FC1;11;I124.7 = Comandi generali inseriti//Commandes generales enclanchees | M0.0 = always off | I1.5 = Contattori alim. estrusore pos.47/Contacteur de alim. pos.47
+11;0;DB100.DBX72.2;True;False;;Emergency stop – main cabinet (SBE100 I125.2);FC1;12;I125.2 = Emergenza generale Q.E.//Securites generale A.E.
+12;0;DB100.DBX72.3;True;False;;Emergency stop – operator desk (SBE101 I125.3);FC1;13;I125.3 = Emergenza generale pulpito//Securite generale pupitre
+13;0;DB100.DBX72.4;True;False;;Emergency stop – JP20 box (SBE01 I125.4);FC1;14;I125.4 = Emergenza generale JP20//Securite generale JP20
+14;0;DB100.DBX72.5;True;False;;Emergency stop SBE20 (I0.0);FC1;15;I0.0 = Emergenza generale/Securites generale
+15;0;DB100.DBX72.6;True;False;;Emergency stop SBE21 (I0.1);FC1;16;I0.1 = Emergenza generale/Securites generale
+16;0;DB100.DBX72.7;True;False;;Emergency stop SBE22 (I0.2);FC1;17;I0.2 = Emergenza generale/Securites generale
+17;0;DB100.DBX75.0;True;False;;Degasser inverter G02 not present on PROFIBUS (DP20);FC11;3;M2.0 = marcia comandi / auxiliaires demarrent | M10.0 = 1=marcia diretta motore degasatore / 1=Demarrage Direct moteur Malaxeur | DB400.DBX133.0 = 
+18;0;DB100.DBX75.1;True;False;;Degasser inverter G02 fault / not ready;FC11;4;M2.0 = marcia comandi / auxiliaires demarrent | M10.0 = 1=marcia diretta motore degasatore / 1=Demarrage Direct moteur Malaxeur | T19 = degasatore: inverter avviato /Malaxeur: inverter en demarre | DB21.DBX0.1 = 
+19;0;DB100.DBX75.2;True;False;;Degasser motor PTC over-temperature (E126.0);FC11;5;M2.0 = marcia comandi / auxiliaires demarrent | I126.0 = ALLARME PTC DEGASATORE//ALARME PTC MALAXEUR
+20;0;DB100.DBX75.3;True;False;;Degasser start mode mismatch (direct selected, panel switch on inverter);FC11;6;M2.0 = marcia comandi / auxiliaires demarrent | M10.0 = 1=marcia diretta motore degasatore / 1=Demarrage Direct moteur Malaxeur | I126.2 = AVVIAMENTO DEGASATORE 0=INVERTER 1=DIRETTO//DÉMAR. MALAXEUR 0=VARIATEUR 1=DIRECT
+21;0;DB100.DBX75.4;True;False;;Degasser motor thermal trip – direct start (E126.3);FC11;7;M2.0 = marcia comandi / auxiliaires demarrent | M10.0 = 1=marcia diretta motore degasatore / 1=Demarrage Direct moteur Malaxeur | I126.3 = ALLARME TERMICO DEGASATORE//ALARME TERMIQUE MALAXEUR
+22;0;DB100.DBX75.5;True;False;;Degasser clutch pressure missing (SP02 I4.0);FC11;8;T55 =  | I4.0 = Pressostato frizione degasatore/Pression embrayage malaxeur
+23;0;DB100.DBX75.6;True;False;;Degasser fan thermal trip (QM02A I3.4);FC11;9;M2.0 = marcia comandi / auxiliaires demarrent | I3.4 = Termico ventilatore degasatore/Termique ventilateur malaxeur
+24;0;DB100.DBX75.7;True;False;;Vacuum chamber door open (SC10 I2.3);FC11;10;M2.0 = marcia comandi / auxiliaires demarrent | I2.2 = By-pass portella camera vuoto/By-pass securite chambre vide | I2.3 = Portella camera vuoto/Securite chambre vide
+25;0;DB100.DBX74.0;True;False;;Vacuum chamber door safety BYPASSED (SA10 I2.2);FC11;11;M2.0 = marcia comandi / auxiliaires demarrent | I2.2 = By-pass portella camera vuoto/By-pass securite chambre vide
+26;0;DB100.DBX74.1;True;True;;Degasser oil pressure (SP03 – prepared, not installed);FC11;12;I6.0 = Pressostato olio degasatore(predisposizione)/Pression huile malaxeur(prédisposé) | M0.0 = always off
+27;0;DB100.DBX74.2;True;False;;Degasser motor did not start (inverter, T13);FC11;13;T13 = Controllo motore degasatore avviato//Temps pour contrôle moteur malaxeur demare | M10.0 = 1=marcia diretta motore degasatore / 1=Demarrage Direct moteur Malaxeur | DB21.DBX0.0 = 
+28;0;DB100.DBX74.3;True;False;;Degasser direct start not confirmed (E126.4, T13);FC11;14;T13 = Controllo motore degasatore avviato//Temps pour contrôle moteur malaxeur demare | M10.0 = 1=marcia diretta motore degasatore / 1=Demarrage Direct moteur Malaxeur | I126.4 = AVVIAMENTO DIRETTO DEGASATORE AVVIATO//DÉMARRAGE DIRECT MALAXEUR LANCEE
+34;1;DB100.DBX77.1;True;False;;Extruder inverter G01 fault / not ready;FC1222;5;M2.0 = marcia comandi / auxiliaires demarrent | M20.0 = 1=marcia diretta motore estrusore / 1=Demarrage Direct moteur Mouleuse | T29 = estrusore: inverter avviato /mouleuse: inverter en demarre | I7.3 = Cons.tagl.:1=tagl. in auto./Cons.Coup.:1=Coupeur en automatique
+35;1;DB100.DBX77.2;True;True;;Extruder motor PTC over-temperature (E126.1);FC1222;6;M2.0 = marcia comandi / auxiliaires demarrent | M0.0 = always off
+36;1;DB100.DBX77.3;True;False;;Extruder start mode mismatch (direct selected, panel switch on inverter);FC1222;7;M2.0 = marcia comandi / auxiliaires demarrent | M20.0 = 1=marcia diretta motore estrusore / 1=Demarrage Direct moteur Mouleuse | M0.0 = always off
+37;1;DB100.DBX77.4;True;True;;Extruder motor thermal trip – direct start (E126.6);FC1222;8;M2.0 = marcia comandi / auxiliaires demarrent | M20.0 = 1=marcia diretta motore estrusore / 1=Demarrage Direct moteur Mouleuse | M0.0 = always off
+38;1;DB100.DBX77.5;True;False;;Extruder clutch pressure missing (SP01 I4.7);FC1222;9;T13 = Controllo motore degasatore avviato//Temps pour contrôle moteur malaxeur demare
+39;1;DB100.DBX77.6;True;False;;Extruder fan thermal trip (QM01A I4.3);FC1222;3;M2.0 = marcia comandi / auxiliaires demarrent | I4.3 = Termico ventilatore estrusore/Thermique ventilateur mouleuse
+40;1;DB100.DBX77.7;True;True;;Extruder inverter G01 not present on PROFIBUS (DP21);FC1222;4;M2.0 = marcia comandi / auxiliaires demarrent | M20.0 = 1=marcia diretta motore estrusore / 1=Demarrage Direct moteur Mouleuse | DB400.DBX133.1 =  | M0.0 = always off
+41;1;DB100.DBX76.0;True;False;;Right cutter-feeder (aspi) thermal trip (QM03 I5.2);FC1222;11;M2.0 = marcia comandi / auxiliaires demarrent | I5.2 = Termico aspi destro estrusore/Thermique piocheurs droit mouleuse
+43;1;DB100.DBX76.2;True;False;;Extrusion pressure MAXIMUM (SP11B I5.6, T25);FC1222;13;T25 = max pressione estrusione/max pression mouleuse
+44;1;DB100.DBX76.3;True;False;;Extruder gearbox oil level low (SL02 I5.7, T27);FC1222;10;T27 = minimo livello olio estrusore/ minime niveau d'huile mouleuse
+45;1;DB100.DBX76.4;True;False;;Hardness meter (durometer) not working (T39);FC1222;14;T39 = Durometro non funzionante
+49;1;DB100.DBX79.0;True;False;;Vacuum pump thermal trip (FR07/QM08/QM09 I6.4);FC13;1;M2.0 = marcia comandi / auxiliaires demarrent | I6.4 = Termici scattati pompa vuoto/Thermique pompe du vide
+50;1;DB100.DBX79.1;True;False;;Vacuum pump alarm (K10 I6.6);FC13;2;M2.0 = marcia comandi / auxiliaires demarrent | I6.6 = Allarme pompa vuoto/Alarme pompe du vide
+51;1;DB100.DBX79.2;True;False;;Left cutter-feeder (aspi) thermal trip (QM04 I5.3);FC1222;12;M2.0 = marcia comandi / auxiliaires demarrent | I5.3 = Termico aspi sinistro/Thermique piocheurs gauche mouleuse
+52;1;DB100.DBX79.3;True;False;;Wetting: input I8.0 (spare in the symbol table) missing;FC11;33;I8.0 = SCORTA//RESERVE
+56;1;DB100.DBX79.7;True;False;;Degasser overload – G02 value DB21.DBD132 > 210 for 10 s and > 230 for 6 s;FC11;29;M50.0 =  | M50.1 = 
+57;1;DB100.DBX78.0;True;False;;Degasser overload – G02 value DB21.DBD132 > 230 for 6 s (stops AUTO);FC11;30;M50.1 = 
+103;2;DB100.DBX123.2;False;False;;JP20 box in LOCAL;FC1;21;T5 = JP20 in locale/JP20 en local
+105;2;DB100.DBX123.4;False;False;;No clay on the feed belt (E2.6);FC60;1;I2.6 = Cons.Lav.:1=Arg. su nastro/Cons.Trav.:1=Arg. sur tapis
+107;2;DB100.DBX123.6;True;False;;Contactor opening check failed when switching controls on (RIP I125.0);FC1;9;I124.7 = Comandi generali inseriti//Commandes generales enclanchees | I125.1 = Inserzione comandi generali/Insertion commande general | I125.0 = Controllo apertura contattori//Controle ouverture contacteurs
+117;2;DB100.DBX125.0;False;False;;AUTO start: vacuum pump not started;FC1;18;I1.2 = Marcia Ciclo Automatico//Demarrage Cycle Automatique | T30 = pompa vuoto avviata / pompe du vide demarre | I6.3 = Pompa vuoto avviata/Pompe du vide demarre | M32.6 = Partenza in auto p.vuoto/Demarrage en auto. pompe du vide
+120;2;DB100.DBX125.3;False;False;;AUTO start: degasser motor not started;FC1;19;I1.2 = Marcia Ciclo Automatico//Demarrage Cycle Automatique | T10 = Motore degasatore avviato/Moteur malaxeur demarré | M10.0 = 1=marcia diretta motore degasatore / 1=Demarrage Direct moteur Malaxeur
+121;2;DB100.DBX125.4;False;False;;AUTO start: extruder motor not started;FC1;20;I1.2 = Marcia Ciclo Automatico//Demarrage Cycle Automatique | T20 = motore estrusore avviato/moteur mouleuse en marche | M20.0 = 1=marcia diretta motore estrusore / 1=Demarrage Direct moteur Mouleuse
+125;2;DB100.DBX124.0;False;False;;Extruder running with clutch in and pressure ≥ max set-point (DB22.DBD196 ≥ DBD188);FC1222;13;T20 = motore estrusore avviato/moteur mouleuse en marche | Q9.2 =  | I5.6 = Max pressione estrusione/Max. pression mouleuse
+126;2;DB100.DBX124.1;False;False;;Extrusion pressure MINIMUM (SP11A I5.5, T26);FC1222;15;T26 = minima pressione estrusione / minime pression mouleuse
+127;2;DB100.DBX124.2;False;False;;Cutter-feeder current above maximum zone (T52);FC30;14;T52 = corrente sopra zona massima / current over max level
+128;2;DB100.DBX124.3;True;False;;Automatic speed regulation (R.A.V.) alarm – AUTO 2 (T71);FC30;15;T71 = Allarme per Automatico 2 R.A.V. / R.A.V. Automatic 2 Alarm
+130;2;DB100.DBX124.5;False;False;;Die emptying (svuotamento trafilatura) selected (SA16 I3.0);FC60;3;I3.0 = Svuotamento trafilatura/Vidange Trefilage
+133;2;DB100.DBX127.0;False;False;;AUTO conditions OK but no start consent from the cutter (E7.3);FC21;3;M3.2 = Condizioni per automatico/conditions pour automatique | M9.7 = Consenso start da taglierina/Consentement démarrage de Coupeur
+137;2;DB100.DBX127.4;False;False;;Clay preparation line not ready (T48);FC1;27;T48 = Ritardo allarme lav. non pronta / Retard alarme Trav. pas prêt

@@ -1,0 +1,3 @@
+﻿DP;Name;Order no;Missing bit;Error bit
+20;G02 Danfoss FC300 (PPO5);DA02040A.GSD;DB400.DBX133.0;
+22;ACDP01 device (status IB20 / control QB20, parameter channels PQW552–574 / PIW552–564) – only read by the uncalled FC22;ACDP01.GSD;DB400.DBX133.2;

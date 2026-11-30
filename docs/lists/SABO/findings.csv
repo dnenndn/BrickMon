@@ -1,0 +1,8 @@
+﻿Severity;Finding;Detail
+warning;Wagon counter DB8.DBD2 is dead;"Only incremented from FC2/FC12 (wagon robots R1/R2) which are no longer called; BrickMon counts wagons on the rising edge of M17.0 ""wagon in position""."
+info;31 blocks not called;FB215, FB23, FB501, FC10, FC104, FC109, FC116, FC12, FC126, FC127, FC129, FC160, FC161, FC180, FC191, FC199, FC2, FC20, FC26, FC30, FC40, FC49, FC499, FC50, FC500, FC53, FC59, FC82, FC9, FC90, FC98
+warning;Energy meter address conflict;Copied every scan from ID552..ID579 in FC100. In this HW config those addresses belong to DP slave 23 (ACDP01) – values are validated before use.
+warning;Scan-time words beyond DB7 length;OB1 writes beyond the declared length of DB7 (162 bytes) – verify online length
+warning;PLC shift counters moved in DB8;In the program running in the CPU, FC110 keeps the shift counters in DB8.DBW96..DBW118 (wagons 96/98/100/102, line 1 104..110, line 2 112..118). The offline export used DBW108..DBW130, which no longer exist (DB8 is 120 bytes). BrickMon uses the new addresses.
+info;Empty error OBs;OB121/OB122 are empty: programming / access errors are swallowed without any indication.
+info;Disabled alarms;Alarms ANDed with M0.0: 18, 19, 23, 25, 57, 58, 63, 65, 70, 71, 110, 111, 133, 187, 188, 193, 199, 201, 204, 205, 237, 238, 243, 246, 254, 322, 323

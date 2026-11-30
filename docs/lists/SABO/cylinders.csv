@@ -1,0 +1,39 @@
+﻿Index;Name;Bench;Valve UP;Feedback UP;Valve DN;Feedback DN;Timeout s;Error UP bit;Error DN bit;Counter word
+0;VAlve monte queue disposition 1Banc Program;Bench 1;Q30.0;I30.1;Q30.1;I30.2;;M500.0;M510.0;DB77.DBW128
+1;Valve monte culbuteur 1Banc Program;Bench 1;Q30.2;I30.7;Q30.3;I31.0;;M500.1;M510.1;DB77.DBW130
+2;Valve monte queue separateur 3chaine 1Banc Program;Bench 1;Q30.4;I31.2;NOT Q30.4;I31.3;5.0;M500.2;M510.2;DB77.DBW132
+3;Valve descente retention materiel 3chaine 1Banc Program;Bench 1;NOT Q30.5;I31.4;Q30.5;NOT I31.4;;M500.3;M510.3;DB77.DBW134
+4;Valve monte 1barriere separateur 4chaine 1Banc Program;Bench 1;Q30.6;I31.5;NOT Q30.6;NOT I31.5;;M500.4;M510.4;DB77.DBW136
+5;Valve monte 2barriere separateur 4chaine 1Banc Program;Bench 1;Q30.7;I31.7;NOT Q30.7;NOT I31.7;;M500.5;M510.5;DB77.DBW138
+6;Vamve monte rouleaux 5chaine 1Banc Program;Bench 1;Q31.2;I32.4;Q31.3;I32.5;;M500.6;M510.6;DB77.DBW140
+7;Valve monte barre 5chaine 1Banc Program;Bench 1;Q31.1;I32.6;NOT Q31.1;NOT I32.6;;M500.7;M510.7;DB77.DBW142
+8;Valve monte libre rouleaux 6 chaine 1Banc Program;Bench 1;Q31.4;I33.7;Q31.5;I34.0;;M501.0;M511.0;DB77.DBW144
+9;LIBRE;Bench 1;Q31.6;I34.1;Q31.7;NOT I34.1;;M501.1;M511.1;DB77.DBW146
+10;Valve monte barriere par fin sa 6chaine 1Banc Program;Bench 1;Q32.1;I33.5;Q32.0;I33.6;;M501.2;M511.2;DB77.DBW148
+11;valve monte libre rouleaux 7chaine 1banc program;Bench 1;Q40.6;I40.7;Q40.7;NOT I40.7;;M501.3;M511.3;DB77.DBW150
+12;Valve monte queue separateur 8chaine 1banc program;Bench 1;Q40.5;I41.6;NOT Q40.5;I41.7;;M501.4;M511.4;DB77.DBW152
+13;… /… 8/… 1/… /…;Bench 1;NOT Q41.0;I42.0;Q41.0;NOT I42.0;;M501.5;M511.5;DB77.DBW154
+14;Valve monte 1barriere separation 9chaine 1banc program;Bench 1;Q41.1;I42.1;NOT Q41.1;NOT I42.1;;M501.6;M511.6;DB77.DBW156
+15;Valve monte 2barriere separation 9chaine 1banc program;Bench 1;Q41.2;I42.3;NOT Q41.2;NOT I42.3;;M501.7;M511.7;DB77.DBW158
+16;valve monte rouleaux espacement 9chaine 1banc program;Bench 1;Q41.4;I42.6;Q41.5;I42.7;;M502.0;M512.0;DB77.DBW160
+17;valve monte barriere de rouleaux espacement 9chaine 1banc program;Bench 1;Q41.3;I43.2;NOT Q41.3;NOT I43.2;;M502.1;M512.1;DB77.DBW162
+18;valve eloignement rouleux espacement 9chaine 1banc program;Bench 1;Q41.6;I43.0;Q41.6;NOT I43.0;;M502.2;M512.2;DB77.DBW164
+19;Valve monte queue diposition 2Banc program;Bench 2;Q50.0;I50.1;Q50.1;I50.2;;M502.3;M512.3;DB77.DBW166
+20;Valve monte culbuteur 2Banc program;Bench 2;Q50.2;I50.7;Q50.3;I51.0;;M502.4;M512.4;DB77.DBW168
+21;Valve monte queue separateur 4chaine 2Banc program;Bench 2;Q50.4;I51.2;NOT Q50.4;I51.3;;M502.5;M512.5;DB77.DBW170
+22;Valve descente retention materiel 4chaine 2Banc program;Bench 2;NOT Q50.5;I51.4;Q50.5;NOT I51.4;;M502.6;M512.6;DB77.DBW172
+23;Valve monte 1barriere separateur 5chaine 2Banc program;Bench 2;Q50.6;I51.5;NOT Q50.6;NOT I51.5;;M502.7;M512.7;DB77.DBW174
+24;Valve monte 2barriere separateur 5chaine 2Banc program;Bench 2;Q50.7;I51.7;NOT Q50.7;NOT I51.7;;M503.0;M513.0;DB77.DBW176
+25;valve monte rouleaux 6chaine 2banc program;Bench 2;Q51.2;I52.4;Q51.3;I52.5;;M503.1;M513.1;DB77.DBW178
+26;Valve monte barre 6chaine 2banc program;Bench 2;Q51.1;I52.6;NOT Q51.1;NOT I52.6;;M503.2;M513.2;DB77.DBW180
+27;valve monte libre rouleaux 7chaine 2banc program;Bench 2;Q51.4;I53.7;Q51.5;I54.0;;M503.3;M513.3;DB77.DBW182
+28;valve ouverture constricteur 7chaine 2banc program;Bench 2;Q51.6;I54.1;Q51.7;NOT I54.1;;M503.4;M513.4;DB77.DBW184
+29;Valve monte barriere par fin SA 7chaine 2Banc program;Bench 2;Q52.1;I53.5;Q52.0;I53.6;;M503.5;M513.5;DB77.DBW186
+30;valve monte libre rouleaux 8 chaine 2banc program;Bench 2;Q60.6;I60.7;Q60.7;NOT I60.7;;M503.6;M513.6;DB77.DBW188
+31;valve monte queue separation 9 chaine 2banc program;Bench 2;Q60.5;I61.6;NOT Q60.5;I61.7;;M503.7;M513.7;DB77.DBW190
+32;valve descente retention materiel 9chaine 2banc program;Bench 2;NOT Q61.0;I62.0;Q61.0;NOT I62.0;;M504.0;M514.0;DB77.DBW192
+33;valve monte 1barriere separation 10 chaine 2banc program;Bench 2;Q61.1;I62.1;NOT Q61.1;NOT I62.1;;M504.1;M514.1;DB77.DBW194
+34;valve monte 2 barriere separation 10 chaine 2 banc program;Bench 2;Q61.2;I62.3;NOT Q61.2;NOT I62.3;;M504.2;M514.2;DB77.DBW196
+35;valve monte rouleaux espacement 10 chaine 2banc program;Bench 2;Q61.4;I62.6;Q61.5;I62.7;;M504.3;M514.3;DB77.DBW198
+36;alve monte barriere de rouleaux espacement 10 chaine 2banc program;Bench 2;Q61.3;I63.2;NOT Q61.3;NOT I63.2;;M504.4;M514.4;DB77.DBW200
+37;valve eloignement rouleaux espacement 10 chaine 2banc program;Bench 2;Q61.6;I63.0;Q61.6;NOT I63.0;;M504.5;M514.5;DB77.DBW202

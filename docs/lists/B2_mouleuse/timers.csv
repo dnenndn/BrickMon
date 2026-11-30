@@ -1,0 +1,100 @@
+﻿Timer;Type;Preset;Block;Network;Network title;Symbol;Comment
+T0;SE;S5T#5S;FC1;1;;T0;presenza comandi / auxiliaires insérés
+T1;SE;DB11.DBW2;FC1;26;;T1;preavviso lavoro/preavis pre-travail
+T2;SE;DB11.DBW4;FC1;35;;T2;Tacitazione allarmi /Arret alarme
+T4;SE;S5T#1S;FC1;21;;T4;JP20 in remoto / JP20 en distance
+T5;SE;S5T#1S;FC1;21;;T5;JP20 in locale/JP20 en local
+T6;SE;DB11.DBW   12;FC7;5;;T6;Preavviso Lavoro per Manovre Manuali / Pre-travail des commandes manuels
+T9;SE;DB11.DBW18;FC30;16;;T9;TPreav.lav.dopo stop soglia all. corr.aspi/T.Preav. trav.après alar. cour.pioch.
+T10;SE;DB11.DBW20;FC11;20;;T10;Motore degasatore avviato/Moteur malaxeur demarré
+T11;SE;DB11.DBW22;FC11;24;;T11;frizione degasatore inserita/embrayage malaxeur insérée
+T12;SV;DB11.DBW24;FC11;25;;T12;Esclusione frizione degasatore/Exclusion embrayage malaxeur
+T13;SE;DB11.DBW26;FC11;13;;T13;Controllo motore degasatore avviato//Temps pour contrôle moteur malaxeur demare
+T13;SE;S5T#5S;FC1222;9;;T13;Controllo motore degasatore avviato//Temps pour contrôle moteur malaxeur demare
+T14;SE;DB11.DBW28;FC8;1;;T14;Tempo per reset contatore energia/Temps pour reset compteur énergie
+T15;SA;DB11.DBW30;FC12;31;;T15;Rit. spegni vent. estrusore/Retard arret ventilateur mouleuse
+T15;SA;DB11.DBW30;FC15;22;;T15;Rit. spegni vent. estrusore/Retard arret ventilateur mouleuse
+T15;SA;DB11.DBW30;FC1222;20;;T15;Rit. spegni vent. estrusore/Retard arret ventilateur mouleuse
+T16;SA;DB11.DBW32;FC11;19;;T16;Rit. spegni vent degasatore/Retard arret ventilateur malaxeur
+T17;SE;S5T#9S;FC40;4;;;
+T18;SE;S5T#4S;FC15;20;;;
+T19;SE;DB11.DBW38;FC11;2;;T19;degasatore: inverter avviato /Malaxeur: inverter en demarre
+T20;SE;DB11.DBW40;FC12;32;;T20;motore estrusore avviato/moteur mouleuse en marche
+T20;SE;DB11.DBW40;FC15;23;;T20;motore estrusore avviato/moteur mouleuse en marche
+T20;SE;DB11.DBW40;FC1222;21;;T20;motore estrusore avviato/moteur mouleuse en marche
+T21;SE;DB11.DBW42;FC12;36;;T21;frizione estrusore inserita/embrayage mouleuse insérée
+T21;SE;DB11.DBW42;FC15;27;;T21;frizione estrusore inserita/embrayage mouleuse insérée
+T21;SE;DB11.DBW42;FC1222;25;;T21;frizione estrusore inserita/embrayage mouleuse insérée
+T22;SV;DB11.DBW44;FC11;15;;T22;esclusione frizione estrusore/exclusion embrayage mouleuse
+T23;SE;DB11.DBW46;FC40;2;;T23;Presenza argilla/Présence argile
+T24;SE;DB11.DBW48;FC12;38;;T24;Aspi destro estrusore/Piocheurs droit mouleuse
+T24;SE;DB11.DBW48;FC15;29;;T24;Aspi destro estrusore/Piocheurs droit mouleuse
+T24;SE;DB11.DBW48;FC1222;27;;T24;Aspi destro estrusore/Piocheurs droit mouleuse
+T25;SE;DB11.DBW50;FC12;15;;T25;max pressione estrusione/max pression mouleuse
+T25;SE;DB11.DBW50;FC15;15;;T25;max pressione estrusione/max pression mouleuse
+T25;SE;DB11.DBW50;FC1222;13;;T25;max pressione estrusione/max pression mouleuse
+T26;SE;DB11.DBW52;FC12;17;;T26;minima pressione estrusione / minime pression mouleuse
+T26;SE;DB11.DBW52;FC15;17;;T26;minima pressione estrusione / minime pression mouleuse
+T26;SE;DB11.DBW52;FC1222;15;;T26;minima pressione estrusione / minime pression mouleuse
+T27;SE;DB11.DBW54;FC12;12;;T27;minimo livello olio estrusore/ minime niveau d'huile mouleuse
+T27;SE;DB11.DBW54;FC15;12;;T27;minimo livello olio estrusore/ minime niveau d'huile mouleuse
+T27;SE;DB11.DBW54;FC1222;10;;T27;minimo livello olio estrusore/ minime niveau d'huile mouleuse
+T28;SE;DB11.DBW56;FC40;1;;T28;Ritardo per attivazione bagnatura/Retard activation mouillage
+T29;SE;DB11.DBW58;FC12;2;;T29;estrusore: inverter avviato /mouleuse: inverter en demarre
+T29;SE;DB11.DBW58;FC15;2;;T29;estrusore: inverter avviato /mouleuse: inverter en demarre
+T29;SE;DB11.DBW58;FC1222;2;;T29;estrusore: inverter avviato /mouleuse: inverter en demarre
+T30;SE;DB11.DBW60;FC13;4;;T30;pompa vuoto avviata / pompe du vide demarre
+T31;SE;DB11.DBW62;FC13;3;;T31;Arresto pompa vuoto/Arret pompe du vide
+T32;SE;DB11.DBW64;FC40;2;;T32;Assenza argilla/Absence argile
+T33;SE;DB11.DBW66;FC11;21;;T33;Degasatore: motore fermo/Malaxeur: moteur arrêté
+T34;SE;DB11.DBW68;FC11;23;;T34;Degasatore: stop frizione/Malaxeur: arret embrayage
+T35;SE;DB11.DBW70;FC12;33;;T35;estrusore: motore fermo/mouleuse: moteur arrêté
+T35;SE;DB11.DBW70;FC15;24;;T35;estrusore: motore fermo/mouleuse: moteur arrêté
+T35;SE;DB11.DBW70;FC1222;22;;T35;estrusore: motore fermo/mouleuse: moteur arrêté
+T36;SE;S5T#200MS;FC12;35;;T36;Estrusore: stop frizione/Mouleuse: arret embroyage
+T36;SE;DB11.DBW72;FC15;26;;T36;Estrusore: stop frizione/Mouleuse: arret embroyage
+T36;SE;DB11.DBW72;FC1222;24;;T36;Estrusore: stop frizione/Mouleuse: arret embroyage
+T37;SE;DB11.DBW74;FC12;5;;T37;Controllo motore estrusore avviato//Temps pour contrôle moteur mouleuse demare
+T37;SE;DB11.DBW74;FC15;5;;T37;Controllo motore estrusore avviato//Temps pour contrôle moteur mouleuse demare
+T39;SE;DB11.DBW78;FC12;16;;T39;Durometro non funzionante
+T39;SE;DB11.DBW78;FC15;16;;T39;Durometro non funzionante
+T39;SE;DB11.DBW78;FC1222;14;;T39;Durometro non funzionante
+T40;SE;DB11.DBW80;FC30;4;;T40;Clock campionamento assorbimento corrente aspi/Clock échantillonnage courant
+T41;SE;DB11.DBW82;FC30;5;;T41;clock raggiungi velocita' in manuale (rampa)/clock pour vitesse en manual
+T42;SE;DB11.DBW84;FC30;6;;T42;clock regolazione lenta/clock régulation lente
+T43;SE;DB11.DBW86;FC30;7;;T43;clock regolazione veloce / clock régulation rapide
+T44;SE;DB11.DBW88;FC30;8;;T44;Clock allarme massima corrente/ Clock alarme courant
+T45;SE;DB11.DBW90;FC12;39;;T45;Aspi sinistro estrusore/Piocheurs gauche mouleuse
+T45;SE;DB11.DBW90;FC15;30;;T45;Aspi sinistro estrusore/Piocheurs gauche mouleuse
+T45;SE;DB11.DBW90;FC1222;29;;T45;Aspi sinistro estrusore/Piocheurs gauche mouleuse
+T46;SE;DB11.DBW92;FC60;2;;;
+T48;SE;S5T#1S;FC1;27;;T48;Ritardo allarme lav. non pronta / Retard alarme Trav. pas prêt
+T50;SE;DB11.DBW100;FC30;12;;T50;corrente aspi inferiore zona lavoro / current under work level
+T51;SE;DB11.DBW102;FC30;13;;T51;corrente aspi sopra zona lavoro / current over work level
+T52;SE;S5T#7S;FC30;14;;T52;corrente sopra zona massima / current over max level
+T53;SE;S5T#5S;FC98;2;;T53;T.per reset contaore lavoro degasatore (cliente)/T compt.malaxeur
+T54;SE;S5T#5S;FC98;6;;T54;T.per reset contaore lavoro estrusore (cliente)/T.compt.mouleuse
+T55;SE;S5T#2S;FC11;8;;;
+T56;SE;S5T#4S;FC30;15;;;
+T57;SE;S5T#2S;FC12;36;;;
+T60;SV;DB11.DBW  120;FC11;27;;T60;Tempo reset inverter G02 degasatore/T. Reset inverter G02
+T61;SV;DB11.DBW  122;FC12;41;;T61;Tempo reset inverter G01 Estrusore /T. Reset G01
+T61;SV;DB11.DBW  122;FC15;32;;T61;Tempo reset inverter G01 Estrusore /T. Reset G01
+T63;SA;S5T#2S;FC12;35;;;
+T64;SE;S5T#2S;FC12;11;;;
+T65;SE;S5T#1S;FC12;35;;;
+T66;SE;S5T#10S;FC11;28;;;
+T67;SE;S5T#6S;FC11;28;;;
+T68;SE;S5T#10S;FC12;44;;;
+T68;SE;S5T#20S;FC15;42;;;
+T69;SE;S5T#2S;FC12;44;;;
+T69;SE;S5T#5S;FC15;42;;;
+T70;SA;DB11.DBW140;FC13;5;;T70;Rit.per stop ventola pompa vuoto/Retard pour arret ventilateur pompe du vide
+T71;SE;S5T#1S;FC30;15;;T71;Allarme per Automatico 2 R.A.V. / R.A.V. Automatic 2 Alarm
+T72;SE;S5T#2S500MS;FC12;23;;;
+T73;SE;S5T#2S500MS;FC12;24;;;
+T74;SE;S5T#25S;FC12;25;;;
+T75;SE;S5T#1S;FC12;26;;;
+T76;SE;S5T#1S;FC12;27;;;
+T77;SE;S5T#1S;FC12;28;;;
+T78;SE;S5T#3S;FC12;21;;;

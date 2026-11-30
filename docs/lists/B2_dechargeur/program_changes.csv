@@ -1,0 +1,75 @@
+﻿category;item
+"Alarms switched off (""AND OFF"")";23 FLAG THERMAL HYDRAULIC PUSHER UNDER ROBOT
+"Alarms switched off (""AND OFF"")";33 Absence inverter 1U101 1st entrance rollers
+"Alarms switched off (""AND OFF"")";34 Absence inverter 1U102 2nd entrance rollers
+"Alarms switched off (""AND OFF"")";35 Absence inverter 1U103 entrance rollers short bench
+"Alarms switched off (""AND OFF"")";36 Absence inverter 1U104 middle rollers
+"Alarms switched off (""AND OFF"")";37 Absence inverter 1U105 entrance rollers long bench
+"Alarms switched off (""AND OFF"")";129 ALARM  INVERTER 1U111 3… CHAIN SHORT BENCH
+"Alarms switched off (""AND OFF"")";156 ABSENSE INVERTER 1U106 1ST CHAIN SHORT BENCH
+Alarm conditions rewired (operands added + / removed −);38: +I1.3 −M150.0
+Alarm conditions rewired (operands added + / removed −);39: +I1.3 −M169.0
+Alarm conditions rewired (operands added + / removed −);40: +I1.3 −M152.0
+Alarm conditions rewired (operands added + / removed −);41: +I1.3 −M153.0
+Alarm conditions rewired (operands added + / removed −);42: +I1.3 −M154.0
+Alarm conditions rewired (operands added + / removed −);138: +I12.3 −–
+Alarm conditions rewired (operands added + / removed −);161: +I12.0 −–
+Alarm conditions rewired (operands added + / removed −);163: +I12.1 −–
+Alarm conditions rewired (operands added + / removed −);165: +I12.2 −–
+New alarms;259 Line gripper lift encoder fault – jump / out of range / position (FB1 DB4011, M890.1-3)
+New alarms;260 Line gripper travel encoder fault – stuck / jump / range / position (FB1 DB4410, M891.0-3)
+"New ""OR ON"" bypasses (signal forced true)";"FC31 ""SHORT BENCH"" NW11: I40.2 ""RS STOP UP RAKES SHORT BENCH"""
+"New ""OR ON"" bypasses (signal forced true)";"FC41 ""LONG BENCH"" NW18: M299.2 ""Marche 6TH CHAINE AVEC POUSSEUR BL"""
+"New ""OR ON"" bypasses (signal forced true)";"FC55 ""HYDRAULIC PUSHER"" NW4: M551.1 ""FROM SHORT BENCH ROBOT WAGON IS FREE"""
+"New ""OR ON"" bypasses (signal forced true)";"FC430 ""Pince Ligne"" NW12: I105.0 ""FC OUVRTURE TOTAL  TETE 2"""
+"New ""OR ON"" bypasses (signal forced true)";"FC430 ""Pince Ligne"" NW12: I108.0 ""FC OUVRTURE TOTAL  TETE 6"""
+"New ""OR ON"" bypasses (signal forced true)";"FC430 ""Pince Ligne"" NW13: I105.1 ""FC OUVERTURE INTERMEDIAIRE TETE 2"""
+"New ""OR ON"" bypasses (signal forced true)";"FC430 ""Pince Ligne"" NW13: I108.1 ""FC OUVERTURE INTERMEDIAIRE TETE 6"""
+"New ""OR ON"" bypasses (signal forced true)";"FC430 ""Pince Ligne"" NW38: M990.4 ""BIT DEPOT SUR WAGON"""
+"New ""OR ON"" bypasses (signal forced true)";"FC430 ""Pince Ligne"" NW58: M21.7 ""M21.7"""
+Timer presets changed;T200 (FC31) S5T#1S → S5T#500MS
+Timer presets changed;T124 (FC31) S5T#500MS → S5T#0MS
+Timer presets changed;T123 (FC41) S5T#500MS → S5T#0MS
+Timer presets changed;T140 (FC114) S5T#2S100MS → S5T#3S100MS
+Timer presets changed;T141 (FC115) S5T#2S100MS → S5T#3S100MS
+Timer presets changed;T144 (FC115) S5T#1S200MS → S5T#3S200MS
+Timer presets changed;T52 (FC133) S5T#500MS → S5T#700MS
+Timer presets changed;T190 (FC430) S5T#2S → S5T#500MS
+Timer presets changed;T202 (FC430) S5T#2S → S5T#500MS
+Timer presets changed;T203 (FC430) S5T#2S → S5T#500MS
+Timer presets changed;T204 (FC430) S5T#2S → S5T#500MS
+Timer presets changed;T181 (FC430) S5T#2S → S5T#500MS
+Timer presets changed;T182 (FC430) S5T#2S → S5T#500MS
+Timer presets changed;T183 (FC430) S5T#2S → S5T#500MS
+Blocks newly called;"FB1 ""FB 1"""
+Blocks newly called;"FC431 ""FC 431"""
+Blocks present but not called;"FB20 ""FB 20"""
+Blocks present but not called;"FB4 ""FB 4"""
+Blocks present but not called;"FC100 ""FC 100"""
+Blocks present but not called;"FC105 ""FC 105"""
+Blocks present but not called;"FC1060 ""FC 1060"""
+Blocks present but not called;"FC107 ""FC 107"""
+Blocks present but not called;"FC110 ""FC 110"""
+Blocks present but not called;"FC140 ""FC 140"""
+Blocks present but not called;"FC145 ""FC 145"""
+Blocks present but not called;"FC50 ""FC 50"""
+Blocks present but not called;"FC60 ""FC 60"""
+Blocks present but not called;"FC700 ""FC 700"""
+Blocks present but not called;"FC96 ""FC 96"""
+Drives;1U101: PROFIBUS → hard-wired
+Drives;1U102: PROFIBUS → hard-wired
+Drives;1U103: PROFIBUS → hard-wired
+Drives;1U104: PROFIBUS → hard-wired
+Drives;1U105: PROFIBUS → hard-wired
+Drives;1U106: PROFIBUS → hard-wired
+Drives;1U108: PROFIBUS → hard-wired
+Drives;1U110: PROFIBUS → hard-wired
+Drives;1U119: call skipped
+Drives;1U139: call skipped
+Hardware configuration;PROFIBUS stations removed: DP4, DP5, DP7, DP20, DP21, DP22, DP23, DP24, DP28, DP37, DP39, DP43, DP45, DP47
+Hardware configuration;PROFIBUS stations added: DP111
+Hardware configuration;PROFINET IO system added: IM153-4PN 192.168.10.3, IM151-3PN 192.168.10.15, IM151-3PN-2 192.168.10.2
+Hardware configuration;Rack slot 2: Setting2 → CPU 315-2 PN/DP
+Hardware configuration;Rack slot 6: empty → DO16xDC24V/0.5A
+Hardware configuration;Rack slot 7: empty → DI32xDC24V
+Hardware configuration;Rack slot 8: empty → DO32xDC24V/0.5A

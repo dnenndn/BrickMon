@@ -1,0 +1,352 @@
+# =====================================================================
+#  BRICKMON configuration – brick plant (several machines, one PC)
+#  Global sections below apply to every machine; each [[machines]] entry at the end
+#  overrides what differs (PLC address, DB read ranges, ...).
+# =====================================================================
+log_level = "INFO"
+
+[site]
+name = "Brick plant"
+
+[plc]                      # defaults for all machines (the IP address is set per machine below)
+rack = 0
+slot = 2
+port = 102
+poll_ms = 300              # fast cycle: I, Q, M, alarm/production DBs
+slow_ms = 1000             # slow cycle: timers, robot data, energy meter, DP diagnostics
+max_chunk = 200
+
+[web]
+host = "0.0.0.0"
+port = 8080
+
+[ai]
+# AI assistant (Claude API by Anthropic): weekly plant analysis + "Ask" chat on the AI page.
+# Needs internet on this PC and an API key from https://console.anthropic.com (usage is billed by Anthropic).
+# The key can also be given as the environment variable ANTHROPIC_API_KEY instead of here.
+# Sent to Anthropic: summaries and the data the assistant asks for (counts, alarm texts, stop causes, signal names,
+# pieces of PLC logic). It can only READ – it cannot write to a PLC.
+enabled = false
+api_key = ""                     # <<< SET: sk-ant-...
+model = "claude-sonnet-5-5"
+language = "English"             # language of answers and reports, e.g. "French"
+chat_role = "operator"           # PIN needed to ask questions: operator / maintenance / engineer / none
+max_tokens = 4000
+
+[breakdowns]
+# Explanation of every stop (cause, history, what to check). Live message only for FAULT stops (with an alarm,
+# including BrickMon's own movement time-out) lasting longer than live_after_min, and again when the machine runs.
+live = true
+live_after_min = 10
+group_window_s = 60               # groups of one machine stopping within this window = one breakdown, one message
+history_days = 7
+not_running_after_min = 20        # message when the machine has not run for this long (any reason), and when it runs again
+ai_in_report = true               # short AI paragraph per cause in the shift report (needs [ai] enabled)
+# advice = { movement = ["air pressure zone 4 (gauge on the panel)", "valve terminal"] }   # replaces the generic list per cause type
+# WhatsApp: add "breakdown" to a person's alerts list to receive these messages.
+
+[ai.weekly_report]
+enabled = true
+day = "monday"
+time = "07:30"
+days = 7                         # period analysed
+send = true                      # e-mail / Telegram like the shift reports
+retry_min = 15                   # no internet at the scheduled time: try again every 15 min until it is written
+
+[whatsapp]
+# WhatsApp alerts, reports and commands through Kapso (https://app.kapso.ai) – official WhatsApp Cloud API partner.
+# Kapso dashboard: Integrations > API keys (api_key) and WhatsApp > Phone numbers (phone_number_id).
+enabled = false
+api_key = ""                      # <<< SET: Kapso project API key
+phone_number_id = ""              # <<< SET: ID of the connected WhatsApp number (not the phone number itself)
+commands = true                   # answer messages sent to the number (status, alarms, pillar, report, mute, AI questions)
+ai_questions = true               # other text goes to the AI assistant (when [ai] is on)
+poll_seconds = 10                 # how often incoming messages are fetched from Kapso (no public address needed)
+# webhook_secret = ""             # only if you set a Kapso webhook to https://<tunnel>/api/whatsapp/webhook (instant replies)
+
+# Templates (create them in Kapso > Templates, category UTILITY, then wait for Meta's approval).
+# Used only when a person has not written to the number in the last 24 h; inside that window BrickMon sends free text.
+template_alert = { name = "brickmon_alert", language = "en" }      # body: "BrickMon alert from {{1}}: {{2}}. Reply status for details."
+template_report = { name = "brickmon_report", language = "en" }    # body: "BrickMon report – {{1}}: {{2}}. Reply report for the full text."
+
+# One line per person. alerts: critical, warning, pillar, report, weekly, group_post (or "all" for every alarm).
+# group_post = at every shift change the plant production summary, ready to forward to your WhatsApp production group.
+# machines: machine ids or groups ("B2", "B3_DECH") or "*" for all.
+recipients = [
+  # { name = "Maintenance on call", phone = "+234 800 000 0000", alerts = ["critical", "pillar", "report"], machines = ["*"] },
+  # { name = "Production manager", phone = "+216 00 000 000", alerts = ["report", "weekly", "group_post"], machines = ["*"] },
+]
+
+[insights]
+days = 14                        # period analysed on the Insights page
+min_days = 5                     # "never used" is only claimed after this many days of monitoring
+
+[retention]
+events_days = 60           # bit-change log
+trend_days = 365           # analog trends
+
+[logging]
+noisy_toggles_per_min = 120   # bits switching faster than this are not written to the event log (still in the flight recorder)
+log_unnamed_io = true
+# db_bits = ["7", "8", "900"]   # DBs whose bit changes are logged (default: per machine, see machines/<id>/machine.json)
+trend_max_interval_s = 60
+
+[logging.trend_deadband]
+speed_hz = 0.5
+current = 5
+dclink = 5
+cnt = 0
+
+[shifts]
+# B1's PLC rolls its own shift counters at 05:00 / 13:00 / 21:00 (FC110). Keep these equal. B2 has no shift logic.
+starts = ["05:00", "13:00", "21:00"]
+names = ["Morning", "Afternoon", "Night"]
+
+[reports]
+send = true
+folder = "var/reports"
+
+[recorder]
+pre_s = 60                 # flight recorder: seconds kept before a critical alarm
+post_s = 20                # and after
+
+[limits]
+scan_ms = 100              # alarm when PLC scan time exceeds this
+stall_min = 10             # group in AUTO but no pallet/wagon for this long -> warning
+voltage = [360, 440]
+
+[alarms]
+plc_severity = "critical"
+shadow_severity = "warning"   # alarms switched off in the PLC ("AND OFF") but evaluated by the monitor (prefix S)
+disabled = []              # e.g. ["DP19E", "CYL5UP"]
+
+[drives.scale]
+current = 1.0              # multiply the raw current word (check Danfoss par. 9-16 PCD mapping; 0.01 A typical)
+
+[maintenance]
+cyl_warn_ratio_timeout = 0.7    # warn when a cylinder needs > 70 % of its PLC timeout
+cyl_warn_ratio_baseline = 1.5   # or 50 % slower than its own learned baseline
+
+[[maintenance.pm]]
+counter = "drv:*:run_s"
+every = 14400000              # seconds (4000 h)
+div = 3600
+unit = "h"
+task = "Gear motor: oil level / noise / temperature check"
+
+[[maintenance.pm]]
+counter = "cyl:*:up"
+every = 1000000
+unit = "cycles"
+task = "Cylinder: check seals, cushioning, reed switch fixing"
+
+[[maintenance.pm]]
+counter = "q:*:ops"
+every = 2000000
+unit = "ops"
+task = "Contactor / solenoid valve: inspect (electrical life)"
+
+[[maintenance.pm]]
+counter = "rob:*:run_s"
+every = 18000000
+div = 3600
+unit = "h"
+task = "Robot: FANUC periodic maintenance (grease, batteries, cables)"
+
+[notify]
+enabled = true
+severities = ["critical", "warning"]
+alert_channels = ["telegram", "email"]
+warning_channels = ["telegram"]
+report_channels = ["email", "telegram"]
+repeat_suppress_min = 10
+telegram_alerts = ["pillar", "breakdown", "not_running"]   # alerts that go to Telegram (reports always do); others: e-mail / webhook only
+outbox_retry_s = 60                # no internet: every message waits on disk (var/outbox_<machine>.db) and is retried
+outbox_alert_max_h = 48            # alerts older than this are dropped instead of sent late; reports are never dropped
+
+[notify.telegram]
+bot_token = "8269132469:AAHiDZsuAQ5V1wzAGXuFh1hy41j-m3NnTgw"             # create a bot with @BotFather, paste the token here
+chat_ids = [8714636303]              # e.g. [123456789, -100987654321]
+
+[notify.email]
+smtp_host = ""
+smtp_port = 587
+starttls = true
+user = ""
+password = ""
+from = ""
+to = []
+
+[notify.webhook]
+url = ""                   # optional: Teams / Slack / WhatsApp gateway
+
+[security]
+# PINs entered in the UI (top right). Change them!
+pins = { operator = "1111", maintenance = "2222", engineer = "9999" }
+max_hold_minutes = 30
+
+[force]
+max_minutes = 30           # longest force a user may request
+plc_timeout_s = 30         # PLC drops all forces if this PC stops talking for this long
+
+[simulator]
+port = 10102               # first machine; the next ones use 10103, 10104 ...
+speed = 1.0
+
+
+# =====================================================================
+#  MACHINES – one block per PLC.  Rebuild a machine's model after a program change:
+#    cd tools && python build_model.py ... --out ../app/machines/<id>/model_base.json   (see README)
+# =====================================================================
+[[machines]]
+id = "SABO"
+name = "SABO – packing line"
+data = "machines/SABO"           # model_base.json + machine.json + source.awl.txt
+database = "var/brickmon.db"   # history (kept from the single-machine version)
+enabled = true
+
+[machines.plc]
+ip = "192.168.8.3"             # CPU 315-2 PN/DP, PN port (HW config of 20 Nov 2026). The PC needs an address in 192.168.8.x
+
+[machines.read]
+m_max = 1300
+# extra byte ranges to read if you add signals:  extra_inputs = [[120, 130]]
+extra_inputs = []
+extra_outputs = []
+
+[machines.read.db_fast]             # DB number = [start, end) bytes
+"7" = [0, 180]             # HMI DB: alarm words DBD80..DBD128, PLC clock DBX144, scan time DBW172
+"8" = [0, 132]             # production counters (wagons, pallets L1/L2, PLC shift counters)
+"77" = [0, 256]            # cylinder reed-switch supervision: timeouts + live counters
+
+[machines.read.db_slow]
+"1" = [0, 30]              # SENTRON energy meter copy
+"99" = [0, 120]            # Global DP diagnostics
+"20" = [0, 330]            # "G" general data
+"30" = [0, 64]
+"31" = [0, 64]
+"32" = [0, 64]
+"33" = [0, 64]             # robot data blocks
+"2" = [0, 70]
+"3" = [0, 70]
+"900" = [0, 526]           # optional force block (ignored if not installed)
+
+[machines.robots.cycle_bits]        # rising edge = one robot cycle
+"1" = "M802.0"
+"2" = "M812.0"
+"3" = "M822.4"
+"4" = "M832.4"
+
+
+[[machines]]
+id = "B2_DECH"
+group = "B2"                   # B2 = one line, two PLCs: déchargeur + mouleuse
+name = "B2 › Déchargeur"
+data = "machines/B2/dechargeur"
+database = "var/B2.db"
+enabled = true
+
+[machines.plc]
+# B2 déchargeur CPU 315-2 PN/DP (6ES7 315-2EH14, FW 3.2) – integrated Ethernet, direct S7 connection, no gateway.
+# Same PN port as the PROFINET IO devices (ET200M .3, ET200S .15 / .2): the monitoring PC needs an address in
+# 192.168.10.x (e.g. 192.168.10.50) or a route to that subnet.
+ip = "192.168.10.1"
+rack = 0
+slot = 2
+poll_ms = 300                  # fast cycle (alarms, I/O, drives); keep >= 300 ms on the shared PN port
+slow_ms = 2000
+max_chunk = 460                # PDU 480 on a 315-2 PN/DP
+
+[machines.read]
+m_max = 1000
+extra_inputs = []              # I/O ranges come from the hardware config (machines/B2/model_base.json)
+extra_outputs = []
+
+[machines.read.db_fast]        # DB17 / DB80 / DB100 / encoder instance DBs are added automatically from the model
+"80" = [0, 46]                 # production counters (FC501)
+"500" = [0, 120]               # line gripper: lift position DBW0, layer counter DBW108
+"10" = [190, 200]              # head-rotation drive limits DBW196/198 (FC431)
+
+[machines.read.db_slow]
+"99" = [0, 120]                # Global DP diagnostics (FC99)
+"2" = [0, 80]                  # SMALL_servo
+"3" = [0, 80]                  # LONG_servo
+"40" = [0, 60]                 # DATA 1 / small robot
+"41" = [0, 60]                 # DATA 2 / long robot
+"900" = [0, 526]
+"990" = [300, 400]             # line gripper recipe: layers per wagon DBW302, layer enables DBX395/396
+"430" = [0, 6]                 # .DBPINCE gripper sequence bits
+
+[machines.shifts]
+starts = ["05:00", "13:00", "21:00"]
+names = ["Morning", "Afternoon", "Night"]
+
+
+[[machines]]
+id = "B2_MOUL"
+group = "B2"
+name = "B2 › Mouleuse"
+data = "machines/B2/mouleuse"
+database = "var/B2_mouleuse.db"
+enabled = true
+
+[machines.plc]
+# CPU 314C-2 DP "MOULESE B2 Q6": no Ethernet either – MPI address 2, 187.5 kbit/s.
+# If it is on the same MPI cable as the déchargeur, use the SAME gateway IP with target MPI address 2.
+ip = ""                        # <<< SET: IP address of the MPI gateway
+rack = 0
+slot = 2                       # gateways taking the MPI address from the slot: slot = 2
+poll_ms = 800
+slow_ms = 3000
+max_chunk = 200
+
+[machines.read]
+m_max = 256                    # the 314C has MB0..MB255
+extra_inputs = [[124, 127]]    # integrated DI24 of the 314C (I124.0..I126.7)
+extra_outputs = [[124, 126]]   # integrated DO16 (Q124.0..Q125.7)
+
+[machines.read.db_fast]        # DB100 (OP77B alarm words), DB21/22 (inverters), DB8 (energy) are added automatically
+"100" = [72, 128]
+
+[machines.read.db_slow]
+"96" = [0, 16]                 # hour meters degasser / extruder (customer + BM)
+"97" = [0, 16]
+"98" = [0, 16]
+"99" = [0, 16]
+"30" = [0, 160]                # REG_MAT data (current, speeds)
+"10" = [0, 112]                # analog recipe / speed data
+"50" = [0, 20]                 # active recipe
+"400" = [0, 134]               # PROFIBUS diagnosis (FC125)
+"900" = [0, 526]
+
+[machines.limits]
+stall_min = 15
+
+[[machines]]
+id = "B3_DECH"
+group = "B3"
+name = "B3 › Déchargeur"
+data = "machines/B3/dechargeur"
+database = "var/B3_dechargeur.db"
+enabled = true
+
+[machines.plc]
+# CPU 1516-3 PN/DP "SECCO IDEALBRIQUE" (TIA Portal, FW V1.8) – Ethernet, S7 protocol.
+# In TIA: CPU properties › Protection & Security › Connection mechanisms › tick
+# "Permit access with PUT/GET communication from remote partner", then download the hardware.
+ip = "192.168.0.1"             # IP address of the CPU PROFINET/Ethernet port
+rack = 0
+slot = 1                       # S7-1500: always slot 1
+poll_ms = 500                  # poll_ms = 200  # finer movement timing (±0.1 s) if the CPU load allows
+slow_ms = 3000
+max_chunk = 900                # 1516 PDU is 960 bytes
+
+[machines.read]
+m_max = 1400                   # ALL.nnn alarm bits live in MB1200..MB1299
+
+[machines.read.db_slow]
+"190" = [0, 60]                # shift production (FB190)
+"193" = [0, 40]                # alarm copy for the HMI
+
+[machines.limits]
+stall_min = 15
