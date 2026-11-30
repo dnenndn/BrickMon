@@ -1,0 +1,9 @@
+﻿Tag;Name;PIW/PQW;DP address;Command byte;Run bit;Fault bit;Driver FC;Called in;Disabled in PLC
+S2_VT_EXT_1;S2_VT_EXT_1 Extraction fan 1;;;;I4.0;;;;False
+S2_VT_EXT_2;S2_VT_EXT_2 Extraction fan 2;;;;I4.1;;;;False
+S2_VT_EXT_3;S2_VT_EXT_3 Extraction fan 3;;;;I4.2;;;;False
+S2_VT_IMP_1;S2_VT_IMP_1 Supply fan 1;;;;I4.3;;;;False
+S2_VT_IMP_2;S2_VT_IMP_2 Supply fan 2;;;;I4.4;;;;False
+S2_VT_RCL;S2_VT_RCL Recirculation fans (controller);;;;DB2050.DBX3.1;DB2050.DBX3.6;;;False
+S2_VT_RCL_1;S2_VT_RCL_1 Recirculation fan 1;;;;DB2051.DBX3.1;DB2051.DBX3.6;;;False
+S2_VT_RCL_2;S2_VT_RCL_2 Recirculation fan 2;;;;DB2052.DBX3.1;DB2052.DBX3.6;;;False

@@ -67,6 +67,22 @@ def main():
       [[b['id'], b['name'], b['kind'], len(b['networks']), b['id'] not in B['not_called'], '|'.join(b.get('uncertain') or [])] for b in B['blocks']])
     w('sequence_bits.csv', ['Address', 'Symbol', 'Comment', 'Blocks'],
       [[x['addr'], x['name'], x['comment'], ', '.join(x['blocks'])] for x in M['sequence_bits']])
+    D = M.get('dryer')
+    if D:
+        w('dryer_probes.csv', ['Key', 'Probe', 'Kind', 'Value (int)', 'Setpoint', 'Low limit', 'High limit', 'Reading error bit',
+                               'Analog input', 'Read by PLC (FC60)', 'FC60 also writes to', 'Note'],
+          [[s_['key'], s_['label'], s_['kind'], s_['pv'], s_['sp'], s_['lo'], s_['hi'], s_['err'], s_.get('raw'),
+            s_.get('scaled'), ' '.join(s_.get('wrong_writes') or []), s_.get('note', '')]
+           for s_ in D['temps'] + D['hums'] + D['pressures'] + D['common']])
+        w('dryer_burners.csv', ['Vein', 'Label', 'DB', 'Firing output', 'Gas open', 'Gas close', 'Servo position %', 'Servo setpoint',
+                                'Allowed (fans OK)', 'Alarms'],
+          [[v['key'], v['label'], v['db'], v.get('fire'), v.get('gas_open'), v.get('gas_close'), v.get('pos'), v.get('sp'),
+            v.get('allowed'), ' | '.join(f'{k} {a}' for k, a in v['alarms'].items())] for v in D['veins']])
+    hist = [x for x in M['alarms'] if x.get('scada_count')]
+    if hist:
+        w('scada_alarm_history.csv', ['No', 'Text', 'SCADA tag', 'Occurrences', 'First', 'Last'],
+          [[x['no'], x['text'], x.get('scada_tag'), x['scada_count'], x.get('scada_first'), x.get('scada_last')]
+           for x in sorted(hist, key=lambda x: -x['scada_count'])])
     print('written to', out)
 
 

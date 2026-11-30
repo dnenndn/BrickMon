@@ -1,0 +1,8 @@
+﻿No;Text;SCADA tag;Occurrences;First;Last
+102;Safety relay fault (dryer cabinet) (common to the 3 dryers);S0_ALR_BIT[2];64;2025-09-08;2026-09-18
+104;High temperature – kiln hot-air supply duct (common to the 3 dryers);S0_ALR_BIT[4];5;2025-09-06;2025-09-08
+105;Low temperature – kiln hot-air supply duct (common to the 3 dryers);S0_ALR_BIT[5];5;2025-09-06;2025-09-08
+108;Low pressure – kiln hot-air supply duct (common to the 3 dryers);S0_ALR_BIT[8];5;2025-09-06;2025-09-08
+101;230 VAC protection tripped – lighting and ventilation of the control cabinet (common to the 3 dryers);S0_ALR_BIT[1];1;2025-09-08;2025-09-08
+103;Reading error – kiln hot-air supply duct temperature (common to the 3 dryers);S0_ALR_BIT[3];1;2025-09-08;2025-09-08
+106;Reading error – kiln hot-air supply duct pressure (common to the 3 dryers);S0_ALR_BIT[6];1;2025-09-08;2025-09-08

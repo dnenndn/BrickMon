@@ -1,0 +1,903 @@
+04 - ANALOGICAS [FC60]
+04 - ANALOGICAS Properties
+General
+Name           04 - ANALOGICAS           Number                  60                                        Type                  FC                                      Language      LAD
+Numbering      Manual
+Information
+Title                                    Author                                                            Comment                                                       Family
+Version        0.1                       User-defined ID
+
+Name                                     Data type                    Offset            Default value                                      Comment
+  Input
+  Output
+  InOut
+  Temp
+      AUX                                Bool                         0.0
+      AUX_1                              Int                          2.0
+      AUX_2                              Real                         4.0
+      Resultado_R                        Real                         8.0
+      Resultado_I                        Int                          12.0
+   Constant
+   Return
+     04 - ANALOGICAS                     Void
+
+Network 1:
+
+
+
+                                                                                                                                           %DB505
+                                                                                                                                      "Filtra_P _S1_1_
+                                                                                                                                             INS"
+                                                                %FC1010                                                                   %FB800
+                                                             "SM331_7KF02"                                                             "FILTRA_LEC"
+                                                   EN                          ENO                                          EN                            ENO
+                                                                               OUT   #Resultado_R            #Resultado_R   IN
+                                         %IW116                                                                                                                  %DB100.DBD20
+                                 "iwS1_LEC_PRES_                                     %DB100.DBW24                    20.0   VECES                                "PRES".S1."1".LEC.
+                                              1"   IN                        OUT_I   "PRES".S1."1".LEC.I            %M1.3                                 OUT    R
+                                              0    OUT_MIN                                                   "FP_500mseg"   PULSO
+                                                                                     %DB100.DBX26.                                                               %DB100.DBD20
+                                          -1000    OUT_MAX                           0                                                                           "PRES".S1."1".LEC.
+                                              1    CFG_ERR                           "PRES".S1."1".LEC.                                                  OUT_I   R
+                                                                             ERROR   aERR
+
+
+
+
+Network 3:
+
+
+
+                                                                                                                                           %DB505
+                                                                                                                                      "Filtra_P _S1_1_
+                                                                                                                                             INS"
+                                                                %FC1010                                                                   %FB800
+                                                             "SM331_7KF02"                                                             "FILTRA_LEC"
+                                                   EN                          ENO                                          EN                            ENO
+                                                                               OUT   #Resultado_R            #Resultado_R   IN
+                                         %IW150                                                                                                                  %DB100.DBD20
+                                 "iwS2_LEC_PRES_                             OUT_I   #Resultado_I                    20.0   VECES                                "PRES".S1."1".LEC.
+                                              2"   IN                                                               %M1.3                                 OUT    R
+                                                                                     %DB100.DBX86.
+                                              0    OUT_MIN                           0                       "FP_500mseg"   PULSO                                %DB100.DBW84
+                                          -1000    OUT_MAX                           "PRES".S2."2".LEC.                                                  OUT_I   "PRES".S2."2".LEC.I
+                                              1    CFG_ERR                   ERROR   aERR
+
+
+
+
+Network 4:
+
+
+
+                                                                                                                                           %DB505
+                                                                                                                                      "Filtra_P _S1_1_
+                                                                                                                                             INS"
+                                                                %FC1010                                                                   %FB800
+                                                             "SM331_7KF02"                                                             "FILTRA_LEC"
+                                                   EN                          ENO                                          EN                            ENO
+                                                                               OUT   #Resultado_R            #Resultado_R   IN
+                                         %IW148                                                                                                                  %DB100.DBD20
+                                 "iwS2_LEC_PRES_                             OUT_I   #Resultado_I                    20.0   VECES                                "PRES".S1."1".LEC.
+                                              1"   IN                                                               %M1.3                                 OUT    R
+                                                                                     %DB100.DBX66.
+                                              0    OUT_MIN                           0                       "FP_500mseg"   PULSO                                %DB100.DBW64
+                                          -1000    OUT_MAX                           "PRES".S2."1".LEC.                                                  OUT_I   "PRES".S2."1".LEC.I
+                                              1    CFG_ERR                   ERROR   aERR
+
+
+
+
+Network 5:
+ Totally Integrated
+ Automation Portal
+
+
+                                                                                                                           %DB506
+                                                                                                                       "Filtra_P_S1_2_
+                                                                                                                              INS"
+                                                     %FC1010                                                               %FB800
+                                                  "SM331_7KF02"                                                         "FILTRA_LEC"
+                                        EN                         ENO                                        EN                            ENO
+                                                                   OUT    #Resultado_R         #Resultado_R   IN
+                              %IW118                                                                                                               %DB100.DBD40
+                      "iwS1_LEC_PRES_                             OUT_I   #Resultado_I                 20.0   VECES                                "PRES".S1."2".LEC.
+                                   2"   IN                                                            %M1.3                                 OUT    R
+                                                                          %DB100.DBX46.
+                                   0    OUT_MIN                           0                    "FP_500mseg"   PULSO                                %DB100.DBW44
+                                -1000   OUT_MAX                           "PRES".S1."2".LEC.                                               OUT_I   "PRES".S1."2".LEC.I
+                                   1    CFG_ERR                   ERROR   aERR
+
+
+
+
+Network 6:
+
+
+                                                                                                                            %DB500
+                                                                                                                      "Filtra_P_IMP_INS"
+                                                     %FC1010                                                               %FB800
+                                                  "SM331_7KF02"                                                         "FILTRA_LEC"
+                                        EN                         ENO                                        EN                            ENO
+                                   0    IN                         OUT    #Resultado_R         #Resultado_R   IN                                   %DB100.DBD0
+                                   0    OUT_MIN                   OUT_I   #Resultado_I                 20.0   VECES                                "PRES".S_IMP.LEC.
+                                -1000   OUT_MAX                                                       %M1.3                                 OUT    R
+                                                                          %DB100.DBX6.0
+                                   1    CFG_ERR                           "PRES".S_IMP.LEC.    "FP_500mseg"   PULSO                                %DB100.DBW4
+                                                                  ERROR   aERR                                                             OUT_I   "PRES".S_IMP.LEC.I
+
+
+
+
+Network 8:
+
+
+
+                                                                                                                           %DB537
+                                                                                                                       "Filtra_T_S3_1_
+                                                                                                                              INS"
+                                                     %FC1010                                                               %FB800
+                                                  "SM331_7KF02"                                                         "FILTRA_LEC"
+                                        EN                         ENO                                        EN                            ENO
+                                                                   OUT    #Resultado_R         #Resultado_R   IN
+                               %IW100                                                                                                              %DB101.DBD20
+                      "iwS1_LEC_TEMP_                                                                  20.0   VECES                                "TEMP".S1."1".LEC.
+                                                                          %DB101.DBW24
+                                   1"   IN                                "TEMP".S1."1".LEC.          %M1.3                                 OUT    R
+                                  -80   OUT_MIN                   OUT_I   I                    "FP_500mseg"   PULSO                        OUT_I   0
+                                 200    OUT_MAX                           %DB101.DBX26.0
+                                   1    CFG_ERR                           "TEMP".S1."1".LEC.
+                                                                  ERROR   aERR
+
+
+
+
+Network 9:
+
+
+
+                                                                                                                           %DB537
+                                                                                                                       "Filtra_T_S3_1_
+                                                                                                                              INS"
+                                                     %FC1010                                                               %FB800
+                                                  "SM331_7KF02"                                                         "FILTRA_LEC"
+                                        EN                         ENO                                        EN                            ENO
+                                                                   OUT    #Resultado_R         #Resultado_R   IN
+                               %IW104                                                                                                              %DB101.DBD40
+                      "iwS1_LEC_TEMP_                                                                  20.0   VECES                                "TEMP".S1."2".LEC.
+                                                                          %DB101.DBW44
+                                   2"   IN                                "TEMP".S1."2".LEC.          %M1.3                                 OUT    R
+                                  -80   OUT_MIN                   OUT_I   I                    "FP_500mseg"   PULSO                        OUT_I   0
+                                 200    OUT_MAX                           %DB101.DBX26.0
+                                   1    CFG_ERR                           "TEMP".S1."1".LEC.
+                                                                  ERROR   aERR
+
+
+
+
+Network 10:
+
+
+
+                                                                                                                           %DB537
+                                                                                                                       "Filtra_T_S3_1_
+                                                                                                                              INS"
+                                                     %FC1010                                                               %FB800
+                                                  "SM331_7KF02"                                                         "FILTRA_LEC"
+                                        EN                         ENO                                        EN                            ENO
+                                                                   OUT    #Resultado_R         #Resultado_R   IN
+                               %IW132                                                                                                              %DB101.DBD140
+                      "iwS2_LEC_TEMP_                                                                  20.0   VECES                                "TEMP".S2."1".LEC.
+                                                                          %DB101.DBW144
+                                   1"   IN                                "TEMP".S2."1".LEC.          %M1.3                                 OUT    R
+                                  -80   OUT_MIN                   OUT_I   I                    "FP_500mseg"   PULSO                        OUT_I   0
+                                 200    OUT_MAX
+                                                                          %DB101.DBX146.
+                                   1    CFG_ERR                           0
+                                                                          "TEMP".S2."1".LEC.
+                                                                  ERROR   aERR
+
+
+
+
+Network 11:
+ Totally Integrated
+ Automation Portal
+
+
+                                                                                                                           %DB537
+                                                                                                                       "Filtra_T_S3_1_
+                                                                                                                              INS"
+                                                     %FC1010                                                               %FB800
+                                                  "SM331_7KF02"                                                         "FILTRA_LEC"
+                                        EN                         ENO                                         EN                         ENO
+                                                                   OUT    #Resultado_R          #Resultado_R   IN
+                               %IW108                                                                                                            %DB101.DBD60
+                      "iwS1_LEC_TEMP_                                     %DB101.DBW64                  20.0   VECES                             "TEMP".S1."3".LEC.
+                                   3"   IN                        OUT_I   "TEMP".S1."3".LE...          %M1.3                              OUT    R
+                                  -80   OUT_MIN                                                 "FP_500mseg"   PULSO                     OUT_I   0
+                                                                          %DB101.DBX26.0
+                                 200    OUT_MAX                           "TEMP".S1."1".LEC.
+                                   1    CFG_ERR                   ERROR   aERR
+
+
+
+
+Network 12:
+
+
+
+                                                                                                                           %DB537
+                                                                                                                       "Filtra_T_S3_1_
+                                                                                                                              INS"
+                                                     %FC1010                                                               %FB800
+                                                  "SM331_7KF02"                                                         "FILTRA_LEC"
+                                        EN                         ENO                                         EN                         ENO
+                                                                   OUT    #Resultado_R          #Resultado_R   IN
+                               %IW112                                                                                                            %DB101.DBD80
+                      "iwS1_LEC_TEMP_                                                                   20.0   VECES                             "TEMP".S1."4".LEC.
+                                                                          %DB101.DBW84
+                                   4"   IN                                "TEMP".S1."4".LEC.           %M1.3                              OUT    R
+                                  -80   OUT_MIN                   OUT_I   I                     "FP_500mseg"   PULSO                     OUT_I   0
+                                 200    OUT_MAX                           %DB101.DBX26.0
+                                   1    CFG_ERR                           "TEMP".S1."1".LEC.
+                                                                  ERROR   aERR
+
+
+
+
+Network 13:
+
+
+
+                                                                                                                           %DB537
+                                                                                                                       "Filtra_T_S3_1_
+                                                                                                                              INS"
+                                                     %FC1010                                                               %FB800
+                                                  "SM331_7KF02"                                                         "FILTRA_LEC"
+                                        EN                         ENO                                         EN                         ENO
+                                                                   OUT    #Resultado_R          #Resultado_R   IN
+                               %IW136                                                                                                            %DB101.DBD160
+                      "iwS2_LEC_TEMP_                                                                   20.0   VECES                             "TEMP".S2."2".LEC.
+                                                                          %DB101.DBW164
+                                   2"   IN                                "TEMP".S2."2".LEC.           %M1.3                              OUT    R
+                                  -80   OUT_MIN                   OUT_I   I                     "FP_500mseg"   PULSO                     OUT_I   0
+                                 200    OUT_MAX
+                                                                          %DB101.DBX266.
+                                   1    CFG_ERR                           0
+                                                                          "TEMP".S3."1".LEC.
+                                                                  ERROR   aERR
+
+
+
+
+Network 15:
+
+
+
+                                                                                                                           %DB537
+                                                                                                                       "Filtra_T_S3_1_
+                                                                                                                              INS"
+                                                     %FC1010                                                               %FB800
+                                                  "SM331_7KF02"                                                         "FILTRA_LEC"
+                                        EN                         ENO                                         EN                         ENO
+                                                                   OUT    #Resultado_R          #Resultado_R   IN
+                               %IW140                                                                                                            %DB101.DBD180
+                      "iwS2_LEC_TEMP_                                     %DB101.DBW184                 20.0   VECES                             "TEMP".S2."3".LEC.
+                                   3"   IN                        OUT_I   "TEMP".S2."3".LE...          %M1.3                              OUT    R
+                                  -80   OUT_MIN                                                 "FP_500mseg"   PULSO                     OUT_I   0
+                                                                          %DB101.DBX266.
+                                 200    OUT_MAX                           0
+                                   1    CFG_ERR                           "TEMP".S3."1".LEC.
+                                                                  ERROR   aERR
+
+
+
+
+Network 16:
+
+
+
+                                                                                                                           %DB537
+                                                                                                                       "Filtra_T_S3_1_
+                                                                                                                              INS"
+                                                     %FC1010                                                               %FB800
+                                                  "SM331_7KF02"                                                         "FILTRA_LEC"
+                                        EN                         ENO                                         EN                         ENO
+                                                                   OUT    #Resultado_R          #Resultado_R   IN
+                               %IW144                                                                                                            %DB101.DBD200
+                      "iwS2_LEC_TEMP_                                                                   20.0   VECES                             "TEMP".S2."4".LEC.
+                                                                          %DB101.DBW204
+                                   4"   IN                                "TEMP".S2."4".LEC.           %M1.3                              OUT    R
+                                  -80   OUT_MIN                   OUT_I   I                     "FP_500mseg"   PULSO                     OUT_I   0
+                                 200    OUT_MAX
+                                                                          %DB101.DBX266.
+                                   1    CFG_ERR                           0
+                                                                          "TEMP".S3."1".LEC.
+                                                                  ERROR   aERR
+
+
+
+
+Network 18:
+ Totally Integrated
+ Automation Portal
+
+
+                                                                                                                           %DB531
+                                                                                                                      "Filtra_H_S3_1_
+                                                                                                                             INS"
+                                                     %FC1010                                                              %FB800
+                                                  "SM331_7KF02"                                                        "FILTRA_LEC"
+                                        EN                         ENO                                        EN                         ENO
+                                                                   OUT    #Resultado_R         #Resultado_R   IN
+                              %IW102                                                                                                            %DB102.DBD0
+                      "iwS1_LEC_HUM_                              OUT_I   #Resultado_I                 20.0   VECES                             "HUM".S1."1".LEC.
+                                   1"   IN                                                            %M1.3                              OUT    R
+                                                                          %DB102.DBX6.0
+                                   0    OUT_MIN                           "HUM".S1."1".LEC.    "FP_500mseg"   PULSO                             %DB102.DBW4
+                                 100    OUT_MAX                   ERROR   aERR                                                          OUT_I   "HUM".S1."1".LEC.I
+                                   1    CFG_ERR
+
+
+
+
+Network 19:
+
+
+
+                                                                                                                           %DB531
+                                                                                                                      "Filtra_H_S3_1_
+                                                                                                                             INS"
+                                                     %FC1010                                                              %FB800
+                                                  "SM331_7KF02"                                                        "FILTRA_LEC"
+                                        EN                         ENO                                        EN                         ENO
+                                                                   OUT    #Resultado_R         #Resultado_R   IN
+                              %IW106                                                                                                            %DB102.DBD20
+                      "iwS1_LEC_HUM_                                      %DB102.DBW24                 20.0   VECES                             "HUM".S1."2".LEC.
+                                   2"   IN                        OUT_I   "HUM".S1."2".LEC.I          %M1.3                              OUT    R
+                                   0    OUT_MIN                                                "FP_500mseg"   PULSO                     OUT_I   #Resultado_I
+                                                                          %DB102.DBX26.0
+                                 100    OUT_MAX                           "HUM".S1."2".LEC.
+                                   1    CFG_ERR                   ERROR   aERR
+
+
+
+
+Network 20:
+
+
+
+                                                                                                                           %DB531
+                                                                                                                      "Filtra_H_S3_1_
+                                                                                                                             INS"
+                                                     %FC1010                                                              %FB800
+                                                  "SM331_7KF02"                                                        "FILTRA_LEC"
+                                        EN                         ENO                                        EN                         ENO
+                                                                   OUT    #Resultado_R         #Resultado_R   IN
+                              %IW110                                                                                                            %DB102.DBD40
+                      "iwS1_LEC_HUM_                                      %DB102.DBW44                 20.0   VECES                             "HUM".S1."3".LEC.
+                                   3"   IN                        OUT_I   "HUM".S1."3".LEC.I          %M1.3                              OUT    R
+                                   0    OUT_MIN                                                "FP_500mseg"   PULSO                     OUT_I   0
+                                                                          %DB102.DBX46.
+                                 100    OUT_MAX                           0
+                                   1    CFG_ERR                           "HUM".S1."3".LEC.
+                                                                  ERROR   aERR
+
+
+
+
+Network 21:
+
+
+
+                                                                                                                           %DB531
+                                                                                                                      "Filtra_H_S3_1_
+                                                                                                                             INS"
+                                                     %FC1010                                                              %FB800
+                                                  "SM331_7KF02"                                                        "FILTRA_LEC"
+                                        EN                         ENO                                        EN                         ENO
+                                                                   OUT    #Resultado_R         #Resultado_R   IN
+                              %IW114                                                                                                            %DB102.DBD60
+                      "iwS1_LEC_HUM_                                      %DB102.DBW64                 20.0   VECES                             "HUM".S1."4".LEC.
+                                   4"   IN                        OUT_I   "HUM".S1."4".LEC.I          %M1.3                              OUT    R
+                                   0    OUT_MIN                                                "FP_500mseg"   PULSO                     OUT_I   0
+                                                                          %DB102.DBX66.
+                                 100    OUT_MAX                           0
+                                   1    CFG_ERR                           "HUM".S1."4".LEC.
+                                                                  ERROR   aERR
+
+
+
+
+Network 22:
+
+
+
+                                                                                                                           %DB531
+                                                                                                                      "Filtra_H_S3_1_
+                                                                                                                             INS"
+                                                     %FC1010                                                              %FB800
+                                                  "SM331_7KF02"                                                        "FILTRA_LEC"
+                                        EN                         ENO                                        EN                         ENO
+                                                                   OUT    #Resultado_R         #Resultado_R   IN
+                              %IW134                                                                                                            %DB102.DBD80
+                      "iwS2_LEC_HUM_                              OUT_I   #Resultado_I                 20.0   VECES                             "HUM".S2."1".LEC.
+                                   1"   IN                                                            %M1.3                              OUT    R
+                                                                          %DB102.DBX86.
+                                   0    OUT_MIN                           0                    "FP_500mseg"   PULSO                             %DB102.DBW84
+                                 100    OUT_MAX                           "HUM".S2."1".LEC.                                             OUT_I   "HUM".S2."1".LEC.I
+                                   1    CFG_ERR                   ERROR   aERR
+
+
+
+
+Network 23:
+ Totally Integrated
+ Automation Portal
+
+
+                                                                                                                           %DB531
+                                                                                                                      "Filtra_H_S3_1_
+                                                                                                                             INS"
+                                                     %FC1010                                                              %FB800
+                                                  "SM331_7KF02"                                                        "FILTRA_LEC"
+                                        EN                         ENO                                        EN                         ENO
+                                                                   OUT    #Resultado_R         #Resultado_R   IN
+                              %IW138                                                                                                            %DB102.DBD100
+                      "iwS2_LEC_HUM_                                      %DB102.DBW104                20.0   VECES                             "HUM".S2."2".LEC.
+                                   2"   IN                        OUT_I   "HUM".S2."2".LEC.I          %M1.3                              OUT    R
+                                   0    OUT_MIN                                                "FP_500mseg"   PULSO                     OUT_I   #Resultado_I
+                                                                          %DB102.DBX106.
+                                 100    OUT_MAX                           0
+                                   1    CFG_ERR                           "HUM".S2."2".LEC.
+                                                                  ERROR   aERR
+
+
+
+
+Network 24:
+
+
+
+                                                                                                                           %DB531
+                                                                                                                      "Filtra_H_S3_1_
+                                                                                                                             INS"
+                                                     %FC1010                                                              %FB800
+                                                  "SM331_7KF02"                                                        "FILTRA_LEC"
+                                        EN                         ENO                                        EN                         ENO
+                                                                   OUT    #Resultado_R         #Resultado_R   IN
+                              %IW142                                                                                                            %DB102.DBD120
+                      "iwS2_LEC_HUM_                                      %DB102.DBW124                20.0   VECES                             "HUM".S2."3".LEC.
+                                   3"   IN                        OUT_I   "HUM".S2."3".LEC.I          %M1.3                              OUT    R
+                                   0    OUT_MIN                                                "FP_500mseg"   PULSO                     OUT_I   0
+                                                                          %DB102.DBX126.
+                                 100    OUT_MAX                           0
+                                   1    CFG_ERR                           "HUM".S2."3".LEC.
+                                                                  ERROR   aERR
+
+
+
+
+Network 25:
+
+
+
+                                                                                                                           %DB531
+                                                                                                                      "Filtra_H_S3_1_
+                                                                                                                             INS"
+                                                     %FC1010                                                              %FB800
+                                                  "SM331_7KF02"                                                        "FILTRA_LEC"
+                                        EN                         ENO                                        EN                         ENO
+                                                                   OUT    #Resultado_R         #Resultado_R   IN
+                              %IW146                                                                                                            %DB102.DBD140
+                      "iwS2_LEC_HUM_                                      %DB102.DBW144                20.0   VECES                             "HUM".S2."4".LEC.
+                                   4"   IN                        OUT_I   "HUM".S2."4".LEC.I          %M1.3                              OUT    R
+                                   0    OUT_MIN                                                "FP_500mseg"   PULSO                     OUT_I   0
+                                                                          %DB102.DBX146.
+                                 100    OUT_MAX                           0
+                                   1    CFG_ERR                           "HUM".S2."4".LEC.
+                                                                  ERROR   aERR
+
+
+
+
+Network 26:
+
+
+
+                                                                                                                          %DB525
+                                                                                                                      "Filtra_P_S2_1_
+                                                                                                                             INS"
+                                                     %FC1010                                                              %FB800
+                                                  "SM331_7KF02"                                                        "FILTRA_LEC"
+                                        EN                         ENO                                        EN                         ENO
+                                                                   OUT    #Resultado_R         #Resultado_R   IN
+                              %IW148                                                                                                            %DB100.DBD60
+                      "iwS2_LEC_PRES_                             OUT_I   #Resultado_I                 20.0   VECES                             "PRES".S2."1".LEC.
+                                   1"   IN                                                            %M1.3                              OUT    R
+                                                                          %DB100.DBX66.
+                                   0    OUT_MIN                           0                    "FP_500mseg"   PULSO                             %DB100.DBW64
+                               -1000    OUT_MAX                           "PRES".S2."1".LEC.                                            OUT_I   "PRES".S2."1".LEC.I
+                                   1    CFG_ERR                   ERROR   aERR
+
+
+
+
+Network 27:
+
+
+
+                                                                                                                          %DB526
+                                                                                                                      "Filtra_P_S2_2_
+                                                                                                                             INS"
+                                                     %FC1010                                                              %FB800
+                                                  "SM331_7KF02"                                                        "FILTRA_LEC"
+                                        EN                         ENO                                        EN                         ENO
+                                                                   OUT    #Resultado_R         #Resultado_R   IN
+                              %IW150                                                                                                            %DB100.DBD80
+                      "iwS2_LEC_PRES_                             OUT_I   #Resultado_I                 20.0   VECES                             "PRES".S2."2".LEC.
+                                   2"   IN                                                            %M1.3                              OUT    R
+                                                                          %DB100.DBX86.
+                                   0    OUT_MIN                           0                    "FP_500mseg"   PULSO                             %DB100.DBW84
+                               -1000    OUT_MAX                           "PRES".S2."2".LEC.                                            OUT_I   "PRES".S2."2".LEC.I
+                                   1    CFG_ERR                   ERROR   aERR
+
+
+
+
+Network 28:
+ Totally Integrated
+ Automation Portal
+
+                                                                                  %FC1010
+                                                                               "SM331_7KF02"
+                                                                        EN                           ENO
+                                                                  0     IN                                  %DB101.DBD0
+                                                                  0     OUT_MIN                             "TEMP".S_IMP.LEC.
+                                                            200         OUT_MAX                      OUT    R
+                                                                  1     CFG_ERR                             %DB101.DBW4
+                                                                                                    OUT_I   "TEMP".S_IMP.LE...
+
+                                                                                                            %DB101.DBX6.0
+                                                                                                            "TEMP".S_IMP.LEC.
+                                                                                                    ERROR   aERR
+
+
+
+
+Network 29:
+
+
+
+                                                                                                                                     %DB537
+                                                                                                                                 "Filtra_T_S3_1_
+                                                                                                                                        INS"
+                                                     %FC1010                                                                         %FB800
+                                                  "SM331_7KF02"                                                                   "FILTRA_LEC"
+                                        EN                             ENO                                              EN                          ENO
+                                                                       OUT    #Resultado_R              #Resultado_R    IN
+                               %IW164                                                                                                                      %DB101.DBD260
+                      "iwS3_LEC_TEMP_                                         %DB101.DBW264                     20.0    VECES                              "TEMP".S3."1".LEC.
+                                   1"   IN                            OUT_I   "TEMP".S3."1".LE...             %M1.3                                 OUT    R
+                                  -80   OUT_MIN                                                        "FP_500mseg"     PULSO                      OUT_I   0
+                                                                              %DB101.DBX266.
+                                 200    OUT_MAX                               0
+                                   1    CFG_ERR                               "TEMP".S3."1".LEC.
+                                                                      ERROR   aERR
+
+
+
+
+Network 30:
+
+
+
+                                                                                                                                      %DB531
+                                                                                                                                 "Filtra_H_S3_1_
+                                                                                                                                        INS"
+                                                     %FC1010                                                                         %FB800
+                                                  "SM331_7KF02"                                                                   "FILTRA_LEC"
+                                        EN                             ENO                                              EN                          ENO
+                                                                       OUT    #Resultado_R              #Resultado_R    IN
+                              %IW166                                                                                                                       %DB102.DBD160
+                      "iwS3_LEC_HUM_                                  OUT_I   #Resultado_I                      20.0    VECES                              "HUM".S3."1".LEC.
+                                   1"   IN                                                                    %M1.3                                 OUT    R
+                                                                              %DB102.DBX166.
+                                   0    OUT_MIN                               0                        "FP_500mseg"     PULSO                              %DB102.DBW164
+                                 100    OUT_MAX                               "HUM".S3."1".LEC.                                                    OUT_I   "HUM".S3."1".LEC.I
+                                   1    CFG_ERR                       ERROR   aERR
+
+
+
+
+Network 31:
+
+
+
+                                                                                                                                     %DB538
+                                                                                                                                 "Filtra_T_S3_2_
+                                                                                                                                        INS"
+                                                     %FC1010                        %M2.0                                            %FB800
+                                                  "SM331_7KF02"                   "MRC_OFF"                                       "FILTRA_LEC"
+                                        EN                             ENO                                              EN                          ENO
+                                                                       OUT    #Resultado_R              #Resultado_R    IN
+                               %IW168                                                                                                                      %DB101.DBD280
+                      "iwS3_LEC_TEMP_                                         %DB101.DBW284                     20.0    VECES                              "TEMP".S3."2".LEC.
+                                   2"   IN                            OUT_I   "TEMP".S3."2".LE...             %M1.3                                 OUT    R
+                                  -80   OUT_MIN                                                        "FP_500mseg"     PULSO                              %DB101.DBW284
+                                                                              %DB101.DBX286.
+                                 200    OUT_MAX                               0                                                                    OUT_I   "TEMP".S3."2".LE...
+                                   1    CFG_ERR                               "TEMP".S3."2".LEC.
+                                                                      ERROR   aERR
+
+
+
+
+Network 32:
+
+
+
+                                                                                                                                      %DB532
+                                                                                                                                 "Filtra_H_S3_2_
+                                                                                                                                        INS"
+                                                     %FC1010                                                                         %FB800
+                                                  "SM331_7KF02"                                                                   "FILTRA_LEC"
+                                        EN                             ENO                                              EN                          ENO
+                                                                       OUT    #Resultado_R              #Resultado_R    IN
+                              %IW170                                                                                                                       %DB102.DBD180
+                      "iwS3_LEC_HUM_                                  OUT_I   #Resultado_I                      20.0    VECES                              "HUM".S3."2".LEC.
+                                   2"   IN                                                                    %M1.3                                 OUT    R
+                                                                              %DB102.DBX186.
+                                   0    OUT_MIN                               0                        "FP_500mseg"     PULSO                              %DB102.DBW184
+                                 100    OUT_MAX                               "HUM".S3."2".LEC.                                                    OUT_I   "HUM".S3."2".LEC.I
+                                   1    CFG_ERR                       ERROR   aERR
+
+
+
+
+Network 33:
+ Totally Integrated
+ Automation Portal
+
+
+                                                                                                                           %DB539
+                                                                                                                       "Filtra_T_S3_3_
+                                                                                                                              INS"
+                                                     %FC1010                                                               %FB800
+                                                  "SM331_7KF02"                                                         "FILTRA_LEC"
+                                        EN                         ENO                                         EN                         ENO
+                                                                   OUT    #Resultado_R          #Resultado_R   IN
+                               %IW172                                                                                                            %DB101.DBD300
+                      "iwS3_LEC_TEMP_                                     %DB101.DBW304                 20.0   VECES                             "TEMP".S3."3".LEC.
+                                   3"   IN                        OUT_I   "TEMP".S3."3".LE...          %M1.3                              OUT    R
+                                  -80   OUT_MIN                                                 "FP_500mseg"   PULSO                             %DB101.DBW304
+                                                                          %DB101.DBX306.
+                                 200    OUT_MAX                           0                                                              OUT_I   "TEMP".S3."3".LE...
+                                   1    CFG_ERR                           "TEMP".S3."3".LEC.
+                                                                  ERROR   aERR
+
+
+
+
+Network 34:
+
+
+
+                                                                                                                            %DB533
+                                                                                                                       "Filtra_H_S3_3_
+                                                                                                                              INS"
+                                                     %FC1010                                                               %FB800
+                                                  "SM331_7KF02"                                                         "FILTRA_LEC"
+                                        EN                         ENO                                         EN                         ENO
+                                                                   OUT    #Resultado_R          #Resultado_R   IN
+                              %IW174                                                                                                             %DB102.DBD200
+                      "iwS3_LEC_HUM_                              OUT_I   #Resultado_I                  20.0   VECES                             "HUM".S3."3".LEC.
+                                   3"   IN                                                             %M1.3                              OUT    R
+                                                                          %DB102.DBX206.
+                                   0    OUT_MIN                           0                     "FP_500mseg"   PULSO                             %DB102.DBW204
+                                 100    OUT_MAX                           "HUM".S3."3".LEC.                                              OUT_I   "HUM".S3."3".LEC.I
+                                   1    CFG_ERR                   ERROR   aERR
+
+
+
+
+Network 35:
+
+
+
+                                                                                                                           %DB540
+                                                                                                                       "Filtra_T_S3_4_
+                                                                                                                              INS"
+                                                     %FC1010                                                               %FB800
+                                                  "SM331_7KF02"                                                         "FILTRA_LEC"
+                                        EN                         ENO                                         EN                         ENO
+                                                                   OUT    #Resultado_R          #Resultado_R   IN
+                               %IW176                                                                                                            %DB101.DBD320
+                      "iwS3_LEC_TEMP_                                     %DB101.DBW324                 20.0   VECES                             "TEMP".S3."4".LEC.
+                                   4"   IN                        OUT_I   "TEMP".S3."4".LE...          %M1.3                              OUT    R
+                                  -80   OUT_MIN                                                 "FP_500mseg"   PULSO                             %DB101.DBW324
+                                                                          %DB101.DBX326.
+                                 200    OUT_MAX                           0                                                              OUT_I   "TEMP".S3."4".LE...
+                                   1    CFG_ERR                           "TEMP".S3."4".LEC.
+                                                                  ERROR   aERR
+
+
+
+
+Network 36:
+
+
+
+                                                                                                                            %DB534
+                                                                                                                       "Filtra_H_S3_4_
+                                                                                                                              INS"
+                                                     %FC1010                                                               %FB800
+                                                  "SM331_7KF02"                                                         "FILTRA_LEC"
+                                        EN                         ENO                                         EN                         ENO
+                                                                   OUT    #Resultado_R          #Resultado_R   IN
+                              %IW178                                                                                                             %DB102.DBD220
+                      "iwS3_LEC_HUM_                              OUT_I   #Resultado_I                  20.0   VECES                             "HUM".S3."4".LEC.
+                                   4"   IN                                                             %M1.3                              OUT    R
+                                                                          %DB102.DBX226.
+                                   0    OUT_MIN                           0                     "FP_500mseg"   PULSO                             %DB102.DBW224
+                                 100    OUT_MAX                           "HUM".S3."4".LEC.                                              OUT_I   "HUM".S3."4".LEC.I
+                                   1    CFG_ERR                   ERROR   aERR
+
+
+
+
+Network 37:
+
+
+
+                                                                                                                           %DB535
+                                                                                                                       "Filtra_P_S3_1_
+                                                                                                                              INS"
+                                                     %FC1010                                                               %FB800
+                                                  "SM331_7KF02"                                                         "FILTRA_LEC"
+                                        EN                         ENO                                         EN                         ENO
+                                                                   OUT    #Resultado_R          #Resultado_R   IN
+                              %IW180                                                                                                             %DB100.DBD100
+                      "iwS3_LEC_PRES_                             OUT_I   #Resultado_I                  20.0   VECES                             "PRES".S3."1".LEC.
+                                   1"   IN                                                             %M1.3                              OUT    R
+                                                                          %DB100.
+                                   0    OUT_MIN                           DBX106.0              "FP_500mseg"   PULSO                             %DB100.DBW104
+                                -1000   OUT_MAX                           "PRES".S3."1".LEC.                                             OUT_I   "PRES".S3."1".LEC.I
+                                   1    CFG_ERR                   ERROR   aERR
+
+
+
+
+Network 38:
+ Totally Integrated
+ Automation Portal
+
+
+                                                                                                                                     %DB536
+                                                                                                                                 "Filtra_P_S3_2_
+                                                                                                                                        INS"
+                                                      %FC1010                                                                        %FB800
+                                                   "SM331_7KF02"                                                                  "FILTRA_LEC"
+                                         EN                             ENO                                            EN                            ENO
+                                                                        OUT    #Resultado_R             #Resultado_R   IN
+                              %IW182                                                                                                                        %DB100.DBD120
+                      "iwS3_LEC_PRES_                                  OUT_I   #Resultado_I                     20.0   VECES                                "PRES".S3."2".LEC.
+                                   2"    IN                                                                   %M1.3                                  OUT    R
+                                                                               %DB100.DBX126.
+                                    0    OUT_MIN                               0                       "FP_500mseg"    PULSO                                %DB100.DBW124
+                                -1000    OUT_MAX                               "PRES".S3."2".LEC.                                                   OUT_I   "PRES".S3."2".LEC.I
+                                    1    CFG_ERR                       ERROR   aERR
+
+
+
+
+Network 39:
+
+
+
+                                                                                                                                      %DB541
+                                                                                                                                "Filtra_T_S3_IMP_
+                                                                                                                                        INS"
+                                                      %FC1010                                                                        %FB800
+                                                   "SM331_7KF02"                                                                  "FILTRA_LEC"
+                                         EN                             ENO                                            EN                            ENO
+                                                                        OUT    #Resultado_R             #Resultado_R   IN
+                               %IW184                                                                                                                       %DB101.DBD340
+                      "iwS3_LEC_TEMP_                                                                           20.0   VECES                                "TEMP".S3.IMP.LEC
+                                                                               %DB101.DBW344
+                                  IMP"   IN                                    "TEMP".S3.IMP.LEC              %M1.3                                  OUT    .R
+                                    0    OUT_MIN                       OUT_I   .I                      "FP_500mseg"    PULSO                                %DB101.DBW344
+                                  400    OUT_MAX                                                                                                            "TEMP".S3.IMP.LEC
+                                                                               %DB101.DBX346.
+                                    1    CFG_ERR                                                                                                    OUT_I   .I
+                                                                               0
+                                                                               "TEMP".S3.IMP.LEC
+                                                                       ERROR   .aERR
+
+
+
+
+Network 40:
+
+
+
+                                                                                                                                      %DB542
+                                                                                                                                "Filtra_T_S3_RCL_
+                                                                                                                                        INS"
+                                                      %FC1010                                                                        %FB800
+                                                   "SM331_7KF02"                                                                  "FILTRA_LEC"
+                                         EN                             ENO                                            EN                            ENO
+                                                                        OUT    #Resultado_R             #Resultado_R   IN
+                               %IW186                                                                                                                       %DB101.DBD360
+                      "iwS3_LEC_TEMP_                                                                           20.0   VECES                                "TEMP".S3.RCL.
+                                                                               %DB101.DBW364
+                                  RCR"   IN                                    "TEMP".S3.RCL.                 %M1.3                                  OUT    LEC.R
+                                    0    OUT_MIN                       OUT_I   LEC.I                   "FP_500mseg"    PULSO                        OUT_I   0
+                                  400    OUT_MAX
+                                                                               %DB101.DBX366.
+                                    1    CFG_ERR                               0
+                                                                               "TEMP".S3.RCL.
+                                                                       ERROR   LEC.aERR
+
+
+
+
+Network 41:
+
+
+
+
+Network 42:
+
+
+                                                                                   %FC1010
+                                                                                "SM331_7KF02"
+                                                                         EN                          ENO
+                                                                                                     OUT    #Resultado_R
+                                                        %IW152
+                                               "iwS2_LEC_TEMP_                                              %DB101.DBW224
+                                                           IMP"          IN                                 "TEMP".S2.IMP.LEC
+                                                                   0     OUT_MIN                    OUT_I   .I
+                                                             400         OUT_MAX
+                                                                                                            %DB101.DBX226.
+                                                                   1     CFG_ERR                            0
+                                                                                                            "TEMP".S2.IMP.LEC
+                                                                                                    ERROR   .aERR
+
+
+
+
+Network 43:
+
+
+
+
+Network 44:
+ Totally Integrated
+ Automation Portal
+
+                                                  %FC1010
+                                               "SM331_7KF02"
+                                         EN                     ENO
+                                                                OUT    #Resultado_R
+                               %IW120
+                      "iwS1_LEC_TEMP_                                  %DB101.DBW104
+                                  IMP"   IN                            "TEMP".S1.IMP.LEC
+                                    0    OUT_MIN               OUT_I   .I
+                                  400    OUT_MAX
+                                                                       %DB101.DBX106.
+                                    1    CFG_ERR                       0
+                                                                       "TEMP".S1.IMP.LEC
+                                                               ERROR   .aERR
+
+
+
+
+Network 45:
+  Totally Integrated
+  Automation Portal
+
+
+
+Program blocks

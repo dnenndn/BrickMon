@@ -100,7 +100,7 @@ dclink = 5
 cnt = 0
 
 [shifts]
-# B1's PLC rolls its own shift counters at 05:00 / 13:00 / 21:00 (FC110). Keep these equal. B2 has no shift logic.
+# SABO's PLC rolls its own shift counters at 05:00 / 13:00 / 21:00 (FC110). Keep these equal. B2 has no shift logic.
 starts = ["05:00", "13:00", "21:00"]
 names = ["Morning", "Afternoon", "Night"]
 
@@ -412,6 +412,78 @@ m_max = 400
 
 [machines.read.db_slow]
 "3" = [0, 140]
+
+[machines.limits]
+stall_min = 60
+
+[[machines]]
+id = "DRY_B1"
+group = "B1"
+name = "B1 › Dryer"
+data = "machines/DRY_B1"
+database = "var/DRY_B1.db"
+enabled = true
+
+[machines.plc]
+# Dryers B1, B2, B3 = ONE S7-1500 (TIA Portal, program "Secaderos": S1, S2, S3). The three entries use the same IP;
+# BrickMon opens one connection per dryer. Allow PUT/GET on that CPU (see Findings).
+ip = "10.100.43.1"             # dryer CPU (the same for DRY_B1, DRY_B2, DRY_B3; mask 255.255.0.0)
+rack = 0
+slot = 1
+poll_ms = 1000
+slow_ms = 5000
+max_chunk = 900
+
+[machines.read]
+m_max = 400
+
+[machines.limits]
+stall_min = 60
+
+[[machines]]
+id = "DRY_B2"
+group = "B2"
+name = "B2 › Dryer"
+data = "machines/DRY_B2"
+database = "var/DRY_B2.db"
+enabled = true
+
+[machines.plc]
+# Dryers B1, B2, B3 = ONE S7-1500 (TIA Portal, program "Secaderos": S1, S2, S3). The three entries use the same IP;
+# BrickMon opens one connection per dryer. Allow PUT/GET on that CPU (see Findings).
+ip = "10.100.43.1"             # dryer CPU (the same for DRY_B1, DRY_B2, DRY_B3; mask 255.255.0.0)
+rack = 0
+slot = 1
+poll_ms = 1000
+slow_ms = 5000
+max_chunk = 900
+
+[machines.read]
+m_max = 400
+
+[machines.limits]
+stall_min = 60
+
+[[machines]]
+id = "DRY_B3"
+group = "B3"
+name = "B3 › Dryer"
+data = "machines/DRY_B3"
+database = "var/DRY_B3.db"
+enabled = true
+
+[machines.plc]
+# Dryers B1, B2, B3 = ONE S7-1500 (TIA Portal, program "Secaderos": S1, S2, S3). The three entries use the same IP;
+# BrickMon opens one connection per dryer. Allow PUT/GET on that CPU (see Findings).
+ip = "10.100.43.1"             # dryer CPU (the same for DRY_B1, DRY_B2, DRY_B3; mask 255.255.0.0)
+rack = 0
+slot = 1
+poll_ms = 1000
+slow_ms = 5000
+max_chunk = 900
+
+[machines.read]
+m_max = 400
 
 [machines.limits]
 stall_min = 60

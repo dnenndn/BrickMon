@@ -116,6 +116,8 @@ class Engine:
         self.pillars = PillarTracker(self)
         from .kiln import KilnTracker
         self.kiln = KilnTracker(self) if self.M.get('kiln') else None
+        from .dryer import DryerTracker
+        self.dryer = DryerTracker(self) if self.M.get('dryer') else None
 
     # ================================================================ read plan
     def build_plan(self):
@@ -246,6 +248,7 @@ class Engine:
         addrs += [x['addr'] for x in M.get('extra_alarms', [])]
         addrs += [v for k, v in (M.get('pillars') or {}).items() if k in ('layers', 'target', 'done')]
         addrs += (M.get('kiln') or {}).get('read', [])
+        addrs += (M.get('dryer') or {}).get('read', [])
         for d in M.get('drives', []):
             if d.get('kind') == 'db_vt':
                 addrs += [v for k, v in d.items() if k.endswith(('_bit', '_word')) and isinstance(v, str)]
@@ -610,6 +613,11 @@ class Engine:
                 self.kiln.update(snap)
             except Exception:
                 log.exception('kiln tracker')
+        if self.dryer is not None:
+            try:
+                self.dryer.update(snap)
+            except Exception:
+                log.exception('dryer tracker')
         for k_, until in list(self.event_alarms.items()):
             if now >= until:
                 self.event_alarms.pop(k_, None)

@@ -1,0 +1,11 @@
+﻿Tag;Name;PIW/PQW;DP address;Command byte;Run bit;Fault bit;Driver FC;Called in;Disabled in PLC
+S1_VT_EXT_1;S1_VT_EXT_1 Extraction fan 1;;;;DB1061.DBX3.1;DB1061.DBX3.6;;;False
+S1_VT_EXT_2;S1_VT_EXT_2 Extraction fan 2;;;;I0.1;;;;False
+S1_VT_EXT_3;S1_VT_EXT_3 Extraction fan 3;;;;I0.2;;;;False
+S1_VT_IMP_1;S1_VT_IMP_1 Supply fan 1;;;;I0.3;;;;False
+S1_VT_IMP_2;S1_VT_IMP_2 Supply fan 2;;;;I0.4;;;;False
+S1_VT_RCP_IMP;S1_VT_RCP_IMP Kiln hot-air (recovery) supply fan;;;;I0.5;;;;False
+S1_VT_RCL;S1_VT_RCL Recirculation fans (controller);;;;DB1050.DBX3.1;DB1050.DBX3.6;;;False
+S1_VT_RCL_1;S1_VT_RCL_1 Recirculation fan 1;;;;DB1051.DBX3.1;DB1051.DBX3.6;;;False
+S1_VT_RCL_2;S1_VT_RCL_2 Recirculation fan 2;;;;DB1052.DBX3.1;DB1052.DBX3.6;;;False
+S1_VT_EXT;S1_VT_EXT Extraction fans (controller);;;;DB1060.DBX3.1;DB1060.DBX3.6;;;False

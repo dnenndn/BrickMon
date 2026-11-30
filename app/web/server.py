@@ -216,6 +216,20 @@ def create_app(ctx):
         t0 = float(request.args.get('from') or eng.shift['start'])
         return jsonify(eng.kiln.summary(t0, t1))
 
+    @app.route('/api/dryer')
+    def dryer_current():
+        if getattr(eng, 'dryer', None) is None:
+            return jsonify({'ok': False, 'error': 'not a dryer'}), 404
+        return jsonify(eng.dryer.current())
+
+    @app.route('/api/dryer/summary')
+    def dryer_summary():
+        if getattr(eng, 'dryer', None) is None:
+            return jsonify({'ok': False, 'error': 'not a dryer'}), 404
+        t1 = float(request.args.get('to') or time.time())
+        t0 = float(request.args.get('from') or eng.shift['start'])
+        return jsonify(eng.dryer.summary(t0, t1))
+
     @app.route('/api/stops/<int:sid>/explain')
     def stop_explain(sid):
         db = hist.reader()

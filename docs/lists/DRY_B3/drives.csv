@@ -1,0 +1,11 @@
+﻿Tag;Name;PIW/PQW;DP address;Command byte;Run bit;Fault bit;Driver FC;Called in;Disabled in PLC
+S3_VT_EXT_1;S3_VT_EXT_1 Extraction fan 1;;;;DB3061.DBX3.1;DB3061.DBX3.6;;;False
+S3_VT_EXT_2;S3_VT_EXT_2 Extraction fan 2;;;;DB3062.DBX3.1;DB3062.DBX3.6;;;False
+S3_VT_EXT_3;S3_VT_EXT_3 Extraction fan 3;;;;DB3063.DBX3.1;DB3063.DBX3.6;;;False
+S3_VT_IMP_1;S3_VT_IMP_1 Supply fan 1;;;;DB3021.DBX3.1;DB3021.DBX3.6;;;False
+S3_VT_IMP_2;S3_VT_IMP_2 Supply fan 2;;;;DB3022.DBX3.1;DB3022.DBX3.6;;;False
+S3_VT_RCP_IMP;S3_VT_RCP_IMP Kiln hot-air (recovery) supply fan;;;;DB3031.DBX3.1;DB3031.DBX3.6;;;False
+S3_VT_RCL;S3_VT_RCL Recirculation fans (controller);;;;DB3050.DBX3.1;DB3050.DBX3.6;;;False
+S3_VT_RCL_1;S3_VT_RCL_1 Recirculation fan 1;;;;DB3051.DBX3.1;DB3051.DBX3.6;;;False
+S3_VT_RCL_2;S3_VT_RCL_2 Recirculation fan 2;;;;DB3052.DBX3.1;DB3052.DBX3.6;;;False
+S3_VT_EXT;S3_VT_EXT Extraction fans (controller);;;;DB3060.DBX3.1;DB3060.DBX3.6;;;False

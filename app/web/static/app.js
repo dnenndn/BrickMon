@@ -398,7 +398,7 @@ window.moveConfirm = async (p, action) => {
 /* ------------------------------------------------------------------ kiln (Four1) */
 const STAGE_CLS = {0: 'red', 1: 'amber', 2: 'green', 3: 'green', 4: 'green', 5: 'amber'};
 function mmss(s) { if (s == null) return '–'; s = Math.max(0, Math.round(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }
-function kilnProfileSvg(probes, w = 1100, h = 300) {
+function kilnProfileSvg(probes, w = 1100, h = 300, caption = null, unit = '°C') {
   const P = probes.filter(p => p.in_profile);
   if (!P.length) return '<div class="empty">No probes.</div>';
   const vals = P.flatMap(p => [p.pv, p.sp, p.hi, p.lo]).filter(v => v != null && v > -50 && v < 2000);
@@ -409,10 +409,10 @@ function kilnProfileSvg(probes, w = 1100, h = 300) {
   let band = '';
   P.forEach((p, i) => { if (p.hi && p.hi > (p.lo || 0)) band += `<rect x="${(x(i) - 6).toFixed(1)}" y="${y(p.hi).toFixed(1)}" width="12" height="${Math.max(1, y(p.lo || 0) - y(p.hi)).toFixed(1)}" class="kband"/>`; });
   const grid = [0, 0.25, 0.5, 0.75, 1].map(f => { const v = Math.round(ymin + f * (ymax - ymin)); return `<line x1="${L}" x2="${w - R}" y1="${y(v)}" y2="${y(v)}" class="kgrid"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" class="kax">${v}</text>`; }).join('');
-  const pts = P.map((p, i) => p.pv == null ? '' : `<circle cx="${x(i)}" cy="${y(p.state === 'error' ? ymin : p.pv)}" r="4.5" class="kpt ${p.state}"><title>${esc(p.label)}: ${p.state === 'error' ? 'READING ERROR' : p.pv + ' °C'} · setpoint ${p.sp ?? '–'} · limits ${p.lo ?? '–'}–${p.hi ?? '–'}</title></circle>`).join('');
+  const pts = P.map((p, i) => p.pv == null ? '' : `<circle cx="${x(i)}" cy="${y(p.state === 'error' ? ymin : p.pv)}" r="4.5" class="kpt ${p.state}"><title>${esc(p.label)}: ${p.state === 'error' ? 'READING ERROR' : p.pv + ' ' + unit} · setpoint ${p.sp ?? '–'} · limits ${p.lo ?? '–'}–${p.hi ?? '–'}</title></circle>`).join('');
   const lab = P.map((p, i) => `<text transform="translate(${x(i) + 4},${h - B + 10}) rotate(55)" class="kax">${esc(p.key)}</text>`).join('');
   return `<svg viewBox="0 0 ${w} ${h}" class="kprof">${grid}${band}${line('sp', 'ksp')}${line('pv', 'kpv')}${pts}${lab}</svg>
-    <div class="small muted">Along the kiln from the flue (left) to the exit (right). Line = actual °C, dashed = setpoint, grey bar = PLC alarm limits; red dot = outside the limits, black = reading error.</div>`;
+    <div class="small muted">${caption ?? 'Along the kiln from the flue (left) to the exit (right). Line = actual °C, dashed = setpoint, grey bar = PLC alarm limits; red dot = outside the limits, black = reading error.'}</div>`;
 }
 routes.kiln = async () => {
   $('#view').innerHTML = `<div class="grid g4" id="kkpi"></div>
@@ -444,6 +444,43 @@ routes.kiln = async () => {
     $('#kdmp').innerHTML = `<table><tr><th>Damper</th><th class="num">Position %</th><th class="num">Set %</th><th>State</th></tr>${k.dampers.map(d => `<tr><td>${esc(d.label)}</td><td class="num">${d.pos ?? '–'}</td><td class="num">${d.sp ?? '–'}</td><td>${d.alarms.map(a => `<span class="badge red">${esc(a)}</span>`).join(' ') || (d.auto ? '<span class="badge green">auto</span>' : '<span class="badge">manual</span>')}</td></tr>`).join('')}</table>`;
     $('#kpre').innerHTML = sensorRows(k.pressures);
     $('#kaux').innerHTML = sensorRows(k.probes.filter(p => !p.in_profile));
+  };
+  await draw();
+  timers.push(setInterval(draw, 5000));
+};
+
+/* ------------------------------------------------------------------ dryers B1/B2/B3 */
+routes.dryer = async () => {
+  $('#view').innerHTML = `<div class="grid g4" id="dkpi"></div>
+    <div class="grid g2" style="margin-top:14px"><div class="card"><h2>Temperatures</h2><div id="dtemp"></div></div>
+    <div class="card"><h2>Humidity</h2><div id="dhum"></div></div></div>
+    <div class="card" style="margin-top:14px"><h2>Burners (air veins)</h2><div class="tbl-wrap" id="dvein"></div></div>
+    <div class="grid g2" style="margin-top:14px"><div class="card"><h2>Fans</h2><div class="tbl-wrap" id="dfan"></div></div>
+    <div class="card"><h2>Probes</h2><div class="tbl-wrap" id="dprobe"></div></div></div>`;
+  const badge = st => `<span class="badge ${st === 'ok' ? 'green' : st === 'error' ? 'red' : st === 'no data' ? '' : st === 'not read by PLC' ? '' : 'amber'}">${esc(st)}</span>`;
+  const draw = async () => {
+    const [d, s] = await Promise.all([api('/api/dryer'), api('/api/dryer/summary')]);
+    if (!d.ok) { $('#dkpi').innerHTML = '<div class="empty">No data from the dryer PLC yet.</div>'; return; }
+    const firing = d.veins.filter(v => v.firing).length, alarms = d.veins.flatMap(v => v.alarms);
+    const T = d.temps.filter(p => p.in_profile), H = d.hums;
+    const avg = L => { const v = L.filter(p => p.state === 'ok' || p.state === 'high' || p.state === 'low').map(p => p.pv); return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : '–'; };
+    $('#dkpi').innerHTML = `
+      <div class="card kpi"><div class="muted small">DRYER B${d.n}</div><div class="big">${d.running ? '<span class="badge green">RUNNING</span>' : '<span class="badge amber">STOPPED</span>'}</div><div class="small muted">run permission = all fans running (FC${d.n}03)</div></div>
+      <div class="card kpi"><div class="muted small">BURNERS FIRING</div><div class="big">${firing} / ${d.veins.length}</div><div class="small">${alarms.map(a => `<span class="badge red">${esc(a)}</span>`).join(' ') || '<span class="muted">no burner alarm</span>'}</div></div>
+      <div class="card kpi"><div class="muted small">AVERAGE</div><div class="big">${avg(T)} <span class="small">°C</span> · ${avg(H)} <span class="small">%RH</span></div><div class="small muted">probes 1–4</div></div>
+      <div class="card kpi"><div class="muted small">THIS SHIFT</div><div class="big">${s.gas_m3} <span class="small">m³ gas</span></div><div class="small">running ${fmtDur(s.run_min * 60)}${s.gas_m3_per_h != null ? ` · <b>${s.gas_m3_per_h} m³/h</b>` : ''}</div></div>`;
+    $('#dtemp').innerHTML = kilnProfileSvg(T, 560, 240, 'Probes 1 → 4 along the dryer. Line = actual °C, dashed = setpoint, grey bar = PLC alarm limits; red dot = outside the limits, black = reading error.');
+    $('#dhum').innerHTML = kilnProfileSvg(H.map(p => Object.assign({}, p, {in_profile: true})), 560, 240, 'Humidity probes 1 → 4 (%RH).', '%');
+    $('#dvein').innerHTML = `<table><tr><th>Air vein</th><th>State</th><th class="num">Gas servo % / set</th><th class="num">Control °C / SP</th><th class="num">Duct °C / SP / alarm</th><th>Alarms</th><th class="num">Firing h</th><th class="num">Lock-outs</th></tr>${d.veins.map(v => `<tr>
+      <td>${esc(v.label)}</td><td>${v.firing ? '<span class="badge green">🔥 FIRING</span>' : v.allowed ? '<span class="badge">allowed, off</span>' : '<span class="badge amber">not allowed</span>'}${v.ready ? '' : ' <span class="badge red">not ready</span>'}${v.duct_mode ? ' <span class="badge">on duct temp.</span>' : ''}</td>
+      <td class="num">${v.pos ?? '–'} / ${v.sp ?? '–'}</td><td class="num">${v.ctrl_pv ?? '–'} / ${v.ctrl_sp ?? '–'}</td><td class="num">${v.duct_pv ?? '–'} / ${v.duct_sp ?? '–'} / ${v.duct_alarm ?? '–'}</td>
+      <td>${v.alarms.map(a => `<span class="badge red">${esc(a)}</span>`).join(' ')}</td><td class="num">${v.fire_h || ''}</td><td class="num">${v.blocks || ''}</td></tr>`).join('')}</table>
+      <div class="small muted">FB900 "VA": a vein fires when it is ready, the fans run and the temperature is under setpoint + stop margin; while the dryer is more than 0.5 °C under setpoint it regulates on the duct temperature. The gas servo is driven by open/close pulses towards the PID output.</div>`;
+    $('#dfan').innerHTML = `<table><tr><th>Fan</th><th>State</th><th class="num">Hz / set</th><th class="num">Run h</th><th class="num">Starts</th></tr>${d.fans.map(f => `<tr${f.controller ? ' class="muted"' : ''}><td>${esc(f.title)}${f.input_only ? ' <span class="small muted" title="Its data block has optimized access – only the run confirmation input can be read">(input)</span>' : ''}</td>
+      <td>${f.fault ? '<span class="badge red">FAULT</span>' : f.overload ? '<span class="badge red">overload</span>' : f.running ? '<span class="badge green">RUN</span>' : '<span class="badge">stopped</span>'}${f.local ? ' <span class="badge amber">local</span>' : ''}</td>
+      <td class="num">${f.speed_hz ?? '–'} / ${f.sp_hz ?? '–'}</td><td class="num">${f.run_h || ''}</td><td class="num">${f.starts || ''}</td></tr>`).join('')}</table>`;
+    const L = [...d.temps, ...d.hums, ...d.pressures, ...d.common];
+    $('#dprobe').innerHTML = `<table><tr><th>Probe</th><th class="num">Actual</th><th class="num">Setpoint</th><th class="num">Limits</th><th>State</th><th class="num">Raw</th><th class="num">Errors</th></tr>${L.map(p => `<tr><td>${esc(p.label)}${p.note ? ` <span class="small muted" title="${esc(p.note)}">ⓘ</span>` : ''}</td><td class="num">${p.pv ?? '–'} <span class="small muted">${esc(p.unit || '')}</span></td><td class="num">${p.sp ?? '–'}</td><td class="num small">${p.lo ?? ''}–${p.hi ?? ''}</td><td>${badge(p.state)}</td><td class="num small">${p.raw ?? ''}</td><td class="num">${p.errors_total || ''}</td></tr>`).join('')}</table>`;
   };
   await draw();
   timers.push(setInterval(draw, 5000));
@@ -834,6 +871,9 @@ async function boot() {
     const isKiln = (MACHINES.find(m => m.id === MID) || {}).type === 'kiln';
     $('#navkiln').classList.toggle('hidden', !isKiln);
     if (isKiln && !location.hash) location.hash = '#/kiln';
+    const isDryer = (MACHINES.find(m => m.id === MID) || {}).type === 'dryer';
+    $('#navdryer').classList.toggle('hidden', !isDryer);
+    if (isDryer && !location.hash) location.hash = '#/dryer';
   }
   refreshStatus(); setInterval(refreshStatus, 3000);
   if (PIN()) api('/api/role').then(r => { if (r.role) $('#loginBtn').textContent = `👤 ${USER() || r.role}`; });

@@ -1,0 +1,3167 @@
+{
+ "machine": {
+  "id": "DRY_B3",
+  "name": "Dryer B3",
+  "group": "B3",
+  "type": "dryer",
+  "description": "Dryer of line B3 (PLC prefix S3): 4 temperature + 4 humidity probes, 2 pressures, supply and recirculation duct temperatures, 3 gas air veins (2 supply, 1 recirculation) with modulating gas servo, extraction / supply / recirculation fans, gas meter. Hot air from the kiln through a common supply duct. One S7-1500 for the three dryers."
+ },
+ "plc": {
+  "cpu": "S7-1500 (TIA Portal) – dryers S1/S2/S3",
+  "ip": "10.100.43.1",
+  "rack": 0,
+  "slot": 1,
+  "mpi": null,
+  "watchdog_ms": null,
+  "step7": "TIA Portal",
+  "profibus_baud": null
+ },
+ "shifts": {
+  "source": "plant shifts (the dryer PLC has no shift logic)",
+  "starts": [
+   "05:00",
+   "13:00",
+   "21:00"
+  ]
+ },
+ "production": {
+  "counters": [
+   {
+    "key": "run_min",
+    "label": "Running (min)",
+    "kind": "time",
+    "addr": "DB1231.DBX3.6",
+    "line": "dryer",
+    "unit": "min",
+    "note": "minutes with the run permission of the air veins (all fans running)"
+   },
+   {
+    "key": "gas_m3",
+    "label": "Gas (m³)",
+    "kind": "counter",
+    "addr": "DB12.DBD974",
+    "line": "gas",
+    "unit": "m³",
+    "note": "FB8 \"Counter GAS\" (DB27): pulses on I8.4 × 1.0 m³ → CONT_GAS.S3.Gas_ACT_m3 (UDInt) + 30-day history"
+   },
+   {
+    "key": "fire_va1",
+    "label": "Air vein 1 (supply burner) firing (min)",
+    "kind": "time",
+    "addr": "Q54.2",
+    "line": "burners",
+    "unit": "min",
+    "note": "burner start output Q54.2"
+   },
+   {
+    "key": "fire_va2",
+    "label": "Air vein 2 (supply burner) firing (min)",
+    "kind": "time",
+    "addr": "Q54.6",
+    "line": "burners",
+    "unit": "min",
+    "note": "burner start output Q54.6"
+   },
+   {
+    "key": "fire_va3",
+    "label": "Air vein 3 (recirculation burner) firing (min)",
+    "kind": "time",
+    "addr": "Q55.2",
+    "line": "burners",
+    "unit": "min",
+    "note": "burner start output Q55.2"
+   }
+  ],
+  "primary": [
+   "run_min"
+  ],
+  "kpi_label": "Running",
+  "plc_counters": [],
+  "formats": {}
+ },
+ "dryer": {
+  "n": 3,
+  "prefix": "S3",
+  "running": "DB1231.DBX3.6",
+  "temps": [
+   {
+    "key": "T1",
+    "label": "Temperature 1",
+    "kind": "temp",
+    "zone": "Dryer",
+    "unit": "°C",
+    "pv": "DB101.DBW264",
+    "pv_real": "DB101.DBD260",
+    "sp": "DB101.DBW272",
+    "lo": "DB101.DBW274",
+    "hi": "DB101.DBW276",
+    "err": "DB101.DBX266.0",
+    "a_lo": "DB101.DBX278.0",
+    "a_hi": "DB101.DBX278.1",
+    "in_profile": true,
+    "raw": "IW164",
+    "scaled": true,
+    "wrong_writes": []
+   },
+   {
+    "key": "T2",
+    "label": "Temperature 2",
+    "kind": "temp",
+    "zone": "Dryer",
+    "unit": "°C",
+    "pv": "DB101.DBW284",
+    "pv_real": "DB101.DBD280",
+    "sp": "DB101.DBW292",
+    "lo": "DB101.DBW294",
+    "hi": "DB101.DBW296",
+    "err": "DB101.DBX286.0",
+    "a_lo": "DB101.DBX298.0",
+    "a_hi": "DB101.DBX298.1",
+    "in_profile": true,
+    "raw": "IW168",
+    "scaled": true,
+    "wrong_writes": []
+   },
+   {
+    "key": "T3",
+    "label": "Temperature 3",
+    "kind": "temp",
+    "zone": "Dryer",
+    "unit": "°C",
+    "pv": "DB101.DBW304",
+    "pv_real": "DB101.DBD300",
+    "sp": "DB101.DBW312",
+    "lo": "DB101.DBW314",
+    "hi": "DB101.DBW316",
+    "err": "DB101.DBX306.0",
+    "a_lo": "DB101.DBX318.0",
+    "a_hi": "DB101.DBX318.1",
+    "in_profile": true,
+    "raw": "IW172",
+    "scaled": true,
+    "wrong_writes": []
+   },
+   {
+    "key": "T4",
+    "label": "Temperature 4",
+    "kind": "temp",
+    "zone": "Dryer",
+    "unit": "°C",
+    "pv": "DB101.DBW324",
+    "pv_real": "DB101.DBD320",
+    "sp": "DB101.DBW332",
+    "lo": "DB101.DBW334",
+    "hi": "DB101.DBW336",
+    "err": "DB101.DBX326.0",
+    "a_lo": "DB101.DBX338.0",
+    "a_hi": "DB101.DBX338.1",
+    "in_profile": true,
+    "raw": "IW176",
+    "scaled": true,
+    "wrong_writes": []
+   },
+   {
+    "key": "T_SUP",
+    "label": "Supply duct (after air veins 1–2)",
+    "kind": "temp",
+    "zone": "Ducts",
+    "unit": "°C",
+    "pv": "DB101.DBW344",
+    "pv_real": "DB101.DBD340",
+    "sp": "DB101.DBW352",
+    "lo": "DB101.DBW354",
+    "hi": "DB101.DBW356",
+    "err": "DB101.DBX346.0",
+    "a_lo": "DB101.DBX358.0",
+    "a_hi": "DB101.DBX358.1",
+    "in_profile": false,
+    "raw": "IW184",
+    "scaled": true,
+    "wrong_writes": []
+   },
+   {
+    "key": "T_RCL",
+    "label": "Recirculation duct (after air vein 3)",
+    "kind": "temp",
+    "zone": "Ducts",
+    "unit": "°C",
+    "pv": "DB101.DBW364",
+    "pv_real": "DB101.DBD360",
+    "sp": "DB101.DBW372",
+    "lo": "DB101.DBW374",
+    "hi": "DB101.DBW376",
+    "err": "DB101.DBX366.0",
+    "a_lo": "DB101.DBX378.0",
+    "a_hi": "DB101.DBX378.1",
+    "in_profile": false,
+    "raw": "IW186",
+    "scaled": true,
+    "wrong_writes": []
+   }
+  ],
+  "hums": [
+   {
+    "key": "H1",
+    "label": "Humidity 1",
+    "kind": "hum",
+    "zone": "Dryer",
+    "unit": "%",
+    "pv": "DB102.DBW164",
+    "pv_real": "DB102.DBD160",
+    "sp": "DB102.DBW172",
+    "lo": "DB102.DBW174",
+    "hi": "DB102.DBW176",
+    "err": "DB102.DBX166.0",
+    "a_lo": "DB102.DBX178.0",
+    "a_hi": "DB102.DBX178.1",
+    "in_profile": true,
+    "raw": "IW166",
+    "scaled": true,
+    "wrong_writes": []
+   },
+   {
+    "key": "H2",
+    "label": "Humidity 2",
+    "kind": "hum",
+    "zone": "Dryer",
+    "unit": "%",
+    "pv": "DB102.DBW184",
+    "pv_real": "DB102.DBD180",
+    "sp": "DB102.DBW192",
+    "lo": "DB102.DBW194",
+    "hi": "DB102.DBW196",
+    "err": "DB102.DBX186.0",
+    "a_lo": "DB102.DBX198.0",
+    "a_hi": "DB102.DBX198.1",
+    "in_profile": true,
+    "raw": "IW170",
+    "scaled": true,
+    "wrong_writes": []
+   },
+   {
+    "key": "H3",
+    "label": "Humidity 3",
+    "kind": "hum",
+    "zone": "Dryer",
+    "unit": "%",
+    "pv": "DB102.DBW204",
+    "pv_real": "DB102.DBD200",
+    "sp": "DB102.DBW212",
+    "lo": "DB102.DBW214",
+    "hi": "DB102.DBW216",
+    "err": "DB102.DBX206.0",
+    "a_lo": "DB102.DBX218.0",
+    "a_hi": "DB102.DBX218.1",
+    "in_profile": true,
+    "raw": "IW174",
+    "scaled": true,
+    "wrong_writes": []
+   },
+   {
+    "key": "H4",
+    "label": "Humidity 4",
+    "kind": "hum",
+    "zone": "Dryer",
+    "unit": "%",
+    "pv": "DB102.DBW224",
+    "pv_real": "DB102.DBD220",
+    "sp": "DB102.DBW232",
+    "lo": "DB102.DBW234",
+    "hi": "DB102.DBW236",
+    "err": "DB102.DBX226.0",
+    "a_lo": "DB102.DBX238.0",
+    "a_hi": "DB102.DBX238.1",
+    "in_profile": true,
+    "raw": "IW178",
+    "scaled": true,
+    "wrong_writes": []
+   }
+  ],
+  "pressures": [
+   {
+    "key": "P1",
+    "label": "Pressure 1",
+    "kind": "pres",
+    "zone": "Dryer",
+    "unit": "Pa",
+    "pv": "DB100.DBW104",
+    "pv_real": "DB100.DBD100",
+    "sp": "DB100.DBW112",
+    "lo": "DB100.DBW114",
+    "hi": "DB100.DBW116",
+    "err": "DB100.DBX106.0",
+    "a_lo": "DB100.DBX118.0",
+    "a_hi": "DB100.DBX118.1",
+    "in_profile": false,
+    "raw": "IW180",
+    "scaled": true,
+    "wrong_writes": []
+   },
+   {
+    "key": "P2",
+    "label": "Pressure 2",
+    "kind": "pres",
+    "zone": "Dryer",
+    "unit": "Pa",
+    "pv": "DB100.DBW124",
+    "pv_real": "DB100.DBD120",
+    "sp": "DB100.DBW132",
+    "lo": "DB100.DBW134",
+    "hi": "DB100.DBW136",
+    "err": "DB100.DBX126.0",
+    "a_lo": "DB100.DBX138.0",
+    "a_hi": "DB100.DBX138.1",
+    "in_profile": false,
+    "raw": "IW182",
+    "scaled": true,
+    "wrong_writes": []
+   }
+  ],
+  "common": [
+   {
+    "key": "T_HOT",
+    "label": "Kiln hot-air supply duct temperature (common)",
+    "kind": "temp",
+    "zone": "Common",
+    "unit": "°C",
+    "pv": "DB101.DBW4",
+    "pv_real": "DB101.DBD0",
+    "sp": "DB101.DBW12",
+    "lo": "DB101.DBW14",
+    "hi": "DB101.DBW16",
+    "err": "DB101.DBX6.0",
+    "a_lo": "DB101.DBX18.0",
+    "a_hi": "DB101.DBX18.1",
+    "in_profile": false,
+    "raw": "IW162",
+    "scaled": false,
+    "wrong_writes": [],
+    "note": "not read by the PLC program (FC60 has no network for iwS_LEC_TEMP_IMP) – the value stays 0 and its alarms cannot work"
+   },
+   {
+    "key": "P_HOT",
+    "label": "Kiln hot-air supply duct pressure (common)",
+    "kind": "pres",
+    "zone": "Common",
+    "unit": "Pa",
+    "pv": "DB100.DBW4",
+    "pv_real": "DB100.DBD0",
+    "sp": "DB100.DBW12",
+    "lo": "DB100.DBW14",
+    "hi": "DB100.DBW16",
+    "err": "DB100.DBX6.0",
+    "a_lo": "DB100.DBX18.0",
+    "a_hi": "DB100.DBX18.1",
+    "in_profile": false,
+    "raw": "IW130",
+    "scaled": false,
+    "wrong_writes": [],
+    "note": "not read by the PLC program (FC60 has no network for iwS_LEC_PRES_IMP) – the value stays 0 and its alarms cannot work"
+   }
+  ],
+  "veins": [
+   {
+    "key": "VA1",
+    "label": "Air vein 1 (supply burner)",
+    "db": 1231,
+    "duct": "supply",
+    "ready": "DB1231.DBX3.0",
+    "on": "DB1231.DBX3.1",
+    "allowed": "DB1231.DBX3.6",
+    "duct_mode": "DB1231.DBX3.3",
+    "pid_inc": "DB1231.DBX2.1",
+    "pid_dec": "DB1231.DBX2.2",
+    "fire": "Q54.2",
+    "gas_open": "Q54.0",
+    "gas_close": "Q54.1",
+    "reset_out": "Q54.3",
+    "cfm_in": "I7.3",
+    "lock_in": "I7.4",
+    "qm_in": "I7.2",
+    "pos": "DB1231.DBD110",
+    "pos_raw": "IW188",
+    "sp": "DB1231.DBW6",
+    "ctrl_pv": "DB1231.DBW42",
+    "ctrl_sp": "DB1231.DBW66",
+    "duct_pv": "DB1231.DBW78",
+    "duct_sp": "DB1231.DBW102",
+    "duct_alarm": "DB1231.DBW142",
+    "blocks": "DB1231.DBW152",
+    "alarms": {
+     "servo protection": "DB1231.DBX3.4",
+     "cal 0 %": "DB1231.DBX2.3",
+     "cal 100 %": "DB1231.DBX2.4",
+     "travel time": "DB1231.DBX2.6",
+     "position reading": "DB1231.DBX2.5",
+     "locked out": "DB1231.DBX3.5",
+     "duct too hot": "DB1231.DBX2.7"
+    }
+   },
+   {
+    "key": "VA2",
+    "label": "Air vein 2 (supply burner)",
+    "db": 1232,
+    "duct": "supply",
+    "ready": "DB1232.DBX3.0",
+    "on": "DB1232.DBX3.1",
+    "allowed": "DB1232.DBX3.6",
+    "duct_mode": "DB1232.DBX3.3",
+    "pid_inc": "DB1232.DBX2.1",
+    "pid_dec": "DB1232.DBX2.2",
+    "fire": "Q54.6",
+    "gas_open": "Q54.4",
+    "gas_close": "Q54.5",
+    "reset_out": "Q54.7",
+    "cfm_in": "I7.6",
+    "lock_in": "I7.7",
+    "qm_in": "I7.5",
+    "pos": "DB1232.DBD110",
+    "pos_raw": "IW190",
+    "sp": "DB1232.DBW6",
+    "ctrl_pv": "DB1232.DBW42",
+    "ctrl_sp": "DB1232.DBW66",
+    "duct_pv": "DB1232.DBW78",
+    "duct_sp": "DB1232.DBW102",
+    "duct_alarm": "DB1232.DBW142",
+    "blocks": "DB1232.DBW152",
+    "alarms": {
+     "servo protection": "DB1232.DBX3.4",
+     "cal 0 %": "DB1232.DBX2.3",
+     "cal 100 %": "DB1232.DBX2.4",
+     "travel time": "DB1232.DBX2.6",
+     "position reading": "DB1232.DBX2.5",
+     "locked out": "DB1232.DBX3.5",
+     "duct too hot": "DB1232.DBX2.7"
+    }
+   },
+   {
+    "key": "VA3",
+    "label": "Air vein 3 (recirculation burner)",
+    "db": 1233,
+    "duct": "recirculation",
+    "ready": "DB1233.DBX3.0",
+    "on": "DB1233.DBX3.1",
+    "allowed": "DB1233.DBX3.6",
+    "duct_mode": "DB1233.DBX3.3",
+    "pid_inc": "DB1233.DBX2.1",
+    "pid_dec": "DB1233.DBX2.2",
+    "fire": "Q55.2",
+    "gas_open": "Q55.0",
+    "gas_close": "Q55.1",
+    "reset_out": "Q55.3",
+    "cfm_in": "I3.3",
+    "lock_in": "I3.4",
+    "qm_in": "I3.2",
+    "pos": "DB1233.DBD110",
+    "pos_raw": "IW192",
+    "sp": "DB1233.DBW6",
+    "ctrl_pv": "DB1233.DBW42",
+    "ctrl_sp": "DB1233.DBW66",
+    "duct_pv": "DB1233.DBW78",
+    "duct_sp": "DB1233.DBW102",
+    "duct_alarm": "DB1233.DBW142",
+    "blocks": "DB1233.DBW152",
+    "alarms": {
+     "servo protection": "DB1233.DBX3.4",
+     "cal 0 %": "DB1233.DBX2.3",
+     "cal 100 %": "DB1233.DBX2.4",
+     "travel time": "DB1233.DBX2.6",
+     "position reading": "DB1233.DBX2.5",
+     "locked out": "DB1233.DBX3.5",
+     "duct too hot": "DB1233.DBX2.7"
+    }
+   }
+  ],
+  "gas": {
+   "m3": "DB12.DBD974",
+   "pulse_in": "I8.4",
+   "m3_per_pulse": 1.0,
+   "note": "FB8 \"Counter GAS\" (DB27): pulses on I8.4 × 1.0 m³ → CONT_GAS.S3.Gas_ACT_m3 (UDInt) + 30-day history"
+  },
+  "autoarr_db": 1004,
+  "read": [
+   "DB100.DBW104",
+   "DB100.DBW112",
+   "DB100.DBW114",
+   "DB100.DBW116",
+   "DB100.DBW12",
+   "DB100.DBW124",
+   "DB100.DBW132",
+   "DB100.DBW134",
+   "DB100.DBW136",
+   "DB100.DBW14",
+   "DB100.DBW16",
+   "DB100.DBW4",
+   "DB100.DBX106.0",
+   "DB100.DBX118.0",
+   "DB100.DBX118.1",
+   "DB100.DBX126.0",
+   "DB100.DBX138.0",
+   "DB100.DBX138.1",
+   "DB100.DBX18.0",
+   "DB100.DBX18.1",
+   "DB100.DBX6.0",
+   "DB101.DBW12",
+   "DB101.DBW14",
+   "DB101.DBW16",
+   "DB101.DBW264",
+   "DB101.DBW272",
+   "DB101.DBW274",
+   "DB101.DBW276",
+   "DB101.DBW284",
+   "DB101.DBW292",
+   "DB101.DBW294",
+   "DB101.DBW296",
+   "DB101.DBW304",
+   "DB101.DBW312",
+   "DB101.DBW314",
+   "DB101.DBW316",
+   "DB101.DBW324",
+   "DB101.DBW332",
+   "DB101.DBW334",
+   "DB101.DBW336",
+   "DB101.DBW344",
+   "DB101.DBW352",
+   "DB101.DBW354",
+   "DB101.DBW356",
+   "DB101.DBW364",
+   "DB101.DBW372",
+   "DB101.DBW374",
+   "DB101.DBW376",
+   "DB101.DBW4",
+   "DB101.DBX18.0",
+   "DB101.DBX18.1",
+   "DB101.DBX266.0",
+   "DB101.DBX278.0",
+   "DB101.DBX278.1",
+   "DB101.DBX286.0",
+   "DB101.DBX298.0",
+   "DB101.DBX298.1",
+   "DB101.DBX306.0",
+   "DB101.DBX318.0",
+   "DB101.DBX318.1",
+   "DB101.DBX326.0",
+   "DB101.DBX338.0",
+   "DB101.DBX338.1",
+   "DB101.DBX346.0",
+   "DB101.DBX358.0",
+   "DB101.DBX358.1",
+   "DB101.DBX366.0",
+   "DB101.DBX378.0",
+   "DB101.DBX378.1",
+   "DB101.DBX6.0",
+   "DB102.DBW164",
+   "DB102.DBW172",
+   "DB102.DBW174",
+   "DB102.DBW176",
+   "DB102.DBW184",
+   "DB102.DBW192",
+   "DB102.DBW194",
+   "DB102.DBW196",
+   "DB102.DBW204",
+   "DB102.DBW212",
+   "DB102.DBW214",
+   "DB102.DBW216",
+   "DB102.DBW224",
+   "DB102.DBW232",
+   "DB102.DBW234",
+   "DB102.DBW236",
+   "DB102.DBX166.0",
+   "DB102.DBX178.0",
+   "DB102.DBX178.1",
+   "DB102.DBX186.0",
+   "DB102.DBX198.0",
+   "DB102.DBX198.1",
+   "DB102.DBX206.0",
+   "DB102.DBX218.0",
+   "DB102.DBX218.1",
+   "DB102.DBX226.0",
+   "DB102.DBX238.0",
+   "DB102.DBX238.1",
+   "DB12.DBD974",
+   "DB1231.DBD110",
+   "DB1231.DBW102",
+   "DB1231.DBW142",
+   "DB1231.DBW152",
+   "DB1231.DBW42",
+   "DB1231.DBW6",
+   "DB1231.DBW66",
+   "DB1231.DBW78",
+   "DB1231.DBX2.1",
+   "DB1231.DBX2.2",
+   "DB1231.DBX2.3",
+   "DB1231.DBX2.4",
+   "DB1231.DBX2.5",
+   "DB1231.DBX2.6",
+   "DB1231.DBX2.7",
+   "DB1231.DBX3.0",
+   "DB1231.DBX3.1",
+   "DB1231.DBX3.3",
+   "DB1231.DBX3.4",
+   "DB1231.DBX3.5",
+   "DB1231.DBX3.6",
+   "DB1232.DBD110",
+   "DB1232.DBW102",
+   "DB1232.DBW142",
+   "DB1232.DBW152",
+   "DB1232.DBW42",
+   "DB1232.DBW6",
+   "DB1232.DBW66",
+   "DB1232.DBW78",
+   "DB1232.DBX2.1",
+   "DB1232.DBX2.2",
+   "DB1232.DBX2.3",
+   "DB1232.DBX2.4",
+   "DB1232.DBX2.5",
+   "DB1232.DBX2.6",
+   "DB1232.DBX2.7",
+   "DB1232.DBX3.0",
+   "DB1232.DBX3.1",
+   "DB1232.DBX3.3",
+   "DB1232.DBX3.4",
+   "DB1232.DBX3.5",
+   "DB1232.DBX3.6",
+   "DB1233.DBD110",
+   "DB1233.DBW102",
+   "DB1233.DBW142",
+   "DB1233.DBW152",
+   "DB1233.DBW42",
+   "DB1233.DBW6",
+   "DB1233.DBW66",
+   "DB1233.DBW78",
+   "DB1233.DBX2.1",
+   "DB1233.DBX2.2",
+   "DB1233.DBX2.3",
+   "DB1233.DBX2.4",
+   "DB1233.DBX2.5",
+   "DB1233.DBX2.6",
+   "DB1233.DBX2.7",
+   "DB1233.DBX3.0",
+   "DB1233.DBX3.1",
+   "DB1233.DBX3.3",
+   "DB1233.DBX3.4",
+   "DB1233.DBX3.5",
+   "DB1233.DBX3.6",
+   "DB3021.DBX2.7",
+   "DB3021.DBX3.0",
+   "DB3021.DBX3.1",
+   "DB3021.DBX3.2",
+   "DB3021.DBX3.4",
+   "DB3021.DBX3.5",
+   "DB3021.DBX3.6",
+   "DB3022.DBX2.7",
+   "DB3022.DBX3.0",
+   "DB3022.DBX3.1",
+   "DB3022.DBX3.2",
+   "DB3022.DBX3.4",
+   "DB3022.DBX3.5",
+   "DB3022.DBX3.6",
+   "DB3031.DBX2.7",
+   "DB3031.DBX3.0",
+   "DB3031.DBX3.1",
+   "DB3031.DBX3.2",
+   "DB3031.DBX3.4",
+   "DB3031.DBX3.5",
+   "DB3031.DBX3.6",
+   "DB3050.DBW114",
+   "DB3050.DBW4",
+   "DB3050.DBW6",
+   "DB3050.DBX2.7",
+   "DB3050.DBX3.0",
+   "DB3050.DBX3.1",
+   "DB3050.DBX3.2",
+   "DB3050.DBX3.4",
+   "DB3050.DBX3.5",
+   "DB3050.DBX3.6",
+   "DB3051.DBW4",
+   "DB3051.DBW6",
+   "DB3051.DBX2.7",
+   "DB3051.DBX3.0",
+   "DB3051.DBX3.1",
+   "DB3051.DBX3.2",
+   "DB3051.DBX3.4",
+   "DB3051.DBX3.5",
+   "DB3051.DBX3.6",
+   "DB3052.DBW4",
+   "DB3052.DBW6",
+   "DB3052.DBX2.7",
+   "DB3052.DBX3.0",
+   "DB3052.DBX3.1",
+   "DB3052.DBX3.2",
+   "DB3052.DBX3.4",
+   "DB3052.DBX3.5",
+   "DB3052.DBX3.6",
+   "DB3060.DBX2.7",
+   "DB3060.DBX3.0",
+   "DB3060.DBX3.1",
+   "DB3060.DBX3.2",
+   "DB3060.DBX3.4",
+   "DB3060.DBX3.5",
+   "DB3060.DBX3.6",
+   "DB3061.DBX2.7",
+   "DB3061.DBX3.0",
+   "DB3061.DBX3.1",
+   "DB3061.DBX3.2",
+   "DB3061.DBX3.4",
+   "DB3061.DBX3.5",
+   "DB3061.DBX3.6",
+   "DB3062.DBX2.7",
+   "DB3062.DBX3.0",
+   "DB3062.DBX3.1",
+   "DB3062.DBX3.2",
+   "DB3062.DBX3.4",
+   "DB3062.DBX3.5",
+   "DB3062.DBX3.6",
+   "DB3063.DBX2.7",
+   "DB3063.DBX3.0",
+   "DB3063.DBX3.1",
+   "DB3063.DBX3.2",
+   "DB3063.DBX3.4",
+   "DB3063.DBX3.5",
+   "DB3063.DBX3.6",
+   "I3.2",
+   "I3.3",
+   "I3.4",
+   "I7.2",
+   "I7.3",
+   "I7.4",
+   "I7.5",
+   "I7.6",
+   "I7.7",
+   "I8.5",
+   "IW188",
+   "IW190",
+   "IW192",
+   "M300.0",
+   "Q54.0",
+   "Q54.1",
+   "Q54.2",
+   "Q54.3",
+   "Q54.4",
+   "Q54.5",
+   "Q54.6",
+   "Q54.7",
+   "Q55.0",
+   "Q55.1",
+   "Q55.2",
+   "Q55.3"
+  ]
+ },
+ "trend_points": {
+  "T.T1": [
+   "DB101.DBW264",
+   "int"
+  ],
+  "T.T2": [
+   "DB101.DBW284",
+   "int"
+  ],
+  "T.T3": [
+   "DB101.DBW304",
+   "int"
+  ],
+  "T.T4": [
+   "DB101.DBW324",
+   "int"
+  ],
+  "T.T_SUP": [
+   "DB101.DBW344",
+   "int"
+  ],
+  "T.T_RCL": [
+   "DB101.DBW364",
+   "int"
+  ],
+  "H.H1": [
+   "DB102.DBW164",
+   "int"
+  ],
+  "H.H2": [
+   "DB102.DBW184",
+   "int"
+  ],
+  "H.H3": [
+   "DB102.DBW204",
+   "int"
+  ],
+  "H.H4": [
+   "DB102.DBW224",
+   "int"
+  ],
+  "P.P1": [
+   "DB100.DBW104",
+   "int"
+  ],
+  "P.P2": [
+   "DB100.DBW124",
+   "int"
+  ],
+  "T.T_HOT": [
+   "DB101.DBW4",
+   "int"
+  ],
+  "P.P_HOT": [
+   "DB100.DBW4",
+   "int"
+  ],
+  "T.T1.sp": [
+   "DB101.DBW272",
+   "int"
+  ],
+  "T.T2.sp": [
+   "DB101.DBW292",
+   "int"
+  ],
+  "T.T3.sp": [
+   "DB101.DBW312",
+   "int"
+  ],
+  "T.T4.sp": [
+   "DB101.DBW332",
+   "int"
+  ],
+  "H.H1.sp": [
+   "DB102.DBW172",
+   "int"
+  ],
+  "H.H2.sp": [
+   "DB102.DBW192",
+   "int"
+  ],
+  "H.H3.sp": [
+   "DB102.DBW212",
+   "int"
+  ],
+  "H.H4.sp": [
+   "DB102.DBW232",
+   "int"
+  ],
+  "VA1.pos": [
+   "DB1231.DBD110",
+   "real"
+  ],
+  "VA1.duct": [
+   "DB1231.DBW78",
+   "int"
+  ],
+  "VA2.pos": [
+   "DB1232.DBD110",
+   "real"
+  ],
+  "VA2.duct": [
+   "DB1232.DBW78",
+   "int"
+  ],
+  "VA3.pos": [
+   "DB1233.DBD110",
+   "real"
+  ],
+  "VA3.duct": [
+   "DB1233.DBW78",
+   "int"
+  ],
+  "gas.m3": [
+   "DB12.DBD974",
+   "int"
+  ]
+ },
+ "clock": {},
+ "clock_bytes": [],
+ "log_dbs": [
+  "10"
+ ],
+ "ob_faults": [],
+ "scan_time": {
+  "last": "MW50"
+ },
+ "energy": null,
+ "power_safety": [],
+ "extra_alarms": [],
+ "cycle_counters": {},
+ "reset": {
+  "pb": [],
+  "bit": null
+ },
+ "alarm_groups": [
+  {
+   "index": 1,
+   "area": "Dryer B3",
+   "prefix": "DB",
+   "byte0": 0
+  },
+  {
+   "index": 2,
+   "area": "Dryers – common",
+   "prefix": "DB",
+   "byte0": 0
+  }
+ ],
+ "alarms": [
+  {
+   "no": 1,
+   "group": 1,
+   "addr": "DB1231.DBX3.4",
+   "fc": "FC10",
+   "net": 0,
+   "line": 0,
+   "text": "Gas servo protection tripped – air vein 1 (vein cabinet Q2–Q5, SV1)",
+   "text2": "SCADA S3_ALR_BIT[1]: S3_001 : Fallo de la protecciones del servo de gas de la vena de aire 1. Armario eléctrivo de la vena de aire (Q2,Q3,Q4,Q5,SV1)",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB1231.DBX3.4"
+   },
+   "zone": 0,
+   "area": "Burners (air veins)",
+   "severity": "critical",
+   "signals": [
+    "DB1231.DBX3.4"
+   ],
+   "scada_tag": "S3_ALR_BIT[1]",
+   "scada_count": 31,
+   "scada_first": "2025-09-08",
+   "scada_last": "2026-09-13"
+  },
+  {
+   "no": 2,
+   "group": 1,
+   "addr": "DB1231.DBX2.3",
+   "fc": "FC10",
+   "net": 0,
+   "line": 0,
+   "text": "Gas servo 0 % calibration alarm – air vein 1",
+   "text2": "SCADA S3_ALR_BIT[2]: S3_002 : Alarma de calibrado 0% del servo de gas de la vena de aire 1",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB1231.DBX2.3"
+   },
+   "zone": 0,
+   "area": "Burners (air veins)",
+   "severity": "warning",
+   "signals": [
+    "DB1231.DBX2.3"
+   ],
+   "scada_tag": "S3_ALR_BIT[2]",
+   "scada_count": 3,
+   "scada_first": "2025-09-09",
+   "scada_last": "2026-07-17"
+  },
+  {
+   "no": 3,
+   "group": 1,
+   "addr": "DB1231.DBX2.4",
+   "fc": "FC10",
+   "net": 0,
+   "line": 0,
+   "text": "Gas servo 100 % calibration alarm – air vein 1",
+   "text2": "SCADA S3_ALR_BIT[3]: S3_003 : Alarma de calibrado 100% del servo de gas de la vena de aire 1",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB1231.DBX2.4"
+   },
+   "zone": 0,
+   "area": "Burners (air veins)",
+   "severity": "warning",
+   "signals": [
+    "DB1231.DBX2.4"
+   ],
+   "scada_tag": "S3_ALR_BIT[3]",
+   "scada_count": 56,
+   "scada_first": "2026-07-02",
+   "scada_last": "2026-09-12"
+  },
+  {
+   "no": 4,
+   "group": 1,
+   "addr": "DB1231.DBX2.6",
+   "fc": "FC10",
+   "net": 0,
+   "line": 0,
+   "text": "Gas servo travel time exceeded – air vein 1 (Stop/Start to reset)",
+   "text2": "SCADA S3_ALR_BIT[4]: S3_004 : Exceso de tiempo del servo de gas de la vena de aire 1 (Paro/Marcha para Reset)",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB1231.DBX2.6"
+   },
+   "zone": 0,
+   "area": "Burners (air veins)",
+   "severity": "critical",
+   "signals": [
+    "DB1231.DBX2.6"
+   ],
+   "scada_tag": "S3_ALR_BIT[4]",
+   "scada_count": 10,
+   "scada_first": "2025-09-10",
+   "scada_last": "2026-09-07"
+  },
+  {
+   "no": 5,
+   "group": 1,
+   "addr": "DB1231.DBX2.5",
+   "fc": "FC10",
+   "net": 0,
+   "line": 0,
+   "text": "Gas servo position reading error – air vein 1",
+   "text2": "SCADA S3_ALR_BIT[5]",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB1231.DBX2.5"
+   },
+   "zone": 0,
+   "area": "Burners (air veins)",
+   "severity": "warning",
+   "signals": [
+    "DB1231.DBX2.5"
+   ],
+   "scada_tag": "S3_ALR_BIT[5]",
+   "scada_count": 0,
+   "scada_first": null,
+   "scada_last": null
+  },
+  {
+   "no": 6,
+   "group": 1,
+   "addr": "DB1231.DBX3.5",
+   "fc": "FC10",
+   "net": 0,
+   "line": 0,
+   "text": "Burner locked out – air vein 1",
+   "text2": "SCADA S3_ALR_BIT[6]: S3_006 : La vena de aire 1 esta bloqueada",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB1231.DBX3.5"
+   },
+   "zone": 0,
+   "area": "Burners (air veins)",
+   "severity": "critical",
+   "signals": [
+    "DB1231.DBX3.5"
+   ],
+   "scada_tag": "S3_ALR_BIT[6]",
+   "scada_count": 72,
+   "scada_first": "2025-09-06",
+   "scada_last": "2026-09-17"
+  },
+  {
+   "no": 7,
+   "group": 1,
+   "addr": "DB1231.DBX2.7",
+   "fc": "FC10",
+   "net": 0,
+   "line": 0,
+   "text": "High duct temperature – air vein 1 (supply duct)",
+   "text2": "SCADA S3_ALR_BIT[7]: S3_007 : Temperatura alta en el conducto de impulsión",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB1231.DBX2.7"
+   },
+   "zone": 0,
+   "area": "Burners (air veins)",
+   "severity": "critical",
+   "signals": [
+    "DB1231.DBX2.7"
+   ],
+   "scada_tag": "S3_ALR_BIT[7]",
+   "scada_count": 270,
+   "scada_first": "2025-09-09",
+   "scada_last": "2026-09-18"
+  },
+  {
+   "no": 9,
+   "group": 1,
+   "addr": "DB1232.DBX3.4",
+   "fc": "FC10",
+   "net": 0,
+   "line": 0,
+   "text": "Gas servo protection tripped – air vein 2 (vein cabinet Q2–Q5, SV1)",
+   "text2": "SCADA S3_ALR_BIT[9]: S3_009 : Fallo de la protecciones del servo de gas de la vena de aire 2. Armario eléctrivo de la vena de aire (Q2,Q3,Q4,Q5,SV1)",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB1232.DBX3.4"
+   },
+   "zone": 0,
+   "area": "Burners (air veins)",
+   "severity": "critical",
+   "signals": [
+    "DB1232.DBX3.4"
+   ],
+   "scada_tag": "S3_ALR_BIT[9]",
+   "scada_count": 43,
+   "scada_first": "2025-09-09",
+   "scada_last": "2026-09-20"
+  },
+  {
+   "no": 10,
+   "group": 1,
+   "addr": "DB1232.DBX2.3",
+   "fc": "FC10",
+   "net": 0,
+   "line": 0,
+   "text": "Gas servo 0 % calibration alarm – air vein 2",
+   "text2": "SCADA S3_ALR_BIT[10]: S3_010 : Alarma de calibrado 0% del servo de gas de la vena de aire 2",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB1232.DBX2.3"
+   },
+   "zone": 0,
+   "area": "Burners (air veins)",
+   "severity": "warning",
+   "signals": [
+    "DB1232.DBX2.3"
+   ],
+   "scada_tag": "S3_ALR_BIT[10]",
+   "scada_count": 5,
+   "scada_first": "2025-09-08",
+   "scada_last": "2025-09-10"
+  },
+  {
+   "no": 11,
+   "group": 1,
+   "addr": "DB1232.DBX2.4",
+   "fc": "FC10",
+   "net": 0,
+   "line": 0,
+   "text": "Gas servo 100 % calibration alarm – air vein 2",
+   "text2": "SCADA S3_ALR_BIT[11]: S3_011 : Alarma de calibrado 100% del servo de gas de la vena de aire 2hh",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB1232.DBX2.4"
+   },
+   "zone": 0,
+   "area": "Burners (air veins)",
+   "severity": "warning",
+   "signals": [
+    "DB1232.DBX2.4"
+   ],
+   "scada_tag": "S3_ALR_BIT[11]",
+   "scada_count": 81,
+   "scada_first": "2026-07-04",
+   "scada_last": "2026-09-12"
+  },
+  {
+   "no": 12,
+   "group": 1,
+   "addr": "DB1232.DBX2.6",
+   "fc": "FC10",
+   "net": 0,
+   "line": 0,
+   "text": "Gas servo travel time exceeded – air vein 2 (Stop/Start to reset)",
+   "text2": "SCADA S3_ALR_BIT[12]: S3_012 : Exceso de tiempo del servo de gas de la vena de aire 2 (Paro/Marcha para Reset)",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB1232.DBX2.6"
+   },
+   "zone": 0,
+   "area": "Burners (air veins)",
+   "severity": "critical",
+   "signals": [
+    "DB1232.DBX2.6"
+   ],
+   "scada_tag": "S3_ALR_BIT[12]",
+   "scada_count": 7,
+   "scada_first": "2026-07-04",
+   "scada_last": "2026-09-13"
+  },
+  {
+   "no": 13,
+   "group": 1,
+   "addr": "DB1232.DBX2.5",
+   "fc": "FC10",
+   "net": 0,
+   "line": 0,
+   "text": "Gas servo position reading error – air vein 2",
+   "text2": "SCADA S3_ALR_BIT[13]: S3_013 : Error de lectura de la posicion del servo de gas de la vena de aire 2",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB1232.DBX2.5"
+   },
+   "zone": 0,
+   "area": "Burners (air veins)",
+   "severity": "warning",
+   "signals": [
+    "DB1232.DBX2.5"
+   ],
+   "scada_tag": "S3_ALR_BIT[13]",
+   "scada_count": 1,
+   "scada_first": "2025-09-08",
+   "scada_last": "2025-09-08"
+  },
+  {
+   "no": 14,
+   "group": 1,
+   "addr": "DB1232.DBX3.5",
+   "fc": "FC10",
+   "net": 0,
+   "line": 0,
+   "text": "Burner locked out – air vein 2",
+   "text2": "SCADA S3_ALR_BIT[14]: S3_014 : La vena de aire 2 esta bloqueada",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB1232.DBX3.5"
+   },
+   "zone": 0,
+   "area": "Burners (air veins)",
+   "severity": "critical",
+   "signals": [
+    "DB1232.DBX3.5"
+   ],
+   "scada_tag": "S3_ALR_BIT[14]",
+   "scada_count": 18,
+   "scada_first": "2025-09-09",
+   "scada_last": "2026-09-17"
+  },
+  {
+   "no": 15,
+   "group": 1,
+   "addr": "DB1232.DBX2.7",
+   "fc": "FC10",
+   "net": 0,
+   "line": 0,
+   "text": "High duct temperature – air vein 2 (supply duct)",
+   "text2": "SCADA S3_ALR_BIT[7]: S3_007 : Temperatura alta en el conducto de impulsión (bit shared with air vein 1, history counted there)",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB1232.DBX2.7"
+   },
+   "zone": 0,
+   "area": "Burners (air veins)",
+   "severity": "critical",
+   "signals": [
+    "DB1232.DBX2.7"
+   ],
+   "scada_tag": "S3_ALR_BIT[7]",
+   "scada_count": 0,
+   "scada_first": "2025-09-09",
+   "scada_last": "2026-09-18"
+  },
+  {
+   "no": 17,
+   "group": 1,
+   "addr": "DB1233.DBX3.4",
+   "fc": "FC10",
+   "net": 0,
+   "line": 0,
+   "text": "Gas servo protection tripped – air vein 3 (vein cabinet Q2–Q5, SV1)",
+   "text2": "SCADA S3_ALR_BIT[17]: S3_017 : Fallo de la protecciones del servo de gas de la vena de aire 3. Armario eléctrivo de la vena de aire (Q2,Q3,Q4,Q5,SV1)",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB1233.DBX3.4"
+   },
+   "zone": 0,
+   "area": "Burners (air veins)",
+   "severity": "critical",
+   "signals": [
+    "DB1233.DBX3.4"
+   ],
+   "scada_tag": "S3_ALR_BIT[17]",
+   "scada_count": 5,
+   "scada_first": "2025-09-10",
+   "scada_last": "2026-09-13"
+  },
+  {
+   "no": 18,
+   "group": 1,
+   "addr": "DB1233.DBX2.3",
+   "fc": "FC10",
+   "net": 0,
+   "line": 0,
+   "text": "Gas servo 0 % calibration alarm – air vein 3",
+   "text2": "SCADA S3_ALR_BIT[18]: S3_018 : Alarma de calibrado 0% del servo de gas de la vena de aire 3",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB1233.DBX2.3"
+   },
+   "zone": 0,
+   "area": "Burners (air veins)",
+   "severity": "warning",
+   "signals": [
+    "DB1233.DBX2.3"
+   ],
+   "scada_tag": "S3_ALR_BIT[18]",
+   "scada_count": 1,
+   "scada_first": "2025-09-08",
+   "scada_last": "2025-09-08"
+  },
+  {
+   "no": 19,
+   "group": 1,
+   "addr": "DB1233.DBX2.4",
+   "fc": "FC10",
+   "net": 0,
+   "line": 0,
+   "text": "Gas servo 100 % calibration alarm – air vein 3",
+   "text2": "SCADA S3_ALR_BIT[19]: S3_019 : Alarma de calibrado 100% del servo de gas de la vena de aire 3",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB1233.DBX2.4"
+   },
+   "zone": 0,
+   "area": "Burners (air veins)",
+   "severity": "warning",
+   "signals": [
+    "DB1233.DBX2.4"
+   ],
+   "scada_tag": "S3_ALR_BIT[19]",
+   "scada_count": 32,
+   "scada_first": "2026-06-26",
+   "scada_last": "2026-09-18"
+  },
+  {
+   "no": 20,
+   "group": 1,
+   "addr": "DB1233.DBX2.6",
+   "fc": "FC10",
+   "net": 0,
+   "line": 0,
+   "text": "Gas servo travel time exceeded – air vein 3 (Stop/Start to reset)",
+   "text2": "SCADA S3_ALR_BIT[20]: S3_020 : Exceso de tiempo del servo de gas de la vena de aire 3 (Paro/Marcha para Reset)",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB1233.DBX2.6"
+   },
+   "zone": 0,
+   "area": "Burners (air veins)",
+   "severity": "critical",
+   "signals": [
+    "DB1233.DBX2.6"
+   ],
+   "scada_tag": "S3_ALR_BIT[20]",
+   "scada_count": 14,
+   "scada_first": "2026-07-17",
+   "scada_last": "2026-09-08"
+  },
+  {
+   "no": 21,
+   "group": 1,
+   "addr": "DB1233.DBX2.5",
+   "fc": "FC10",
+   "net": 0,
+   "line": 0,
+   "text": "Gas servo position reading error – air vein 3",
+   "text2": "SCADA S3_ALR_BIT[21]: S3_021 : Error de lectura de la posicion del servo de gas de la vena de aire 3",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB1233.DBX2.5"
+   },
+   "zone": 0,
+   "area": "Burners (air veins)",
+   "severity": "warning",
+   "signals": [
+    "DB1233.DBX2.5"
+   ],
+   "scada_tag": "S3_ALR_BIT[21]",
+   "scada_count": 25,
+   "scada_first": "2025-09-08",
+   "scada_last": "2026-09-22"
+  },
+  {
+   "no": 22,
+   "group": 1,
+   "addr": "DB1233.DBX3.5",
+   "fc": "FC10",
+   "net": 0,
+   "line": 0,
+   "text": "Burner locked out – air vein 3",
+   "text2": "SCADA S3_ALR_BIT[22]: S3_022 : La vena de aire 3 esta bloqueada",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB1233.DBX3.5"
+   },
+   "zone": 0,
+   "area": "Burners (air veins)",
+   "severity": "critical",
+   "signals": [
+    "DB1233.DBX3.5"
+   ],
+   "scada_tag": "S3_ALR_BIT[22]",
+   "scada_count": 4,
+   "scada_first": "2025-09-10",
+   "scada_last": "2026-09-17"
+  },
+  {
+   "no": 23,
+   "group": 1,
+   "addr": "DB1233.DBX2.7",
+   "fc": "FC10",
+   "net": 0,
+   "line": 0,
+   "text": "High duct temperature – air vein 3 (recirculation duct)",
+   "text2": "SCADA S3_ALR_BIT[23]: S3_023 : Temperatura alta en el conducto de recirculación",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB1233.DBX2.7"
+   },
+   "zone": 0,
+   "area": "Burners (air veins)",
+   "severity": "critical",
+   "signals": [
+    "DB1233.DBX2.7"
+   ],
+   "scada_tag": "S3_ALR_BIT[23]",
+   "scada_count": 49,
+   "scada_first": "2025-09-10",
+   "scada_last": "2026-09-22"
+  },
+  {
+   "no": 33,
+   "group": 1,
+   "addr": "DB102.DBX166.0",
+   "fc": "FC10",
+   "net": 0,
+   "line": 0,
+   "text": "Reading error – humidity 1",
+   "text2": "SCADA S3_ALR_BIT[33]: S3_033 : Error de lectura de la humedad 1",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB102.DBX166.0"
+   },
+   "zone": 0,
+   "area": "Probes & sensors",
+   "severity": "warning",
+   "signals": [
+    "DB102.DBX166.0"
+   ],
+   "scada_tag": "S3_ALR_BIT[33]",
+   "scada_count": 5,
+   "scada_first": "2025-09-08",
+   "scada_last": "2025-09-10"
+  },
+  {
+   "no": 34,
+   "group": 1,
+   "addr": "DB102.DBX186.0",
+   "fc": "FC10",
+   "net": 0,
+   "line": 0,
+   "text": "Reading error – humidity 2",
+   "text2": "SCADA S3_ALR_BIT[34]: S3_034 : Error de lectura de la humedad 2",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB102.DBX186.0"
+   },
+   "zone": 0,
+   "area": "Probes & sensors",
+   "severity": "warning",
+   "signals": [
+    "DB102.DBX186.0"
+   ],
+   "scada_tag": "S3_ALR_BIT[34]",
+   "scada_count": 3,
+   "scada_first": "2025-09-08",
+   "scada_last": "2025-09-10"
+  },
+  {
+   "no": 35,
+   "group": 1,
+   "addr": "DB102.DBX206.0",
+   "fc": "FC10",
+   "net": 0,
+   "line": 0,
+   "text": "Reading error – humidity 3",
+   "text2": "SCADA S3_ALR_BIT[35]: S3_035 : Error de lectura de la humedad 3",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB102.DBX206.0"
+   },
+   "zone": 0,
+   "area": "Probes & sensors",
+   "severity": "warning",
+   "signals": [
+    "DB102.DBX206.0"
+   ],
+   "scada_tag": "S3_ALR_BIT[35]",
+   "scada_count": 6,
+   "scada_first": "2025-09-08",
+   "scada_last": "2025-09-10"
+  },
+  {
+   "no": 36,
+   "group": 1,
+   "addr": "DB102.DBX226.0",
+   "fc": "FC10",
+   "net": 0,
+   "line": 0,
+   "text": "Reading error – humidity 4",
+   "text2": "SCADA S3_ALR_BIT[36]: S3_036 : Error de lectura de la humedad 4",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB102.DBX226.0"
+   },
+   "zone": 0,
+   "area": "Probes & sensors",
+   "severity": "warning",
+   "signals": [
+    "DB102.DBX226.0"
+   ],
+   "scada_tag": "S3_ALR_BIT[36]",
+   "scada_count": 193,
+   "scada_first": "2025-09-08",
+   "scada_last": "2026-09-17"
+  },
+  {
+   "no": 37,
+   "group": 1,
+   "addr": "DB101.DBX266.0",
+   "fc": "FC10",
+   "net": 0,
+   "line": 0,
+   "text": "Reading error – temperature 1",
+   "text2": "SCADA S3_ALR_BIT[37]: S3_037 : Error de lectura de la Temperatua 1",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB101.DBX266.0"
+   },
+   "zone": 0,
+   "area": "Probes & sensors",
+   "severity": "warning",
+   "signals": [
+    "DB101.DBX266.0"
+   ],
+   "scada_tag": "S3_ALR_BIT[37]",
+   "scada_count": 5,
+   "scada_first": "2025-09-08",
+   "scada_last": "2025-09-10"
+  },
+  {
+   "no": 38,
+   "group": 1,
+   "addr": "DB101.DBX286.0",
+   "fc": "FC10",
+   "net": 0,
+   "line": 0,
+   "text": "Reading error – temperature 2",
+   "text2": "SCADA S3_ALR_BIT[38]: S3_038 : Error de lectura de la Temperatua 2",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB101.DBX286.0"
+   },
+   "zone": 0,
+   "area": "Probes & sensors",
+   "severity": "warning",
+   "signals": [
+    "DB101.DBX286.0"
+   ],
+   "scada_tag": "S3_ALR_BIT[38]",
+   "scada_count": 3,
+   "scada_first": "2025-09-08",
+   "scada_last": "2025-09-10"
+  },
+  {
+   "no": 39,
+   "group": 1,
+   "addr": "DB101.DBX306.0",
+   "fc": "FC10",
+   "net": 0,
+   "line": 0,
+   "text": "Reading error – temperature 3",
+   "text2": "SCADA S3_ALR_BIT[39]: S3_039 : Error de lectura de la Temperatua 3",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB101.DBX306.0"
+   },
+   "zone": 0,
+   "area": "Probes & sensors",
+   "severity": "warning",
+   "signals": [
+    "DB101.DBX306.0"
+   ],
+   "scada_tag": "S3_ALR_BIT[39]",
+   "scada_count": 7,
+   "scada_first": "2025-09-08",
+   "scada_last": "2025-09-10"
+  },
+  {
+   "no": 40,
+   "group": 1,
+   "addr": "DB101.DBX326.0",
+   "fc": "FC10",
+   "net": 0,
+   "line": 0,
+   "text": "Reading error – temperature 4",
+   "text2": "SCADA S3_ALR_BIT[40]: S3_040 : Error de lectura de la Temperatua 4",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB101.DBX326.0"
+   },
+   "zone": 0,
+   "area": "Probes & sensors",
+   "severity": "warning",
+   "signals": [
+    "DB101.DBX326.0"
+   ],
+   "scada_tag": "S3_ALR_BIT[40]",
+   "scada_count": 193,
+   "scada_first": "2025-09-08",
+   "scada_last": "2026-09-17"
+  },
+  {
+   "no": 41,
+   "group": 1,
+   "addr": "DB101.DBX346.0",
+   "fc": "FC10",
+   "net": 0,
+   "line": 0,
+   "text": "Reading error – supply duct (after air veins 1–2)",
+   "text2": "SCADA S3_ALR_BIT[41]: S3_041 : Error de lectura de la temperatura del ducto de impulsión",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB101.DBX346.0"
+   },
+   "zone": 0,
+   "area": "Probes & sensors",
+   "severity": "warning",
+   "signals": [
+    "DB101.DBX346.0"
+   ],
+   "scada_tag": "S3_ALR_BIT[41]",
+   "scada_count": 85,
+   "scada_first": "2025-09-08",
+   "scada_last": "2026-09-21"
+  },
+  {
+   "no": 42,
+   "group": 1,
+   "addr": "DB101.DBX366.0",
+   "fc": "FC10",
+   "net": 0,
+   "line": 0,
+   "text": "Reading error – recirculation duct (after air vein 3)",
+   "text2": "SCADA S3_ALR_BIT[42]: S3_042 : Error de lectura de la temperatura del ducto de recirculación",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB101.DBX366.0"
+   },
+   "zone": 0,
+   "area": "Probes & sensors",
+   "severity": "warning",
+   "signals": [
+    "DB101.DBX366.0"
+   ],
+   "scada_tag": "S3_ALR_BIT[42]",
+   "scada_count": 24,
+   "scada_first": "2025-09-08",
+   "scada_last": "2026-09-13"
+  },
+  {
+   "no": 43,
+   "group": 1,
+   "addr": "DB100.DBX106.0",
+   "fc": "FC10",
+   "net": 0,
+   "line": 0,
+   "text": "Reading error – pressure 1",
+   "text2": "SCADA S3_ALR_BIT[43]: S3_043 : Error de lectura de la presión 1",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB100.DBX106.0"
+   },
+   "zone": 0,
+   "area": "Probes & sensors",
+   "severity": "warning",
+   "signals": [
+    "DB100.DBX106.0"
+   ],
+   "scada_tag": "S3_ALR_BIT[43]",
+   "scada_count": 189,
+   "scada_first": "2025-09-08",
+   "scada_last": "2026-09-20"
+  },
+  {
+   "no": 44,
+   "group": 1,
+   "addr": "DB100.DBX126.0",
+   "fc": "FC10",
+   "net": 0,
+   "line": 0,
+   "text": "Reading error – pressure 2",
+   "text2": "SCADA S3_ALR_BIT[44]: S3_044 : Error de lectura de la presión 2",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB100.DBX126.0"
+   },
+   "zone": 0,
+   "area": "Probes & sensors",
+   "severity": "warning",
+   "signals": [
+    "DB100.DBX126.0"
+   ],
+   "scada_tag": "S3_ALR_BIT[44]",
+   "scada_count": 3,
+   "scada_first": "2025-09-08",
+   "scada_last": "2025-09-10"
+  },
+  {
+   "no": 49,
+   "group": 1,
+   "addr": "DB101.DBX278.1",
+   "fc": "FC10",
+   "net": 0,
+   "line": 0,
+   "text": "High temperature – temperature 1",
+   "text2": "SCADA S3_ALR_BIT[49]",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB101.DBX278.1"
+   },
+   "zone": 0,
+   "area": "Temperatures",
+   "severity": "warning",
+   "signals": [
+    "DB101.DBX278.1"
+   ],
+   "scada_tag": "S3_ALR_BIT[49]",
+   "scada_count": 0,
+   "scada_first": null,
+   "scada_last": null
+  },
+  {
+   "no": 50,
+   "group": 1,
+   "addr": "DB101.DBX278.0",
+   "fc": "FC10",
+   "net": 0,
+   "line": 0,
+   "text": "Low temperature – temperature 1",
+   "text2": "SCADA S3_ALR_BIT[50]",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB101.DBX278.0"
+   },
+   "zone": 0,
+   "area": "Temperatures",
+   "severity": "warning",
+   "signals": [
+    "DB101.DBX278.0"
+   ],
+   "scada_tag": "S3_ALR_BIT[50]",
+   "scada_count": 0,
+   "scada_first": null,
+   "scada_last": null
+  },
+  {
+   "no": 51,
+   "group": 1,
+   "addr": "DB101.DBX298.1",
+   "fc": "FC10",
+   "net": 0,
+   "line": 0,
+   "text": "High temperature – temperature 2",
+   "text2": "SCADA S3_ALR_BIT[51]",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB101.DBX298.1"
+   },
+   "zone": 0,
+   "area": "Temperatures",
+   "severity": "warning",
+   "signals": [
+    "DB101.DBX298.1"
+   ],
+   "scada_tag": "S3_ALR_BIT[51]",
+   "scada_count": 0,
+   "scada_first": null,
+   "scada_last": null
+  },
+  {
+   "no": 52,
+   "group": 1,
+   "addr": "DB101.DBX298.0",
+   "fc": "FC10",
+   "net": 0,
+   "line": 0,
+   "text": "Low temperature – temperature 2",
+   "text2": "SCADA S3_ALR_BIT[52]",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB101.DBX298.0"
+   },
+   "zone": 0,
+   "area": "Temperatures",
+   "severity": "warning",
+   "signals": [
+    "DB101.DBX298.0"
+   ],
+   "scada_tag": "S3_ALR_BIT[52]",
+   "scada_count": 0,
+   "scada_first": null,
+   "scada_last": null
+  },
+  {
+   "no": 53,
+   "group": 1,
+   "addr": "DB101.DBX318.1",
+   "fc": "FC10",
+   "net": 0,
+   "line": 0,
+   "text": "High temperature – temperature 3",
+   "text2": "SCADA S3_ALR_BIT[53]",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB101.DBX318.1"
+   },
+   "zone": 0,
+   "area": "Temperatures",
+   "severity": "warning",
+   "signals": [
+    "DB101.DBX318.1"
+   ],
+   "scada_tag": "S3_ALR_BIT[53]",
+   "scada_count": 0,
+   "scada_first": null,
+   "scada_last": null
+  },
+  {
+   "no": 54,
+   "group": 1,
+   "addr": "DB101.DBX318.0",
+   "fc": "FC10",
+   "net": 0,
+   "line": 0,
+   "text": "Low temperature – temperature 3",
+   "text2": "SCADA S3_ALR_BIT[54]",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB101.DBX318.0"
+   },
+   "zone": 0,
+   "area": "Temperatures",
+   "severity": "warning",
+   "signals": [
+    "DB101.DBX318.0"
+   ],
+   "scada_tag": "S3_ALR_BIT[54]",
+   "scada_count": 0,
+   "scada_first": null,
+   "scada_last": null
+  },
+  {
+   "no": 55,
+   "group": 1,
+   "addr": "DB101.DBX338.1",
+   "fc": "FC10",
+   "net": 0,
+   "line": 0,
+   "text": "High temperature – temperature 4",
+   "text2": "SCADA S3_ALR_BIT[55]",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB101.DBX338.1"
+   },
+   "zone": 0,
+   "area": "Temperatures",
+   "severity": "warning",
+   "signals": [
+    "DB101.DBX338.1"
+   ],
+   "scada_tag": "S3_ALR_BIT[55]",
+   "scada_count": 0,
+   "scada_first": null,
+   "scada_last": null
+  },
+  {
+   "no": 56,
+   "group": 1,
+   "addr": "DB101.DBX338.0",
+   "fc": "FC10",
+   "net": 0,
+   "line": 0,
+   "text": "Low temperature – temperature 4",
+   "text2": "SCADA S3_ALR_BIT[56]",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB101.DBX338.0"
+   },
+   "zone": 0,
+   "area": "Temperatures",
+   "severity": "warning",
+   "signals": [
+    "DB101.DBX338.0"
+   ],
+   "scada_tag": "S3_ALR_BIT[56]",
+   "scada_count": 0,
+   "scada_first": null,
+   "scada_last": null
+  },
+  {
+   "no": 57,
+   "group": 1,
+   "addr": "DB100.DBX118.1",
+   "fc": "FC10",
+   "net": 0,
+   "line": 0,
+   "text": "High pressure – pressure 1",
+   "text2": "SCADA S3_ALR_BIT[57]",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB100.DBX118.1"
+   },
+   "zone": 0,
+   "area": "Pressures",
+   "severity": "warning",
+   "signals": [
+    "DB100.DBX118.1"
+   ],
+   "scada_tag": "S3_ALR_BIT[57]",
+   "scada_count": 0,
+   "scada_first": null,
+   "scada_last": null
+  },
+  {
+   "no": 58,
+   "group": 1,
+   "addr": "DB100.DBX118.0",
+   "fc": "FC10",
+   "net": 0,
+   "line": 0,
+   "text": "Low pressure – pressure 1",
+   "text2": "SCADA S3_ALR_BIT[58]",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB100.DBX118.0"
+   },
+   "zone": 0,
+   "area": "Pressures",
+   "severity": "warning",
+   "signals": [
+    "DB100.DBX118.0"
+   ],
+   "scada_tag": "S3_ALR_BIT[58]",
+   "scada_count": 0,
+   "scada_first": null,
+   "scada_last": null
+  },
+  {
+   "no": 59,
+   "group": 1,
+   "addr": "DB100.DBX138.1",
+   "fc": "FC10",
+   "net": 0,
+   "line": 0,
+   "text": "High pressure – pressure 2",
+   "text2": "SCADA S3_ALR_BIT[59]",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB100.DBX138.1"
+   },
+   "zone": 0,
+   "area": "Pressures",
+   "severity": "warning",
+   "signals": [
+    "DB100.DBX138.1"
+   ],
+   "scada_tag": "S3_ALR_BIT[59]",
+   "scada_count": 0,
+   "scada_first": null,
+   "scada_last": null
+  },
+  {
+   "no": 60,
+   "group": 1,
+   "addr": "DB100.DBX138.0",
+   "fc": "FC10",
+   "net": 0,
+   "line": 0,
+   "text": "Low pressure – pressure 2",
+   "text2": "SCADA S3_ALR_BIT[60]",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB100.DBX138.0"
+   },
+   "zone": 0,
+   "area": "Pressures",
+   "severity": "warning",
+   "signals": [
+    "DB100.DBX138.0"
+   ],
+   "scada_tag": "S3_ALR_BIT[60]",
+   "scada_count": 0,
+   "scada_first": null,
+   "scada_last": null
+  },
+  {
+   "no": 65,
+   "group": 1,
+   "addr": "DB3021.DBX3.4",
+   "fc": "FC10",
+   "net": 0,
+   "line": 0,
+   "text": "Protection tripped – supply fan 1",
+   "text2": "SCADA S3_ALR_BIT[65]: S3_065 : Fallo protección del ventilador 1 de impulsión",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB3021.DBX3.4"
+   },
+   "zone": 0,
+   "area": "Fans",
+   "severity": "critical",
+   "signals": [
+    "DB3021.DBX3.4"
+   ],
+   "scada_tag": "S3_ALR_BIT[65]",
+   "scada_count": 3,
+   "scada_first": "2025-09-08",
+   "scada_last": "2025-09-08"
+  },
+  {
+   "no": 66,
+   "group": 1,
+   "addr": "DB3022.DBX3.4",
+   "fc": "FC10",
+   "net": 0,
+   "line": 0,
+   "text": "Protection tripped – supply fan 2",
+   "text2": "SCADA S3_ALR_BIT[66]: S3_066 : Fallo protección del ventilador 2 de impulsión",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB3022.DBX3.4"
+   },
+   "zone": 0,
+   "area": "Fans",
+   "severity": "critical",
+   "signals": [
+    "DB3022.DBX3.4"
+   ],
+   "scada_tag": "S3_ALR_BIT[66]",
+   "scada_count": 3,
+   "scada_first": "2025-09-08",
+   "scada_last": "2025-09-08"
+  },
+  {
+   "no": 67,
+   "group": 1,
+   "addr": "DB3031.DBX3.4",
+   "fc": "FC10",
+   "net": 0,
+   "line": 0,
+   "text": "Protection tripped – kiln hot-air (recovery) supply fan",
+   "text2": "SCADA S3_ALR_BIT[67]",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB3031.DBX3.4"
+   },
+   "zone": 0,
+   "area": "Fans",
+   "severity": "critical",
+   "signals": [
+    "DB3031.DBX3.4"
+   ],
+   "scada_tag": "S3_ALR_BIT[67]",
+   "scada_count": 0,
+   "scada_first": null,
+   "scada_last": null
+  },
+  {
+   "no": 68,
+   "group": 1,
+   "addr": "DB3050.DBX3.4",
+   "fc": "FC10",
+   "net": 0,
+   "line": 0,
+   "text": "Protection tripped – recirculation fans (controller)",
+   "text2": "SCADA S3_ALR_BIT[68]",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB3050.DBX3.4"
+   },
+   "zone": 0,
+   "area": "Fans",
+   "severity": "critical",
+   "signals": [
+    "DB3050.DBX3.4"
+   ],
+   "scada_tag": "S3_ALR_BIT[68]",
+   "scada_count": 0,
+   "scada_first": null,
+   "scada_last": null
+  },
+  {
+   "no": 69,
+   "group": 1,
+   "addr": "DB3052.DBX3.4",
+   "fc": "FC10",
+   "net": 0,
+   "line": 0,
+   "text": "Protection tripped – recirculation fan 2",
+   "text2": "SCADA S3_ALR_BIT[69]",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB3052.DBX3.4"
+   },
+   "zone": 0,
+   "area": "Fans",
+   "severity": "critical",
+   "signals": [
+    "DB3052.DBX3.4"
+   ],
+   "scada_tag": "S3_ALR_BIT[69]",
+   "scada_count": 0,
+   "scada_first": null,
+   "scada_last": null
+  },
+  {
+   "no": 70,
+   "group": 1,
+   "addr": "DB3061.DBX3.4",
+   "fc": "FC10",
+   "net": 0,
+   "line": 0,
+   "text": "Protection tripped – extraction fan 1",
+   "text2": "SCADA S3_ALR_BIT[70]: S3_070 : Fallo protección del ventilador 1 de extracción",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB3061.DBX3.4"
+   },
+   "zone": 0,
+   "area": "Fans",
+   "severity": "critical",
+   "signals": [
+    "DB3061.DBX3.4"
+   ],
+   "scada_tag": "S3_ALR_BIT[70]",
+   "scada_count": 3,
+   "scada_first": "2025-09-08",
+   "scada_last": "2025-09-08"
+  },
+  {
+   "no": 71,
+   "group": 1,
+   "addr": "DB3062.DBX3.4",
+   "fc": "FC10",
+   "net": 0,
+   "line": 0,
+   "text": "Protection tripped – extraction fan 2",
+   "text2": "SCADA S3_ALR_BIT[71]: S3_071 : Fallo protección del ventilador 2 de extracción",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB3062.DBX3.4"
+   },
+   "zone": 0,
+   "area": "Fans",
+   "severity": "critical",
+   "signals": [
+    "DB3062.DBX3.4"
+   ],
+   "scada_tag": "S3_ALR_BIT[71]",
+   "scada_count": 3,
+   "scada_first": "2025-09-08",
+   "scada_last": "2025-09-08"
+  },
+  {
+   "no": 72,
+   "group": 1,
+   "addr": "DB3063.DBX3.4",
+   "fc": "FC10",
+   "net": 0,
+   "line": 0,
+   "text": "Protection tripped – extraction fan 3",
+   "text2": "SCADA S3_ALR_BIT[72]: S3_072 : Fallo protección del ventilador 3 de extracción",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB3063.DBX3.4"
+   },
+   "zone": 0,
+   "area": "Fans",
+   "severity": "critical",
+   "signals": [
+    "DB3063.DBX3.4"
+   ],
+   "scada_tag": "S3_ALR_BIT[72]",
+   "scada_count": 3,
+   "scada_first": "2025-09-08",
+   "scada_last": "2025-09-08"
+  },
+  {
+   "no": 101,
+   "group": 2,
+   "addr": "I8.5",
+   "fc": "FC10",
+   "net": 0,
+   "line": 0,
+   "text": "230 VAC protection tripped – lighting and ventilation of the control cabinet (common to the 3 dryers)",
+   "text2": "SCADA S0_ALR_BIT[1]: S__001 : Fallo protección 230 Vac de la iluminación y ventilación del armario eléctrico de control",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "I8.5"
+   },
+   "zone": 0,
+   "area": "Power supply",
+   "severity": "warning",
+   "signals": [
+    "I8.5"
+   ],
+   "scada_tag": "S0_ALR_BIT[1]",
+   "scada_count": 1,
+   "scada_first": "2025-09-08",
+   "scada_last": "2025-09-08"
+  },
+  {
+   "no": 102,
+   "group": 2,
+   "addr": "M300.0",
+   "fc": "FC10",
+   "net": 0,
+   "line": 0,
+   "text": "Safety relay fault (dryer cabinet) (common to the 3 dryers)",
+   "text2": "SCADA S0_ALR_BIT[2]: S__002 : Fallo del rele de seguridad",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "M300.0"
+   },
+   "zone": 0,
+   "area": "Safety",
+   "severity": "critical",
+   "signals": [
+    "M300.0"
+   ],
+   "scada_tag": "S0_ALR_BIT[2]",
+   "scada_count": 64,
+   "scada_first": "2025-09-08",
+   "scada_last": "2026-09-18"
+  },
+  {
+   "no": 103,
+   "group": 2,
+   "addr": "DB101.DBX6.0",
+   "fc": "FC10",
+   "net": 0,
+   "line": 0,
+   "text": "Reading error – kiln hot-air supply duct temperature (common to the 3 dryers)",
+   "text2": "SCADA S0_ALR_BIT[3]: S__003 : Error de lectura de la temperatura del conducto de impulsión de los secaderos",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": true,
+   "expr": {
+    "t": "bit",
+    "a": "DB101.DBX6.0"
+   },
+   "zone": 0,
+   "area": "Probes & sensors",
+   "severity": "warning",
+   "signals": [
+    "DB101.DBX6.0"
+   ],
+   "scada_tag": "S0_ALR_BIT[3]",
+   "scada_count": 1,
+   "scada_first": "2025-09-08",
+   "scada_last": "2025-09-08",
+   "note": "input of the probe is not read by the PLC (FC60 network with input 0)"
+  },
+  {
+   "no": 104,
+   "group": 2,
+   "addr": "DB101.DBX18.1",
+   "fc": "FC10",
+   "net": 0,
+   "line": 0,
+   "text": "High temperature – kiln hot-air supply duct (common to the 3 dryers)",
+   "text2": "SCADA S0_ALR_BIT[4]: S__004 : Temperatura alta en el conducto de impulsión de los secaderos",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": true,
+   "expr": {
+    "t": "bit",
+    "a": "DB101.DBX18.1"
+   },
+   "zone": 0,
+   "area": "Temperatures",
+   "severity": "warning",
+   "signals": [
+    "DB101.DBX18.1"
+   ],
+   "scada_tag": "S0_ALR_BIT[4]",
+   "scada_count": 5,
+   "scada_first": "2025-09-06",
+   "scada_last": "2025-09-08",
+   "note": "input of the probe is not read by the PLC (FC60 network with input 0)"
+  },
+  {
+   "no": 105,
+   "group": 2,
+   "addr": "DB101.DBX18.0",
+   "fc": "FC10",
+   "net": 0,
+   "line": 0,
+   "text": "Low temperature – kiln hot-air supply duct (common to the 3 dryers)",
+   "text2": "SCADA S0_ALR_BIT[5]: S__005 : Temperatura baja en el conducto de impulsión de los secaderos",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": true,
+   "expr": {
+    "t": "bit",
+    "a": "DB101.DBX18.0"
+   },
+   "zone": 0,
+   "area": "Temperatures",
+   "severity": "warning",
+   "signals": [
+    "DB101.DBX18.0"
+   ],
+   "scada_tag": "S0_ALR_BIT[5]",
+   "scada_count": 5,
+   "scada_first": "2025-09-06",
+   "scada_last": "2025-09-08",
+   "note": "input of the probe is not read by the PLC (FC60 network with input 0)"
+  },
+  {
+   "no": 106,
+   "group": 2,
+   "addr": "DB100.DBX6.0",
+   "fc": "FC10",
+   "net": 0,
+   "line": 0,
+   "text": "Reading error – kiln hot-air supply duct pressure (common to the 3 dryers)",
+   "text2": "SCADA S0_ALR_BIT[6]: S__006 : Error de lectura del sensor de presión del conducto de impulsión de los secaderos",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": true,
+   "expr": {
+    "t": "bit",
+    "a": "DB100.DBX6.0"
+   },
+   "zone": 0,
+   "area": "Probes & sensors",
+   "severity": "warning",
+   "signals": [
+    "DB100.DBX6.0"
+   ],
+   "scada_tag": "S0_ALR_BIT[6]",
+   "scada_count": 1,
+   "scada_first": "2025-09-08",
+   "scada_last": "2025-09-08",
+   "note": "input of the probe is not read by the PLC (FC60 network with input 0)"
+  },
+  {
+   "no": 107,
+   "group": 2,
+   "addr": "DB100.DBX18.1",
+   "fc": "FC10",
+   "net": 0,
+   "line": 0,
+   "text": "High pressure – kiln hot-air supply duct (common to the 3 dryers)",
+   "text2": "SCADA S0_ALR_BIT[7]",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": true,
+   "expr": {
+    "t": "bit",
+    "a": "DB100.DBX18.1"
+   },
+   "zone": 0,
+   "area": "Pressures",
+   "severity": "warning",
+   "signals": [
+    "DB100.DBX18.1"
+   ],
+   "scada_tag": "S0_ALR_BIT[7]",
+   "scada_count": 0,
+   "scada_first": null,
+   "scada_last": null,
+   "note": "input of the probe is not read by the PLC (FC60 network with input 0)"
+  },
+  {
+   "no": 108,
+   "group": 2,
+   "addr": "DB100.DBX18.0",
+   "fc": "FC10",
+   "net": 0,
+   "line": 0,
+   "text": "Low pressure – kiln hot-air supply duct (common to the 3 dryers)",
+   "text2": "SCADA S0_ALR_BIT[8]: S__008 : Presión baja en el conducto de impulsión de los secaderos",
+   "text_source": "program",
+   "latched": false,
+   "possibly_disabled": true,
+   "expr": {
+    "t": "bit",
+    "a": "DB100.DBX18.0"
+   },
+   "zone": 0,
+   "area": "Pressures",
+   "severity": "warning",
+   "signals": [
+    "DB100.DBX18.0"
+   ],
+   "scada_tag": "S0_ALR_BIT[8]",
+   "scada_count": 5,
+   "scada_first": "2025-09-06",
+   "scada_last": "2025-09-08",
+   "note": "input of the probe is not read by the PLC (FC60 network with input 0)"
+  }
+ ],
+ "groups": [
+  {
+   "n": 1,
+   "title": "Dryer B3 running (fans OK, burners allowed)",
+   "area": "Dryer",
+   "auto_run": "DB1231.DBX3.6",
+   "manual_run": null,
+   "aux_auto": null,
+   "aux_man": null,
+   "lamp": null,
+   "start_horn": null,
+   "timer": "",
+   "block": "FC303",
+   "line": 0,
+   "status_byte": null,
+   "alarm_groups": [
+    1,
+    2
+   ],
+   "problem_bits": [],
+   "local_bit": null,
+   "prod_key": "run_min",
+   "standby": null,
+   "no_stall": true,
+   "note": "\"S3_VA1\".BITS_EST.PRM_MARCHA – set by FC303 \"PERMISO MARCHA VENAS\" when the extraction, supply and recirculation fans run (2 of 3 extraction fans)"
+  }
+ ],
+ "drives": [
+  {
+   "tag": "S3_VT_EXT_1",
+   "title": "Extraction fan 1",
+   "name": "S3_VT_EXT_1 Extraction fan 1",
+   "kind": "db_vt",
+   "db": 3061,
+   "run_bit": "DB3061.DBX3.1",
+   "fault_bit": "DB3061.DBX3.6",
+   "ready_bit": "DB3061.DBX3.0",
+   "cfm_bit": "DB3061.DBX2.7",
+   "overload_bit": "DB3061.DBX3.4",
+   "auto_bit": "DB3061.DBX3.2",
+   "local_bit": "DB3061.DBX3.5",
+   "hz_word": null,
+   "hz_sp_word": null,
+   "current_word": null,
+   "source": "DB3061",
+   "pi": null,
+   "pq": null,
+   "dp_address": null,
+   "fc": "",
+   "maybe_disabled": false,
+   "controller": false,
+   "zone": 0
+  },
+  {
+   "tag": "S3_VT_EXT_2",
+   "title": "Extraction fan 2",
+   "name": "S3_VT_EXT_2 Extraction fan 2",
+   "kind": "db_vt",
+   "db": 3062,
+   "run_bit": "DB3062.DBX3.1",
+   "fault_bit": "DB3062.DBX3.6",
+   "ready_bit": "DB3062.DBX3.0",
+   "cfm_bit": "DB3062.DBX2.7",
+   "overload_bit": "DB3062.DBX3.4",
+   "auto_bit": "DB3062.DBX3.2",
+   "local_bit": "DB3062.DBX3.5",
+   "hz_word": null,
+   "hz_sp_word": null,
+   "current_word": null,
+   "source": "DB3062",
+   "pi": null,
+   "pq": null,
+   "dp_address": null,
+   "fc": "",
+   "maybe_disabled": false,
+   "controller": false,
+   "zone": 0
+  },
+  {
+   "tag": "S3_VT_EXT_3",
+   "title": "Extraction fan 3",
+   "name": "S3_VT_EXT_3 Extraction fan 3",
+   "kind": "db_vt",
+   "db": 3063,
+   "run_bit": "DB3063.DBX3.1",
+   "fault_bit": "DB3063.DBX3.6",
+   "ready_bit": "DB3063.DBX3.0",
+   "cfm_bit": "DB3063.DBX2.7",
+   "overload_bit": "DB3063.DBX3.4",
+   "auto_bit": "DB3063.DBX3.2",
+   "local_bit": "DB3063.DBX3.5",
+   "hz_word": null,
+   "hz_sp_word": null,
+   "current_word": null,
+   "source": "DB3063",
+   "pi": null,
+   "pq": null,
+   "dp_address": null,
+   "fc": "",
+   "maybe_disabled": false,
+   "controller": false,
+   "zone": 0
+  },
+  {
+   "tag": "S3_VT_IMP_1",
+   "title": "Supply fan 1",
+   "name": "S3_VT_IMP_1 Supply fan 1",
+   "kind": "db_vt",
+   "db": 3021,
+   "run_bit": "DB3021.DBX3.1",
+   "fault_bit": "DB3021.DBX3.6",
+   "ready_bit": "DB3021.DBX3.0",
+   "cfm_bit": "DB3021.DBX2.7",
+   "overload_bit": "DB3021.DBX3.4",
+   "auto_bit": "DB3021.DBX3.2",
+   "local_bit": "DB3021.DBX3.5",
+   "hz_word": null,
+   "hz_sp_word": null,
+   "current_word": null,
+   "source": "DB3021",
+   "pi": null,
+   "pq": null,
+   "dp_address": null,
+   "fc": "",
+   "maybe_disabled": false,
+   "controller": false,
+   "zone": 0
+  },
+  {
+   "tag": "S3_VT_IMP_2",
+   "title": "Supply fan 2",
+   "name": "S3_VT_IMP_2 Supply fan 2",
+   "kind": "db_vt",
+   "db": 3022,
+   "run_bit": "DB3022.DBX3.1",
+   "fault_bit": "DB3022.DBX3.6",
+   "ready_bit": "DB3022.DBX3.0",
+   "cfm_bit": "DB3022.DBX2.7",
+   "overload_bit": "DB3022.DBX3.4",
+   "auto_bit": "DB3022.DBX3.2",
+   "local_bit": "DB3022.DBX3.5",
+   "hz_word": null,
+   "hz_sp_word": null,
+   "current_word": null,
+   "source": "DB3022",
+   "pi": null,
+   "pq": null,
+   "dp_address": null,
+   "fc": "",
+   "maybe_disabled": false,
+   "controller": false,
+   "zone": 0
+  },
+  {
+   "tag": "S3_VT_RCP_IMP",
+   "title": "Kiln hot-air (recovery) supply fan",
+   "name": "S3_VT_RCP_IMP Kiln hot-air (recovery) supply fan",
+   "kind": "db_vt",
+   "db": 3031,
+   "run_bit": "DB3031.DBX3.1",
+   "fault_bit": "DB3031.DBX3.6",
+   "ready_bit": "DB3031.DBX3.0",
+   "cfm_bit": "DB3031.DBX2.7",
+   "overload_bit": "DB3031.DBX3.4",
+   "auto_bit": "DB3031.DBX3.2",
+   "local_bit": "DB3031.DBX3.5",
+   "hz_word": null,
+   "hz_sp_word": null,
+   "current_word": null,
+   "source": "DB3031",
+   "pi": null,
+   "pq": null,
+   "dp_address": null,
+   "fc": "",
+   "maybe_disabled": false,
+   "controller": false,
+   "zone": 0
+  },
+  {
+   "tag": "S3_VT_RCL",
+   "title": "Recirculation fans (controller)",
+   "name": "S3_VT_RCL Recirculation fans (controller)",
+   "kind": "db_vt",
+   "db": 3050,
+   "run_bit": "DB3050.DBX3.1",
+   "fault_bit": "DB3050.DBX3.6",
+   "ready_bit": "DB3050.DBX3.0",
+   "cfm_bit": "DB3050.DBX2.7",
+   "overload_bit": "DB3050.DBX3.4",
+   "auto_bit": "DB3050.DBX3.2",
+   "local_bit": "DB3050.DBX3.5",
+   "hz_word": "DB3050.DBW4",
+   "hz_sp_word": "DB3050.DBW6",
+   "current_word": "DB3050.DBW114",
+   "source": "DB3050",
+   "pi": null,
+   "pq": null,
+   "dp_address": null,
+   "fc": "",
+   "maybe_disabled": false,
+   "controller": true,
+   "zone": 0
+  },
+  {
+   "tag": "S3_VT_RCL_1",
+   "title": "Recirculation fan 1",
+   "name": "S3_VT_RCL_1 Recirculation fan 1",
+   "kind": "db_vt",
+   "db": 3051,
+   "run_bit": "DB3051.DBX3.1",
+   "fault_bit": "DB3051.DBX3.6",
+   "ready_bit": "DB3051.DBX3.0",
+   "cfm_bit": "DB3051.DBX2.7",
+   "overload_bit": "DB3051.DBX3.4",
+   "auto_bit": "DB3051.DBX3.2",
+   "local_bit": "DB3051.DBX3.5",
+   "hz_word": "DB3051.DBW4",
+   "hz_sp_word": "DB3051.DBW6",
+   "current_word": null,
+   "source": "DB3051",
+   "pi": null,
+   "pq": null,
+   "dp_address": null,
+   "fc": "",
+   "maybe_disabled": false,
+   "controller": false,
+   "zone": 0
+  },
+  {
+   "tag": "S3_VT_RCL_2",
+   "title": "Recirculation fan 2",
+   "name": "S3_VT_RCL_2 Recirculation fan 2",
+   "kind": "db_vt",
+   "db": 3052,
+   "run_bit": "DB3052.DBX3.1",
+   "fault_bit": "DB3052.DBX3.6",
+   "ready_bit": "DB3052.DBX3.0",
+   "cfm_bit": "DB3052.DBX2.7",
+   "overload_bit": "DB3052.DBX3.4",
+   "auto_bit": "DB3052.DBX3.2",
+   "local_bit": "DB3052.DBX3.5",
+   "hz_word": "DB3052.DBW4",
+   "hz_sp_word": "DB3052.DBW6",
+   "current_word": null,
+   "source": "DB3052",
+   "pi": null,
+   "pq": null,
+   "dp_address": null,
+   "fc": "",
+   "maybe_disabled": false,
+   "controller": false,
+   "zone": 0
+  },
+  {
+   "tag": "S3_VT_EXT",
+   "title": "Extraction fans (controller)",
+   "name": "S3_VT_EXT Extraction fans (controller)",
+   "kind": "db_vt",
+   "db": 3060,
+   "run_bit": "DB3060.DBX3.1",
+   "fault_bit": "DB3060.DBX3.6",
+   "ready_bit": "DB3060.DBX3.0",
+   "cfm_bit": "DB3060.DBX2.7",
+   "overload_bit": "DB3060.DBX3.4",
+   "auto_bit": "DB3060.DBX3.2",
+   "local_bit": "DB3060.DBX3.5",
+   "hz_word": null,
+   "hz_sp_word": null,
+   "current_word": null,
+   "source": "DB3060",
+   "pi": null,
+   "pq": null,
+   "dp_address": null,
+   "fc": "",
+   "maybe_disabled": false,
+   "controller": true,
+   "zone": 0
+  }
+ ],
+ "cylinders": [],
+ "encoders": [],
+ "robots": [],
+ "timers": [],
+ "network": {
+  "profibus": [],
+  "profibus_symbol_only": [],
+  "profinet": [],
+  "baud": null,
+  "mpi_partners": []
+ },
+ "io": [
+  {
+   "addr": "I3.2",
+   "name": "iS3_QM_VT_VA3",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I3.3",
+   "name": "iS3_CFM_VA3",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I3.4",
+   "name": "iS3_BLQ_VA3",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I6.0",
+   "name": "iS3_CFM_VT_EXT_1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I6.1",
+   "name": "iS3_CFM_VT_EXT_2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I6.2",
+   "name": "iS3_CFM_VT_EXT_3",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I6.3",
+   "name": "iS3_CFM_VT_IMP_1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I6.4",
+   "name": "iS3_CFM_VT_IMP_2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I6.5",
+   "name": "iS3_QM_VT_IMP_RCP_H",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I6.6",
+   "name": "iS3_CFM_VT_RCL_1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I6.7",
+   "name": "iS3_CFM_VT_RCL_2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I7.0",
+   "name": "iS3_YV_AIRE_H_AB",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I7.1",
+   "name": "iS3_YV_AIRE_H_CE",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I7.2",
+   "name": "iS3_QM_VT_VA1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I7.3",
+   "name": "iS3_CFM_VA1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I7.4",
+   "name": "iS3_BLQ_VA1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I7.5",
+   "name": "iS3_QM_VT_VA2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I7.6",
+   "name": "iS3_CFM_VA2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I7.7",
+   "name": "iS3_BLQ_VA2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I8.0",
+   "name": "iS_QM_VT_IMP_RCP_H",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I8.1",
+   "name": "iS_SB_RST_ALR",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I8.4",
+   "name": "iS3_CNT_GAS",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I8.5",
+   "name": "iQM_H",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I8.6",
+   "name": "iS_QM_RM_MOT_DIL_A_S",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I8.7",
+   "name": "iKASEG",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I9.2",
+   "name": "iS3_SB_RME_SIST",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q54.0",
+   "name": "qS3_AB_GAS_VA1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q54.1",
+   "name": "qS3_CE_GAS_VA1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q54.2",
+   "name": "qS3_MARCHA_VA1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q54.3",
+   "name": "qS3_RST_BLQ_VA1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q54.4",
+   "name": "qS3_AB_GAS_VA2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q54.5",
+   "name": "qS3_CE_GAS_VA2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q54.6",
+   "name": "qS3_MARCHA_VA2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q54.7",
+   "name": "qS3_RST_BLQ_VA2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q55.0",
+   "name": "qS3_AB_GAS_VA3",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q55.1",
+   "name": "qS3_CE_GAS_VA3",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q55.2",
+   "name": "qS3_MARCHA_VA3",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q55.3",
+   "name": "qS3_RST_BLQ_VA3",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q56.0",
+   "name": "qS_AB_RM_DIL_A_S",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q56.1",
+   "name": "qS_CE_RM_DIL_A_S",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q56.4",
+   "name": "qS3_AB_YV_AIRE_H",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q56.5",
+   "name": "qHL_ALR",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q57.0",
+   "name": "qS3_HL_RME_SISTEMA",
+   "comment": "",
+   "spare": false
+  }
+ ],
+ "not_called_blocks": [],
+ "findings": [
+  {
+   "sev": "critical",
+   "title": "Before connecting: PUT/GET on the dryer CPU",
+   "detail": "CPU properties → Protection & Security → Connection mechanisms → tick \"Permit access with PUT/GET communication from remote partner\" and download. Connection: 10.100.43.1, rack 0, slot 1 (S7-1500). The same CPU runs the three dryers; BrickMon opens one connection per dryer (3 in total – an S7-1500 accepts many more)."
+  },
+  {
+   "sev": "warning",
+   "title": "Alarm history in the SCADA (2025-09-06 – 2026-09-22)",
+   "detail": "High duct temperature – air vein 1 (supply duct) – 270×; Reading error – humidity 4 – 193×; Reading error – temperature 4 – 193×; Reading error – pressure 1 – 189×; Reading error – supply duct (after air veins 1–2) – 85×; Gas servo 100 % calibration alarm – air vein 2 – 81×; Burner locked out – air vein 1 – 72×; Safety relay fault (dryer cabinet) (common to the 3 dryers) – 64×; Gas servo 100 % calibration alarm – air vein 1 – 56×; High duct temperature – air vein 3 (recirculation duct) – 49×; Gas servo protection tripped – air vein 2 (vein cabinet Q2–Q5, SV1) – 43×; Gas servo 100 % calibration alarm – air vein 3 – 32×. The duct high-temperature alarm and the humidity 4 / temperature 4 / pressure 1 reading errors are chronic: check those probes and their wiring first."
+  },
+  {
+   "sev": "warning",
+   "title": "Dryer B3 \"temperature 1 reading error\" can come from dryer B2",
+   "detail": "FC60 networks 13, 15, 16 (B2 temperatures 2–4) write their reading-error bit into DB101.DBX266.0 = B3 temperature 1. When that alarm appears in the SCADA, check B2 probes 2–4 too."
+  },
+  {
+   "sev": "warning",
+   "title": "Common hot-air duct probes are not read",
+   "detail": "FC60 networks 6 and 28 (supply duct pressure and temperature, common to the 3 dryers) have their input wired to the constant 0 instead of IW130 / IW162. The values stay 0, so the common alarms S__003…S__008 (seen in the SCADA only during commissioning, 2025-09-06…08) can no longer work. BrickMon lists them as \"disabled in the PLC\"."
+  },
+  {
+   "sev": "warning",
+   "title": "Automatic start sequence switched off (FC2 not called)",
+   "detail": "OB1 line 7 \"// CALL 06 - AUTO_ARRAQUE\" is commented out. The SCADA Start/Stop buttons of the dryers (SCA_RUN_Sx / SCA_STP_Sx, M105–M107) and the \"start active\" indications (INI_RUN_Sx, RUN_ON_Sx) therefore do nothing; fans are started from their own faceplates. FC2 also has copy errors (dryer 1 network starts dryer 3 fans, dryer 2 uses the dryer 1 buttons) and the countdowns TtoRUN_S1/S2/S3 are MW108/MW109/MW110 – overlapping words. Fix all three before switching it back on."
+  },
+  {
+   "sev": "info",
+   "title": "Dryer B3 alarms",
+   "detail": "FC10 packs the B3 alarms into DB10 (ALR.GRUAL[14…18]) for the SCADA. BrickMon reads the same status bits directly in the air-vein, probe and fan DBs and keeps the SCADA alarm number (S3_ALR_BIT[n]) and its history count on every alarm."
+  },
+  {
+   "sev": "info",
+   "title": "SCADA screen of dryer 3 shows dryer 1 values",
+   "detail": "In \"Variables Driver Secadero.xlsx\" the tags S3_Hum[1…4], S3_Marcha/Paro_Secadero, S3_ArranqueActivoSecadero and S3_InicioArranqueSecadero point to HUM.S1.x / SCA_RUN_S1 / SCA_STP_S1 / RUN_ON_S1 / INI_RUN_S1 (dryer 1). Humidity on the B3 screen is therefore B1's humidity."
+  },
+  {
+   "sev": "info",
+   "title": "Gas meter factor",
+   "detail": "FB8 \"Counter GAS\": dryer 1 uses 0.1 m³ per pulse, dryers 2 and 3 use 1.0 m³ per pulse. If the three meters are the same model, one setting is wrong (factor 10 on B1 or on B2/B3). BrickMon logs CONT_GAS.Sx.Gas_ACT_m3 as the PLC computes it."
+  },
+  {
+   "sev": "info",
+   "title": "Annulled blocks still in the alarm word",
+   "detail": "FC191 S_RM_DIL_RCP (dilution damper) and FC192 S_VT_RCP_IMP_H (kiln hot-air fan) are not called any more, but their alarm bits (S0 word 1 bit 9, word 2) are still packed into DB10: they are frozen at their last value. BrickMon does not use them."
+  },
+  {
+   "sev": "info",
+   "title": "How this program was read",
+   "detail": "TIA Portal printout (377 pages) and the PLC tag table: 183 blocks, 124 data blocks with 4994 members read with their offsets. Alarm texts come from the PLC status bits (translated, the SCADA alarm number and history kept). The burner logic (FB900 VA, SCL) was read: a vein fires when it is ready, the fans run and the temperature is below setpoint + stop margin; it regulates on the duct temperature while the dryer is more than 0.5 °C below setpoint."
+  }
+ ],
+ "sequence_bits": [],
+ "counts": {
+  "alarms": 61,
+  "probes": 12,
+  "veins": 3,
+  "fans": 10,
+  "io": 43,
+  "scada_history_alarms": 43,
+  "probes_not_scaled": 0
+ }
+}

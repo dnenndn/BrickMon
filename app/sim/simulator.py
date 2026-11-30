@@ -146,7 +146,7 @@ class Simulator:
             a = A.parse(ad)
             if a and a.area == 'DB' and a.db is not None:
                 need[a.db] = max(need.get(a.db, 0), a.byte + a.size + 2)
-        kiln_ads = list((self.M.get('kiln') or {}).get('read', [])) + [v[0] for v in (self.M.get('trend_points') or {}).values()]
+        kiln_ads = list((self.M.get('kiln') or {}).get('read', [])) + list((self.M.get('dryer') or {}).get('read', [])) + [v[0] for v in (self.M.get('trend_points') or {}).values()]
         kiln_ads += [v for d in self.M.get('drives', []) if d.get('kind') == 'db_vt' for k, v in d.items()
                      if k.endswith(('_bit', '_word')) and isinstance(v, str)]
         for ad in kiln_ads:
@@ -381,6 +381,9 @@ class Simulator:
             self._production_b1(m, now, line_run)
         elif self.kind == 'kiln':
             self._kiln(m, now)
+            line_run = {1: 1, 2: 1, 3: 1}
+        elif self.kind == 'dryer':
+            self._dryer(m, now)
             line_run = {1: 1, 2: 1, 3: 1}
         elif self.kind == 'setting_tia':
             run = {g['n']: m.get(g['auto_run']) for g in self.groups}
@@ -625,6 +628,80 @@ class Simulator:
         # gas: about 330 m3/h
         st['gas'] += dt * 330 / 3600
         m.set(K['gas']['m3'], int(st['gas']) % 2_000_000_000)
+
+    # ------------------------------------------------------------------ dryers B1/B2/B3
+    DRYER_SP = {'T1': 45, 'T2': 55, 'T3': 65, 'T4': 75, 'T_SUP': 110, 'T_RCL': 90, 'H1': 75, 'H2': 60, 'H3': 45, 'H4': 30,
+                'P1': -15, 'P2': -25, 'T_HOT': 180, 'P_HOT': 120}
+
+    def _dryer(self, m, now):
+        D = self.M['dryer']
+        st = self.next_ev.setdefault('dryer', {'pv': {}, 'gas': 0.0, 'last': now, 'pos': {}})
+        dt = max(0.0, min(5.0, now - st['last'])) * self.speed
+        st['last'] = now
+        el = (now - self.t_start) * self.speed
+        running = 0 if 5400 < el % 7200 < 5400 + 900 else 1          # a 15-min stop every 2 h
+        for g in self.groups:
+            m.set(g['auto_run'], running)
+        m.set(D['running'], running)
+        for p in D['temps'] + D['hums'] + D['pressures'] + D['common']:
+            k = p['key']
+            if p.get('scaled') is False:
+                for ad in (p['pv'], p['sp']):
+                    m.set(ad, 0)
+                continue
+            sp = self.DRYER_SP.get(k, 50)
+            tgt = sp if running else (25 if p['kind'] == 'temp' else 60 if p['kind'] == 'hum' else 0)
+            if k == 'T3' and 3000 < el % 7200 < 3600:
+                tgt += 18                                                 # zone 3 overheats now and then
+            pv = st['pv'].get(k, tgt)
+            pv += (tgt - pv) * min(1.0, dt / 120) + random.gauss(0, 0.4)
+            st['pv'][k] = pv
+            band = 10 if p['kind'] != 'pres' else 15
+            m.set(p['pv'], round(pv))
+            m.set_real(p['pv_real'], pv)
+            m.set(p['sp'], sp)
+            m.set(p['lo'], sp - band)
+            m.set(p['hi'], sp + band)
+            m.set(p['a_hi'], 1 if pv > sp + band else 0)
+            m.set(p['a_lo'], 1 if running and pv < sp - band else 0)
+            if p.get('raw'):
+                m.set(p['raw'], int(max(0, min(27648, pv * 100))))
+        if self.every('dryer_hum_err', 900, now):
+            st['err_until'] = now + 60 / self.speed
+        h4 = next((p for p in D['hums'] if p['key'] == 'H4'), None)
+        if h4:
+            m.set(h4['err'], 1 if now < st.get('err_until', 0) else 0)
+        for i, v in enumerate(D['veins']):
+            ctrl = st['pv'].get('T_SUP' if v['key'] != 'VA3' else 'T2', 60)
+            csp = self.DRYER_SP['T_SUP' if v['key'] != 'VA3' else 'T2']
+            fire = 1 if running and ctrl < csp + 3 else 0
+            lock = 1 if v['key'] == 'VA2' and 1800 < el % 7200 < 2100 else 0
+            fire = fire and not lock
+            pos = st['pos'].get(v['key'], 30.0)
+            tgt = max(5.0, min(95.0, 40 + (csp - ctrl) * 4)) if fire else 0.0
+            pos += (tgt - pos) * min(1.0, dt / 20)
+            st['pos'][v['key']] = pos
+            for k_, val in (('ready', 1), ('allowed', running), ('on', fire), ('fire', fire), ('duct_mode', 0)):
+                m.set(v.get(k_), val)
+            m.set(v['alarms'].get('locked out'), lock)
+            m.set_real(v['pos'], pos)
+            m.set(v['sp'], round(tgt))
+            m.set(v['ctrl_pv'], round(ctrl)); m.set(v['ctrl_sp'], csp)
+            m.set(v['duct_pv'], round(ctrl + 5)); m.set(v['duct_sp'], csp + 10); m.set(v['duct_alarm'], csp + 40)
+            if v.get('pos_raw'):
+                m.set(v['pos_raw'], int(pos * 276.48))
+        for dv in self.M['drives']:
+            if dv.get('kind') != 'db_vt':
+                continue
+            for k_ in ('run_bit', 'cfm_bit', 'ready_bit', 'auto_bit'):
+                m.set(dv.get(k_), running)
+            if dv.get('hz_sp_word'):
+                spz = (300 + (hash(dv['tag']) % 200)) if running else 0
+                m.set(dv['hz_sp_word'], spz)
+                m.set(dv['hz_word'], int(spz + random.gauss(0, 4)) if running else 0)
+        firing = sum(1 for v in D['veins'] if m.get(v['fire']))
+        st['gas'] += dt * 25 * firing / 3600                            # about 25 m3/h per firing vein
+        m.set(D['gas']['m3'], int(st['gas']) % 2_000_000_000)
 
     def _production_b1(self, m, now, line_run):
         for bit in ('M23.0', 'M23.1', 'M23.5', 'M23.7', 'M802.0', 'M812.0', 'M822.4', 'M832.4'):

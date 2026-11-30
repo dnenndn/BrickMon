@@ -109,6 +109,11 @@ def compute(engine, start, end):
             res['kiln'] = engine.kiln.summary(start, end)
         except Exception:
             res['kiln'] = None
+    if getattr(engine, 'dryer', None) is not None:
+        try:
+            res['dryer'] = engine.dryer.summary(start, end)
+        except Exception:
+            res['dryer'] = None
     # alarms -----------------------------------------------------------
     al = db.execute('SELECT key, text, severity, area, start, end FROM alarms WHERE start<? AND (end IS NULL OR end>?)',
                     (end, start)).fetchall()
@@ -382,6 +387,21 @@ th{background:#f5f7fb;font-weight:600}.kpis{display:flex;gap:10px;flex-wrap:wrap
         out.append('</table>')
     else:
         out.append('<p class="muted">No stops recorded.</p>')
+    dr = res.get('dryer')
+    if dr:
+        out.append('<h2>Dryer</h2><table>'
+                   f'<tr><td>Running (all fans on, burners allowed)</td><td class="num">{_fmt_dur(dr["run_min"] * 60) if dr["run_min"] else "0"}</td></tr>'
+                   f'<tr><td>Gas</td><td class="num">{dr["gas_m3"]} m³</td></tr>'
+                   f'<tr><td>Gas per running hour</td><td class="num">{dr["gas_m3_per_h"] if dr["gas_m3_per_h"] is not None else "–"} m³/h</td></tr></table>')
+        out.append('<p><b>Burner firing</b> (air veins)</p><table><tr><th>Air vein</th><th class="num">Firing</th></tr>'
+                   + ''.join(f'<tr><td>{e(v["label"])}</td><td class="num">{_fmt_dur(v["fire_min"] * 60) if v["fire_min"] else "0"}</td></tr>'
+                             for v in dr['veins']) + '</table>')
+        if dr['probes']:
+            out.append('<p><b>Probes outside their limits or with reading errors</b></p><table><tr><th>Probe</th>'
+                       '<th class="num">Minutes outside limits</th><th class="num">Reading errors</th></tr>')
+            for p in dr['probes'][:15]:
+                out.append(f'<tr><td>{e(p["label"])}</td><td class="num">{p["out_min"]}</td><td class="num">{p["errors"]}</td></tr>')
+            out.append('</table>')
     kl = res.get('kiln')
     if kl:
         out.append('<h2>Kiln</h2><table>')
@@ -492,6 +512,10 @@ def render_text(res, title):
     if kl:
         lines.append(f'Kiln: {kl["wagons"]} cars, {kl["late_pushes"]} late pushes, gas {kl["gas_m3"]} m³'
                      + (f' ({kl["gas_m3_per_wagon"]} m³/car)' if kl['gas_m3_per_wagon'] is not None else ''))
+    dr = res.get('dryer')
+    if dr:
+        lines.append(f'Dryer: gas {dr["gas_m3"]} m³, running {dr["run_min"]} min'
+                     + (f', {len(dr["probes"])} probe(s) out of limits / in error' if dr['probes'] else ''))
     bd = res.get('breakdowns') or {}
     for g in (bd.get('groups') or [])[:3]:
         lines.append(f'Breakdown: {str(g["cause"])[:60]} – {g["n"]}× {g["min"]:g} min. Check: {"; ".join(g["check"][:2])}')

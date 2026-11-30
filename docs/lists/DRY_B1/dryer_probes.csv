@@ -1,0 +1,15 @@
+﻿Key;Probe;Kind;Value (int);Setpoint;Low limit;High limit;Reading error bit;Analog input;Read by PLC (FC60);FC60 also writes to;Note
+T1;Temperature 1;temp;DB101.DBW24;DB101.DBW32;DB101.DBW34;DB101.DBW36;DB101.DBX26.0;IW100;True;;
+T2;Temperature 2;temp;DB101.DBW44;DB101.DBW52;DB101.DBW54;DB101.DBW56;DB101.DBX46.0;IW104;True;DB101.DBX26;
+T3;Temperature 3;temp;DB101.DBW64;DB101.DBW72;DB101.DBW74;DB101.DBW76;DB101.DBX66.0;IW108;True;DB101.DBX26;
+T4;Temperature 4;temp;DB101.DBW84;DB101.DBW92;DB101.DBW94;DB101.DBW96;DB101.DBX86.0;IW112;True;DB101.DBX26;
+T_SUP;Supply duct (after air veins 1–2);temp;DB101.DBW104;DB101.DBW112;DB101.DBW114;DB101.DBW116;DB101.DBX106.0;IW120;True;;
+T_RCL;Recirculation duct (after air vein 3);temp;DB101.DBW124;DB101.DBW132;DB101.DBW134;DB101.DBW136;DB101.DBX126.0;IW122;False;;not read by the PLC program (FC60 has no network for iwS1_LEC_TEMP_RCR) – the value stays 0 and its alarms cannot work
+H1;Humidity 1;hum;DB102.DBW4;DB102.DBW12;DB102.DBW14;DB102.DBW16;DB102.DBX6.0;IW102;True;;
+H2;Humidity 2;hum;DB102.DBW24;DB102.DBW32;DB102.DBW34;DB102.DBW36;DB102.DBX26.0;IW106;True;;
+H3;Humidity 3;hum;DB102.DBW44;DB102.DBW52;DB102.DBW54;DB102.DBW56;DB102.DBX46.0;IW110;True;;
+H4;Humidity 4;hum;DB102.DBW64;DB102.DBW72;DB102.DBW74;DB102.DBW76;DB102.DBX66.0;IW114;True;;
+P1;Pressure 1;pres;DB100.DBW24;DB100.DBW32;DB100.DBW34;DB100.DBW36;DB100.DBX26.0;IW116;True;;
+P2;Pressure 2;pres;DB100.DBW44;DB100.DBW52;DB100.DBW54;DB100.DBW56;DB100.DBX46.0;IW118;True;;
+T_HOT;Kiln hot-air supply duct temperature (common);temp;DB101.DBW4;DB101.DBW12;DB101.DBW14;DB101.DBW16;DB101.DBX6.0;IW162;False;;not read by the PLC program (FC60 has no network for iwS_LEC_TEMP_IMP) – the value stays 0 and its alarms cannot work
+P_HOT;Kiln hot-air supply duct pressure (common);pres;DB100.DBW4;DB100.DBW12;DB100.DBW14;DB100.DBW16;DB100.DBX6.0;IW130;False;;not read by the PLC program (FC60 has no network for iwS_LEC_PRES_IMP) – the value stays 0 and its alarms cannot work

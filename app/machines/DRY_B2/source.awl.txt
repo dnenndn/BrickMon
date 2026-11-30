@@ -1,0 +1,1467 @@
+BLOCK FC1 "01 - INICIO"
+NETWORK 1
+NETWORK 2
+NETWORK 3
+NETWORK 4
+NETWORK 5
+NETWORK 6
+NETWORK 7
+NETWORK 8
+NETWORK 9
+NETWORK 10
+BLOCK FC2 "06 - AUTO_ARRAQUE (Anulado)"
+NETWORK 1
+NETWORK 2
+NETWORK 3
+NETWORK 4
+NETWORK 5
+NETWORK 6
+NETWORK 7
+BLOCK FC3 "COMM_MODBUS _TCP"
+NETWORK 1
+NETWORK 2
+      CALL MB_CLIENT, DB26 (DISCONNECT:=M3.1, MB_MODE:=M500.0, MB_DATA_ADDR:=103, MB_DATA_LEN:=57345, ⇌MB_DATA_PTR:=2)   // EN = NOT M1.7 "OBs_OK"
+NETWORK 3
+      CALL MB_CLIENT, DB22 (DISCONNECT:=M3.2, MB_MODE:=M500.0, MB_DATA_ADDR:=106, MB_DATA_LEN:=64005, ⇌MB_DATA_PTR:=1)
+NETWORK 4
+      IF I9.1 "iS2_SB_RME_SIST" THEN SET DB25.DBX5.5;
+NETWORK 5
+      IF I9.2 "iS3_SB_RME_SIST" THEN RESET DB25.DBX5.5;
+BLOCK FC9 "02 - ALR_SONDAS"
+NETWORK 1
+NETWORK 2
+NETWORK 3
+NETWORK 4
+NETWORK 5
+NETWORK 6
+NETWORK 7
+NETWORK 8
+BLOCK FC10 "02 - ALARMAS"
+NETWORK 1
+NETWORK 2
+NETWORK 3
+NETWORK 4
+NETWORK 5
+NETWORK 6
+NETWORK 7
+NETWORK 8
+NETWORK 9
+NETWORK 10
+NETWORK 11
+NETWORK 12
+NETWORK 13
+NETWORK 14
+NETWORK 15
+NETWORK 16
+NETWORK 17
+NETWORK 18
+BLOCK FC11 "90 - (Anulado) AVISOS"
+NETWORK 1
+NETWORK 2
+BLOCK FC55 "09 - PRM_RGL"
+NETWORK 1
+NETWORK 2
+NETWORK 3
+BLOCK FC60 "04 - ANALOGICAS"
+NETWORK 1
+      #Resultado_R := FC1010.OUT;
+      DB100.DBW24 := FC1010.OUT_I;
+      DB100.DBD20 := FB800.OUT;
+      DB100.DBD20 := FB800.OUT_I;
+      CALL FC1010 (IN:=IW116, OUT_MIN:=0, OUT_MAX:=-1000, CFG_ERR:=1, OUT:=#Resultado_R, OUT_I:=DB100.DBW24)
+      CALL FB800, DB505 (IN:=#Resultado_R, VECES:=20.0, PULSO:=M1.3, OUT:=DB100.DBD20, OUT_I:=DB100.DBD20)
+NETWORK 3
+      #Resultado_R := FC1010.OUT;
+      #Resultado_I := FC1010.OUT_I;
+      DB100.DBD20 := FB800.OUT;
+      DB100.DBW84 := FB800.OUT_I;
+      CALL FC1010 (IN:=IW150, OUT_MIN:=0, OUT_MAX:=-1000, CFG_ERR:=1, OUT:=#Resultado_R, OUT_I:=#Resultado_I)
+      CALL FB800, DB505 (IN:=#Resultado_R, VECES:=20.0, PULSO:=M1.3, OUT:=DB100.DBD20, OUT_I:=DB100.DBW84)
+NETWORK 4
+      #Resultado_R := FC1010.OUT;
+      #Resultado_I := FC1010.OUT_I;
+      DB100.DBD20 := FB800.OUT;
+      DB100.DBW64 := FB800.OUT_I;
+      CALL FC1010 (IN:=IW148, OUT_MIN:=0, OUT_MAX:=-1000, CFG_ERR:=1, OUT:=#Resultado_R, OUT_I:=#Resultado_I)
+      CALL FB800, DB505 (IN:=#Resultado_R, VECES:=20.0, PULSO:=M1.3, OUT:=DB100.DBD20, OUT_I:=DB100.DBW64)
+NETWORK 5
+      #Resultado_R := FC1010.OUT;
+      #Resultado_I := FC1010.OUT_I;
+      DB100.DBD40 := FB800.OUT;
+      DB100.DBW44 := FB800.OUT_I;
+      CALL FC1010 (IN:=IW118, OUT_MIN:=0, OUT_MAX:=-1000, CFG_ERR:=1, OUT:=#Resultado_R, OUT_I:=#Resultado_I)
+      CALL FB800, DB506 (IN:=#Resultado_R, VECES:=20.0, PULSO:=M1.3, OUT:=DB100.DBD40, OUT_I:=DB100.DBW44)
+NETWORK 6
+      DB100.DBD0 := FB800.OUT;
+      DB100.DBW4 := FB800.OUT_I;
+      #Resultado_R := FC1010.OUT;
+      #Resultado_I := FC1010.OUT_I;
+      DB100.DBX6.0 := FC1010.ERROR;
+      CALL FB800, DB500 (IN:=#Resultado_R, VECES:=20.0, PULSO:=M1.3, OUT:=DB100.DBD0, OUT_I:=DB100.DBW4)
+      CALL FC1010 (IN:=0, OUT_MIN:=0, OUT_MAX:=-1000, CFG_ERR:=1, OUT:=#Resultado_R, OUT_I:=#Resultado_I, ERROR:=DB100.DBX6.0)
+NETWORK 8
+      #Resultado_R := FC1010.OUT;
+      DB101.DBW24 := FC1010.OUT_I;
+      DB101.DBX26.0 := FC1010.ERROR;
+      DB101.DBD20 := FB800.OUT;
+      CALL FC1010 (IN:=IW100, OUT_MIN:=-80, OUT_MAX:=200, CFG_ERR:=1, OUT:=#Resultado_R, OUT_I:=DB101.DBW24, ERROR:=DB101.DBX26.0)
+      CALL FB800, DB537 (IN:=#Resultado_R, VECES:=20.0, PULSO:=M1.3, OUT:=DB101.DBD20)
+NETWORK 9
+      #Resultado_R := FC1010.OUT;
+      DB101.DBW44 := FC1010.OUT_I;
+      DB101.DBX26.0 := FC1010.ERROR;
+      DB101.DBD40 := FB800.OUT;
+      CALL FC1010 (IN:=IW104, OUT_MIN:=-80, OUT_MAX:=200, CFG_ERR:=1, OUT:=#Resultado_R, OUT_I:=DB101.DBW44, ERROR:=DB101.DBX26.0)
+      CALL FB800, DB537 (IN:=#Resultado_R, VECES:=20.0, PULSO:=M1.3, OUT:=DB101.DBD40)
+NETWORK 10
+      #Resultado_R := FC1010.OUT;
+      DB101.DBW144 := FC1010.OUT_I;
+      DB101.DBD140 := FB800.OUT;
+      CALL FC1010 (IN:=IW132, OUT_MIN:=-80, OUT_MAX:=200, CFG_ERR:=1, OUT:=#Resultado_R, OUT_I:=DB101.DBW144)
+      CALL FB800, DB537 (IN:=#Resultado_R, VECES:=20.0, PULSO:=M1.3, OUT:=DB101.DBD140)
+NETWORK 11
+      #Resultado_R := FC1010.OUT;
+      DB101.DBW64 := FC1010.OUT_I;
+      DB101.DBX26.0 := FC1010.ERROR;
+      DB101.DBD60 := FB800.OUT;
+      CALL FC1010 (IN:=IW108, OUT_MIN:=-80, OUT_MAX:=200, CFG_ERR:=1, OUT:=#Resultado_R, OUT_I:=DB101.DBW64, ERROR:=DB101.DBX26.0)
+      CALL FB800, DB537 (IN:=#Resultado_R, VECES:=20.0, PULSO:=M1.3, OUT:=DB101.DBD60)
+NETWORK 12
+      #Resultado_R := FC1010.OUT;
+      DB101.DBW84 := FC1010.OUT_I;
+      DB101.DBX26.0 := FC1010.ERROR;
+      DB101.DBD80 := FB800.OUT;
+      CALL FC1010 (IN:=IW112, OUT_MIN:=-80, OUT_MAX:=200, CFG_ERR:=1, OUT:=#Resultado_R, OUT_I:=DB101.DBW84, ERROR:=DB101.DBX26.0)
+      CALL FB800, DB537 (IN:=#Resultado_R, VECES:=20.0, PULSO:=M1.3, OUT:=DB101.DBD80)
+NETWORK 13
+      #Resultado_R := FC1010.OUT;
+      DB101.DBW164 := FC1010.OUT_I;
+      DB101.DBD160 := FB800.OUT;
+      CALL FC1010 (IN:=IW136, OUT_MIN:=-80, OUT_MAX:=200, CFG_ERR:=1, OUT:=#Resultado_R, OUT_I:=DB101.DBW164)
+      CALL FB800, DB537 (IN:=#Resultado_R, VECES:=20.0, PULSO:=M1.3, OUT:=DB101.DBD160)
+NETWORK 15
+      #Resultado_R := FC1010.OUT;
+      DB101.DBW184 := FC1010.OUT_I;
+      DB101.DBD180 := FB800.OUT;
+      CALL FC1010 (IN:=IW140, OUT_MIN:=-80, OUT_MAX:=200, CFG_ERR:=1, OUT:=#Resultado_R, OUT_I:=DB101.DBW184)
+      CALL FB800, DB537 (IN:=#Resultado_R, VECES:=20.0, PULSO:=M1.3, OUT:=DB101.DBD180)
+NETWORK 16
+      #Resultado_R := FC1010.OUT;
+      DB101.DBW204 := FC1010.OUT_I;
+      DB101.DBD200 := FB800.OUT;
+      CALL FC1010 (IN:=IW144, OUT_MIN:=-80, OUT_MAX:=200, CFG_ERR:=1, OUT:=#Resultado_R, OUT_I:=DB101.DBW204)
+      CALL FB800, DB537 (IN:=#Resultado_R, VECES:=20.0, PULSO:=M1.3, OUT:=DB101.DBD200)
+NETWORK 18
+      #Resultado_R := FC1010.OUT;
+      #Resultado_I := FC1010.OUT_I;
+      DB102.DBX6.0 := FC1010.ERROR;
+      DB102.DBD0 := FB800.OUT;
+      DB102.DBW4 := FB800.OUT_I;
+      CALL FC1010 (IN:=IW102, OUT_MIN:=0, OUT_MAX:=100, CFG_ERR:=1, OUT:=#Resultado_R, OUT_I:=#Resultado_I, ERROR:=DB102.DBX6.0)
+      CALL FB800, DB531 (IN:=#Resultado_R, VECES:=20.0, PULSO:=M1.3, OUT:=DB102.DBD0, OUT_I:=DB102.DBW4)
+NETWORK 19
+      #Resultado_R := FC1010.OUT;
+      DB102.DBW24 := FC1010.OUT_I;
+      DB102.DBX26.0 := FC1010.ERROR;
+      DB102.DBD20 := FB800.OUT;
+      #Resultado_I := FB800.OUT_I;
+      CALL FC1010 (IN:=IW106, OUT_MIN:=0, OUT_MAX:=100, CFG_ERR:=1, OUT:=#Resultado_R, OUT_I:=DB102.DBW24, ERROR:=DB102.DBX26.0)
+      CALL FB800, DB531 (IN:=#Resultado_R, VECES:=20.0, PULSO:=M1.3, OUT:=DB102.DBD20, OUT_I:=#Resultado_I)
+NETWORK 20
+      #Resultado_R := FC1010.OUT;
+      DB102.DBW44 := FC1010.OUT_I;
+      DB102.DBD40 := FB800.OUT;
+      CALL FC1010 (IN:=IW110, OUT_MIN:=0, OUT_MAX:=100, CFG_ERR:=1, OUT:=#Resultado_R, OUT_I:=DB102.DBW44)
+      CALL FB800, DB531 (IN:=#Resultado_R, VECES:=20.0, PULSO:=M1.3, OUT:=DB102.DBD40)
+NETWORK 21
+      #Resultado_R := FC1010.OUT;
+      DB102.DBW64 := FC1010.OUT_I;
+      DB102.DBD60 := FB800.OUT;
+      CALL FC1010 (IN:=IW114, OUT_MIN:=0, OUT_MAX:=100, CFG_ERR:=1, OUT:=#Resultado_R, OUT_I:=DB102.DBW64)
+      CALL FB800, DB531 (IN:=#Resultado_R, VECES:=20.0, PULSO:=M1.3, OUT:=DB102.DBD60)
+NETWORK 22
+      #Resultado_R := FC1010.OUT;
+      #Resultado_I := FC1010.OUT_I;
+      DB102.DBD80 := FB800.OUT;
+      DB102.DBW84 := FB800.OUT_I;
+      CALL FC1010 (IN:=IW134, OUT_MIN:=0, OUT_MAX:=100, CFG_ERR:=1, OUT:=#Resultado_R, OUT_I:=#Resultado_I)
+      CALL FB800, DB531 (IN:=#Resultado_R, VECES:=20.0, PULSO:=M1.3, OUT:=DB102.DBD80, OUT_I:=DB102.DBW84)
+NETWORK 23
+      #Resultado_R := FC1010.OUT;
+      DB102.DBW104 := FC1010.OUT_I;
+      DB102.DBD100 := FB800.OUT;
+      #Resultado_I := FB800.OUT_I;
+      CALL FC1010 (IN:=IW138, OUT_MIN:=0, OUT_MAX:=100, CFG_ERR:=1, OUT:=#Resultado_R, OUT_I:=DB102.DBW104)
+      CALL FB800, DB531 (IN:=#Resultado_R, VECES:=20.0, PULSO:=M1.3, OUT:=DB102.DBD100, OUT_I:=#Resultado_I)
+NETWORK 24
+      #Resultado_R := FC1010.OUT;
+      DB102.DBW124 := FC1010.OUT_I;
+      DB102.DBD120 := FB800.OUT;
+      CALL FC1010 (IN:=IW142, OUT_MIN:=0, OUT_MAX:=100, CFG_ERR:=1, OUT:=#Resultado_R, OUT_I:=DB102.DBW124)
+      CALL FB800, DB531 (IN:=#Resultado_R, VECES:=20.0, PULSO:=M1.3, OUT:=DB102.DBD120)
+NETWORK 25
+      #Resultado_R := FC1010.OUT;
+      DB102.DBW144 := FC1010.OUT_I;
+      DB102.DBD140 := FB800.OUT;
+      CALL FC1010 (IN:=IW146, OUT_MIN:=0, OUT_MAX:=100, CFG_ERR:=1, OUT:=#Resultado_R, OUT_I:=DB102.DBW144)
+      CALL FB800, DB531 (IN:=#Resultado_R, VECES:=20.0, PULSO:=M1.3, OUT:=DB102.DBD140)
+NETWORK 26
+      #Resultado_R := FC1010.OUT;
+      #Resultado_I := FC1010.OUT_I;
+      DB100.DBD60 := FB800.OUT;
+      DB100.DBW64 := FB800.OUT_I;
+      CALL FC1010 (IN:=IW148, OUT_MIN:=0, OUT_MAX:=-1000, CFG_ERR:=1, OUT:=#Resultado_R, OUT_I:=#Resultado_I)
+      CALL FB800, DB525 (IN:=#Resultado_R, VECES:=20.0, PULSO:=M1.3, OUT:=DB100.DBD60, OUT_I:=DB100.DBW64)
+NETWORK 27
+      #Resultado_R := FC1010.OUT;
+      #Resultado_I := FC1010.OUT_I;
+      DB100.DBD80 := FB800.OUT;
+      DB100.DBW84 := FB800.OUT_I;
+      CALL FC1010 (IN:=IW150, OUT_MIN:=0, OUT_MAX:=-1000, CFG_ERR:=1, OUT:=#Resultado_R, OUT_I:=#Resultado_I)
+      CALL FB800, DB526 (IN:=#Resultado_R, VECES:=20.0, PULSO:=M1.3, OUT:=DB100.DBD80, OUT_I:=DB100.DBW84)
+NETWORK 28
+      DB101.DBD0 := FC1010.OUT;
+      DB101.DBW4 := FC1010.OUT_I;
+      DB101.DBX6.0 := FC1010.ERROR;
+      CALL FC1010 (IN:=0, OUT_MIN:=0, OUT_MAX:=200, CFG_ERR:=1, OUT:=DB101.DBD0, OUT_I:=DB101.DBW4, ERROR:=DB101.DBX6.0)
+NETWORK 29
+      #Resultado_R := FC1010.OUT;
+      DB101.DBW264 := FC1010.OUT_I;
+      DB101.DBD260 := FB800.OUT;
+      CALL FC1010 (IN:=IW164, OUT_MIN:=-80, OUT_MAX:=200, CFG_ERR:=1, OUT:=#Resultado_R, OUT_I:=DB101.DBW264)
+      CALL FB800, DB537 (IN:=#Resultado_R, VECES:=20.0, PULSO:=M1.3, OUT:=DB101.DBD260)
+NETWORK 30
+      #Resultado_R := FC1010.OUT;
+      #Resultado_I := FC1010.OUT_I;
+      DB102.DBD160 := FB800.OUT;
+      DB102.DBW164 := FB800.OUT_I;
+      CALL FC1010 (IN:=IW166, OUT_MIN:=0, OUT_MAX:=100, CFG_ERR:=1, OUT:=#Resultado_R, OUT_I:=#Resultado_I)
+      CALL FB800, DB531 (IN:=#Resultado_R, VECES:=20.0, PULSO:=M1.3, OUT:=DB102.DBD160, OUT_I:=DB102.DBW164)
+NETWORK 31
+      #Resultado_R := FC1010.OUT;
+      DB101.DBW284 := FC1010.OUT_I;
+      DB101.DBD280 := FB800.OUT;
+      DB101.DBW284 := FB800.OUT_I;
+      CALL FC1010 (IN:=IW168, OUT_MIN:=-80, OUT_MAX:=200, CFG_ERR:=1, OUT:=#Resultado_R, OUT_I:=DB101.DBW284)
+      CALL FB800, DB538 (IN:=#Resultado_R, VECES:=20.0, PULSO:=M1.3, OUT:=DB101.DBD280, OUT_I:=DB101.DBW284)   // EN = M2.0 "MRC_OFF"
+NETWORK 32
+      #Resultado_R := FC1010.OUT;
+      #Resultado_I := FC1010.OUT_I;
+      DB102.DBD180 := FB800.OUT;
+      DB102.DBW184 := FB800.OUT_I;
+      CALL FC1010 (IN:=IW170, OUT_MIN:=0, OUT_MAX:=100, CFG_ERR:=1, OUT:=#Resultado_R, OUT_I:=#Resultado_I)
+      CALL FB800, DB532 (IN:=#Resultado_R, VECES:=20.0, PULSO:=M1.3, OUT:=DB102.DBD180, OUT_I:=DB102.DBW184)
+NETWORK 33
+      #Resultado_R := FC1010.OUT;
+      DB101.DBW304 := FC1010.OUT_I;
+      DB101.DBD300 := FB800.OUT;
+      DB101.DBW304 := FB800.OUT_I;
+      CALL FC1010 (IN:=IW172, OUT_MIN:=-80, OUT_MAX:=200, CFG_ERR:=1, OUT:=#Resultado_R, OUT_I:=DB101.DBW304)
+      CALL FB800, DB539 (IN:=#Resultado_R, VECES:=20.0, PULSO:=M1.3, OUT:=DB101.DBD300, OUT_I:=DB101.DBW304)
+NETWORK 34
+      #Resultado_R := FC1010.OUT;
+      #Resultado_I := FC1010.OUT_I;
+      DB102.DBD200 := FB800.OUT;
+      DB102.DBW204 := FB800.OUT_I;
+      CALL FC1010 (IN:=IW174, OUT_MIN:=0, OUT_MAX:=100, CFG_ERR:=1, OUT:=#Resultado_R, OUT_I:=#Resultado_I)
+      CALL FB800, DB533 (IN:=#Resultado_R, VECES:=20.0, PULSO:=M1.3, OUT:=DB102.DBD200, OUT_I:=DB102.DBW204)
+NETWORK 35
+      #Resultado_R := FC1010.OUT;
+      DB101.DBW324 := FC1010.OUT_I;
+      DB101.DBD320 := FB800.OUT;
+      DB101.DBW324 := FB800.OUT_I;
+      CALL FC1010 (IN:=IW176, OUT_MIN:=-80, OUT_MAX:=200, CFG_ERR:=1, OUT:=#Resultado_R, OUT_I:=DB101.DBW324)
+      CALL FB800, DB540 (IN:=#Resultado_R, VECES:=20.0, PULSO:=M1.3, OUT:=DB101.DBD320, OUT_I:=DB101.DBW324)
+NETWORK 36
+      #Resultado_R := FC1010.OUT;
+      #Resultado_I := FC1010.OUT_I;
+      DB102.DBD220 := FB800.OUT;
+      DB102.DBW224 := FB800.OUT_I;
+      CALL FC1010 (IN:=IW178, OUT_MIN:=0, OUT_MAX:=100, CFG_ERR:=1, OUT:=#Resultado_R, OUT_I:=#Resultado_I)
+      CALL FB800, DB534 (IN:=#Resultado_R, VECES:=20.0, PULSO:=M1.3, OUT:=DB102.DBD220, OUT_I:=DB102.DBW224)
+NETWORK 37
+      #Resultado_R := FC1010.OUT;
+      #Resultado_I := FC1010.OUT_I;
+      DB100.DBX106.0 := FC1010.ERROR;
+      DB100.DBD100 := FB800.OUT;
+      DB100.DBW104 := FB800.OUT_I;
+      CALL FC1010 (IN:=IW180, OUT_MIN:=0, OUT_MAX:=-1000, CFG_ERR:=1, OUT:=#Resultado_R, OUT_I:=#Resultado_I, ERROR:=DB100.DBX106.0)
+      CALL FB800, DB535 (IN:=#Resultado_R, VECES:=20.0, PULSO:=M1.3, OUT:=DB100.DBD100, OUT_I:=DB100.DBW104)
+NETWORK 38
+      #Resultado_R := FC1010.OUT;
+      #Resultado_I := FC1010.OUT_I;
+      DB100.DBD120 := FB800.OUT;
+      DB100.DBW124 := FB800.OUT_I;
+      CALL FC1010 (IN:=IW182, OUT_MIN:=0, OUT_MAX:=-1000, CFG_ERR:=1, OUT:=#Resultado_R, OUT_I:=#Resultado_I)
+      CALL FB800, DB536 (IN:=#Resultado_R, VECES:=20.0, PULSO:=M1.3, OUT:=DB100.DBD120, OUT_I:=DB100.DBW124)
+NETWORK 39
+      #Resultado_R := FC1010.OUT;
+      DB101.DBW344 := FC1010.OUT_I;
+      DB101.DBD340 := FB800.OUT;
+      DB101.DBW344 := FB800.OUT_I;
+      CALL FC1010 (IN:=IW184, OUT_MIN:=0, OUT_MAX:=400, CFG_ERR:=1, OUT:=#Resultado_R, OUT_I:=DB101.DBW344)
+      CALL FB800, DB541 (IN:=#Resultado_R, VECES:=20.0, PULSO:=M1.3, OUT:=DB101.DBD340, OUT_I:=DB101.DBW344)
+NETWORK 40
+      #Resultado_R := FC1010.OUT;
+      DB101.DBW364 := FC1010.OUT_I;
+      DB101.DBD360 := FB800.OUT;
+      CALL FC1010 (IN:=IW186, OUT_MIN:=0, OUT_MAX:=400, CFG_ERR:=1, OUT:=#Resultado_R, OUT_I:=DB101.DBW364)
+      CALL FB800, DB542 (IN:=#Resultado_R, VECES:=20.0, PULSO:=M1.3, OUT:=DB101.DBD360)
+NETWORK 41
+NETWORK 42
+      #Resultado_R := FC1010.OUT;
+      DB101.DBW224 := FC1010.OUT_I;
+      CALL FC1010 (IN:=IW152, OUT_MIN:=0, OUT_MAX:=400, CFG_ERR:=1, OUT:=#Resultado_R, OUT_I:=DB101.DBW224)
+NETWORK 43
+NETWORK 44
+      #Resultado_R := FC1010.OUT;
+      DB101.DBW104 := FC1010.OUT_I;
+      CALL FC1010 (IN:=IW120, OUT_MIN:=0, OUT_MAX:=400, CFG_ERR:=1, OUT:=#Resultado_R, OUT_I:=DB101.DBW104)
+NETWORK 45
+BLOCK FC191 "91 - (Anulado) REG. MOT. DILUCION RECUP."
+NETWORK 1
+NETWORK 1   // (1.1 / 2.1)
+NETWORK 1   // (2.1 / 2.1)
+NETWORK 2
+BLOCK FC192 "92 - (Anulado) VENT. RECUP. IMPULSION HORNO"
+NETWORK 1
+BLOCK OB1 "OB1"
+NETWORK 1
+      L #OB1_PREV_CYCLE
+      T "PLC_SCN" //Tiempo en milisegundos de cada scan
+      A "Clock_100mseg"
+      FP "AFP_100mseg"
+      = "FP_100mseg" //Flancos de 200 mseg
+      A "Clock_200mseg"
+      FP "AFP_200mseg"
+      = "FP_200mseg" //Flancos de 200 mseg
+      A "Clock_500mseg"
+      FP "AFP_500mseg"
+      = "FP_500mseg" //Flancos de 500 mseg
+      A "Clock_1seg"
+      FP "AFP_1seg"
+      = "FP_1seg" //Flancos de 1 seg para temporizadores internos de FB/FC de 0 a 32767 segundos
+      CLR //Limpiar RLO, sino afecta al siguiente segmento
+NETWORK 2
+      CALL "01 - INICIO" //Generacion de constantes y parametros base
+      CALL "02 - ALARMAS"
+      CALL "02 - ALR_SONDAS"
+      CALL "90 - (Anulado) AVISOS"
+      CALL "04 - ANALOGICAS"
+      CALL "09 - PRM_RGL"
+      // CALL "06 - AUTO_ARRAQUE"
+      // CALL "91 - S_RM_DIL_RCP"
+      // CALL "92 - S_VT_RCP_IMP_H"
+      // Secadero 3
+      CALL "30 - S3 - VENT. EXTRACION 1, 2 y 3"
+      CALL "31 - S3 - VENT. IMPULSION 1 y 2"
+      CALL "32 - S3 - VENT. RECIRCULACION 1 y 2"
+      CALL "33 - S3 - PERMISO MARCHA VENAS"
+      CALL "34 - S3 - VENA AIRE 1 - IMPULSIÓN"
+      CALL "35 - S3 - VENA AIRE 2 - IMPULSIÓN"
+      CALL "36 - S3 - VENA AIRE 3 - RECIRCULACIÓN"
+      // CALL "37 - S3 - ELECTROVÁLVULAS AIRE HORNO (Anulado)"
+      // CALL "38 - S3 - VENT. IMPULSIÓN RECUPERACION HORNO (Anulado)"
+      // Secadero 2
+      CALL "24 - S2 - VENA AIRE 1 - IMPULSION"
+      CALL "25 - S2 - VENA AIRE 2 - IMPULSIÓN"
+      CALL "26 - S2 - VENA AIRE 3 - RECIRCULACIÓN"
+      CALL "23 - S2 - PERMISO MARCHA VENAS"
+      CALL "20 - S2 - VENT. EXTRACION 1, 2 y 3"
+      CALL "21 - S2 - VENT. IMPULSION 1 y 2"
+      CALL "22 - S2 - VENT. RECIRCULACION 1 y 2"
+      ////MODBUS TCP
+      CALL "COMM_MODBUS _TCP"
+      // Secadero 1
+      CALL "10 - S1 - VENT. EXTRACION 1, 2 y 3"
+      CALL "11 - S1 - VENT. IMPULSION 1 y 2"
+      CALL "13 - S1 - PERMISO MARCHA VENAS"
+      CALL "14 - S1 - VENA AIRE 1 - IMPULSION"
+      CALL "15 - S1 - VENA AIRE 2 - IMPULSIÓN"
+      CALL "16 - S1 - VENA AIRE 3 - RECIRCULACIÓN"
+      CALL "12 - S1 - VENT. RECIRCULACION 1 y 2"
+NETWORK 3
+      A "CICLO_INI"
+      R "CICLO_INI"
+NETWORK 4
+      BE
+BLOCK OB80 "CYCL_FLT"
+NETWORK 1
+      CLR
+      = "OBs_OK"
+BLOCK OB82 "I/O_FLT1"
+NETWORK 1
+      CLR
+      = "OBs_OK"
+BLOCK OB86 "RACK_FLT"
+NETWORK 1
+      CLR
+      = "OBs_OK"
+BLOCK OB100 "COMPLETE RESTART"
+NETWORK 1
+      AN "CICLO_INI"
+      S "CICLO_INI"
+NETWORK 2
+      AN "OBs_OK"
+      S "OBs_OK"
+BLOCK OB121 "PROG_ERR"
+NETWORK 1
+BLOCK OB122 "MOD_ERR"
+NETWORK 1
+      CLR
+      = "OBs_OK"
+BLOCK DB24 "DB_MODBUSTCP_CONNECT"
+BLOCK DB25 "MB8READ"
+BLOCK DB992 "S_VT_RCP_IMP_H"
+BLOCK DB1021 "S1_VT_IMP_1"
+BLOCK DB1022 "S1_VT_IMP_2"
+BLOCK DB1031 "S1_VT_RCP_IMP"
+BLOCK DB1050 "S1_VT_RCL"
+BLOCK DB1051 "S1_VT_RCL_1"
+BLOCK DB1052 "S1_VT_RCL_2"
+BLOCK DB1060 "S1_VT_EXT"
+BLOCK DB1061 "S1_VT_EXT_1"
+BLOCK DB1062 "S1_VT_EXT_2"
+BLOCK DB1063 "S1_VT_EXT_3"
+BLOCK DB10050 "S1_VT_RCL_INS"
+BLOCK DB2021 "S2_VT_IMP_1"
+BLOCK DB2022 "S2_VT_IMP_2"
+BLOCK DB2031 "S2_VT_RCP_IMP"
+BLOCK DB2050 "S2_VT_RCL"
+BLOCK DB2051 "S2_VT_RCL_1"
+BLOCK DB2052 "S2_VT_RCL_2"
+BLOCK DB2060 "S2_VT_EXT"
+BLOCK DB2061 "S2_VT_EXT_1"
+BLOCK DB2062 "S2_VT_EXT_2"
+BLOCK DB2063 "S2_VT_EXT_3"
+BLOCK DB3021 "S3_VT_IMP_1"
+BLOCK DB3022 "S3_VT_IMP_2"
+BLOCK DB3031 "S3_VT_RCP_IMP"
+BLOCK DB3050 "S3_VT_RCL"
+BLOCK DB3051 "S3_VT_RCL_1"
+BLOCK DB3052 "S3_VT_RCL_2"
+BLOCK DB3060 "S3_VT_EXT"
+BLOCK DB3061 "S3_VT_EXT_1"
+BLOCK DB3062 "S3_VT_EXT_2"
+BLOCK DB3063 "S3_VT_EXT_3"
+BLOCK DB1211 "S1_VA1"
+BLOCK DB1212 "S1_VA2"
+BLOCK DB1213 "S1_VA3"
+BLOCK DB1221 "S2_VA1"
+BLOCK DB1222 "S2_VA2"
+BLOCK DB1223 "S2_VA3"
+BLOCK DB1231 "S3_VA1"
+BLOCK DB1232 "S3_VA2"
+BLOCK DB1233 "S3_VA3"
+BLOCK DB1291 "S3_VA1_INS"
+BLOCK DB1292 "S3_VA2_INS"
+BLOCK DB1293 "S3_VA3_INS"
+BLOCK DB991 "S_RM_DIL_RCP"
+BLOCK DB10111 "S_RM_DIL_RCP_INS"
+BLOCK DB100 "PRES"
+BLOCK DB101 "TEMP"
+BLOCK DB102 "HUM"
+BLOCK DB500 "Filtra_P_IMP_INS"
+BLOCK DB501 "Filtra_H_S1_1_INS"
+BLOCK DB502 "Filtra_H_S1_2_INS"
+BLOCK DB503 "Filtra_H_S1_3_INS"
+BLOCK DB504 "Filtra_H_S1_4_INS"
+BLOCK DB505 "Filtra_P _S1_1_INS"
+BLOCK DB506 "Filtra_P_S1_2_INS"
+BLOCK DB507 "Filtra_T_S1_1_INS"
+BLOCK DB508 "Filtra_T_S1_2_INS"
+BLOCK DB509 "Filtra_T_S1_3_INS"
+BLOCK DB510 "Filtra_T_S1_4_INS"
+BLOCK DB521 "Filtra_H_S2_1_INS"
+BLOCK DB522 "Filtra_H_S2_2_INS"
+BLOCK DB523 "Filtra_H_S2_3_INS"
+BLOCK DB524 "Filtra_H_S2_4_INS"
+BLOCK DB525 "Filtra_P_S2_1_INS"
+BLOCK DB526 "Filtra_P_S2_2_INS"
+BLOCK DB527 "Filtra_T_S2_1_INS"
+BLOCK DB528 "Filtra_T_S2_2_INS"
+BLOCK DB529 "Filtra_T_S2_3_INS"
+BLOCK DB530 "Filtra_T_S2_4_INS"
+BLOCK DB531 "Filtra_H_S3_1_INS"
+BLOCK DB532 "Filtra_H_S3_2_INS"
+BLOCK DB533 "Filtra_H_S3_3_INS"
+BLOCK DB534 "Filtra_H_S3_4_INS"
+BLOCK DB535 "Filtra_P_S3_1_INS"
+BLOCK DB536 "Filtra_P_S3_2_INS"
+BLOCK DB537 "Filtra_T_S3_1_INS"
+BLOCK DB538 "Filtra_T_S3_2_INS"
+BLOCK DB539 "Filtra_T_S3_3_INS"
+BLOCK DB540 "Filtra_T_S3_4_INS"
+BLOCK DB541 "Filtra_T_S3_IMP_INS"
+BLOCK DB542 "Filtra_T_S3_RCL_INS"
+BLOCK DB3 "Curva_Datos"
+BLOCK DB10 "ALR"
+BLOCK DB11 "AVI"
+BLOCK DB12 "CONT_GAS"
+BLOCK DB20 "Date_Time"
+BLOCK DB7 "S1_CONT_GAS_INS"
+BLOCK DB23 "S2_CONT_GAS_INS"
+BLOCK DB27 "S3_CONT_GAS_INS"
+BLOCK DB28 "GESTION_ALR_TEST_INS"
+BLOCK DB1000 "BASE_INS"
+BLOCK DB1001 "GEST_ALR_INS"
+BLOCK DB1002 "S1_AUTOARR_INS"
+BLOCK DB1003 "S2_AUTOARR_INS"
+BLOCK DB1004 "S3_AUTOARR_INS"
+BLOCK DB1311 "S3_YV_AIRE_H"
+BLOCK DB44 "cvS"
+BLOCK FB1 "VT_FIJO"
+NETWORK 1
+      #FB1.VT_RDY := #FB1.SCA_ON AND NOT #FB1.SCA_OFF AND NOT #FB1.aQM_VT;
+NETWORK 2
+      #FB1.VT_ON := (#FB1.VT_RDY AND #FB1.CFM_POT AND #FB1.AUTORUN AND #FB1.PRM_VT OR #FB1.VT_RDY AND #FB1.CFM_POT AND #FB1.FRZ_PRM_VT) AND #FB1.CFM_VT;
+      #FB1.MARCHA_VT := #FB1.VT_RDY AND #FB1.CFM_POT AND #FB1.AUTORUN AND #FB1.PRM_VT OR #FB1.VT_RDY AND #FB1.CFM_POT AND #FB1.FRZ_PRM_VT;
+NETWORK 3
+      #FB1.aCFM_VT := ?;
+NETWORK 4
+      #FB1.aQM_VT := #FB1.QM_VT;
+BLOCK FB4 "GESTION_ALR"
+NETWORK 1
+      #ALR_NEW := FALSE;
+      IF #PUN_ALR > 30 THEN
+      #PUN_ALR :=1;
+      #ACT_PIL := #ALR_EXIST;
+      #ALR_EXIST := FALSE;
+      END_IF;
+      (* Existencia de una alarma, activar piloto alarmas *)
+      IF #GRUAL[#PUN_ALR] > 0 THEN
+      #ACT_PIL := TRUE;
+      #ALR_EXIST := TRUE;
+      END_IF;
+      (* Después de 30 scans si existe alguna alarma activamos salida*)
+      IF #PUN_ALR = 30 AND #ALR_EXIST = TRUE THEN
+      #HAY_ALR := TRUE;
+      END_IF;
+      IF #PUN_ALR = 30 AND #ALR_EXIST = FALSE THEN
+      #HAY_ALR := FALSE;
+      END_IF;
+      (* Nueva alarma, activar bocina *)
+      IF (#GRUAL[#PUN_ALR] AND #MASC_GRUAL[#PUN_ALR]) > 0 THEN
+      #ALR_NEW:=TRUE;
+      END_IF;
+      #MASC_GRUAL[#PUN_ALR] := NOT #GRUAL[#PUN_ALR];(* Generación de la mascara del grupo de alarmas *)
+      #PUN_ALR := #PUN_ALR + 1;(* Incremento del puntero *)
+NETWORK 2
+NETWORK 3
+      IF #FB4.PALARM THEN RESET #FB4.ACT_BOC;
+      IF #FB4.ALR_NEW THEN SET #FB4.ACT_BOC;
+NETWORK 4
+      #FB4.BOCINA := #FB4.INT_LENT AND #FB4.ACT_BOC;
+      #FB4.PILOTO := #FB4.INT_LENT AND #FB4.ACT_PIL;
+BLOCK FB8 "Counter GAS"
+NETWORK 1
+NETWORK 2
+      IF #"RelationPulses >= None AND None >= None THEN #PartialCounter := MOVE(0);
+      IF #"RelationPulses < None AND #FB8.R_TRIG_IN.Q THEN #PulsesToInc := Auto(1.0, 1.0);
+      IF ? THEN #CurrentCounter := Auto(#CurrentCounter, #PulsesToInc);
+NETWORK 3
+      TIMER #FB8.New_Day P  WHEN ?;
+NETWORK 4
+      IF #New_Day THEN
+      FOR #Indice := 29 TO 1 BY -1 DO
+      #Hist_Counter[#Indice] := #Hist_Counter[#Indice - 1];
+      #Hist_Date[#Indice] := #Hist_Date[#Indice - 1];
+      END_FOR;
+      #Hist_Counter[0] := #CurrentCounter;
+      #Hist_Date[0] := #Data_time;
+      #CurrentCounter := 0;
+      END_IF;
+NETWORK 5
+      IF #FB8.ResetCounter THEN #CurrentCounter := MOVE(0);
+BLOCK FB500 "VT_VAR"
+      (* Ventilador en automatico *)
+      IF #SCA_MAN THEN #M_VT_AUT := 0;
+      ELSIF #SCA_AUT AND NOT #AFL_SCA_AUT THEN #M_VT_AUT := 1;
+      END_IF;
+      #VT_AUT := #M_VT_AUT OR #SEL_AUT;
+      #AFL_SCA_AUT := #SCA_AUT; //Auxiliar generar flancos
+      (* Ventilador preparado *)
+      IF (#PUL_OFF OR #SCA_OFF OR #QM_VT)THEN #VT_RDY := 0;
+      ELSIF (#PUL_ON AND NOT #AFL_PUL_ON) OR (#SCA_ON AND NOT #AFL_SCA_ON) THEN #VT_RDY := 1;
+      END_IF;
+      (* Ventilador en marcha *)
+      IF NOT #VT_RDY OR NOT #CFM_POT OR (NOT #AUTORUN AND #AFL_AUTORUN) THEN #M_VT_ON := 0;
+      ELSIF (#PUL_ON AND NOT #AFL_PUL_ON) OR (#SCA_ON AND NOT #AFL_SCA_ON) OR (#AUTORUN AND NOT #AFL_AUTOR-
+      END_IF;
+      #VT_ON := #M_VT_ON AND (#PRM_MOT_AUT OR NOT #VT_AUT);
+      #AFL_PUL_ON := #PUL_ON; //Auxiliares generar flancos
+      #AFL_SCA_ON := #SCA_ON;
+      #AFL_AUTORUN := #AUTORUN;
+      (* Permiso para que el PID regule *)
+      #PRM_PID := #VT_ON AND #VT_AUT AND #PRM_RGL;
+      (* Conversion consigna entero a real *)
+      (* classic code: IF #DIV_I_R = 0.0 THEN*)
+      IF #DIV_I_R = REAL#0.0 THEN #CSG_CTRL_Real := #CSG_CTRL_R;
+      ELSE #CSG_CTRL_Real := #CSG_CTRL / #DIV_I_R;
+      END_IF;
+      #DIF_CTRL_R := #CSG_CTRL_Real - #LEC_CTRL_R; //Diferencia entre consigna y lectura de control
+      #DIF_CTRL_ABS := ABS(#DIF_CTRL_R); //Valor absoluto de la diferencia
+      (* Conversion ganancia en % INT a REAL con signo dependiendo de PID_INV *)
+      IF NOT #PID_INV THEN #PID_GAIN_SGN := #PID_GAIN / 100;
+      ELSE #PID_GAIN_SGN := - #PID_GAIN / 100;
+      END_IF;
+      (* Correccion de PID_YMIN con el valor minimo admisible *)
+      #PID_YMIN_CORR := MIN (IN1:= MAX(IN1:= #PID_YMIN, IN2:= #CSG_MIN_01Hz), IN2:= #PID_YMAX);
+      (* Correccion de la consigna de control con la banda muerta para disminuir en este valor el error evaluado por el PID
+      IF #DIF_CTRL_ABS < #PID_DBAN THEN #CSG_CTRL_DBAN := #LEC_CTRL_R;
+      ELSIF #DIF_CTRL_R > 0 THEN #CSG_CTRL_DBAN := #CSG_CTRL_Real - #PID_DBAN;
+      ELSIF #DIF_CTRL_R < 0 THEN #CSG_CTRL_DBAN := #CSG_CTRL_Real + #PID_DBAN;
+      END_IF;
+      #PID_ERR_DBAN := #CSG_CTRL_DBAN - #LEC_CTRL_R; //Error evaluado por el PID corregido con la banda muerta
+      #PID_ERR_ABS := ABS(#PID_ERR_DBAN); //Error evaluado por el PID corregido con la banda muerta (valor absolu-
+      (* Correccion proporcional de la ganancia por limite de correccion *)
+      IF #PID_ERR_ABS > #PID_PBAN AND #PID_PBAN > 0 THEN #PID_GAIN_CORR := #PID_GAIN_SGN * #PID_PBAN / #PID_ERR_ABS;
+      ELSE #PID_GAIN_CORR := #PID_GAIN_SGN;
+      END_IF;
+      (* Carga de la consigna manual *)
+      IF #CSGM_01Hz <> #CSG_01HZ_I AND NOT #VT_AUT THEN #CSG_01HZ_YMAN := MAX(IN1:= #CSGM_01Hz, IN2:= #CSG_MIN_01Hz);
+      ELSIF #VT_AUT THEN #CSG_01HZ_YMAN := #PID_OUTY;
+      END_IF;
+      (* Generar base de tiempo de 1000 mseg compensada *)
+      IF #ACU_BASE_PID > 1000 THEN #ACU_BASE_PID := #ACU_BASE_PID - 1000;
+      ELSE #ACU_BASE_PID := #ACU_BASE_PID + #PLC_SCN;
+      END_IF;
+      (* Calculo del PID. Este calculo se efectua una vez por segundo para el automatico *)
+      IF #ACU_BASE_PID > 1000 AND #PRM_PID AND NOT #FRZ_SLA THEN
+      (* classic code: #PID_OUTY := #PID_OUTY_SCN + (#PID_GAIN_CORR * (#PID_ERR_DBAN + #PID_ERR_SCN) / (120.0 *
+      #PID_OUTY := #PID_OUTY_SCN + (#PID_GAIN_CORR * (#PID_ERR_DBAN + #PID_ERR_SCN) / (REAL#120.0 * #PID_TI));
+      ELSIF NOT #VT_AUT THEN #PID_OUTY := #CSG_01HZ_YMAN;
+      END_IF;
+      (* Acotado por YMIN e YMAX en automatico *)
+      IF #VT_AUT THEN
+      IF #PID_YMIN_CORR > #PID_OUTY THEN #PID_OUTY := #PID_YMIN_CORR;
+      ELSIF #PID_YMAX < #PID_OUTY THEN #PID_OUTY := #PID_YMAX;
+      END_IF;
+      END_IF;
+      (* Seleccion frecuencia a aplicar al variador *)
+      IF #VT_ON AND #VT_AUT AND NOT #FRZ_SLA THEN #CSG_01HZ_I := REAL_TO_INT(#PID_OUTY);
+      ELSE #CSG_01HZ_I := REAL_TO_INT(#CSG_01HZ_YMAN);
+      END_IF;
+      (*Selección de consigna Esclava si se ha forzado*)
+      IF #FRZ_SLA AND #VT_AUT THEN
+      #CSG_01HZ_I := #CSG_SLA;
+      END_IF;
+      (* Copiar valor a la consigna manual para su seguimiento *)
+      #CSGM_01Hz := #CSG_01HZ_I;
+      (* Forzado al minimo en automatico y manual *)
+      IF (#VT_AUT AND #FRZ_MIN_AUT) OR (NOT #VT_AUT AND #FRZ_MIN_MAN) THEN #CSG_01HZ := REAL_TO_INT(#PID_YMIN_CORR);
+      ELSE #CSG_01HZ := #CSG_01HZ_I;
+      END_IF;
+      (* Guardar valores de calculo *)
+      #PID_OUTY_SCN := #PID_OUTY; //Guardar el valor actual del PID
+      #PID_ERR_SCN := #PID_ERR_DBAN; //Guardar el valor actual del error
+      (* Señalización PID *)
+      #PID_INC := #PRM_PID AND ((#PID_ERR_DBAN >= 0 AND #PID_GAIN_SGN > 0) OR (#PID_ERR_DBAN <= 0 AND #PID_GAIN_SGN < 0));
+      #PID_DEC := #PRM_PID AND ((#PID_ERR_DBAN >= 0 AND #PID_GAIN_SGN < 0) OR (#PID_ERR_DBAN <= 0 AND #PID_GAIN_SGN > 0));
+      (* Alarma limite superior *)
+      IF #LEC_CTRL_R <= (#CSG_CTRL_Real + #LIM_SUP_INC) OR NOT #VT_ON OR NOT #VT_AUT THEN
+      #ACU_LIM_SUP := 0;
+      ELSIF #ACU_LIM_SUP < 10000 THEN #ACU_LIM_SUP := #ACU_LIM_SUP + #PLC_SCN;
+      END_IF;
+      #aLIM_SUP := #ACU_LIM_SUP >= 10000;
+      (* Alarma limite inferior *)
+      IF #LEC_CTRL_R >= (#CSG_CTRL_Real - #LIM_INF_DEC) OR NOT #VT_ON OR NOT #VT_AUT THEN
+      #ACU_LIM_INF := 0;
+      ELSIF #ACU_LIM_INF < 10000 THEN #ACU_LIM_INF := #ACU_LIM_INF + #PLC_SCN;
+      END_IF;
+      #aLIM_INF := #ACU_LIM_INF >= 10000;
+      (* Alarma termico o fallo variador *)
+      #aQUM_VT := #QM_VT OR #QUM_VT;
+BLOCK FB700 "RMs"
+      #CSG_0100_SLA:=INT_TO_REAL(#CSG_SLA);
+      (* Registro en automatico *)
+      IF #SCA_MAN THEN #M_REG_AUT := 0;
+      ELSIF #SCA_AUT AND NOT #AFL_SCA_AUT THEN #M_REG_AUT := 1;
+      END_IF;
+      #AUT := #M_REG_AUT OR #SEL_AUT;
+      #AFL_SCA_AUT := #SCA_AUT; //Auxiliar generar flancos
+      (* Registro preparado *)
+      IF (#PUL_OFF OR #SCA_OFF) AND NOT #SEL_ON OR #aQM THEN #RDY := 0;
+      ELSIF (#PUL_ON AND NOT #AFL_PUL_ON) OR (#SCA_ON AND NOT #AFL_SCA_ON) OR (#SEL_ON AND NOT #aQM) THEN #RDY := 1;
+      END_IF;
+      (* Registro en marcha *)
+      #ON := #RDY AND #CFM_POT AND NOT #ALR_REG AND((#SCA_AUT AND #AUTORUN)OR( NOT #SCA_AUT));
+      #AFL_PUL_ON := #PUL_ON; //Auxiliares generar flancos
+      #AFL_SCA_ON := #SCA_ON;
+      (* Calibrado de las posiciones 0% y 100% *)
+      IF (#SetRstCal_0 AND NOT #AFL_SR_Cal_0) AND #Pos_0_Cal THEN #Pos_0_Cal := 0;
+      ELSIF #SCLinmin > #LEC_MIN_POS OR (#SetRstCal_0 AND NOT #AFL_SR_Cal_0) THEN #Pos_0_Cal := 1;
+      END_IF;
+      #AFL_SR_Cal_0 := #SetRstCal_0; //Auxiliar generar flanco
+      IF (#SetRstCal_100 AND NOT #AFL_SR_Cal_100) AND #Pos_100_Cal THEN #Pos_100_Cal := 0;
+      ELSIF #SCLinmax < #LEC_MAX_POS OR (#SetRstCal_100 AND NOT #AFL_SR_Cal_100) THEN #Pos_100_Cal := 1;
+      END_IF;
+      #AFL_SR_Cal_100 := #SetRstCal_100; //Auxiliar generar flanco
+      (* Valores escalado *)
+      IF NOT #Pos_0_Cal THEN #SCLinmin := #LEC_MIN_POS;
+      END_IF;
+      #SCL_POS_inmin := #SCLinmin;
+      IF NOT #Pos_100_Cal THEN #SCLinmax := #LEC_MAX_POS;
+      END_IF;
+      #SCL_POS_inmax := #SCLinmax;
+      (* Lectura de la posicion del registro *)
+      IF NOT #ECH_LEC_POS THEN
+      IF #Set_0 AND NOT #Pos_0_Cal THEN #SCLinmin := #LEC_POS_ANA;
+      END_IF;
+      IF #Set_100 AND NOT #Pos_100_Cal THEN #SCLinmax := #LEC_POS_ANA;
+      END_IF;
+      (* classic code: #POS_0100_R := 100.0 * (#LEC_POS_ANA - #SCL_POS_inmin) / (#SCL_POS_inmax - #SCL_POS_inmin);*)
+      #POS_0100_R := REAL#100.0 * (#LEC_POS_ANA - #SCL_POS_inmin) / (#SCL_POS_inmax - #SCL_POS_inmin);
+      ELSE (* classic code: #POS_0100_R := 0.0;*)
+      #POS_0100_R := REAL#0.0;
+      END_IF;
+      #POS_0100_I := REAL_TO_INT(#POS_0100_R); //Conversion a entero
+      #POS_SCN := #POS_0100_I; //Guardar valor
+      #POS_ANA := #LEC_POS_ANA; //Posicion a Scada
+      (* Permiso para que el PID regule *)
+      #PERM_PID := #ON AND #AUT AND #PRM_RGL;
+      (* Conversion consigna entero a real *)
+      (* classic code: IF #DIV_I_R = 0.0 THEN*)
+      IF #DIV_I_R = REAL#0.0 THEN #CSG_CTRL := #CSG_CTRL_R;
+      ELSE #CSG_CTRL := #CSG_CTRL_I / #DIV_I_R;
+      END_IF;
+      #DIF_CTRL := #CSG_CTRL - #LEC_CTRL; //Diferencia entre consigna y lectura de control
+      #DIF_CTRL_ABS := ABS(#DIF_CTRL); //Valor absoluto de la diferencia
+      (* Conversion ganancia en % INT a REAL con signo dependiendo de PID_INV *)
+      IF NOT #PID_INV THEN #PID_GAIN_SGN := #PID_GAIN / 100;
+      ELSE #PID_GAIN_SGN := - #PID_GAIN / 100;
+      END_IF;
+      (* Correccion de PID_YMIN *)
+      #PID_YMIN := MIN (IN1:= #PID_YMIN, IN2:= #PID_YMAX);
+      (* Correccion de la consigna de control con la banda muerta para disminuir en este valor el error evaluado por el PID
+      IF #DIF_CTRL_ABS < #PID_DBAN THEN #CSG_CTRL_DBAN := #LEC_CTRL;
+      ELSIF #DIF_CTRL > 0 THEN #CSG_CTRL_DBAN := #CSG_CTRL - #PID_DBAN;
+      ELSIF #DIF_CTRL < 0 THEN #CSG_CTRL_DBAN := #CSG_CTRL + #PID_DBAN;
+      END_IF;
+      #PID_ERR_DBAN := #CSG_CTRL_DBAN - #LEC_CTRL; //Error evaluado por el PID corregido con la banda muerta
+      #PID_ERR_ABS := ABS(#PID_ERR_DBAN); //Error evaluado por el PID corregido con la banda muerta (valor absolu-
+      (* Correccion proporcional de la ganancia por limite de correccion *)
+      IF #PID_ERR_ABS > #PID_PBAN AND #PID_PBAN > 0 THEN #PID_GAIN_CORR := #PID_GAIN_SGN * #PID_PBAN / #PID_ERR_ABS;
+      ELSE #PID_GAIN_CORR := #PID_GAIN_SGN;
+      END_IF;
+      (* Carga de la consigna manual *)
+      IF #CSGM_0100 <> #CSG_0100_I AND NOT #AUT THEN #CSG_0100_YMAN := #CSGM_0100;
+      ELSIF #AUT THEN #CSG_0100_YMAN := #PID_OUTY;
+      END_IF;
+      (* Generar base de tiempo de 1000 mseg compensada *)
+      IF #ACU_BASE_PID > 1000 THEN #ACU_BASE_PID := #ACU_BASE_PID - 1000;
+      ELSE #ACU_BASE_PID := #ACU_BASE_PID + #PLC_SCN;
+      END_IF;
+      (* Calculo del PID. Este calculo se efectua una vez por segundo para el automatico *)
+      IF #ACU_BASE_PID > 1000 AND #PERM_PID AND NOT #FRZ_SLA THEN
+      (* classic code: #PID_OUTY := #PID_OUTY_SCN + (#PID_GAIN_CORR * (#PID_ERR_DBAN + #PID_ERR_SCN) / (120.0 *
+      #PID_OUTY := #PID_OUTY_SCN + (#PID_GAIN_CORR * (#PID_ERR_DBAN + #PID_ERR_SCN) / (REAL#120.0 * #PID_TI));
+      ELSIF NOT #AUT THEN #PID_OUTY := #CSG_0100_YMAN;
+      END_IF;
+      (* Acotado por YMIN e YMAX en automatico *)
+      IF #AUT THEN
+      IF #PID_YMIN > #PID_OUTY THEN #PID_OUTY := #PID_YMIN;
+      ELSIF #PID_YMAX < #PID_OUTY THEN #PID_OUTY := #PID_YMAX;
+      END_IF;
+      END_IF;
+      (* Seleccion posicion a aplicar al registro *)
+      IF #ON AND #AUT AND NOT #FRZ_SLA THEN #CSG_0100_PID := #PID_OUTY;
+      ELSE #CSG_0100_PID := #CSG_0100_YMAN;
+      END_IF;
+      (*Selección de consigna Esclava si se ha forzado*)
+      IF #FRZ_SLA AND #AUT THEN #CSG_0100_PID :=#CSG_0100_SLA;
+      END_IF;
+      (* Copiar valor a la consigna manual para su seguimiento *)
+      #CSG_0100_I := REAL_TO_INT(#CSG_0100_PID);
+      #CSGM_0100 := #CSG_0100_I;
+      (* Forzado al minimo en automatico y manual *)
+      IF (#AUT AND #FRZ_MIN_AUT) OR (NOT #AUT AND #FRZ_MIN_MAN) THEN #CSG_0100_R := #PID_YMIN_CORR;
+      ELSE #CSG_0100_R := #CSG_0100_PID;
+      END_IF;
+      #CSG_0100 := REAL_TO_INT(#CSG_0100_R);
+      (* Guardar valores de calculo *)
+      #PID_OUTY_SCN := #PID_OUTY; //Guardar el valor actual del PID
+      #PID_ERR_SCN := #PID_ERR_DBAN; //Guardar el valor actual del error
+      (* Abrir/Cerrar Manual *)
+      #MAN_ABR_REG := NOT #AUT AND #MABR AND NOT #MCER;
+      #MAN_CER_REG := NOT #AUT AND #MCER AND NOT #MABR;
+      IF #MAN_ABR_REG OR #MAN_CER_REG THEN
+      #CSG_0100_R := #POS_0100_R;
+      #CSGM_0100 := #POS_0100_I;
+      END_IF;
+      (* Comparar consigna con posicion registro *)
+      (* classic code: #DBAND := MAX(IN1 := 0.5, IN2 := DINT_TO_REAL (ABS(#DBAN_POS)));*)
+      #DBAND := MAX(IN1 := REAL#1.5, IN2 := DINT_TO_REAL (ABS(#DBAN_POS)));
+      #HYST := ABS(#HYS_POS);
+      IF #HYST > #DBAND THEN
+      #HYST := #DBAND;
+      END_IF;
+      IF (ABS(#CSG_0100_R - #POS_0100_R) <= #DBAND) OR (#GREATER = 0 AND #LESS = 0) THEN
+      #GREATER := 0;
+      #EQUAL := 1;
+      #LESS := 0;
+      END_IF;
+      IF #CSG_0100_R > (#POS_0100_R + #DBAND) THEN
+      #GREATER := 1;
+      #EQUAL := 0;
+      #LESS := 0;
+      END_IF;
+      IF #CSG_0100_R < (#POS_0100_R - #DBAND) THEN
+      #GREATER := 0;
+      #EQUAL := 0;
+      #LESS := 1;
+      END_IF;
+      (* Generar pulsos de 100 mseg apertura o cierre cada 5 seg cuando Consigna - Posicion < 2% *)
+      IF ABS(#CSG_0100_R - #POS_0100_R) > 5 THEN
+      #ACU_ABR_CER := 0;
+      ELSIF #ACU_ABR_CER < 6000 AND NOT #EQUAL THEN
+      #ACU_ABR_CER := #ACU_ABR_CER + #PLC_SCN;
+      ELSE
+      #ACU_ABR_CER := 0;
+      END_IF;
+      #PUL_ABR_CER := #ACU_ABR_CER < 500;
+      (* Abrir/Cerrar *)
+      #ABR := ((#ON AND NOT #ALR_REG AND #GREATER AND #PUL_ABR_CER) OR #MAN_ABR_REG) AND NOT #QM AND NOT #aTMX;
+      #CER := ((#ON AND NOT #ALR_REG AND #LESS AND #PUL_ABR_CER) OR #MAN_CER_REG) AND NOT #QM AND NOT #aTMX;
+      (* Señalización PID *)
+      #PID_INC := #PERM_PID AND ((#PID_ERR_DBAN >= 0 AND #PID_GAIN_SGN > 0) OR (#PID_ERR_DBAN <= 0 AND #PID_GAIN_SGN < 0));
+      #PID_DEC := #PERM_PID AND ((#PID_ERR_DBAN >= 0 AND #PID_GAIN_SGN < 0) OR (#PID_ERR_DBAN <= 0 AND #PID_GAIN_SGN > 0));
+      (* Alarma limite superior *)
+      IF #LEC_CTRL <= (#CSG_CTRL + #LIM_SUP_INC) OR NOT #ON OR NOT #AUT THEN
+      #ACU_LIM_SUP := 0;
+      ELSIF #ACU_LIM_SUP < 10000 THEN #ACU_LIM_SUP := #ACU_LIM_SUP + #PLC_SCN;
+      END_IF;
+      #aLIM_SUP := #ACU_LIM_SUP >= 10000;
+      (* Alarma limite inferior *)
+      IF #LEC_CTRL >= (#CSG_CTRL - #LIM_INF_DEC) OR NOT #ON OR NOT #AUT THEN
+      #ACU_LIM_INF := 0;
+      ELSIF #ACU_LIM_INF < 10000 THEN #ACU_LIM_INF := #ACU_LIM_INF + #PLC_SCN;
+      END_IF;
+      #aLIM_INF := #ACU_LIM_INF >= 10000;
+      (* Alarma termico *)
+      #aQM := #QM;
+      (* Alarma por tiempo *)
+      IF NOT #ABR AND NOT #CER THEN #ACU_TMX_REG := 0;
+      ELSIF (#ABR OR #CER) AND NOT #aTMX THEN #ACU_TMX_REG := #ACU_TMX_REG + #PLC_SCN;
+      END_IF;
+      #aTMX := (#ACU_TMX_REG > INT_TO_DINT(#TMX) * 1000) OR (#aTMX AND #RDY);
+      #aTMX := FALSE; //Añadido para que el servo siga regulando aunque no llegue
+      (* Alarmas calibrado *)
+      #aCal_0 := #RDY AND NOT #Pos_0_Cal;
+      #aCal_100 := #RDY AND NOT #Pos_100_Cal;
+      (* Alarma lectura posicion *)
+      IF #ECH_LEC_POS OR (ABS(#POS_0100_I - #POS_SCN) > 40 AND NOT #aCal_0 AND NOT #aCal_100 AND #RDY) THEN
+      #aLEC_POS := #CFM_POT;
+      END_IF;
+      (* Reset alarmas *)
+      IF NOT #RDY THEN
+      #aTMX := 0;
+      #aLEC_POS := 0;
+      END_IF;
+      #ALR_REG := #aLEC_POS OR #aCal_0 OR #aCal_100;
+BLOCK FB800 "FILTRA_LEC"
+      #VECES_I := REAL_TO_INT(#VECES);
+      IF #Contador<0 OR #Contador>#VECES_I THEN
+      #Contador:=0;#Acumulador:=0;
+      END_IF;
+      IF #PULSO THEN
+      #Acumulador:=#Acumulador+#IN;
+      #Contador:=#Contador+1;
+      IF #Contador=#VECES_I THEN
+      #Contador:=0;
+      #OUT:=#Acumulador/#VECES;
+      #OUT_I:=REAL_TO_INT(#OUT);
+      #Acumulador := 0;
+      END_IF;
+      END_IF;
+BLOCK FB900 "VA"
+      (* Vena preparada *)
+      IF #SCA_OFF OR #aQM_VENA THEN
+      #VENA_RDY := 0;
+      ELSIF #SCA_ON AND NOT #AFL_SCA_ON AND NOT #aQM_VENA THEN
+      #VENA_RDY := 1;
+      END_IF;
+      #AFL_SCA_ON := #SCA_ON; //Auxiliar generar flanco
+      (* Vena en marcha *)
+      #VENA_ON := #VENA_RDY AND #VENT_IMP_ON AND #CFM_POT AND NOT #ALR_VENA;
+      (* Calibrado de las posiciones 0% y 100% *)
+      IF #VENA_ON THEN
+      GOTO Vena1;
+      END_IF;
+      IF (#SetRstCal_0 AND NOT #AFL_SR_Cal_0) AND #Pos_0_Cal THEN
+      #Pos_0_Cal := 0;
+      ELSIF #SCLinmin > #LEC_MIN_POS OR (#SetRstCal_0 AND NOT #AFL_SR_Cal_0) THEN
+      #Pos_0_Cal := 1;
+      END_IF;
+      #AFL_SR_Cal_0 := #SetRstCal_0; //Auxiliar generar flanco
+      IF (#SetRstCal_100 AND NOT #AFL_SR_Cal_100) AND #Pos_100_Cal THEN
+      #Pos_100_Cal := 0;
+      ELSIF #SCLinmax < #LEC_MAX_POS OR (#SetRstCal_100 AND NOT #AFL_SR_Cal_100) THEN
+      #Pos_100_Cal := 1;
+      END_IF;
+      #AFL_SR_Cal_100 := #SetRstCal_100; //Auxiliar generar flanco
+      (* Valores escalado *)
+      Vena1:
+      IF NOT #Pos_0_Cal THEN
+      #SCLinmin := #LEC_MIN_POS;
+      END_IF;
+      #SCL_POS_inmin := #SCLinmin;
+      IF NOT #Pos_100_Cal THEN
+      #SCLinmax := #LEC_MAX_POS;
+      END_IF;
+      #SCL_POS_inmax := #SCLinmax;
+      (* Lectura de la posicion de la vena *)
+      IF NOT #ECH_LEC_POS THEN
+      IF #Set_0 AND NOT #Pos_0_Cal THEN
+      #SCLinmin := #LEC_POS_ANA;
+      END_IF;
+      IF #Set_100 AND NOT #Pos_100_Cal THEN
+      #SCLinmax := #LEC_POS_ANA;
+      END_IF;
+      #POS_0100_R := 100.0 * (#LEC_POS_ANA - #SCL_POS_inmin) / (#SCL_POS_inmax - #SCL_POS_inmin);
+      ELSE
+      #POS_0100_R := 0.0;
+      END_IF;
+      #POS_0100_I := REAL_TO_INT(#POS_0100_R); //Conversion a entero
+      #POS_SCN := #POS_0100_I; //Guardar valor
+      #POS_ANA := #LEC_POS_ANA; //Posicion a Scada
+      (* Permiso para que el PID regule *)
+      #PERM_PID := #VENA_ON AND #CFM_VENA;
+      (* Seleccion regulacion por conducto *)
+      IF #LEC_TEMP < (#CSG_TEMP - 0.5) THEN
+      #RGL_DUC := 1;
+      #CSG_TEMP_PID := #CSG_TEMP_DUC;
+      #LEC_TEMP_PID := #LEC_TEMP_DUC;
+      ELSE
+      #RGL_DUC := 0;
+      #CSG_TEMP_PID := #CSG_TEMP;
+      #LEC_TEMP_PID := #LEC_TEMP;
+      END_IF;
+      (* Diferencias de temperatura *)
+      #DIF_TEMP := #CSG_TEMP - #LEC_TEMP; //Diferencia entre consigna y lectura de temperatura
+      #DIF_TEMP_DUC := #CSG_TEMP_DUC - #LEC_TEMP_DUC; //Diferencia entre consigna y lectura de temperatura en el conducto
+      #DIF_TEMP_ABS := ABS(#CSG_TEMP_PID - #LEC_TEMP_PID); //Valor absoluto de la diferencia aplicada al PID
+      (*Calculo del signo de la ganancia, a menos temperatura más apertura*)
+      #PID_GAIN_SGN := #PID_GAIN / 100;
+      (* Correccion de PID_YMIN *)
+      #PID_YMIN := MIN(IN1 := #PID_YMIN, IN2 := #PID_YMAX);
+      (* Correccion de la consigna de control con la banda muerta para disminuir en este valor el error evaluado por el PID
+      IF #DIF_TEMP_ABS < #PID_DBAN THEN
+      #CSG_TEMP_DBAN := #LEC_TEMP_PID;
+      ELSIF #DIF_TEMP > 0 THEN
+      #CSG_TEMP_DBAN := #CSG_TEMP_PID - #PID_DBAN;
+      ELSIF #DIF_TEMP < 0 THEN
+      #CSG_TEMP_DBAN := #CSG_TEMP_PID + #PID_DBAN;
+      END_IF;
+      #PID_ERR_DBAN := #CSG_TEMP_DBAN - #LEC_TEMP_PID; //Error evaluado por el PID corregido con la banda muerta
+      #PID_ERR_ABS := ABS(#PID_ERR_DBAN); //Error evaluado por el PID corregido con la banda muerta (valor absolu-
+      (* Correccion proporcional de la ganancia por limite de correccion *)
+      IF #PID_ERR_ABS > #PID_DBAN AND #PID_DBAN > 0 THEN
+      #PID_GAIN_CORR := #PID_GAIN_SGN * #PID_DBAN / #PID_ERR_ABS;
+      ELSE
+      #PID_GAIN_CORR := #PID_GAIN_SGN;
+      END_IF;
+      (* Generar base de tiempo de 1000 mseg compensada *)
+      IF #ACU_BASE_PID > 1000 THEN
+      #ACU_BASE_PID := #ACU_BASE_PID - 1000;
+      ELSE
+      #ACU_BASE_PID := #ACU_BASE_PID + #PLC_SCN;
+      END_IF;
+      (* Calculo del PID. Este calculo se efectua una vez por segundo *)
+      IF #ACU_BASE_PID > 1000 AND #PERM_PID THEN
+      #PID_OUTY := #PID_OUTY_SCN + (#PID_GAIN_CORR * (#PID_ERR_DBAN + #PID_ERR_SCN) / (120.0 * #PID_TI));
+      END_IF;
+      (* Orden encendido *)
+      IF NOT #VENA_ON OR (#LEC_TEMP >= (#CSG_TEMP + #INC_TEMP_STP)) OR (#LEC_TEMP_DUC >= (#CSG_TEMP_DUC + #INC_TEMP_STP_DUC))
+      #OENC_VENA := 0;
+      #PID_OUTY := #PID_YMIN;
+      ELSIF #VENA_ON AND (#LEC_TEMP < (#CSG_TEMP + #INC_TEMP_STP - 1)) AND (#LEC_TEMP < (#CSG_TEMP_DUC + #INC_TEMP_STP_DUC -
+      #OENC_VENA := 1;
+      END_IF;
+      (* Carga de la consigna manual *)
+      IF #CSGM_0100 <> #CSG_0100_I THEN
+      #PID_OUTY := #CSGM_0100;
+      END_IF;
+      (* Abrir/Cerrar Manual *)
+      #MAN_ABR_VENA := #MABR_VENA AND NOT #MCER_VENA;
+      #MAN_CER_VENA := #MCER_VENA AND NOT #MABR_VENA;
+      IF #MAN_ABR_VENA OR #MAN_CER_VENA THEN
+      #PID_OUTY := #POS_0100_R;
+      END_IF;
+      (* Acotado por YMIN e YMAX en automatico *)
+      IF #PID_YMIN > #PID_OUTY THEN
+      #PID_OUTY := #PID_YMIN;
+      ELSIF #PID_YMAX < #PID_OUTY THEN
+      #PID_OUTY := #PID_YMAX;
+      END_IF;
+      (* Copiar valor a la consigna manual para su seguimiento *)
+      #CSG_0100_I := REAL_TO_INT(#PID_OUTY);
+      #CSGM_0100 := #CSG_0100_I;
+      (* Forzado al minimo *)
+      IF #FRZ_MIN THEN
+      #CSG_0100_R := #PID_YMIN_CORR;
+      ELSE
+      #CSG_0100_R := #PID_OUTY;
+      END_IF;
+      #CSG_0100 := REAL_TO_INT(#CSG_0100_R);
+      (* Guardar valores de calculo *)
+      #PID_OUTY_SCN := #PID_OUTY; //Guardar el valor actual del PID
+      #PID_ERR_SCN := #PID_ERR_DBAN; //Guardar el valor actual del error
+      (* Comparar consigna con posicion registro *)
+      #DBAND := MAX(IN1 := 0.5, IN2 := ABS(#DBAN_POS));
+      #HYST := ABS(#HYS_POS);
+      IF #HYST > #DBAND THEN
+      #HYST := #DBAND;
+      END_IF;
+      IF ABS(#CSG_0100_R - #POS_0100_R) <= (#DBAND - #HYST) OR (#GREATER = 0 AND #LESS = 0) THEN
+      #GREATER := 0;
+      #EQUAL := 1;
+      #LESS := 0;
+      END_IF;
+      IF #CSG_0100_R > (#POS_0100_R + #DBAND) THEN
+      #GREATER := 1;
+      #EQUAL := 0;
+      #LESS := 0;
+      END_IF;
+      IF #CSG_0100_R < (#POS_0100_R - #DBAND) THEN
+      #GREATER := 0;
+      #EQUAL := 0;
+      #LESS := 1;
+      END_IF;
+      (* Generar pulsos de 100 mseg apertura o cierre cada 5 seg cuando Consigna - Posicion < 5% *)
+      IF ABS(#CSG_0100_R - #POS_0100_R) > 5 THEN
+      #ACU_ABR_CER := 0;
+      ELSIF #ACU_ABR_CER < 5000 AND NOT #EQUAL THEN
+      #ACU_ABR_CER := #ACU_ABR_CER + #PLC_SCN;
+      ELSE
+      #ACU_ABR_CER := 0;
+      END_IF;
+      #PUL_ABR_CER := #ACU_ABR_CER < 200;
+      (* Abrir/Cerrar *)
+      #ABR_VENA := ((#VENA_ON AND NOT #ALR_VENA AND #GREAT-
+      #CER_VENA := ((#VENA_ON AND NOT #ALR_VENA AND #LESS AND #PUL_ABR_CER) OR #MAN_CER_VENA) AND NOT #QM_VENA AND NOT
+      (* Señalización PID *)
+      #PID_INC := #PERM_PID AND ((#PID_ERR_DBAN >= 0 AND #PID_GAIN_SGN > 0) OR (#PID_ERR_DBAN <= 0 AND #PID_GAIN_SGN < 0));
+      #PID_DEC := #PERM_PID AND ((#PID_ERR_DBAN >= 0 AND #PID_GAIN_SGN < 0) OR (#PID_ERR_DBAN <= 0 AND #PID_GAIN_SGN > 0));
+      (* Alarma temperatura en el conducto *)
+      IF NOT #VENA_RDY OR (#LEC_TEMP_DUC < #CSG_TEMP_ALR_DUC - 3) THEN
+      #aTEMP_DUC := 0;
+      ELSIF #VENA_ON AND (#LEC_TEMP_DUC > #CSG_TEMP_ALR_DUC) THEN
+      #aTEMP_DUC := 1;
+      END_IF;
+      (* Alarma termico y bloqueo *)
+      #aQM_VENA := #QM_VENA OR #QL_VENA;
+      #aBLO_VENA := #BLO_VENA;
+      (* Alarma por tiempo *)
+      IF (#ABR_VENA OR #CER_VENA) AND NOT #aTMX_VENA THEN
+      #ACU_TMX_VENA := #ACU_TMX_VENA + #PLC_SCN;
+      ELSE
+      #ACU_TMX_VENA := 0;
+      END_IF;
+      #aTMX_VENA := (#ACU_TMX_VENA > (INT_TO_DINT(#TMX_VENA) * 1000));
+      (* Alarmas calibrado *)
+      #aCal_0 := #VENA_RDY AND NOT #Pos_0_Cal;
+      #aCal_100 := #VENA_RDY AND NOT #Pos_100_Cal;
+      (* Alarma lectura posicion *)
+      IF #ECH_LEC_POS OR (ABS(#POS_0100_I - #POS_SCN) > 40 AND NOT #aCal_0 AND NOT #aCal_100 AND #VENA_RDY) THEN
+      #aLEC_POS := #CFM_POT;
+      END_IF;
+      (* Reset alarmas *)
+      IF NOT #VENA_RDY THEN
+      #aTMX_VENA := 0;
+      #aLEC_POS := 0;
+      END_IF;
+      #ALR_VENA := #aLEC_POS OR #aCal_0 OR #aCal_100;
+BLOCK FB1000 "BASE"
+NETWORK 1
+NETWORK 2
+NETWORK 3
+NETWORK 4
+NETWORK 5
+BLOCK FB1001 "GEST_ALR"
+NETWORK 1
+      OPN #DB_ALR //Abrir base de datos alarmas
+      CLR
+      = #NUEVA_ALR //Reset deteccion nueva alarma
+      L #PUNT_ALR //Ver si el puntero de alarmas esta en la ultima palabra
+      L 480
+      <I
+      JC GA0 //Si no, inicializar
+      L 0 //Poner a 0 el puntero de alarmas
+      T #PUNT_ALR
+      A #ALR_EXIST //Si hay alarma existente iluminar el piloto
+      = #ACT_PIL
+      R #ALR_EXIST //Resetear la deteccion de alarma existente
+      GA0: L #PUNT_ALR //Cargar el puntero de alarmas en los 2 registros de direcciones
+      LAR1
+      L DBW [ AR1 , P#0.0 ] //Ver si la palabra(puntero) contiene alarmas
+      L 0
+      ==I
+      JC GA1
+      S #ALR_EXIST //Existe alarma
+      GA1: L DBW [ AR1 , P#0.0 ] //Comparar la palabra(puntero) actual con la anterior negada
+      L DIW [ AR1 , P#6.0 ]
+      AW
+      JZ GA2 //Detectar nueva alarma
+      S #NUEVA_ALR
+      GA2: L DBW [ AR1 , P#0.0 ] //Negar la palabra(puntero) y guardarla como dato local
+      INVI
+      T DIW [ AR1 , P#6.0 ]
+      L #PUNT_ALR //Incrementar el puntero en 2 bytes.
+      L 16
+      +I
+      T #PUNT_ALR
+NETWORK 2
+NETWORK 3
+NETWORK 4
+BLOCK FB1002 "AUTO_RUN"
+      (* Inicio autoarranque *)
+      IF #SCA_STP OR #CFM_POT = 0 THEN #INI_RUN := 0;
+      ELSIF #SB_RUN OR #SCA_RUN THEN #INI_RUN := 1;
+      END_IF;
+      IF NOT #INI_RUN THEN #RUN_ON := 0;
+      ELSIF (#TMPtoRUN <= 0) OR #RUN_ON AND #INI_RUN THEN
+      #RUN_ON := 1;
+      #TMPtoRUN := 60;
+      END_IF;
+      (* Cuenta atras de 60 segundos despues del ultimo paro *)
+      IF NOT #RUN_ON AND #FP_1s AND (#TMPtoRUN > 0) THEN #TMPtoRUN := #TMPtoRUN - 1;
+      END_IF;
+      (* Autorun 1 *)
+      IF NOT #RUN_ON OR NOT #COND_MNT_1 THEN
+      #AUTORUN_1 := 0;
+      #ACU_ARR_1 := 0;
+      ELSIF #ACU_ARR_1 = #TMP_RUN_1 THEN #AUTORUN_1 := 1;
+      ELSIF #RUN_ON AND #COND_ARR_1 AND #FP_1s AND (#ACU_ARR_1 <= #TMP_RUN_1) THEN #ACU_ARR_1 := #ACU_ARR_1 + 1;
+      END_IF;
+      (* Autorun 2 *)
+      IF NOT #RUN_ON OR NOT #COND_MNT_2 THEN
+      #AUTORUN_2 := 0;
+      #ACU_ARR_2 := 0;
+      ELSIF #ACU_ARR_2 = #TMP_RUN_2 THEN #AUTORUN_2 := 1;
+      ELSIF #RUN_ON AND #COND_ARR_2 AND #FP_1s AND (#ACU_ARR_2 <= #TMP_RUN_2) THEN #ACU_ARR_2 := #ACU_ARR_2 + 1;
+      END_IF;
+      (* Autorun 3 *)
+      IF NOT #RUN_ON OR NOT #COND_MNT_3 THEN
+      #AUTORUN_3 := 0;
+      #ACU_ARR_3 := 0;
+      ELSIF #ACU_ARR_3 = #TMP_RUN_3 THEN #AUTORUN_3 := 1;
+      ELSIF #RUN_ON AND #COND_ARR_3 AND #FP_1s AND (#ACU_ARR_3 <= #TMP_RUN_3) THEN #ACU_ARR_3 := #ACU_ARR_3 + 1;
+      END_IF;
+      (* Autorun 4 *)
+      IF NOT #RUN_ON OR NOT #COND_MNT_4 THEN
+      #AUTORUN_4 := 0;
+      #ACU_ARR_4 := 0;
+      ELSIF #ACU_ARR_4 = #TMP_RUN_4 THEN #AUTORUN_4 := 1;
+      ELSIF #RUN_ON AND #COND_ARR_4 AND #FP_1s AND (#ACU_ARR_4 <= #TMP_RUN_4) THEN #ACU_ARR_4 := #ACU_ARR_4 + 1;
+      END_IF;
+      (* Autorun 5 *)
+      IF NOT #RUN_ON OR NOT #COND_MNT_5 THEN
+      #AUTORUN_5 := 0;
+      #ACU_ARR_5 := 0;
+      ELSIF #ACU_ARR_5 = #TMP_RUN_5 THEN #AUTORUN_5 := 1;
+      ELSIF #RUN_ON AND #COND_ARR_5 AND #FP_1s AND (#ACU_ARR_5 <= #TMP_RUN_5) THEN #ACU_ARR_5 := #ACU_ARR_5 + 1;
+      END_IF;
+      (* Autorun 6 *)
+      IF NOT #RUN_ON OR NOT #COND_MNT_6 THEN
+      #AUTORUN_6 := 0;
+      #ACU_ARR_6 := 0;
+      ELSIF #ACU_ARR_6 = #TMP_RUN_6 THEN #AUTORUN_6 := 1;
+      ELSIF #RUN_ON AND #COND_ARR_6 AND #FP_1s AND (#ACU_ARR_6 <= #TMP_RUN_6) THEN #ACU_ARR_6 := #ACU_ARR_6 + 1;
+      END_IF;
+      (* Autorun 7 *)
+      IF NOT #RUN_ON OR NOT #COND_MNT_7 THEN
+      #AUTORUN_7 := 0;
+      #ACU_ARR_7 := 0;
+      ELSIF #ACU_ARR_7 = #TMP_RUN_7 THEN #AUTORUN_7 := 1;
+      ELSIF #RUN_ON AND #COND_ARR_7 AND #FP_1s AND (#ACU_ARR_7 <= #TMP_RUN_7) THEN #ACU_ARR_7 := #ACU_ARR_7 + 1;
+      END_IF;
+BLOCK FC7 "Control Escalado"
+      #min_entrada_Dint := #Min_Entrada;
+      #Max_Entrada_Dint := #Max_Entrada;
+      #Min_Deseado_Dint := #Min_deseado;
+      #Max_Deseado_Dint := #Max_Deseado;
+      IF #entrada_Analogica < 32767 AND #entrada_Analogica >= 0 THEN
+      #Resultado_1 := (((#Correccion + #entrada_Analogica) - #min_entrada_Dint) * (#Max_Deseado_Dint - #Min_Desea-
+      #Error := 0;
+      #Salida_Escalada := DINT_TO_INT(#Resultado_1);
+      ELSE
+      #Salida_Escalada := #Valor_si_hay_error;
+      #Error := 1;
+      END_IF;
+BLOCK FC1004 "AVG x 5"
+      #AVE := (#IN1*INT_TO_REAL(#K1)+#IN2*INT_TO_REAL(#K2)+#IN3*INT_TO_REAL(#K3)+#IN4*INT_TO_REAL(#K4)+#IN5*INT_TO_RE-
+      #AVE_I:=REAL_TO_INT(#AVE);
+BLOCK FC1006 "WORD to BIT"
+NETWORK 1
+      L #WORD_IN
+      T #AUX1_WORD
+      A #AUX1_WORD.%X0
+      = #BIT_0
+      A #AUX1_WORD.%X1
+      = #BIT_1
+      A #AUX1_WORD.%X2
+      = #BIT_2
+      A #AUX1_WORD.%X3
+      = #BIT_3
+      A #AUX1_WORD.%X4
+      = #BIT_4
+      A #AUX1_WORD.%X5
+      = #BIT_5
+      A #AUX1_WORD.%X6
+      = #BIT_6
+      A #AUX1_WORD.%X7
+      = #BIT_7
+      A #AUX1_WORD.%X8
+      = #BIT_8
+      A #AUX1_WORD.%X9
+      = #BIT_9
+      A #AUX1_WORD.%X10
+      = #BIT_10
+      A #AUX1_WORD.%X11
+      = #BIT_11
+      A #AUX1_WORD.%X12
+      = #BIT_12
+      A #AUX1_WORD.%X13
+      = #BIT_13
+      A #AUX1_WORD.%X14
+      = #BIT_14
+      A #AUX1_WORD.%X15
+      = #BIT_15
+BLOCK FC1007 "BIT a WORD"
+NETWORK 1
+      A #BIT_0
+      = #AUX1_WORD.%X0
+      A #BIT_1
+      = #AUX1_WORD.%X1
+      A #BIT_2
+      = #AUX1_WORD.%X2
+      A #BIT_3
+      = #AUX1_WORD.%X3
+      A #BIT_4
+      = #AUX1_WORD.%X4
+      A #BIT_5
+      = #AUX1_WORD.%X5
+      A #BIT_6
+      = #AUX1_WORD.%X6
+      A #BIT_7
+      = #AUX1_WORD.%X7
+      A #BIT_8
+      = #AUX1_WORD.%X8
+      A #BIT_9
+      = #AUX1_WORD.%X9
+      A #BIT_10
+      = #AUX1_WORD.%X10
+      A #BIT_11
+      = #AUX1_WORD.%X11
+      A #BIT_12
+      = #AUX1_WORD.%X12
+      A #BIT_13
+      = #AUX1_WORD.%X13
+      A #BIT_14
+      = #AUX1_WORD.%X14
+      A #BIT_15
+      = #AUX1_WORD.%X15
+      L #AUX1_WORD
+      T #WORD_OUT
+BLOCK FC1010 "SM331_7KF02"
+      IF #IN < 29000 AND #IN >= -1000 THEN
+      #OUT := DINT_TO_REAL(INT_TO_DINT(#OUT_MAX - #OUT_MIN) * INT_TO_DINT(#IN) / 27648 + #OUT_MIN);
+      ELSE
+      #ERROR := TRUE;
+      END_IF;
+      IF #ERROR AND NOT #CFG_ERR THEN
+      #OUT := #OUT_MAX;
+      ELSIF #ERROR AND #CFG_ERR THEN (* classic code: #OUT := 0.0;*)
+      #OUT := REAL#0.0;
+      END_IF;
+      #OUT_I := REAL_TO_INT(#OUT);
+BLOCK FC1011 "SM331_7PF11"
+      (* classic code: #OUT := #IN / 10.0;*)
+      #OUT := #IN / REAL#10.0;
+      #OUT_I := REAL_TO_INT(#OUT);
+      #ERROR := #IN < -32765 OR #IN = 32765;
+      IF #ERROR THEN
+      (* classic code: #OUT := 1600.0;*)
+      #OUT := REAL#1600.0;
+      #OUT_I := 1600;
+      END_IF;
+BLOCK FC1012 "SCALAR"
+      #OUT := (#OUT_MAX) * (INT_TO_REAL(#IN)/#IN_MAX);
+      #OUT_I := REAL_TO_INT(#OUT);
+BLOCK FC300 "30 - S3 - VENT. EXTRACION 1, 2 y 3"
+NETWORK 1
+NETWORK 2
+NETWORK 3
+BLOCK FC301 "31 - S3 - VENT. IMPULSION 1 y 2"
+NETWORK 1
+NETWORK 2
+NETWORK 3
+BLOCK FC302 "32 - S3 - VENT. RECIRCULACION 1 y 2"
+NETWORK 1
+NETWORK 2
+NETWORK 3
+BLOCK FC303 "33 - S3 - PERMISO MARCHA VENAS"
+NETWORK 1
+BLOCK FC304 "34 - S3 - VENA AIRE 1 - IMPULSIÓN"
+NETWORK 1
+NETWORK 2
+NETWORK 3
+NETWORK 3   // (1.1 / 2.1)
+NETWORK 3   // (2.1 / 2.1)
+NETWORK 4
+NETWORK 5
+NETWORK 6
+NETWORK 7
+NETWORK 8
+NETWORK 9
+BLOCK FC305 "35 - S3 - VENA AIRE 2 - IMPULSIÓN"
+NETWORK 1
+NETWORK 2
+NETWORK 2   // (1.1 / 2.1)
+NETWORK 2   // (2.1 / 2.1)
+NETWORK 3
+NETWORK 4
+NETWORK 5
+NETWORK 6
+NETWORK 7
+NETWORK 8
+NETWORK 9
+BLOCK FC306 "36 - S3 - VENA AIRE 3 - RECIRCULACIÓN"
+NETWORK 1
+NETWORK 2
+NETWORK 3
+NETWORK 3   // (1.1 / 2.1)
+NETWORK 3   // (2.1 / 2.1)
+NETWORK 4
+NETWORK 5
+NETWORK 6
+NETWORK 7
+NETWORK 8
+NETWORK 9
+BLOCK FC307 "37 - S3 - (Anulado) ELECTROVÁLVULAS AIRE HORNO"
+NETWORK 1
+NETWORK 2
+BLOCK FC308 "38 - S3 - (Abulado) VENT. IMPULSIÓN RECUPERACION HORNO"
+NETWORK 1
+BLOCK FC100 "10 - S1 - VENT. EXTRACION 1, 2 y 3"
+NETWORK 1
+NETWORK 2
+NETWORK 3
+BLOCK FC101 "11 - S1 - VENT. IMPULSION 1 y 2"
+NETWORK 1
+NETWORK 2
+NETWORK 3
+BLOCK FC102 "12 - S1 - VENT. RECIRCULACION 1 y 2"
+NETWORK 1
+NETWORK 2
+NETWORK 3
+BLOCK FC103 "13 - S1 - PERMISO MARCHA VENAS"
+NETWORK 1
+BLOCK FC104 "14 - S1 - VENA AIRE 1 - IMPULSION"
+NETWORK 1
+NETWORK 2
+NETWORK 3
+NETWORK 4
+NETWORK 5
+NETWORK 6
+NETWORK 7
+NETWORK 8
+NETWORK 9
+NETWORK 10
+BLOCK FC105 "15 - S1 - VENA AIRE 2 - IMPULSIÓN"
+NETWORK 1
+NETWORK 2
+NETWORK 3
+NETWORK 4
+NETWORK 5
+NETWORK 6
+NETWORK 7
+NETWORK 8
+NETWORK 9
+NETWORK 10
+BLOCK FC106 "16 - S1 - VENA AIRE 3 - RECIRCULACIÓN"
+NETWORK 1
+NETWORK 2
+NETWORK 3
+NETWORK 4
+NETWORK 5
+NETWORK 6
+NETWORK 7
+NETWORK 8
+NETWORK 9
+NETWORK 10
+BLOCK DB29 "S1_VA1_INS"
+BLOCK DB30 "S1_VA2_INS"
+BLOCK DB33 "S1_VA3_INS"
+BLOCK FC200 "20 - S2 - VENT. EXTRACION 1, 2 y 3"
+NETWORK 2
+NETWORK 3
+NETWORK 4
+BLOCK FC201 "21 - S2 - VENT. IMPULSION 1 y 2"
+NETWORK 2
+NETWORK 3
+NETWORK 4
+BLOCK FC202 "22 - S2 - VENT. RECIRCULACION 1 y 2"
+NETWORK 2
+NETWORK 3
+NETWORK 4
+BLOCK FC203 "23 - S2 - PERMISO MARCHA VENAS"
+NETWORK 1
+NETWORK 2
+BLOCK FC204 "24 - S2 - VENA AIRE 1 - IMPULSION"
+NETWORK 2
+NETWORK 3
+NETWORK 4
+NETWORK 5
+NETWORK 6
+NETWORK 7
+NETWORK 8
+NETWORK 9
+NETWORK 10
+NETWORK 11
+BLOCK FC205 "25 - S2 - VENA AIRE 2 - IMPULSIÓN"
+NETWORK 2
+NETWORK 3
+NETWORK 4
+NETWORK 5
+NETWORK 6
+NETWORK 7
+NETWORK 8
+NETWORK 9
+NETWORK 10
+NETWORK 11
+BLOCK FC206 "26 - S2 - VENA AIRE 3 - RECIRCULACIÓN"
+NETWORK 2
+NETWORK 3
+NETWORK 4
+NETWORK 5
+NETWORK 6
+NETWORK 7
+NETWORK 8
+NETWORK 9
+NETWORK 10
+NETWORK 11
+BLOCK DB13 "S2_VA1_DB"
+BLOCK DB14 "S2_VA1_INS"
+BLOCK DB16 "S2_VA2_INS"
+BLOCK DB19 "S2_VA3_INS"
+BLOCK FB0 "R_TRIG"
+BLOCK FB1084 "MB_CLIENT"
+BLOCK DB1 "S3_VA1_TIM_BLQ"
+BLOCK DB2 "S3_VA1_TIM_RST"
+BLOCK DB4 "S3_VA2_TIM_BLQ"
+BLOCK DB5 "S3_VA2_TIM_RST"
+BLOCK DB6 "CNT_GAS"
+BLOCK DB8 "S3_VA3_TIM_BLQ"
+BLOCK DB9 "S3_VA3_TIM_RST"
+BLOCK DB15 "S2_VA1_TIM_RST"
+BLOCK DB17 "S2_VA2_TIM_BLQ"
+BLOCK DB18 "S2_VA2_TIM_RST"
+BLOCK DB21 "S2_VA3_TIM_RST"
+BLOCK DB22 "MB_CLIENT_DB"
+BLOCK DB26 "MB_CLIENT_DB_1"
+BLOCK DB31 "S1_VA2_TIM_BLQ"
+BLOCK DB32 "S1_VA2_TIM_RST"
+BLOCK DB34 "S1_VA3_TIM_BLQ"
+BLOCK DB35 "S1_VA3_TIM_RST"
