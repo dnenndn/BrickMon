@@ -395,6 +395,60 @@ window.moveConfirm = async (p, action) => {
   try { const r = await post('/api/movements/confirm', Object.assign({action}, p)); alert(r.restart_needed ? 'Saved. BrickMon starts timing it after the next restart.' : 'Ignored.'); route(); }
   catch (e) { alert(e.message + (/PIN/.test(e.message) ? ' – sign in with the engineer PIN (top right).' : '')); }
 };
+/* ------------------------------------------------------------------ kiln (Four1) */
+const STAGE_CLS = {0: 'red', 1: 'amber', 2: 'green', 3: 'green', 4: 'green', 5: 'amber'};
+function mmss(s) { if (s == null) return '–'; s = Math.max(0, Math.round(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }
+function kilnProfileSvg(probes, w = 1100, h = 300) {
+  const P = probes.filter(p => p.in_profile);
+  if (!P.length) return '<div class="empty">No probes.</div>';
+  const vals = P.flatMap(p => [p.pv, p.sp, p.hi, p.lo]).filter(v => v != null && v > -50 && v < 2000);
+  const ymax = Math.max(100, ...vals) * 1.05, ymin = 0, L = 46, R = 46, T = 12, B = 96;
+  const x = i => L + (w - L - R) * (P.length === 1 ? 0.5 : i / (P.length - 1));
+  const y = v => T + (h - T - B) * (1 - (v - ymin) / (ymax - ymin));
+  const line = (k, cls) => { let d = ''; P.forEach((p, i) => { const v = p[k]; if (v == null || p.state === 'error') return; d += (d ? 'L' : 'M') + x(i).toFixed(1) + ',' + y(v).toFixed(1); }); return `<path d="${d}" class="${cls}"/>`; };
+  let band = '';
+  P.forEach((p, i) => { if (p.hi && p.hi > (p.lo || 0)) band += `<rect x="${(x(i) - 6).toFixed(1)}" y="${y(p.hi).toFixed(1)}" width="12" height="${Math.max(1, y(p.lo || 0) - y(p.hi)).toFixed(1)}" class="kband"/>`; });
+  const grid = [0, 0.25, 0.5, 0.75, 1].map(f => { const v = Math.round(ymin + f * (ymax - ymin)); return `<line x1="${L}" x2="${w - R}" y1="${y(v)}" y2="${y(v)}" class="kgrid"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" class="kax">${v}</text>`; }).join('');
+  const pts = P.map((p, i) => p.pv == null ? '' : `<circle cx="${x(i)}" cy="${y(p.state === 'error' ? ymin : p.pv)}" r="4.5" class="kpt ${p.state}"><title>${esc(p.label)}: ${p.state === 'error' ? 'READING ERROR' : p.pv + ' °C'} · setpoint ${p.sp ?? '–'} · limits ${p.lo ?? '–'}–${p.hi ?? '–'}</title></circle>`).join('');
+  const lab = P.map((p, i) => `<text transform="translate(${x(i) + 4},${h - B + 10}) rotate(55)" class="kax">${esc(p.key)}</text>`).join('');
+  return `<svg viewBox="0 0 ${w} ${h}" class="kprof">${grid}${band}${line('sp', 'ksp')}${line('pv', 'kpv')}${pts}${lab}</svg>
+    <div class="small muted">Along the kiln from the flue (left) to the exit (right). Line = actual °C, dashed = setpoint, grey bar = PLC alarm limits; red dot = outside the limits, black = reading error.</div>`;
+}
+routes.kiln = async () => {
+  $('#view').innerHTML = `<div class="grid g4" id="kkpi"></div>
+    <div class="card" style="margin-top:14px"><h2>Temperature profile</h2><div id="kprof"></div></div>
+    <div class="card" style="margin-top:14px"><h2>Burners</h2><div class="tbl-wrap" id="kbur"></div></div>
+    <div class="grid g2" style="margin-top:14px"><div class="card"><h2>Fans</h2><div class="tbl-wrap" style="max-height:520px" id="kfan"></div></div>
+    <div class="card"><h2>Dampers</h2><div id="kdmp"></div><h2 style="margin-top:14px">Pressures</h2><div id="kpre"></div><h2 style="margin-top:14px">Other probes</h2><div id="kaux"></div></div></div>`;
+  const sensorRows = L => `<table><tr><th>Probe</th><th class="num">Actual</th><th class="num">Setpoint</th><th class="num">Limits</th><th>State</th><th class="num">Errors</th></tr>${L.map(p => `<tr><td>${esc(p.label)}</td><td class="num">${p.pv ?? '–'}</td><td class="num">${p.sp ?? '–'}</td><td class="num small">${p.lo ?? ''}–${p.hi ?? ''}</td><td><span class="badge ${p.state === 'ok' ? 'green' : p.state === 'error' ? 'red' : p.state === 'no data' ? '' : 'amber'}">${p.state}</span></td><td class="num">${p.errors_total || ''}</td></tr>`).join('')}</table>`;
+  const draw = async () => {
+    const [k, s] = await Promise.all([api('/api/kiln'), api('/api/kiln/summary')]);
+    if (!k.ok) { $('#kkpi').innerHTML = '<div class="empty">No data from the kiln PLC yet.</div>'; return; }
+    const P = k.pusher, rec = P.recent || [];
+    $('#kkpi').innerHTML = `
+      <div class="card kpi"><div class="muted small">NEXT PUSH IN</div><div class="big">${mmss(P.time_left_s)}</div><div class="small">${P.auto ? '<span class="badge green">AUTO</span>' : '<span class="badge amber">MANUAL</span>'} ${P.no_push_alarm ? '<span class="badge red">NO PUSH ALARM</span>' : ''} ${P.pushing ? '<span class="badge">pushing</span>' : ''}</div></div>
+      <div class="card kpi"><div class="muted small">TARGET</div><div class="big">${P.wagons_day ?? '–'} <span class="small">cars/day</span></div><div class="small">push every ${mmss(P.interval_s)} · ${P.pushes_per_wagon} pushes per car</div></div>
+      <div class="card kpi"><div class="muted small">LAST PUSHES (interval)</div><div>${rec.slice(-6).reverse().map(r => `<span class="badge ${r.late ? 'red' : 'green'}" title="${fmtT(r.ts)} · target ${mmss(r.target_s)}">${mmss(r.interval_s)}</span>`).join(' ') || '<span class="muted">none yet</span>'}</div><div class="small muted">since last push ${mmss(P.since_push_s)}</div></div>
+      <div class="card kpi"><div class="muted small">THIS SHIFT</div><div class="big">${s.wagons} <span class="small">cars</span></div><div class="small">gas ${s.gas_m3} m³${s.gas_m3_per_wagon != null ? ` · <b>${s.gas_m3_per_wagon} m³/car</b>` : ''} · late pushes ${s.late_pushes}</div></div>`;
+    $('#kprof').innerHTML = kilnProfileSvg(k.probes);
+    $('#kbur').innerHTML = `<table><tr><th>Burner</th><th>Stage</th><th>Gas</th><th class="num">Temp / SP</th><th class="num">Fan Hz</th><th>Alarms</th><th class="num">Pulses</th><th class="num">Gas h</th><th>Time per stage (since start)</th></tr>${k.burners.map(b => `<tr>
+      <td>${esc(b.label)}</td><td>${b.stage != null ? `<span class="badge ${STAGE_CLS[b.stage] || ''}">${b.stage} ${esc(b.stage_text || '')}</span>` : (b.gas ? '<span class="badge green">ON</span>' : '<span class="badge">off</span>')}</td>
+      <td>${b.gas ? '🔥' : ''}${b.pulse ? ' ⚡' : ''}${b.max_flame ? ' <span class="badge amber">max</span>' : ''}</td>
+      <td class="num">${b.temp ?? '–'} / ${b.sp ?? '–'}</td><td class="num">${b.fan_hz ?? '–'}</td>
+      <td>${b.alarms.map(a => `<span class="badge red">${esc(a)}</span>`).join(' ')}</td><td class="num">${b.pulses_total || ''}</td><td class="num">${b.gas_on_h || ''}</td>
+      <td class="small">${Object.keys(b.stage_pct || {}).length ? Object.entries(b.stage_pct).filter(([, v]) => v).map(([i, v]) => `S${i} ${v}%`).join(' · ') : ''}</td></tr>`).join('')}</table>
+      <div class="small muted">Stage (FB2 CONTROL_ICV): 0 below ignition temperature – no gas · 1 continuous · 2–4 pulsing · 5 stopped, too hot. A burner that stays in 1 cannot reach its setpoint; one that stays in 5 is overheated by its neighbours.</div>`;
+    $('#kfan').innerHTML = `<table><tr><th>Fan</th><th>State</th><th class="num">Hz / set</th><th class="num">Current</th><th class="num">Run h</th><th class="num">Starts</th></tr>${k.fans.map(f => `<tr${f.controller ? ' class="muted"' : ''}><td>${esc(f.title)}</td>
+      <td>${f.fault ? '<span class="badge red">FAULT</span>' : f.overload ? '<span class="badge red">overload</span>' : f.running ? '<span class="badge green">RUN</span>' : '<span class="badge">stopped</span>'}${f.local ? ' <span class="badge amber">local</span>' : ''}</td>
+      <td class="num">${f.speed_hz ?? '–'} / ${f.sp_hz ?? '–'}</td><td class="num">${f.current ?? ''}</td><td class="num">${f.run_h || ''}</td><td class="num">${f.starts || ''}</td></tr>`).join('')}</table>`;
+    $('#kdmp').innerHTML = `<table><tr><th>Damper</th><th class="num">Position %</th><th class="num">Set %</th><th>State</th></tr>${k.dampers.map(d => `<tr><td>${esc(d.label)}</td><td class="num">${d.pos ?? '–'}</td><td class="num">${d.sp ?? '–'}</td><td>${d.alarms.map(a => `<span class="badge red">${esc(a)}</span>`).join(' ') || (d.auto ? '<span class="badge green">auto</span>' : '<span class="badge">manual</span>')}</td></tr>`).join('')}</table>`;
+    $('#kpre').innerHTML = sensorRows(k.pressures);
+    $('#kaux').innerHTML = sensorRows(k.probes.filter(p => !p.in_profile));
+  };
+  await draw();
+  timers.push(setInterval(draw, 5000));
+};
+
 routes.insights = async () => {
   $('#view').innerHTML = `<h1>Insights <span class="muted small">what the logged data says about this machine</span></h1>
   <div class="toolbar"><span>Period</span><select id="idays"><option>7</option><option selected>14</option><option>30</option><option>60</option></select><span>days</span>
@@ -694,7 +748,12 @@ routes.network = async () => {
 /* ------------------------------------------------------------------ system */
 routes.system = async () => {
   const [m, c, n] = await Promise.all([api('/api/model'), api('/api/config'), api('/api/notify/log')]);
-  api('/api/notify/pending').then(p => { const el = $('#obpend'); if (el) el.innerHTML = p.pending ? `<span class="badge amber">${p.pending} waiting to be sent</span> since ${fmtT(p.oldest)} – no internet? They go out by themselves when the connection is back.` : 'Outbox empty – everything sent.'; }).catch(() => {});
+  api('/api/notify/pending').then(p => { const el = $('#obpend'); if (!el) return;
+    const t = p.telegram || {}; const chats = (t.chat_ids || []).map(String);
+    let h = p.pending ? `<span class="badge amber">${p.pending} waiting to be sent</span> since ${fmtT(p.oldest)} – they go out by themselves when the connection works.` : 'Outbox empty – everything sent.';
+    if (p.last_error) h += `<div class="warnbox" style="margin-top:6px">Last error (${esc(p.last_error.channel)}, ${p.last_error.tries} tries): <b>${esc(p.last_error.error)}</b></div>`;
+    h += `<div>Telegram: ${t.token_set ? `bot ${esc(t.bot_id)}` : '<b>no bot token</b>'} → chat ${chats.length ? esc(chats.join(', ')) : '<b>no chat id</b>'}${chats.includes(t.bot_id) ? ' <b class="bad">– this is the bot itself, put YOUR chat id</b>' : ''}${p.enabled === false ? ' · <b>notifications disabled ([notify] enabled = false)</b>' : ''}</div>`;
+    el.innerHTML = h; }).catch(() => {});
   $('#view').innerHTML = `<h1>System</h1><div class="grid g2"><div class="card"><h2>Connection</h2><div id="sys"></div><button id="ntest">Send test notification</button></div>
   <div class="card"><h2>Program model</h2><p>Built from <b>${esc(m.source.awl)}</b> (${m.source.awl_lines} lines), <b>${esc(m.source.sdf)}</b>, ${m.source.cfg ? `<b>${esc(m.source.cfg)}</b>` : '<span class="bad">no hardware configuration</span>'}.</p>
   <p>${m.counts.alarms} PLC alarms with conditions · ${m.counts.drives} drives · ${m.counts.cylinders} supervised cylinders · ${m.counts.timers} timers · ${m.counts.io} named I/O · ${m.blocks.length} logic blocks.</p>
@@ -772,6 +831,9 @@ async function boot() {
     $('#navplant').classList.toggle('hidden', MACHINES.length < 2);
     sel.onchange = () => { localStorage.setItem('bm_machine', sel.value); location.search = '?m=' + encodeURIComponent(sel.value); };
     document.title = `BRICKMON – ${MACHINES.find(m => m.id === MID).name}`;
+    const isKiln = (MACHINES.find(m => m.id === MID) || {}).type === 'kiln';
+    $('#navkiln').classList.toggle('hidden', !isKiln);
+    if (isKiln && !location.hash) location.hash = '#/kiln';
   }
   refreshStatus(); setInterval(refreshStatus, 3000);
   if (PIN()) api('/api/role').then(r => { if (r.role) $('#loginBtn').textContent = `👤 ${USER() || r.role}`; });

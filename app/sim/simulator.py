@@ -146,6 +146,13 @@ class Simulator:
             a = A.parse(ad)
             if a and a.area == 'DB' and a.db is not None:
                 need[a.db] = max(need.get(a.db, 0), a.byte + a.size + 2)
+        kiln_ads = list((self.M.get('kiln') or {}).get('read', [])) + [v[0] for v in (self.M.get('trend_points') or {}).values()]
+        kiln_ads += [v for d in self.M.get('drives', []) if d.get('kind') == 'db_vt' for k, v in d.items()
+                     if k.endswith(('_bit', '_word')) and isinstance(v, str)]
+        for ad in kiln_ads:
+            a = A.parse(ad)
+            if a and a.area == 'DB' and a.db is not None:
+                need[a.db] = max(need.get(a.db, 0), a.byte + a.size + 2)
         for db, n in need.items():
             self.areas[('DB', db)] = bytearray(min(n, 65000))
         self.mem = Mem(self.areas)
@@ -372,6 +379,9 @@ class Simulator:
             line_run = {1: m.get('M101.2') and m.get('M103.2') and m.get('M109.2'),
                         2: m.get('M105.2') and m.get('M107.2') and m.get('M110.2')}
             self._production_b1(m, now, line_run)
+        elif self.kind == 'kiln':
+            self._kiln(m, now)
+            line_run = {1: 1, 2: 1, 3: 1}
         elif self.kind == 'setting_tia':
             run = {g['n']: m.get(g['auto_run']) for g in self.groups}
             line_run = {1: all(run.values()), 2: all(run.values()), 3: all(run.values())}
@@ -446,6 +456,8 @@ class Simulator:
                 if d.get('fault_bit'):
                     m.set(d['fault_bit'], 0)
                 continue
+            if d.get('kind') == 'db_vt':          # kiln fans are set by _kiln()
+                continue
             if d.get('kind') == 'hardwired':
                 hw = d.get('hw') or {}
                 if hw.get('fwd'):
@@ -510,6 +522,109 @@ class Simulator:
         # logic emulation + timers + force block
         self._emulate(now)
         self._force_block(now)
+
+    # ------------------------------------------------------------------ kiln (Four1)
+    KILN_SP = {'TIRO_1': 180, 'TIRO_2': 200, 'PREC_1': 320, 'PREC_2': 450, 'PREC_3': 560, 'PREC_4': 680, 'FOCL1': 780,
+               'FOCL2': 840, 'FOCV1': 890, 'FOCV2': 930, 'ICV1': 960, 'ICV2': 985, 'ICV3': 1000, 'ICV4': 1010,
+               'ICV5': 1015, 'ICV6': 1020, 'ICV7': 1015, 'ICV8': 1000, 'ICV9': 980, 'ICV10': 950, 'ENFR': 620,
+               'ENFR_aux_1': 560, 'ENFR_aux_2': 500, 'ENF_1': 420, 'ENF_2': 330, 'ENF_3': 240, 'ENF_4': 160, 'ENF_5': 90,
+               'RCP_CND': 260, 'BOV_EXT': 210, 'FOSO_IMP': 40, 'FOSO_EXT': 60, 'BOV_IMP': 45, 'BOV': 120}
+
+    def _kiln(self, m, now):
+        K = self.M['kiln']
+        st = self.next_ev.setdefault('kiln', {'pv': {}, 'gas': 0.0, 'last': now, 'left': None, 'push': None, 'pulse': {}})
+        dt = max(0.0, min(5.0, now - st['last'])) * self.speed
+        st['last'] = now
+        for g in self.groups:
+            m.set(g['auto_run'], 1)
+        # probes: first-order lag towards setpoint + noise; ICV5 drifts high now and then; RCP_CND loses its reading
+        hot = 1 if 1200 < ((now - self.t_start) * self.speed) % 3600 < 1800 else 0
+        for p in K['probes'] + K['pressures']:
+            is_t = p in K['probes']
+            k = p['key'] if is_t else 'P.' + p['key']
+            sp = self.KILN_SP.get(k, 50) if is_t else (-2.0 if 'TIRO' in k else 1.5)
+            tgt = sp + (45 if hot and k == 'ICV5' else 0)
+            pv = st['pv'].get(k, tgt)
+            pv += (tgt - pv) * min(1.0, dt / 60) + random.gauss(0, 0.6 if is_t else 0.05)
+            st['pv'][k] = pv
+            band = 40 if is_t else 3
+            m.set_real(p['pv'], pv)
+            m.set_real(p['sp'], sp)
+            m.set(p['lo'], int(sp - band))
+            m.set(p['hi'], int(sp + band))
+            m.set(p['a_hi'], 1 if pv > sp + band else 0)
+            m.set(p['a_lo'], 1 if pv < sp - band else 0)
+            if p.get('raw'):
+                m.set(p['raw'], int(pv * 10))
+        if self.every('kiln_probe_err', 600, now):
+            st['err_until'] = now + 40 / self.speed
+        rc = next((p for p in K['probes'] if p['key'] == 'RCP_CND'), None)
+        if rc:
+            m.set(rc['err'], 1 if now < st.get('err_until', 0) else 0)
+        # burners
+        for b in K['burners']:
+            pv = st['pv'].get(b['probe'], 900)
+            sp = self.KILN_SP.get(b['probe'], 900) + (45 if 0 else 0)
+            d = pv - sp
+            if b.get('stage'):
+                stage = 5 if d > 30 else 4 if d > 5 else 3 if d > -5 else 2 if d > -15 else 1
+                m.set(b['stage'], stage)
+                m.set(b['enabled'], 1)
+                m.set(b['ready'], 1)
+                m.set(b['gas_valve'], 0 if stage == 5 else 1)
+                period = {1: 0, 2: 6, 3: 10, 4: 16, 5: 0}[stage]
+                ph = st['pulse'].get(b['key'], 0) + dt
+                st['pulse'][b['key']] = ph
+                m.set(b['pulse_valve'], 1 if stage == 1 or (period and (ph % period) < period * 0.4) else 0)
+                m.set(b['alarms']['high temp.'], 1 if d > 40 else 0)
+            else:
+                m.set(b['on'], 1)
+                m.set(b['ready'], 1)
+        for dv in self.M['drives']:
+            if dv.get('kind') != 'db_vt':
+                continue
+            m.set(dv['run_bit'], 1); m.set(dv['ready_bit'], 1); m.set(dv['auto_bit'], 1); m.set(dv['cfm_bit'], 1)
+            if dv.get('hz_sp_word'):
+                spz = 300 + (hash(dv['tag']) % 200)
+                m.set(dv['hz_sp_word'], spz)
+                m.set(dv['hz_word'], int(spz + random.gauss(0, 4)))
+            if dv.get('current_word'):
+                m.set(dv['current_word'], 20 + hash(dv['tag']) % 30)
+        for dm in K['dampers']:
+            if dm.get('pos'):
+                if 'DBD' in dm['pos']:
+                    m.set_real(dm['pos'], 40 + 8 * random.random())
+                else:
+                    m.set(dm['pos'], 40)
+            if dm.get('auto'):
+                m.set(dm['auto'], 1)
+        # pusher: 48 cars/day x 3 pushes -> one push every 600 s; now and then the handling side is late
+        P = K['pusher']
+        m.set(P['auto'], 1)
+        m.set(P['wagons_day_x10'], 480)
+        interval = 600
+        m.set(P['interval_s'], interval)
+        if st['left'] is None:
+            st['left'] = interval * random.random()
+        if st['push'] is None:
+            st['left'] -= dt
+            if st['left'] <= 0:
+                st['push'] = {'t': 0.0, 'delay': 420 if random.random() < 0.2 else 0}
+        else:
+            st['push']['t'] += dt
+            t, dl = st['push']['t'], st['push']['delay']
+            m.set(P['order'], 1 if t < dl + 30 else 0)
+            m.set(P['pushing'], 1 if dl <= t < dl + 25 else 0)
+            m.set(P['push_done'], 1 if dl + 25 <= t < dl + 40 else 0)
+            m.set(P['no_push_alarm'], 1 if dl and t > 300 and t < dl else 0)
+            if t >= dl + 40:
+                st['push'] = None
+                st['left'] = interval
+        m.set(P['time_left_s'], int(max(0, st['left'])))
+        m.set(P['since_push_s'], int(interval - max(0, st['left'])))
+        # gas: about 330 m3/h
+        st['gas'] += dt * 330 / 3600
+        m.set(K['gas']['m3'], int(st['gas']) % 2_000_000_000)
 
     def _production_b1(self, m, now, line_run):
         for bit in ('M23.0', 'M23.1', 'M23.5', 'M23.7', 'M802.0', 'M812.0', 'M822.4', 'M832.4'):

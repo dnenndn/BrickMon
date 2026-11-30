@@ -58,3 +58,27 @@ def test_unconfigured_channel_not_queued(tmp_path):
 
 def test_test_message_goes_everywhere(tmp_path):
     assert set(make(tmp_path).channels_for('alert', 'TEST', 'critical')) == {'telegram', 'email'}
+
+
+def test_proxy_setting_used(tmp_path):
+    import urllib.request
+    n = Notifier({'outbox_path': str(tmp_path / 'ob.db'), 'start_worker': False, 'proxy': 'http://10.0.0.5:8080'})
+    hs = [h for h in n._opener().handlers if isinstance(h, urllib.request.ProxyHandler)]
+    assert hs and hs[0].proxies.get('https') == 'http://10.0.0.5:8080'
+
+
+def test_telegram_error_text_kept(tmp_path):
+    import io
+    import urllib.error
+    n = make(tmp_path)
+
+    class Op:
+        def open(self, *a, **k):
+            raise urllib.error.HTTPError('u', 400, 'Bad Request', {}, io.BytesIO(b'{"ok":false,"description":"Bad Request: chat not found"}'))
+    n._opener = lambda: Op()
+    try:
+        n._telegram_to(1, 'x')
+    except Exception as e:
+        assert 'chat not found' in str(e)
+    else:
+        raise AssertionError('no error raised')

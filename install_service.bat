@@ -38,11 +38,11 @@ echo Python found: %PY%
 
 REM ---------------------------------------------------------------- 4. Python packages, installed where the service sees them
 REM -s = ignore the per-user package folder: the service runs as Local System, not as you
-"%PY%" -s -c "import flask, waitress, snap7" 2>nul
+"%PY%" -s -c "import flask, waitress, snap7, truststore" 2>nul
 if not errorlevel 1 goto packagesok
-echo Installing the Python packages flask, waitress, python-snap7 for all users ...
+echo Installing the Python packages flask, waitress, python-snap7, truststore for all users ...
 "%PY%" -m pip install -r requirements.txt
-"%PY%" -s -c "import flask, waitress, snap7" 2>nul
+"%PY%" -s -c "import flask, waitress, snap7, truststore" 2>nul
 if errorlevel 1 goto nopip
 :packagesok
 if not exist "%~dp0app\var" mkdir "%~dp0app\var"

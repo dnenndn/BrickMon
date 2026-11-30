@@ -202,6 +202,20 @@ def create_app(ctx):
                         'hint': d.hint, 'notify': d.notify})
         return jsonify(out)
 
+    @app.route('/api/kiln')
+    def kiln_current():
+        if getattr(eng, 'kiln', None) is None:
+            return jsonify({'ok': False, 'error': 'not a kiln'}), 404
+        return jsonify(eng.kiln.current())
+
+    @app.route('/api/kiln/summary')
+    def kiln_summary():
+        if getattr(eng, 'kiln', None) is None:
+            return jsonify({'ok': False, 'error': 'not a kiln'}), 404
+        t1 = float(request.args.get('to') or time.time())
+        t0 = float(request.args.get('from') or eng.shift['start'])
+        return jsonify(eng.kiln.summary(t0, t1))
+
     @app.route('/api/stops/<int:sid>/explain')
     def stop_explain(sid):
         db = hist.reader()
@@ -783,7 +797,12 @@ def create_app(ctx):
     @app.route('/api/notify/pending')
     def notify_pending():
         ob = ctx['notifier'].outbox
-        return jsonify({'pending': ob.pending(), 'oldest': ob.oldest_pending()})
+        cfg_n = cfg.get('notify', {})
+        tg = cfg_n.get('telegram', {})
+        return jsonify({'pending': ob.pending(), 'oldest': ob.oldest_pending(), 'last_error': ob.last_error(),
+                        'telegram': {'token_set': bool(tg.get('bot_token')), 'chat_ids': tg.get('chat_ids', []),
+                                     'bot_id': (tg.get('bot_token') or ':').split(':')[0]},
+                        'enabled': cfg_n.get('enabled', True)})
 
     @app.route('/api/notify/test', methods=['POST'])
     def notify_test():

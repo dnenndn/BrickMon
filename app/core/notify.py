@@ -6,6 +6,7 @@ import smtplib
 import ssl
 import threading
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from email.message import EmailMessage
@@ -155,12 +156,27 @@ class Notifier:
         for chat in self.cfg.get('telegram', {}).get('chat_ids', []):
             self._telegram_to(chat, text)
 
+    def _opener(self):
+        """[notify] proxy = "http://host:port" when this PC reaches the internet only through a proxy (a Windows service
+        does not see the browser's proxy settings)."""
+        px = self.cfg.get('proxy')
+        if px:
+            return urllib.request.build_opener(urllib.request.ProxyHandler({'http': px, 'https': px}))
+        return urllib.request.build_opener()
+
     def _telegram_to(self, chat, text):
         token = self.cfg.get('telegram', {}).get('bot_token')
         if not token:
             raise RuntimeError('Telegram bot_token not set')
         data = urllib.parse.urlencode({'chat_id': chat, 'text': text[:4000]}).encode()
-        urllib.request.urlopen(f'https://api.telegram.org/bot{token}/sendMessage', data=data, timeout=15).read()
+        try:
+            self._opener().open(f'https://api.telegram.org/bot{token}/sendMessage', data=data, timeout=15).read()
+        except urllib.error.HTTPError as e:
+            try:
+                why = json.loads(e.read().decode('utf-8', 'replace')).get('description')
+            except Exception:
+                why = None
+            raise RuntimeError(f'Telegram {e.code}: {why or e.reason} (chat {chat})') from None
 
     def _email(self, subject, text, html=None, attachments=None):
         em = self.cfg.get('email', {})
@@ -193,4 +209,4 @@ class Notifier:
         if not url:
             return
         req = urllib.request.Request(url, data=json.dumps(payload).encode(), headers={'Content-Type': 'application/json'})
-        urllib.request.urlopen(req, timeout=15).read()
+        self._opener().open(req, timeout=15).read()

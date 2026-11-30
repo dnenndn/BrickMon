@@ -52,7 +52,7 @@ def main():
        for x in M['alarms']])
     w('io_list.csv', ['Address', 'Symbol', 'Comment', 'Spare'], [[x['addr'], x['name'], x['comment'], x['spare']] for x in M['io']])
     w('drives.csv', ['Tag', 'Name', 'PIW/PQW', 'DP address', 'Command byte', 'Run bit', 'Fault bit', 'Driver FC', 'Called in', 'Disabled in PLC'],
-      [[x['tag'], x['name'], x['pi'], x['dp_address'], x['cmd_byte'], x['run_bit'], x['fault_bit'], x['fc'], x['caller'], x['maybe_disabled']] for x in M['drives']])
+      [[x.get(k) for k in ('tag', 'name', 'pi', 'dp_address', 'cmd_byte', 'run_bit', 'fault_bit', 'fc', 'caller', 'maybe_disabled')] for x in M['drives']])
     w('cylinders.csv', ['Index', 'Name', 'Bench', 'Valve UP', 'Feedback UP', 'Valve DN', 'Feedback DN', 'Timeout s', 'Error UP bit', 'Error DN bit', 'Counter word'],
       [[x['index'], x['name'], x.get('area') or x.get('bench'), sig(x.get('Q_UP')), sig(x.get('I_UP')),
         sig(x.get('Q_DN')), sig(x.get('I_DN')), x.get('timeout_s'), x.get('err_up') or 'monitor', x.get('err_dn') or 'monitor',
