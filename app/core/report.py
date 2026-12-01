@@ -393,8 +393,23 @@ th{background:#f5f7fb;font-weight:600}.kpis{display:flex;gap:10px;flex-wrap:wrap
     else:
         out.append('<p class="muted">No stops recorded.</p>')
     hl = res.get('health')
-    if hl and (any(a['travel_pct'] or a['moves'] for a in hl['actuators']) or hl['jumpy_probes']):
+    ef = (hl or {}).get('efficiency') or {}
+    if hl and (any(a['travel_pct'] or a['moves'] for a in hl['actuators']) or hl['jumpy_probes'] or ef.get('value')
+               or any(b['lockouts'] or b['ignitions'] for b in hl.get('burners', []))):
         out.append('<h2>Equipment health</h2>')
+        if ef.get('value'):
+            col = '#c0392b' if ef['high'] else 'inherit'
+            out.append(f'<p><b>Gas efficiency</b>: {ef["value"]} {e(ef["unit"])}'
+                       + (f' – usual {ef["normal"]} (last 30 days): <b style="color:{col}">{ef["pct"]:+d} %</b>' if ef.get('normal') else
+                          ' (usual value: needs 5 comparable periods of history)')
+                       + ('. Much higher than usual: check burners (combustion air, flame), dampers, door / car seals and '
+                          'the gas meter.' if ef['high'] else '') + '</p>')
+        bs = [b for b in hl.get('burners', []) if b['lockouts'] or b['ignitions']]
+        if bs:
+            out.append('<p><b>Burners</b> – ignitions and lock-outs</p><table><tr><th>Burner</th><th class="num">Ignitions</th>'
+                       '<th class="num">Lock-outs</th></tr>' + ''.join(
+                           f'<tr><td>{e(b["label"])}</td><td class="num">{b["ignitions"]}</td><td class="num">'
+                           f'{b["lockouts"]}</td></tr>' for b in bs) + '</table>')
         acts = [a for a in hl['actuators'] if a['travel_pct'] or a['moves']]
         if acts:
             out.append('<p><b>Gas servos and dampers</b> – distance travelled (sum of position changes, %) and motor moves; '
@@ -534,6 +549,9 @@ def render_text(res, title):
     if kl:
         lines.append(f'Kiln: {kl["wagons"]} cars, {kl["late_pushes"]} late pushes, gas {kl["gas_m3"]} m³'
                      + (f' ({kl["gas_m3_per_wagon"]} m³/car)' if kl['gas_m3_per_wagon'] is not None else ''))
+    ef = (res.get('health') or {}).get('efficiency') or {}
+    if ef.get('high'):
+        lines.append(f'Health: gas {ef["pct"]} % above the usual {ef["normal"]} {ef["unit"]} – check burners, dampers, seals')
     dr = res.get('dryer')
     if dr:
         lines.append(f'Dryer: gas {dr["gas_m3"]} m³, running {dr["run_min"]} min'

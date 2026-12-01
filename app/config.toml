@@ -138,6 +138,35 @@ actuator_min = 10               # ... for this long
 stuck_min = 60                  # probe value not changing at all while running
 jumps_per_h = 6                 # probe jumps per hour (jump: temperature 25 °C, humidity 15 %, pressure 20)
 frozen_min = 5                  # every analog value frozen this long -> link / analog cards lost
+lockouts_8h = 3                 # burner locked out this many times in 8 h
+push_slower_pct = 30            # kiln: last 3 pushes slower than the usual push time by this much (and push_slower_s)
+push_slower_s = 5
+eff_over_pct = 15               # gas per kiln car / per dryer running hour this much above the 30-day normal
+
+[[maintenance.pm]]              # kiln and dryer fans (tags contain VT_)
+counter = "drv:*VT_*:run_s"
+every = 7200000               # seconds (2000 h)
+div = 3600
+unit = "h"
+task = "Fan: grease the bearings, check belts, alignment and vibration"
+
+[[maintenance.pm]]
+counter = "hl:*:ignitions"    # dryer air veins and kiln side / vertical burners
+every = 50000
+unit = "ignitions"
+task = "Burner: clean the ignition electrode and flame sensor, check the electrode gap"
+
+[[maintenance.pm]]
+counter = "kiln:*:pulses"     # kiln roof burner groups ICV1-8, pulse firing
+every = 1000000
+unit = "cycles"
+task = "Pulse gas solenoid valve: inspect, replace at end of cycle life"
+
+[[maintenance.pm]]
+counter = "hl:*:moves"        # gas servos and dampers with open/close outputs
+every = 100000
+unit = "moves"
+task = "Gas servo / damper motor: check gearbox, coupling, end switches and position potentiometer"
 
 [[maintenance.pm]]
 counter = "drv:*:run_s"

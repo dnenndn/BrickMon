@@ -148,3 +148,83 @@ def test_probe_in_reading_error_is_not_also_called_frozen_or_jumpy(tmp_path):
         sn.word(p['pv'], 0 if int(tt) // 10 % 2 else 90)
     t = run(e, s, T0, 61 * 60, step=10, each=flap)
     assert not fires(e, f'HFZ:{p["key"]}', s.build(t)) and not fires(e, f'HJP:{p["key"]}', s.build(t))
+
+
+# ---------------------------------------------------------------- burners, PM counters, efficiency, pusher
+def test_burner_ignitions_and_repeated_lockouts(tmp_path):
+    e = engine(tmp_path, 'DRY_B3')
+    v = e.M['dryer']['veins'][0]
+    lock = v['alarms']['locked out']
+    s = Snap(T0).bit(v['fire'], 0).bit(lock, 0)
+    e.health.update(s.build(T0 - 1))                     # first poll: burner off (an ignition is an off -> on edge)
+    t = T0
+    for i in range(3):                                   # 3 ignitions, each followed by a lock-out
+        s.bit(v['fire']); e.health.update(s.build(t)); t += 60
+        s.bit(v['fire'], 0).bit(lock); e.health.update(s.build(t)); t += 60
+        s.bit(lock, 0); e.health.update(s.build(t)); t += 60
+    assert e.counters['hl:VA1:ignitions'] == 3
+    assert fires(e, 'HBLO:VA1', s.build(t))
+    b = {x['key']: x for x in e.health.summary(T0 - 1, t + 1)['burners']}
+    assert b['VA1']['ignitions'] == 3 and b['VA1']['lockouts'] == 3
+
+
+def test_servo_moves_feed_a_maintenance_counter(tmp_path):
+    e = engine(tmp_path, 'DRY_B1')
+    v = e.M['dryer']['veins'][0]
+    s = Snap(T0)
+    for i in range(4):
+        s.bit(v['gas_open'], i % 2)
+        e.health.update(s.build(T0 + i))
+    assert e.counters['hl:VA1:moves'] == 2
+
+
+def test_pusher_getting_slower(tmp_path):
+    e = engine(tmp_path, 'FOUR1')
+    P = e.M['kiln']['pusher']
+    s = Snap(T0)
+    t = T0
+
+    def push(dur):
+        nonlocal t
+        s.bit(P['pushing']); e.health.update(s.build(t)); t += dur
+        s.bit(P['pushing'], 0); e.health.update(s.build(t)); t += 600
+    for _ in range(10):
+        push(25)
+    assert not fires(e, 'HPUSH', s.build(t))
+    for _ in range(3):
+        push(45)
+    assert fires(e, 'HPUSH', s.build(t))
+    assert e.health.current()['pusher']['normal_s'] == 25
+
+
+def test_gas_efficiency_against_the_last_30_days(tmp_path):
+    e = engine(tmp_path, 'FOUR1')
+    day = 86400
+    for d in range(1, 21):                               # 20 days: 48 cars and 9600 m3 per day -> 200 m3 per car
+        e.hist.execute('INSERT INTO production VALUES(?,?,?,?,?,?)', (T0 - d * day, 'kiln', 'wagons', 48, '', None))
+        e.hist.execute('INSERT INTO production VALUES(?,?,?,?,?,?)', (T0 - d * day, 'gas', 'gas_m3', 9600, '', None))
+    e.hist.execute('INSERT INTO production VALUES(?,?,?,?,?,?)', (T0 + 100, 'kiln', 'wagons', 16, '', None))
+    e.hist.execute('INSERT INTO production VALUES(?,?,?,?,?,?)', (T0 + 100, 'gas', 'gas_m3', 4000, '', None))
+    e.hist.flush()
+    ef = e.health.efficiency(T0, T0 + 8 * 3600)
+    assert ef['unit'] == 'm³ per kiln car' and ef['value'] == 250 and ef['normal'] == 200 and ef['pct'] == 25 and ef['high']
+
+
+def test_report_shows_efficiency_burners_and_pm_rules(tmp_path):
+    import tomllib
+    from core import report as R
+    e = engine(tmp_path, 'FOUR1')
+    for d in range(1, 21):
+        e.hist.execute('INSERT INTO production VALUES(?,?,?,?,?,?)', (T0 - d * 86400, 'kiln', 'wagons', 48, '', None))
+        e.hist.execute('INSERT INTO production VALUES(?,?,?,?,?,?)', (T0 - d * 86400, 'gas', 'gas_m3', 9600, '', None))
+    e.hist.execute('INSERT INTO production VALUES(?,?,?,?,?,?)', (T0 + 100, 'kiln', 'wagons', 16, '', None))
+    e.hist.execute('INSERT INTO production VALUES(?,?,?,?,?,?)', (T0 + 100, 'gas', 'gas_m3', 4000, '', None))
+    e.hist.flush()
+    res = R.compute(e, T0, T0 + 8 * 3600)
+    html = R.render_html(res, 'T', 's')
+    assert 'Gas efficiency' in html and '+25 %' in html
+    assert 'gas 25 % above' in R.render_text(res, 'T')
+    cfg = tomllib.loads((ROOT / 'app' / 'config.toml').read_text(encoding='utf-8'))
+    from core.report import pm_items
+    items = pm_items({'hl:VA1:ignitions': 49000, 'drv:S3_VT_EXT_1:run_s': 7200000}, cfg['maintenance']['pm'], lambda k, d=None: 0)
+    assert {i['counter'] for i in items} == {'hl:VA1:ignitions', 'drv:S3_VT_EXT_1:run_s'}

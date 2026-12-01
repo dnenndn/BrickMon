@@ -8,6 +8,11 @@
   HFZ:<probe>      probe value frozen for stuck_min while the machine runs
   HJP:<probe>      probe jumps more than jumps_per_h times per hour (loose wire, bad thermocouple / transmitter)
   HFROZEN          every analog value frozen for frozen_min (link to the S7-300 or analog cards lost)
+  HBLO:<burner>    burner locked out lockouts_8h times or more in 8 hours (electrode, flame sensor, gas / air pressure)
+  HPUSH            the last 3 kiln pushes all slower than usual (+push_slower_pct % and +push_slower_s s): hydraulics
+
+Maintenance counters (engine.counters, for [[maintenance.pm]] rules): hl:<burner>:ignitions, hl:<actuator>:moves.
+efficiency(t0, t1): gas per kiln car / per dryer running hour against the median of the last 30 days.
 
 Hourly fan speed means and per-period actuator travel / moves and probe jumps go to the table health_stats.
 """
@@ -21,7 +26,8 @@ CREATE INDEX IF NOT EXISTS hs_key ON health_stats(key, metric, ts);"""
 
 DEFAULTS = {'pid_more_min': 15, 'speed_over_pct': 15, 'speed_over_hz': 2.0, 'speed_window_min': 30, 'baseline_days': 7,
             'baseline_min_hours': 24, 'actuator_dev': 10, 'actuator_min': 10, 'stuck_min': 60, 'jumps_per_h': 6,
-            'jump_temp': 25, 'jump_hum': 15, 'jump_pres': 20, 'frozen_min': 5, 'open_s': 10}
+            'jump_temp': 25, 'jump_hum': 15, 'jump_pres': 20, 'frozen_min': 5, 'open_s': 10,
+            'lockouts_8h': 3, 'push_slower_pct': 30, 'push_slower_s': 5, 'eff_over_pct': 15, 'eff_days': 30}
 AREA = 'Equipment health'
 
 
@@ -44,6 +50,17 @@ class HealthMonitor:
         for v in D.get('veins', []):
             self.actuators.append({'key': v['key'], 'label': f'{v["label"]} – gas servo', 'pos': v['pos'], 'sp': v['sp'],
                                    'enabled': v.get('allowed'), 'open': v.get('gas_open'), 'close': v.get('gas_close')})
+        self.burners = []
+        for v in D.get('veins', []):
+            self.burners.append({'key': v['key'], 'label': v['label'], 'fire': v.get('fire'),
+                                 'locks': [v['alarms'][k] for k in ('locked out',) if v.get('alarms', {}).get(k)]})
+        for b in K.get('burners', []):
+            locks = [ad for n, ad in (b.get('alarms') or {}).items() if n.startswith('locked out') and ad]
+            if b.get('on') or locks:
+                self.burners.append({'key': b['key'], 'label': b['label'], 'fire': b.get('on'), 'locks': locks})
+        self.pusher = (K.get('pusher') or {}).get('pushing')
+        self.push_durs = deque(maxlen=50)
+        self.kind = 'kiln' if K else ('dryer' if D else None)
         self.probes = []
         for p in K.get('probes', []):
             self.probes.append(dict(p, kind='temp'))
@@ -103,6 +120,16 @@ class HealthMonitor:
             k = f'HJP:{p["key"]}'
             defs[k] = AlarmDef(k, 'rule', f'{lab}: value jumping (more than {self.c["jumps_per_h"]} jumps per hour) – loose '
                                           'wire, bad thermocouple or transmitter', 'warning', AREA, fn=flag(k), addr=p['pv'])
+        for b in self.burners:
+            if b['locks']:
+                k = f'HBLO:{b["key"]}'
+                defs[k] = AlarmDef(k, 'rule', f'{b["label"]}: locked out {self.c["lockouts_8h"]} times or more in 8 h – '
+                                              'clean / check ignition electrode and flame sensor, gas and air pressure',
+                                   'warning', AREA, fn=flag(k), addr=b['locks'][0])
+        if self.pusher:
+            defs['HPUSH'] = AlarmDef('HPUSH', 'rule', 'Kiln pusher: the last 3 pushes were slower than usual – check the '
+                                                      'hydraulics (oil level, filter, pump, leaks) and the rails',
+                                     'warning', AREA, fn=flag('HPUSH'), addr=self.pusher)
         if len(self.probes) >= 5:
             defs['HFROZEN'] = AlarmDef('HFROZEN', 'rule', f'All analog values frozen for {self.c["frozen_min"]} min – '
                                                           'link to the analog cards / S7-300 lost? Temperatures shown are '
@@ -203,6 +230,7 @@ class HealthMonitor:
                     v = snap.get(a[out])
                     if v and st.get(out) == 0:
                         self._add(k, 'moves', 1)
+                        self.eng.counters[f'hl:{k}:moves'] += 1
                     if v and dt:
                         self._add(k, 'motor_s', dt)
                     st[out] = v
@@ -212,6 +240,46 @@ class HealthMonitor:
             else:
                 st.pop('dev_since', None)
             self._set(f'HACT:{k}', 'dev_since' in st and now - st['dev_since'] >= c['actuator_min'] * 60)
+        # burners: ignitions and lock-outs
+        for b in self.burners:
+            k = b['key']
+            st = self.st[f'bur:{k}']
+            if b.get('fire'):
+                f = snap.get(b['fire'])
+                if f and st.get('fire') == 0:
+                    self.eng.counters[f'hl:{k}:ignitions'] += 1
+                    self._add(k, 'ignitions', 1)
+                st['fire'] = f
+            locks = st.setdefault('locks', deque())
+            for ad in b['locks']:
+                v = snap.get(ad)
+                if v and st.get(ad) == 0:
+                    locks.append(now)
+                    self._add(k, 'lockouts', 1)
+                st[ad] = v
+            while locks and locks[0] < now - 8 * 3600:
+                locks.popleft()
+            if b['locks']:
+                self._set(f'HBLO:{k}', len(locks) >= c['lockouts_8h'])
+        # kiln pusher: time the push takes
+        if self.pusher:
+            st = self.st['push']
+            v = snap.get(self.pusher)
+            if v and st.get('v') == 0:
+                st['t0'] = now
+            elif not v and st.get('v') and st.get('t0'):
+                dur = now - st.pop('t0')
+                if 2 < dur < 600:
+                    self.push_durs.append(dur)
+                    with self.eng.hist.lock:
+                        self.eng.hist.db.execute('INSERT INTO health_stats VALUES(?,?,?,?)', (now, 'pusher', 'push_s', dur))
+                        self.eng.hist.db.commit()
+            st['v'] = v
+            d = list(self.push_durs)
+            normal = statistics.median(d[:-3]) if len(d) >= 8 else None
+            self.st['push_normal'] = normal
+            self._set('HPUSH', bool(normal and all(x > normal * (1 + c['push_slower_pct'] / 100) + c['push_slower_s']
+                                                   for x in d[-3:])))
         # probes
         changed = 0
         for p in self.probes:
@@ -285,13 +353,18 @@ class HealthMonitor:
         return {'fans': fans, 'active': [{'key': k, 'text': defs[k].text if k in defs else k} for k in sorted(self.flags)],
                 'actuators': [{'key': a['key'], 'label': a['label'], 'pos': self.st.get(f'act:{a["key"]}', {}).get('pos')}
                               for a in self.actuators],
-                'probes_watched': len(self.probes), 'thresholds': self.c}
+                'probes_watched': len(self.probes), 'thresholds': self.c,
+                'pusher': {'last_s': [round(x) for x in list(self.push_durs)[-5:]],
+                           'normal_s': round(self.st['push_normal']) if self.st.get('push_normal') else None} if self.pusher else None,
+                'burners': [{'key': b['key'], 'label': b['label'],
+                             'lockouts_8h': len(self.st.get(f'bur:{b["key"]}', {}).get('locks') or []),
+                             'ignitions_total': int(self.eng.counters.get(f'hl:{b["key"]}:ignitions', 0))} for b in self.burners]}
 
     def summary(self, t0, t1):
         self.flush(min(time.time(), t1 - 0.001))
         with self.eng.hist.lock:
             rows = self.eng.hist.db.execute("SELECT key, metric, SUM(value) FROM health_stats WHERE ts>=? AND ts<? AND "
-                                            "metric IN ('travel','moves','motor_s','jumps') GROUP BY key, metric",
+                                            "metric IN ('travel','moves','motor_s','jumps','ignitions','lockouts') GROUP BY key, metric",
                                             (t0, t1)).fetchall()
         s = defaultdict(dict)
         for k, m, v in rows:
@@ -301,4 +374,37 @@ class HealthMonitor:
                 for a in self.actuators]
         jumps = [{'key': p['key'], 'label': p['label'], 'jumps': int(s[f'probe:{p["key"]}']['jumps'])}
                  for p in self.probes if s.get(f'probe:{p["key"]}', {}).get('jumps')]
-        return {'actuators': acts, 'jumpy_probes': sorted(jumps, key=lambda x: -x['jumps'])}
+        burners = [{'key': b['key'], 'label': b['label'], 'ignitions': int(s.get(b['key'], {}).get('ignitions', 0)),
+                    'lockouts': int(s.get(b['key'], {}).get('lockouts', 0))} for b in self.burners]
+        return {'actuators': acts, 'jumpy_probes': sorted(jumps, key=lambda x: -x['jumps']), 'burners': burners,
+                'efficiency': self.efficiency(t0, t1)}
+
+    def efficiency(self, t0, t1):
+        """Gas per kiln car (kilns) or per running hour (dryers) in [t0, t1) against the median of the same-length
+        windows over the last eff_days days."""
+        if self.kind not in ('kiln', 'dryer'):
+            return None
+        den_item, unit = ('wagons', 'm³ per kiln car') if self.kind == 'kiln' else ('run_min', 'm³ per running hour')
+        span = max(3600.0, t1 - t0)
+        since = t0 - self.c['eff_days'] * 86400
+        with self.eng.hist.lock:
+            rows = self.eng.hist.db.execute("SELECT ts, item, n FROM production WHERE ts>=? AND ts<? AND item IN ('gas_m3', ?)",
+                                            (since, t1, den_item)).fetchall()
+
+        def ratio(gas, den):
+            if self.kind == 'dryer':
+                den = den / 60
+            return gas / den if den and den >= (5 if self.kind == 'kiln' else 2) else None
+        cur_g = sum(n for ts, it, n in rows if ts >= t0 and it == 'gas_m3')
+        cur_d = sum(n for ts, it, n in rows if ts >= t0 and it == den_item)
+        buckets = defaultdict(lambda: [0.0, 0.0])
+        for ts, it, n in rows:
+            if ts < t0:
+                b = int((t0 - ts) // span)
+                buckets[b][0 if it == 'gas_m3' else 1] += n
+        past = [r for r in (ratio(g, d) for g, d in buckets.values()) if r]
+        value = ratio(cur_g, cur_d)
+        normal = statistics.median(past) if len(past) >= 5 else None
+        pct = round((value / normal - 1) * 100) if value and normal else None
+        return {'unit': unit, 'value': round(value, 1) if value else None, 'normal': round(normal, 1) if normal else None,
+                'pct': pct, 'high': bool(pct is not None and pct >= self.c['eff_over_pct'])}
