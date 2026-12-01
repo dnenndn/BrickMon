@@ -216,6 +216,14 @@ def create_app(ctx):
         t0 = float(request.args.get('from') or eng.shift['start'])
         return jsonify(eng.kiln.summary(t0, t1))
 
+    @app.route('/api/health')
+    def health_current():
+        if getattr(eng, 'health', None) is None:
+            return jsonify({'ok': False, 'error': 'no equipment health watch on this machine'}), 404
+        t1 = float(request.args.get('to') or time.time())
+        t0 = float(request.args.get('from') or eng.shift['start'])
+        return jsonify(dict(eng.health.current(), ok=True, period=eng.health.summary(t0, t1)))
+
     @app.route('/api/dryer')
     def dryer_current():
         if getattr(eng, 'dryer', None) is None:

@@ -109,6 +109,11 @@ def compute(engine, start, end):
             res['kiln'] = engine.kiln.summary(start, end)
         except Exception:
             res['kiln'] = None
+    if getattr(engine, 'health', None) is not None:
+        try:
+            res['health'] = engine.health.summary(start, end)
+        except Exception:
+            res['health'] = None
     if getattr(engine, 'dryer', None) is not None:
         try:
             res['dryer'] = engine.dryer.summary(start, end)
@@ -387,6 +392,23 @@ th{background:#f5f7fb;font-weight:600}.kpis{display:flex;gap:10px;flex-wrap:wrap
         out.append('</table>')
     else:
         out.append('<p class="muted">No stops recorded.</p>')
+    hl = res.get('health')
+    if hl and (any(a['travel_pct'] or a['moves'] for a in hl['actuators']) or hl['jumpy_probes']):
+        out.append('<h2>Equipment health</h2>')
+        acts = [a for a in hl['actuators'] if a['travel_pct'] or a['moves']]
+        if acts:
+            out.append('<p><b>Gas servos and dampers</b> – distance travelled (sum of position changes, %) and motor moves; '
+                       'a value much higher than usual means hunting regulation and faster wear.</p><table><tr><th>Actuator</th>'
+                       '<th class="num">Travel %</th><th class="num">Moves</th><th class="num">Motor min</th></tr>')
+            for a in acts:
+                out.append(f'<tr><td>{e(a["label"])}</td><td class="num">{a["travel_pct"]}</td><td class="num">{a["moves"]}</td>'
+                           f'<td class="num">{a["motor_min"]}</td></tr>')
+            out.append('</table>')
+        if hl['jumpy_probes']:
+            out.append('<p><b>Probes with jumps</b> (sudden changes – loose wire, thermocouple or transmitter)</p><table>'
+                       '<tr><th>Probe</th><th class="num">Jumps</th></tr>' +
+                       ''.join(f'<tr><td>{e(p["label"])}</td><td class="num">{p["jumps"]}</td></tr>' for p in hl['jumpy_probes'][:15])
+                       + '</table>')
     dr = res.get('dryer')
     if dr:
         out.append('<h2>Dryer</h2><table>'

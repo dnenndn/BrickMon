@@ -601,6 +601,14 @@ class Simulator:
                     m.set(dm['pos'], 40)
             if dm.get('auto'):
                 m.set(dm['auto'], 1)
+            if dm.get('sp'):
+                m.set(dm['sp'], 44)
+        # Danfoss status words (DB44): the recovery fan hits its current limit now and then
+        el = (now - self.t_start) * self.speed
+        for dv in self.M['drives']:
+            if dv.get('status_word'):
+                hot = dv['tag'] == 'VT_RCP' and 1500 < el % 3600 < 1700
+                m.set_uword(dv['status_word'], (1 << 11) | ((1 << 14) if hot else 0))
         # pusher: 48 cars/day x 3 pushes -> one push every 600 s; now and then the handling side is late
         P = K['pusher']
         m.set(P['auto'], 1)

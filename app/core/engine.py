@@ -118,6 +118,10 @@ class Engine:
         self.kiln = KilnTracker(self) if self.M.get('kiln') else None
         from .dryer import DryerTracker
         self.dryer = DryerTracker(self) if self.M.get('dryer') else None
+        from .health import HealthMonitor
+        self.health = HealthMonitor(self) if (self.M.get('kiln') or self.M.get('dryer')) else None
+        if self.health is not None:
+            self.health.register(self.alarm_defs, AlarmDef)
 
     # ================================================================ read plan
     def build_plan(self):
@@ -618,6 +622,11 @@ class Engine:
                 self.dryer.update(snap)
             except Exception:
                 log.exception('dryer tracker')
+        if self.health is not None:
+            try:
+                self.health.update(snap)
+            except Exception:
+                log.exception('health watch')
         for k_, until in list(self.event_alarms.items()):
             if now >= until:
                 self.event_alarms.pop(k_, None)

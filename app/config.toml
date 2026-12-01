@@ -129,6 +129,16 @@ current = 1.0              # multiply the raw current word (check Danfoss par. 9
 cyl_warn_ratio_timeout = 0.7    # warn when a cylinder needs > 70 % of its PLC timeout
 cyl_warn_ratio_baseline = 1.5   # or 50 % slower than its own learned baseline
 
+[health]                        # equipment health watch (kilns, dryers) – early signs of wear, see Maintenance page
+pid_more_min = 15               # fan controller asking for more speed this long -> fan at its limit / blocked duct / belt
+speed_over_pct = 15             # 30-min average speed above the fan's usual speed by this much (and by speed_over_hz)
+speed_over_hz = 2.0
+actuator_dev = 10               # gas servo / damper: |position - setpoint| above this (%) ...
+actuator_min = 10               # ... for this long
+stuck_min = 60                  # probe value not changing at all while running
+jumps_per_h = 6                 # probe jumps per hour (jump: temperature 25 °C, humidity 15 %, pressure 20)
+frozen_min = 5                  # every analog value frozen this long -> link / analog cards lost
+
 [[maintenance.pm]]
 counter = "drv:*:run_s"
 every = 14400000              # seconds (4000 h)

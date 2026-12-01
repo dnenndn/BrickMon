@@ -231,6 +231,8 @@ def main():
             continue
         dv = {'tag': tag, 'title': label, 'name': f'{tag} {label}', 'kind': 'db_vt', 'db': db, **d, 'pi': None, 'pq': None,
               'dp_address': None, 'fc': '', 'maybe_disabled': False, 'controller': '(controller)' in label, 'zone': 0}
+        if has_offsets(db) and mem(db, 'BITS_EST.PID_INC') and mem(db, 'PID.YMAX'):
+            dv['pid_inc_bit'] = adr(db, 'BITS_EST.PID_INC')
         r(*[x for kk, x in dv.items() if kk.endswith(('_bit', '_word')) and x])
         drives.append(dv)
 

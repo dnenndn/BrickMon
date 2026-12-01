@@ -170,6 +170,10 @@ FAN_LABEL = {
 }
 DAMPER_LABEL = {'RM_TIRO_1': 'Draught damper 1', 'RM_TIRO_2': 'Draught damper 2', 'RM_ENFR_1': 'Rapid-cooling damper 1',
                 'RM_ENFR_2': 'Rapid-cooling damper 2', 'RM_ENFR_3': 'Rapid-cooling damper 3', 'RM_SCP': 'Recovery damper (SCP)'}
+# Danfoss drives on PROFIBUS (FC5 "DanffosProfibusDriver"): their status word arrives in cvH (DB44). The program only uses
+# running / fault; bits 7 warning, 14 current/torque limit, 15 thermal warning are free for an early overload warning.
+DANFOSS_STATUS = {'VT_TIRO_1': 'DB44.DBW0', 'VT_TIRO_2': 'DB44.DBW4', 'VT_RCP': 'DB44.DBW8', 'VT_CTRVEC': 'DB44.DBW12',
+                  'VT_BOV_IMP': 'DB44.DBW16', 'VT_FOSO_IMP': 'DB44.DBW20'}
 ICV_DB = {1: 811, 2: 812, 3: 13, 4: 14, 5: 15, 6: 16, 7: 17, 8: 18}
 FOC_DB = {'FOCL1': 111, 'FOCL2': 121, 'FOCV1': 191, 'FOCV2': 196}
 FOC_LABEL = {'FOCL1': 'Side burners 1', 'FOCL2': 'Side burners 2', 'FOCV1': 'Vertical burners 1', 'FOCV2': 'Vertical burners 2'}
@@ -366,6 +370,11 @@ def main():
               'local_bit': adr(k, 'BITS_EST.CMD_LOC'), 'hz_word': adr(k, 'ACT_01HZ'), 'hz_sp_word': adr(k, 'CSG_01HZ'),
               'current_word': adr(k, 'Ia_M'), 'pi': None, 'pq': None, 'dp_address': None, 'fc': '', 'maybe_disabled': False,
               'controller': '(controller)' in fan_label(name), 'zone': 0}
+        if mem(k, 'BITS_EST.PID_INC') and mem(k, 'PID.YMAX'):
+            dv['pid_inc_bit'] = adr(k, 'BITS_EST.PID_INC')
+        if name in DANFOSS_STATUS:
+            dv['status_word'] = DANFOSS_STATUS[name]
+            dv['status_bits'] = {'7': 'warning', '14': 'current / torque limit', '15': 'thermal warning'}
         r(*[v for kk, v in dv.items() if kk.endswith(('_bit', '_word')) and v])
         drives.append(dv)
     dampers = []

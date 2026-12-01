@@ -656,6 +656,7 @@
    "DB2050.DBW114",
    "DB2050.DBW4",
    "DB2050.DBW6",
+   "DB2050.DBX2.1",
    "DB2050.DBX2.7",
    "DB2050.DBX3.0",
    "DB2050.DBX3.1",
@@ -2533,7 +2534,8 @@
    "fc": "",
    "maybe_disabled": false,
    "controller": true,
-   "zone": 0
+   "zone": 0,
+   "pid_inc_bit": "DB2050.DBX2.1"
   },
   {
    "tag": "S2_VT_RCL_1",

@@ -1761,6 +1761,12 @@
    "DB196.DBX3.6",
    "DB4.DBX17.0",
    "DB4.DBX17.1",
+   "DB44.DBW0",
+   "DB44.DBW12",
+   "DB44.DBW16",
+   "DB44.DBW20",
+   "DB44.DBW4",
+   "DB44.DBW8",
    "DB50.DBD60",
    "DB50.DBD64",
    "DB51.DBD34",
@@ -1781,6 +1787,7 @@
    "DB540.DBW114",
    "DB540.DBW4",
    "DB540.DBW6",
+   "DB540.DBX2.1",
    "DB540.DBX2.7",
    "DB540.DBX3.0",
    "DB540.DBX3.1",
@@ -1809,6 +1816,7 @@
    "DB550.DBW114",
    "DB550.DBW4",
    "DB550.DBW6",
+   "DB550.DBX2.1",
    "DB550.DBX2.7",
    "DB550.DBX3.0",
    "DB550.DBX3.1",
@@ -1819,6 +1827,7 @@
    "DB610.DBW114",
    "DB610.DBW4",
    "DB610.DBW6",
+   "DB610.DBX2.1",
    "DB610.DBX2.7",
    "DB610.DBX3.0",
    "DB610.DBX3.1",
@@ -1847,6 +1856,7 @@
    "DB620.DBW114",
    "DB620.DBW4",
    "DB620.DBW6",
+   "DB620.DBX2.1",
    "DB620.DBX2.7",
    "DB620.DBX3.0",
    "DB620.DBX3.1",
@@ -1889,6 +1899,7 @@
    "DB630.DBW114",
    "DB630.DBW4",
    "DB630.DBW6",
+   "DB630.DBX2.1",
    "DB630.DBX2.7",
    "DB630.DBX3.0",
    "DB630.DBX3.1",
@@ -1924,6 +1935,7 @@
    "DB651.DBW114",
    "DB651.DBW4",
    "DB651.DBW6",
+   "DB651.DBX2.1",
    "DB651.DBX2.7",
    "DB651.DBX3.0",
    "DB651.DBX3.1",
@@ -1934,6 +1946,7 @@
    "DB661.DBW114",
    "DB661.DBW4",
    "DB661.DBW6",
+   "DB661.DBX2.1",
    "DB661.DBX2.7",
    "DB661.DBX3.0",
    "DB661.DBX3.1",
@@ -7556,7 +7569,8 @@
    "fc": "",
    "maybe_disabled": false,
    "controller": true,
-   "zone": 0
+   "zone": 0,
+   "pid_inc_bit": "DB540.DBX2.1"
   },
   {
    "tag": "VT_TIRO_1",
@@ -7580,7 +7594,13 @@
    "fc": "",
    "maybe_disabled": false,
    "controller": false,
-   "zone": 0
+   "zone": 0,
+   "status_word": "DB44.DBW0",
+   "status_bits": {
+    "7": "warning",
+    "14": "current / torque limit",
+    "15": "thermal warning"
+   }
   },
   {
    "tag": "VT_TIRO_2",
@@ -7604,7 +7624,13 @@
    "fc": "",
    "maybe_disabled": false,
    "controller": false,
-   "zone": 0
+   "zone": 0,
+   "status_word": "DB44.DBW4",
+   "status_bits": {
+    "7": "warning",
+    "14": "current / torque limit",
+    "15": "thermal warning"
+   }
   },
   {
    "tag": "VT_RCP",
@@ -7628,7 +7654,14 @@
    "fc": "",
    "maybe_disabled": false,
    "controller": false,
-   "zone": 0
+   "zone": 0,
+   "pid_inc_bit": "DB550.DBX2.1",
+   "status_word": "DB44.DBW8",
+   "status_bits": {
+    "7": "warning",
+    "14": "current / torque limit",
+    "15": "thermal warning"
+   }
   },
   {
    "tag": "VT_BOV_IMP",
@@ -7652,7 +7685,14 @@
    "fc": "",
    "maybe_disabled": false,
    "controller": true,
-   "zone": 0
+   "zone": 0,
+   "pid_inc_bit": "DB610.DBX2.1",
+   "status_word": "DB44.DBW16",
+   "status_bits": {
+    "7": "warning",
+    "14": "current / torque limit",
+    "15": "thermal warning"
+   }
   },
   {
    "tag": "VT_BOV_IMP_1",
@@ -7724,7 +7764,14 @@
    "fc": "",
    "maybe_disabled": false,
    "controller": true,
-   "zone": 0
+   "zone": 0,
+   "pid_inc_bit": "DB620.DBX2.1",
+   "status_word": "DB44.DBW12",
+   "status_bits": {
+    "7": "warning",
+    "14": "current / torque limit",
+    "15": "thermal warning"
+   }
   },
   {
    "tag": "VT_CTRVEC_1",
@@ -7844,7 +7891,14 @@
    "fc": "",
    "maybe_disabled": false,
    "controller": true,
-   "zone": 0
+   "zone": 0,
+   "pid_inc_bit": "DB630.DBX2.1",
+   "status_word": "DB44.DBW20",
+   "status_bits": {
+    "7": "warning",
+    "14": "current / torque limit",
+    "15": "thermal warning"
+   }
   },
   {
    "tag": "VT_FOSO_IMP_1",
@@ -7940,7 +7994,8 @@
    "fc": "",
    "maybe_disabled": false,
    "controller": false,
-   "zone": 0
+   "zone": 0,
+   "pid_inc_bit": "DB651.DBX2.1"
   },
   {
    "tag": "VT_QLAT_DRC",
@@ -7964,7 +8019,8 @@
    "fc": "",
    "maybe_disabled": false,
    "controller": false,
-   "zone": 0
+   "zone": 0,
+   "pid_inc_bit": "DB661.DBX2.1"
   },
   {
    "tag": "VT_RCL_1",
