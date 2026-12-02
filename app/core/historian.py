@@ -1,12 +1,14 @@
 """SQLite storage: event log (bit changes), trends, alarms, incidents (flight recorder),
 production, group states, stops, maintenance counters, reports, audit."""
 import json
+import os
 import sqlite3
 import threading
 import time
 from pathlib import Path
 
 SCHEMA = """
+PRAGMA auto_vacuum=INCREMENTAL;
 PRAGMA journal_mode=WAL;
 CREATE TABLE IF NOT EXISTS tags(id INTEGER PRIMARY KEY, addr TEXT UNIQUE, name TEXT, kind TEXT);
 CREATE TABLE IF NOT EXISTS events(ts REAL, tag INTEGER, v INTEGER);
@@ -34,6 +36,21 @@ CREATE TABLE IF NOT EXISTS audit(ts REAL, user TEXT, action TEXT, addr TEXT, val
 CREATE TABLE IF NOT EXISTS notes(ts REAL, user TEXT, text TEXT);
 CREATE TABLE IF NOT EXISTS kv(k TEXT PRIMARY KEY, v TEXT);
 """
+
+
+def trend_should_store(last, now, v, band=None, rel=0.005, abs_=0.1, min_s=5, max_s=300):
+    """Store a trend point? last = (ts, value) of the last stored point or None.
+    band: configured deadband for this value (None = automatic: rel × |value|, at least abs_).
+    A change bigger than the band is stored at most every min_s seconds (a step of 5 bands at once);
+    a value that does not move is stored every max_s seconds (heartbeat)."""
+    if last is None:
+        return True
+    dt = now - last[0]
+    if dt >= max_s:
+        return True
+    b = band if band is not None else max(abs_, rel * abs(last[1]))
+    d = abs(v - last[1])
+    return d > 5 * b or (d > b and dt >= min_s)
 
 
 class Historian:
@@ -101,6 +118,27 @@ class Historian:
                                 [(k, v, now) for k, v in d.items()])
             self.db.commit()
 
+    def size_info(self):
+        """File size and rows per big table (System page)."""
+        out = {'path': self.path, 'mb': 0.0, 'tables': {}}
+        for suf in ('', '-wal'):
+            try:
+                out['mb'] += os.path.getsize(self.path + suf) / 1e6
+            except OSError:
+                pass
+        out['mb'] = round(out['mb'], 1)
+        with self.lock:
+            for t in ('events', 'trend', 'alarms', 'production', 'pillars', 'states'):
+                try:
+                    out['tables'][t] = self.db.execute(f'SELECT COUNT(*) FROM {t}').fetchone()[0]
+                except sqlite3.Error:
+                    pass
+            out['auto_vacuum'] = self.db.execute('PRAGMA auto_vacuum').fetchone()[0]
+            fr = self.db.execute('PRAGMA freelist_count').fetchone()[0]
+            ps = self.db.execute('PRAGMA page_size').fetchone()[0]
+            out['free_mb'] = round(fr * ps / 1e6, 1)
+        return out
+
     def kv_get(self, k, default=None):
         r = self.db.execute('SELECT v FROM kv WHERE k=?', (k,)).fetchone()
         return json.loads(r[0]) if r else default
@@ -108,10 +146,35 @@ class Historian:
     def kv_set(self, k, v):
         self.execute('INSERT INTO kv(k,v) VALUES(?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v', (k, json.dumps(v)))
 
-    def purge(self, days_events, days_trend):
+    def purge(self, days_events, days_trend, thin_after_days=7):
+        """Delete old rows, thin trends older than thin_after_days to one point per tag and minute (one day at a time,
+        so the database is never locked long) and give the freed pages back to the disk."""
         now = time.time()
         with self.lock:
             self.db.execute('DELETE FROM events WHERE ts < ?', (now - days_events * 86400,))
             self.db.execute('DELETE FROM trend WHERE ts < ?', (now - days_trend * 86400,))
             self.db.execute('DELETE FROM cyl WHERE ts < ?', (now - max(days_trend, 180) * 86400,))
             self.db.commit()
+        if thin_after_days:
+            cut = now - thin_after_days * 86400
+            done = float(self.kv_get('trend_thinned_until', 0) or 0)
+            if not done:
+                r = self.db.execute('SELECT MIN(ts) FROM trend').fetchone()
+                done = (r[0] - 1) if r and r[0] else cut
+            for _ in range(10):                  # at most 10 days per call (catch-up on an old database)
+                if done >= cut:
+                    break
+                end = min(cut, done + 86400)
+                with self.lock:
+                    self.db.execute('DELETE FROM trend WHERE ts >= ? AND ts < ? AND rowid NOT IN (SELECT MIN(rowid) FROM '
+                                    'trend WHERE ts >= ? AND ts < ? GROUP BY tag, CAST(ts / 60 AS INTEGER))',
+                                    (done, end, done, end))
+                    self.db.commit()
+                done = end
+                self.kv_set('trend_thinned_until', done)
+        with self.lock:
+            try:
+                self.db.execute('PRAGMA incremental_vacuum(20000)')     # ~80 MB of free pages per call
+                self.db.commit()
+            except sqlite3.Error:
+                pass

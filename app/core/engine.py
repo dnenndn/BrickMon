@@ -17,6 +17,7 @@ from datetime import datetime, timedelta
 from . import addr as A
 from .plc import ReadPlan
 from .pillars import PillarTracker
+from .historian import trend_should_store
 
 log = logging.getLogger('engine')
 
@@ -652,7 +653,7 @@ class Engine:
         if now - self.last_purge > 3600:
             self.last_purge = now
             r = self.cfg.get('retention', {})
-            self.hist.purge(r.get('events_days', 60), r.get('trend_days', 365))
+            self.hist.purge(r.get('events_days', 60), r.get('trend_days', 365), r.get('trend_thin_after_days', 7))
         if now >= self.shift['end']:
             old = self.shift
             self.shift = self.current_shift(datetime.fromtimestamp(now))
@@ -859,17 +860,17 @@ class Engine:
         now = snap.ts
         vals = self.analog_tags(snap)
         self.analog_ring.append((now, vals))
-        db = self.cfg.get('logging', {}).get('trend_deadband', {})
-        period = self.cfg.get('logging', {}).get('trend_max_interval_s', 60)
+        lg = self.cfg.get('logging', {})
+        db = lg.get('trend_deadband', {})
+        rule = dict(rel=lg.get('trend_deadband_pct', 0.5) / 100, abs_=lg.get('trend_deadband_min', 0.1),
+                    min_s=lg.get('trend_min_interval_s', 5), max_s=lg.get('trend_max_interval_s', 300))
         for k, v in vals.items():
             if v is None:
                 continue
             last = self.trend_last.get(k)
-            band = db.get(k.split('.')[-1], 0)
-            if last is None or abs(v - last[1]) > band or now - last[0] > period:
-                if last is None or v != last[1] or now - last[0] > period:
-                    self.hist.trend(now, k, v)
-                    self.trend_last[k] = (now, v)
+            if trend_should_store(last, now, v, band=db.get(k.split('.')[-1]), **rule):
+                self.hist.trend(now, k, v)
+                self.trend_last[k] = (now, v)
         # energy integration (kWh) from a power measurement (meters with U/I/P)
         if self.energy_valid and 'energy.P_kW' in vals and self.prev is not None:
             dt = now - self.prev.ts

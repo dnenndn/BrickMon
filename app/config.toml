@@ -86,12 +86,16 @@ min_days = 5                     # "never used" is only claimed after this many 
 [retention]
 events_days = 60           # bit-change log
 trend_days = 365           # analog trends
+trend_thin_after_days = 7  # older trends keep one point per minute (the database stays small)
 
 [logging]
+trend_deadband_pct = 0.5      # an analog value is stored when it moves more than 0.5 % (at least trend_deadband_min) ...
+trend_deadband_min = 0.1
+trend_min_interval_s = 5      # ... at most every 5 s (a big step is stored at once) ...
+trend_max_interval_s = 300    # ... and at least every 5 min
 noisy_toggles_per_min = 120   # bits switching faster than this are not written to the event log (still in the flight recorder)
 log_unnamed_io = true
 # db_bits = ["7", "8", "900"]   # DBs whose bit changes are logged (default: per machine, see machines/<id>/machine.json)
-trend_max_interval_s = 60
 
 [logging.trend_deadband]
 speed_hz = 0.5

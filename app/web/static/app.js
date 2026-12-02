@@ -813,9 +813,19 @@ routes.system = async () => {
   <table>${(m.findings || []).map(f => `<tr><td><span class="sev sev-${f.sev === 'info' ? 'info' : f.sev}"></span>${esc(f.sev)}</td><td><b>${esc(clean(f.title))}</b><div class="small">${esc(clean(f.detail))}</div></td></tr>`).join('') || '<tr><td>none</td></tr>'}</table></div>
   ${(m.changes || []).length ? `<div class="card" style="margin-top:14px"><h2>Program changes since the previous version</h2>
   ${m.changes.map(c => `<details><summary><b>${esc(c.what)}</b> (${c.items.length})</summary><ul class="small">${c.items.map(x => `<li>${esc(clean(x))}</li>`).join('')}</ul></details>`).join('')}</div>` : ''}
+  <div class="card" style="margin-top:14px"><h2>Database and diagnostic export</h2><div id="dbsize" class="small muted">…</div>
+    <div class="flex" style="margin-top:8px;gap:8px;align-items:center">Last <input id="dgdays" type="number" min="1" max="31" value="3" style="width:60px"> days
+    <a class="btn" id="dglink" href="#">Download diagnostic export (.zip)</a></div>
+    <div class="small muted" style="margin-top:6px">A small file with only the production signals (pillars, pushes, wagons, counters, shift snapshots) – send this instead of the whole database.</div></div>
   <div class="card" style="margin-top:14px" id="wacard"></div>
   <div class="grid g2" style="margin-top:14px"><div class="card"><h2>Notifications sent</h2><div id="obpend" class="small muted"></div><div class="tbl-wrap" style="max-height:300px"><table>${n.map(x => `<tr><td class="small">${fmtT(x.ts)}</td><td>${esc(x.kind)}</td><td>${esc(clean(x.title))}</td><td class="small">${esc((x.channels || []).join(','))}</td></tr>`).join('')}</table></div></div>
   <div class="card"><h2>Configuration (read-only, edit config.toml)</h2><pre class="small" style="max-height:360px;overflow:auto">${esc(JSON.stringify(c, null, 2))}</pre></div></div>`;
+  const dg = () => { $('#dglink').href = `${BASE}/api/diag/export?days=${encodeURIComponent($('#dgdays').value || 3)}`; };
+  $('#dgdays').oninput = dg; dg();
+  api('/api/db/size').then(d => {
+    const t = d.tables || {};
+    $('#dbsize').innerHTML = `This machine's database: <b>${d.mb} MB</b>${d.free_mb ? ` (${d.free_mb} MB free inside, given back to the disk bit by bit)` : ''} · bit changes ${(t.events || 0).toLocaleString()} rows · trend ${(t.trend || 0).toLocaleString()} rows${d.auto_vacuum === 2 ? '' : ' · <b>old file format: run compact_db.bat once with BrickMon stopped to shrink it</b>'}`;
+  }).catch(() => {});
   $('#ntest').onclick = async () => { try { await post('/api/notify/test'); alert('Sent (check the log).'); } catch (e) { alert(e.message); } };
   const waLoad = async () => {
     const w = await api('/api/whatsapp/status');

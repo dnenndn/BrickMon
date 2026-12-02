@@ -216,6 +216,76 @@ def create_app(ctx):
         t0 = float(request.args.get('from') or eng.shift['start'])
         return jsonify(eng.kiln.summary(t0, t1))
 
+    @app.route('/api/diag/export')
+    def diag_export():
+        """Small zip for checking production counts away from the plant: production rows, pillars, counters and
+        shift snapshots, and only the bit changes / trend points of the production-related signals."""
+        import csv
+        import io as _io
+        import re as _re
+        import zipfile
+        days = min(31.0, float(request.args.get('days') or 3))
+        t1 = time.time()
+        t0 = t1 - days * 86400
+        M = eng.M
+        addrs = set()
+        for c in (M.get('production') or {}).get('counters', []):
+            addrs.add(c.get('addr'))
+        for c in (M.get('production') or {}).get('plc_counters', []):
+            addrs.add(c.get('addr'))
+        P = M.get('pillars') or {}
+        addrs |= {P.get('layers'), P.get('target'), P.get('done'), (P.get('wagon_code') or {}).get('addr')}
+        for g in M.get('groups', []):
+            addrs |= {g.get('auto_run'), g.get('manual_run'), g.get('lamp')}
+        rx = _re.compile(r'push|spint|wagon|vagon|carr|forno|kiln|pile|pillar|couche|layer|strato|piano', _re.I)
+        for ad, sv in model.symbols.items():
+            if rx.search((sv.get('name') or '') + ' ' + (sv.get('comment') or '')):
+                addrs.add(ad)
+        addrs |= {a.strip() for a in (request.args.get('addr') or '').split(',') if a.strip()}
+        addrs.discard(None)
+        db = hist.reader()
+        tags = {r['id']: r['addr'] for r in db.execute('SELECT id, addr FROM tags')}
+        ids = [i for i, a in tags.items() if a in addrs or any(a.endswith('.' + x) or a == x for x in addrs)]
+
+        def table(sql, args, head):
+            buf = _io.StringIO()
+            w = csv.writer(buf)
+            w.writerow(head)
+            for r in db.execute(sql, args):
+                w.writerow([tags.get(v, v) if k == 'tag' else v for k, v in zip(r.keys(), tuple(r))])
+            return buf.getvalue()
+        z = _io.BytesIO()
+        with zipfile.ZipFile(z, 'w', zipfile.ZIP_DEFLATED) as zf:
+            q = ','.join('?' * len(ids)) or 'NULL'
+            zf.writestr('events.csv', table(f'SELECT ts, tag, v FROM events WHERE ts>=? AND tag IN ({q}) ORDER BY ts',
+                                            (t0, *ids), ['ts', 'addr', 'value']))
+            zf.writestr('trend.csv', table(f'SELECT ts, tag, v FROM trend WHERE ts>=? AND tag IN ({q}) ORDER BY ts',
+                                           (t0, *ids), ['ts', 'addr', 'value']))
+            zf.writestr('production.csv', table('SELECT * FROM production WHERE ts>=? ORDER BY ts', (t0,),
+                                                ['ts', 'line', 'item', 'n', 'format', 'cycle_s']))
+            try:
+                zf.writestr('pillars.csv', table('SELECT * FROM pillars WHERE end>=? OR end IS NULL ORDER BY id', (t0,),
+                                                 [d[1] for d in db.execute('PRAGMA table_info(pillars)')]))
+            except Exception:
+                zf.writestr('pillars.csv', 'no pillar table\n')
+            zf.writestr('counters.csv', table('SELECT * FROM counters ORDER BY key', (), ['key', 'value', 'updated']))
+            zf.writestr('shift_snapshots.csv', table("SELECT k, v FROM kv WHERE k LIKE 'cnt@%' OR k LIKE 'pillars%' "
+                                                     "OR k LIKE 'wagon%' ORDER BY k", (), ['key', 'value']))
+            zf.writestr('stops.csv', table('SELECT * FROM stops WHERE start>=? ORDER BY start', (t0,),
+                                           [d[1] for d in db.execute('PRAGMA table_info(stops)')]))
+            zf.writestr('about.txt', f'BrickMon diagnostic export – machine {ctx["id"]} ({ctx.get("name", "")})\n'
+                                     f'from {datetime.fromtimestamp(t0):%Y-%m-%d %H:%M} to {datetime.fromtimestamp(t1):%Y-%m-%d %H:%M}\n'
+                                     f'shift starts: {eng.shift_starts()}\n'
+                                     f'signals: {", ".join(sorted(a for a in addrs))}\n'
+                                     'ts = Unix time (seconds). Only production-related signals are included.\n')
+        db.close()
+        return Response(z.getvalue(), mimetype='application/zip', headers={
+            'Content-Disposition': f'attachment; filename=brickmon_{ctx["id"]}_diag_{datetime.now():%Y%m%d_%H%M}.zip'})
+
+    @app.route('/api/db/size')
+    def db_size():
+        return jsonify(hist.size_info())
+
     @app.route('/api/health')
     def health_current():
         if getattr(eng, 'health', None) is None:
