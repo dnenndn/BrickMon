@@ -334,6 +334,12 @@ extra_outputs = []
 starts = ["05:00", "13:00", "21:00"]
 names = ["Morning", "Afternoon", "Night"]
 
+[[machines.production.check_counters]]   # independent check: every time the pusher reaches its forward end
+key = "strokes"                           # (auto AND manual) – compare with the pillars counted from M6.2
+label = "Pusher strokes (forward limit switch I1.5, all modes)"
+kind = "edge"
+addr = "I1.5"
+
 
 [[machines]]
 id = "B2_MOUL"
@@ -400,6 +406,12 @@ m_max = 1400                   # ALL.nnn alarm bits live in MB1200..MB1299
 [machines.read.db_slow]
 "190" = [0, 60]                # shift production (FB190)
 "193" = [0, 40]                # alarm copy for the HMI
+
+[[machines.production.check_counters]]   # independent check: pusher at its forward end (auto AND manual)
+key = "strokes"                           # 1 stroke = 2 pillars in automatic – compare with the FB190 count
+label = "Pusher strokes (forward limit switch I6.0, all modes)"
+kind = "edge"
+addr = "I6.0"
 
 [machines.limits]
 stall_min = 15

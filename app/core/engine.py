@@ -1035,6 +1035,8 @@ class Engine:
                 for k in ([sb] if isinstance(sb, str) else sb):
                     sc *= f.get(k, 1)
                 c['scale'] = sc
+        for cc in pc.get('check_counters', []):      # independent checks from config.toml (e.g. pusher limit switch)
+            out.append(dict(cc, check=True, line=cc.get('line', 'check')))
         if not self.robots_in_use():
             out = [c for c in out if not c.get('robot')]
         return [c for c in out if c.get('addr')]
@@ -1072,10 +1074,19 @@ class Engine:
                     continue
                 val = v // base if c.get('part') == 'wagons' else (v // base) * per + v % base
                 last = self.prod_last.get(key)
+                lim = 50
+                if last is None and f'prod_last.{key}' in self.counters:
+                    # first read after a BrickMon restart: the PLC kept counting while BrickMon was off – catch up
+                    last = int(self.counters[f'prod_last.{key}'])
+                    lim = int(c.get('catchup_max', 500))
+                    catchup = True
+                else:
+                    catchup = False
                 if last is not None and val != last:
-                    d = val - last if val > last else (val if val < 50 else 0)   # day / shift reset
-                    delta = d if 0 < d < 50 else 0
+                    d = val - last if val > last else (val if val < lim else 0)   # day / shift reset
+                    delta = d if 0 < d < lim else 0
                 self.prod_last[key] = val
+                self.counters[f'prod_last.{key}'] = val
             else:
                 last = self.prod_last.get(key)
                 if last is not None and v != last:
@@ -1092,6 +1103,8 @@ class Engine:
             if delta:
                 rdb = snap.get(c['recipe']) if c.get('recipe') else None
                 fname = fmt.get(str(rdb), str(rdb) if rdb else '')
+                if c['kind'] == 'coded' and catchup:
+                    fname = 'catch-up'          # made while BrickMon was off, counted at its restart
                 lt = self.prod_last_ts.get(key)
                 cyc = round(now - lt, 1) if lt else None
                 self.hist.execute('INSERT INTO production VALUES(?,?,?,?,?,?)',
