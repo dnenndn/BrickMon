@@ -467,7 +467,8 @@ th{background:#f5f7fb;font-weight:600}.kpis{display:flex;gap:10px;flex-wrap:wrap
             out.append('</table>')
         dr_ = [d for d in kl.get('doors', []) if any(d[m] for m in ('open_auto', 'open_manual', 'close_auto', 'close_manual'))]
         if dr_:
-            out.append('<p><b>Kiln doors</b> – openings and closings (auto = during an automatic push sequence)</p><table>'
+            out.append('<p><b>Kiln doors</b> – openings and closings in this period (auto = during an automatic push sequence; '
+                       'state from the door-closed limit switches)</p><table>'
                        '<tr><th>Door</th><th class="num">Opened auto</th><th class="num">Opened manual</th>'
                        '<th class="num">Closed auto</th><th class="num">Closed manual</th></tr>' + ''.join(
                            f'<tr><td>{e(d["label"])}</td><td class="num">{d["open_auto"]}</td><td class="num">{d["open_manual"]}</td>'
@@ -557,6 +558,11 @@ def render_text(res, title):
     if kl:
         lines.append(f'Kiln: {kl["wagons"]} cars, {kl["late_pushes"]} late pushes, gas {kl["gas_m3"]} m³'
                      + (f' ({kl["gas_m3_per_wagon"]} m³/car)' if kl['gas_m3_per_wagon'] is not None else ''))
+        ds = [d for d in kl.get('doors', []) if any(d[m] for m in ('open_auto', 'open_manual', 'close_auto', 'close_manual'))]
+        if ds:
+            lines.append('Doors: ' + '; '.join(
+                f'{d["label"]} opened {d["open_auto"] + d["open_manual"]} ({d["open_auto"]} auto, {d["open_manual"]} manual), '
+                f'closed {d["close_auto"] + d["close_manual"]}' for d in ds))
     ef = (res.get('health') or {}).get('efficiency') or {}
     if ef.get('high'):
         lines.append(f'Health: gas {ef["pct"]} % above the usual {ef["normal"]} {ef["unit"]} – check burners, dampers, seals')

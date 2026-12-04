@@ -79,3 +79,18 @@ def test_push_position_api_needs_the_operator_pin_and_is_audited(tmp_path):
     assert c.post('/api/kiln/push-position', json={'last_push': 5}, headers={'X-PIN': '1111'}).status_code == 400
     e.hist.flush()
     assert e.hist.db.execute("SELECT COUNT(*) FROM audit WHERE action='push position'").fetchone()[0] == 1
+
+
+def test_shift_report_lists_door_openings_and_closings(tmp_path):
+    from core import report as R
+    e = engine(tmp_path, 'FOUR1')
+    P = e.M['kiln']['pusher']
+    d1 = e.M['kiln']['doors'][0]
+    s = Snap(T0).bit(d1['closed'])
+    e.kiln.update(s.build(T0))
+    s.bit(d1['closed'], 0); e.kiln.update(s.build(T0 + 10))
+    s.bit(d1['closed']); e.kiln.update(s.build(T0 + 40))
+    res = R.compute(e, T0 - 60, T0 + 3600)
+    html = R.render_html(res, 'T', 's')
+    assert 'Kiln doors' in html and 'Door PH1' in html
+    assert 'Doors: Door PH1 opened 1 (0 auto, 1 manual), closed 1' in R.render_text(res, 'T')
