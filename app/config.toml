@@ -93,7 +93,8 @@ trend_deadband_pct = 0.5      # an analog value is stored when it moves more tha
 trend_deadband_min = 0.1
 trend_min_interval_s = 5      # ... at most every 5 s (a big step is stored at once) ...
 trend_max_interval_s = 300    # ... and at least every 5 min
-noisy_toggles_per_min = 120   # bits switching faster than this are not written to the event log (still in the flight recorder)
+noisy_toggles_per_min = 30    # bits switching faster than this (flashing lamps, clock pulses) are not written to the
+                              # event log (still in the flight recorder). Was 120: at a 500 ms poll a 1 Hz lamp stayed under it
 log_unnamed_io = true
 # db_bits = ["7", "8", "900"]   # DBs whose bit changes are logged (default: per machine, see machines/<id>/machine.json)
 

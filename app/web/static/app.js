@@ -826,7 +826,7 @@ routes.system = async () => {
   <table>${(m.findings || []).map(f => `<tr><td><span class="sev sev-${f.sev === 'info' ? 'info' : f.sev}"></span>${esc(f.sev)}</td><td><b>${esc(clean(f.title))}</b><div class="small">${esc(clean(f.detail))}</div></td></tr>`).join('') || '<tr><td>none</td></tr>'}</table></div>
   ${(m.changes || []).length ? `<div class="card" style="margin-top:14px"><h2>Program changes since the previous version</h2>
   ${m.changes.map(c => `<details><summary><b>${esc(c.what)}</b> (${c.items.length})</summary><ul class="small">${c.items.map(x => `<li>${esc(clean(x))}</li>`).join('')}</ul></details>`).join('')}</div>` : ''}
-  <div class="card" style="margin-top:14px"><h2>Database and diagnostic export</h2><div id="dbsize" class="small muted">…</div>
+  <div class="card" style="margin-top:14px"><h2>Database and diagnostic export</h2><div id="dbsize" class="small muted">…</div><div id="dbtop"></div>
     <div class="flex" style="margin-top:8px;gap:8px;align-items:center">Last <input id="dgdays" type="number" min="1" max="31" value="3" style="width:60px"> days
     <a class="btn" id="dglink" href="#">Download diagnostic export (.zip)</a></div>
     <div class="small muted" style="margin-top:6px">A small file with only the production signals (pillars, pushes, wagons, counters, shift snapshots) – send this instead of the whole database.</div></div>
@@ -835,6 +835,10 @@ routes.system = async () => {
   <div class="card"><h2>Configuration (read-only, edit config.toml)</h2><pre class="small" style="max-height:360px;overflow:auto">${esc(JSON.stringify(c, null, 2))}</pre></div></div>`;
   const dg = () => { $('#dglink').href = `${BASE}/api/diag/export?days=${encodeURIComponent($('#dgdays').value || 3)}`; };
   $('#dgdays').oninput = dg; dg();
+  api('/api/db/top?hours=24').then(t => {
+    const row = r => `<tr><td>${esc(r.addr)}</td><td class="small">${esc(r.name || '')}</td><td class="num">${r.rows.toLocaleString()}</td><td class="num">${r.per_min}</td></tr>`;
+    $('#dbtop').innerHTML = `<details style="margin-top:8px"><summary class="small">Which signals fill it (last 24 h)</summary><div class="grid g2"><div><b class="small">Bit changes</b><table><tr><th>Signal</th><th></th><th class="num">Rows</th><th class="num">/min</th></tr>${t.events.map(row).join('')}</table></div><div><b class="small">Analog trend</b><table><tr><th>Value</th><th></th><th class="num">Rows</th><th class="num">/min</th></tr>${t.trend.map(row).join('')}</table></div></div><div class="small muted">A bit changing more than 30 times a minute is a flashing lamp or a clock pulse: it is no longer written (logging.noisy_toggles_per_min). compact_db.bat also removes the ones already stored.</div></details>`;
+  }).catch(() => {});
   api('/api/db/size').then(d => {
     const t = d.tables || {};
     $('#dbsize').innerHTML = `This machine's database: <b>${d.mb} MB</b>${d.free_mb ? ` (${d.free_mb} MB free inside, given back to the disk bit by bit)` : ''} · bit changes ${(t.events || 0).toLocaleString()} rows · trend ${(t.trend || 0).toLocaleString()} rows${d.auto_vacuum === 2 ? '' : ' · <b>old file format: run compact_db.bat once with BrickMon stopped to shrink it</b>'}`;

@@ -79,3 +79,50 @@ def test_diagnostic_export_is_small_and_has_the_production_signals(tmp_path):
     assert {'production.csv', 'events.csv', 'counters.csv', 'pillars.csv', 'about.txt'} <= names
     ev = z.read('events.csv').decode()
     assert 'M6.2' in ev and 'Q2.1' in ev and 'I0.0' not in ev
+
+
+def test_a_flashing_lamp_is_not_logged_once_detected(tmp_path):
+    from test_dryer import engine, Snap, T0
+    e = engine(tmp_path, 'B3/dechargeur')
+    e.cfg.setdefault('logging', {})
+    s = Snap(T0).bit('Q0.0', 0)
+    prev = s.build(T0)
+    e.toggle_window = T0
+    for i in range(1, 2 * 60 * 3):                       # 3 minutes, 500 ms poll, lamp flashing at 1 Hz
+        s.bit('Q0.0', (i // 1) % 2)
+        cur = s.build(T0 + i * 0.5)
+        e._log_changes(prev, cur)
+        prev = cur
+    e.hist.flush()
+    n = e.hist.db.execute("SELECT COUNT(*) FROM events e JOIN tags t ON t.id=e.tag WHERE t.addr='Q0.0'").fetchone()[0]
+    assert n < 150                                       # only the first minute, then suppressed
+
+
+def test_compact_drops_flashing_bits_already_in_the_log(tmp_path):
+    from core.compact import drop_flashing
+    h = Historian(tmp_path / 'a.db')
+    t0 = time.time() - 7200
+    for i in range(7200):                                # 1 change per second for 2 h = 60 per minute
+        h.event(t0 + i, 'Q0.0', i % 2)
+    for i in range(20):
+        h.event(t0 + i * 300, 'I1.0', i % 2)
+    h.flush()
+    r = drop_flashing(h.path, per_min=30)
+    c = sqlite3.connect(h.path)
+    left = dict(c.execute('SELECT t.addr, COUNT(*) FROM events e JOIN tags t ON t.id=e.tag GROUP BY t.addr').fetchall())
+    assert left.get('Q0.0', 0) == 0 and left['I1.0'] == 20 and r['dropped'] == ['Q0.0']
+
+
+def test_storage_top_signals(tmp_path):
+    from test_dryer import engine
+    from web.server import create_app
+    e = engine(tmp_path, 'B3/dechargeur')
+    now = time.time()
+    for i in range(50):
+        e.hist.event(now - 100 + i, 'Q0.0', i % 2)
+    e.hist.event(now - 10, 'I1.0', 1)
+    e.hist.flush()
+    ctx = {'engine': e, 'model': e.model, 'hist': e.hist, 'plc': None, 'force': None, 'cfg': dict(e.cfg, security={}),
+           'id': 'B3_DECH', 'name': 'B3', 'notifier': e.notifier}
+    j = create_app(ctx).test_client().get('/api/db/top?hours=24').get_json()
+    assert j['events'][0]['addr'] == 'Q0.0' and j['events'][0]['rows'] == 50

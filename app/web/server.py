@@ -282,6 +282,23 @@ def create_app(ctx):
         return Response(z.getvalue(), mimetype='application/zip', headers={
             'Content-Disposition': f'attachment; filename=brickmon_{ctx["id"]}_diag_{datetime.now():%Y%m%d_%H%M}.zip'})
 
+    @app.route('/api/db/top')
+    def db_top():
+        """Which signals fill the database (rows in the last N hours)."""
+        h = min(168.0, float(request.args.get('hours') or 24))
+        t0 = time.time() - h * 3600
+        db = hist.reader()
+        tags = {r['id']: (r['addr'], r['name']) for r in db.execute('SELECT id, addr, name FROM tags')}
+        out = {}
+        for tbl in ('events', 'trend'):
+            rows = db.execute(f'SELECT tag, COUNT(*) n FROM {tbl} WHERE ts>=? GROUP BY tag ORDER BY n DESC LIMIT 15',
+                              (t0,)).fetchall()
+            out[tbl] = [{'addr': tags.get(r['tag'], (str(r['tag']), ''))[0],
+                         'name': tags.get(r['tag'], ('', ''))[1] or (model.symbols.get(tags.get(r['tag'], ('',))[0]) or {}).get('name', ''),
+                         'rows': r['n'], 'per_min': round(r['n'] / (h * 60), 1)} for r in rows]
+        db.close()
+        return jsonify(dict(out, hours=h))
+
     @app.route('/api/db/size')
     def db_size():
         return jsonify(hist.size_info())

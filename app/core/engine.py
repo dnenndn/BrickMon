@@ -669,7 +669,7 @@ class Engine:
     def _log_changes(self, prev, snap):
         now = snap.ts
         if now - self.toggle_window > 60:
-            limit = self.cfg.get('logging', {}).get('noisy_toggles_per_min', 120)
+            limit = self.cfg.get('logging', {}).get('noisy_toggles_per_min', 30)
             for k, n in self.toggle_count.items():
                 if n > limit:
                     self.noisy[k] = now
