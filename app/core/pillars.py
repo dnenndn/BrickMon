@@ -50,6 +50,9 @@ class PillarTracker:
             if 'wagon_slots' not in cols:
                 eng.hist.db.execute('ALTER TABLE pillars ADD COLUMN wagon_slots TEXT')
             eng.hist.db.commit()
+        if not eng.hist.kv_get('pillars_fix_late_eoc_v1'):
+            self._drop_false_one_layer_records()
+            eng.hist.kv_set('pillars_fix_late_eoc_v1', 1)
         st = eng.hist.kv_get('pillar_state') or {}
         self.cur = st.get('cur')
         self.wpos = int(st.get('wagon_pos', 0) or 0)       # pillars already on the wagon in progress (counted, B2)
@@ -59,6 +62,25 @@ class PillarTracker:
         self.last_L = None            # first reading after a start is taken as reference
         self.last_done = None
         self.last_save = 0
+
+    def _drop_false_one_layer_records(self):
+        """Once: remove the '1 layer, pushed short' records made by a late end-of-cycle bit (counter dropped to 0 before
+        M410.3): ≤ 1 layer, under 2 min long, starting within 10 min after a complete record."""
+        db = self.eng.hist.db
+        with self.eng.hist.lock:
+            rows = db.execute('SELECT id, start, end, layers, status FROM pillars ORDER BY start').fetchall()
+            bad, prev = [], None
+            for r in rows:
+                i, st, en, L, status = r
+                if (status == 'incomplete' and (L or 0) <= 1 and en is not None and en - st < 120 and prev
+                        and prev[4] == 'complete' and prev[2] is not None and 0 <= st - prev[2] < 600):
+                    bad.append(i)
+                    continue
+                prev = r
+            for i in bad:
+                db.execute('DELETE FROM pillars WHERE id=?', (i,))
+            db.commit()
+        return len(bad)
 
     # ------------------------------------------------------------------ helpers
     def unit(self):
@@ -227,7 +249,13 @@ class PillarTracker:
         # finished / pushed (rising edge) – after the layer update of this poll, before a counter reset
         if done is not None and done and not self.last_done and self.cur is not None:
             c = self.cur
-            if c['target'] and c['max'] < c['target']:
+            late = getattr(self, 'closed_without_done', None)
+            if c['max'] <= 1 and late and now - late < 600:
+                # B3: the layer counter dropped before the end-of-cycle bit; this end of cycle belongs to the pair
+                # that was just finished, not to the 1 layer the counter shows now (that is layer 1 of the next pair)
+                self.closed_without_done = None
+                c['note'] = (c.get('note', '') + ' late end-of-cycle of the previous pair ignored').strip()
+            elif c['target'] and c['max'] < c['target']:
                 self._close('incomplete', now)
             else:
                 self._close('complete', now)
@@ -238,6 +266,7 @@ class PillarTracker:
                     self._close('abandoned', now)
                 else:
                     self._close('complete', c['layer_ts'][-1] if c['layer_ts'] else now)
+                    self.closed_without_done = now        # its end-of-cycle bit may still come
             if L > 0:
                 self.cur = self._new(now, L, T)
                 self._save(force=True)

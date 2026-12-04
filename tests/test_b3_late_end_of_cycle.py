@@ -1,0 +1,70 @@
+"""B3 déchargeur: the layer counter (DB40.DBW260) sometimes drops to 0 before the end-of-cycle bit M410.3, then shows 1,
+and M410.3 comes right after. That end-of-cycle belongs to the pillar pair just finished – it must not be recorded as a
+new pair pushed with 1 layer of 10 (seen on site: '1/10' bars a minute or two after a full pair)."""
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'tests'))
+from test_dryer import Snap, engine, T0  # noqa: E402
+
+
+def feed(e, s, t, layers, done=0):
+    P = e.M['pillars']
+    s.word(P['layers'], layers).word(P['target'], 10).bit(P['done'], done)
+    snap = s.build(t)
+    e.pillars.update(snap)
+    return t + 30
+
+
+def rows(e):
+    e.pillars.eng.hist.flush()
+    return e.hist.db.execute('SELECT layers, status FROM pillars ORDER BY id').fetchall()
+
+
+def test_end_of_cycle_after_a_counter_drop_closes_nothing_new(tmp_path):
+    e = engine(tmp_path, 'B3/dechargeur')
+    s = Snap(T0)
+    t = feed(e, s, T0, 0)
+    for L in range(1, 11):
+        t = feed(e, s, t, L)
+    t = feed(e, s, t, 0)            # counter drops to 0 before the end of cycle (22:51:25 on site)
+    t = feed(e, s, t + 90, 1)       # then shows 1 (22:52:58)
+    t = feed(e, s, t, 1, done=1)    # end of cycle M410.3 (22:52:59) – belongs to the 10-layer pair
+    t = feed(e, s, t, 1, done=0)
+    for L in range(2, 11):          # the next pair builds normally
+        t = feed(e, s, t, L)
+    t = feed(e, s, t, 10, done=1)
+    r = rows(e)
+    assert [x for x in r if x[0] == 1] == [], r
+    assert [x[1] for x in r] == ['complete', 'complete']
+
+
+def test_a_real_short_pair_pushed_is_still_flagged(tmp_path):
+    e = engine(tmp_path, 'B3/dechargeur')
+    s = Snap(T0)
+    t = feed(e, s, T0, 0)
+    for L in range(1, 11):
+        t = feed(e, s, t, L)
+    t = feed(e, s, t, 10, done=1)   # normal end of cycle
+    t = feed(e, s, t, 1, done=0)    # counter wraps to 1 = first layer of the next pair
+    for L in range(2, 5):
+        t = feed(e, s, t, L)
+    t = feed(e, s, t, 4, done=1)    # pushed with 4 layers
+    assert [x[1] for x in rows(e)] == ['complete', 'incomplete']
+
+
+def test_old_false_one_layer_records_are_removed_once(tmp_path):
+    from core.pillars import PillarTracker
+    e = engine(tmp_path, 'B3/dechargeur')
+    db = e.hist.db
+    ins = 'INSERT INTO pillars(start, end, layers, target, status, per_unit) VALUES(?,?,?,?,?,2)'
+    db.execute(ins, (T0, T0 + 1200, 10, 10, 'complete'))
+    db.execute(ins, (T0 + 1290, T0 + 1291, 1, 10, 'incomplete'))     # the false one, 90 s after
+    db.execute(ins, (T0 + 1500, T0 + 2700, 10, 10, 'complete'))
+    db.execute(ins, (T0 + 2800, T0 + 3600, 4, 10, 'incomplete'))     # a real short pair: kept
+    db.commit()
+    e.hist.kv_set('pillars_fix_late_eoc_v1', 0)                       # as on a plant PC that ran the old version
+    PillarTracker(e)
+    PillarTracker(e)                                                   # second start: nothing more removed
+    assert [r[0] for r in db.execute('SELECT layers FROM pillars ORDER BY start')] == [10, 10, 4]

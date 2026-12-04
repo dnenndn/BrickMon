@@ -828,6 +828,11 @@ class Engine:
             v = snap.get(c['cnt_word']) if c.get('cnt_word') else None
             if v is not None:
                 out[f'cyl{c["index"]}.cnt'] = v
+        PP = self.M.get('pillars') or {}
+        for k, ad in (('pillar.layers', PP.get('layers')), ('pillar.wagon_code', (PP.get('wagon_code') or {}).get('addr'))):
+            v = snap.get(ad) if ad else None
+            if v is not None:
+                out[k] = v                      # kept in the trend so the counter's exact sequence can be checked
         for k, (ad, typ) in (self.M.get('trend_points') or {}).items():
             v = snap.get_real(ad) if typ == 'real' else snap.get(ad)
             if v is not None and v == v and abs(v) < 1e9:
