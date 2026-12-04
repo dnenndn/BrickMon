@@ -14,6 +14,8 @@ import time
 from collections import defaultdict, deque
 
 SCHEMA = """CREATE TABLE IF NOT EXISTS kiln_push(ts REAL, interval_s REAL, target_s REAL, late INTEGER);
+CREATE TABLE IF NOT EXISTS kiln_door(ts REAL, door TEXT, action TEXT, mode TEXT);
+CREATE INDEX IF NOT EXISTS kd_ts ON kiln_door(ts);
 CREATE INDEX IF NOT EXISTS kp_ts ON kiln_push(ts);
 CREATE TABLE IF NOT EXISTS kiln_stats(ts REAL, key TEXT, metric TEXT, value REAL);
 CREATE INDEX IF NOT EXISTS ks_ts ON kiln_stats(ts);"""
@@ -37,6 +39,12 @@ class KilnTracker:
         self.last_ts = None
         self.acc = defaultdict(float)          # (key, metric) -> value since the last flush
         self.last_flush = time.time()
+        self.per_car = int((self.K.get('pusher') or {}).get('pushes_per_wagon') or 3)
+        if 'kiln:car_pushes' not in eng.counters:            # first start: continue from the old ÷3 remainder
+            eng.counters['kiln:car_pushes'] = int(eng.counters.get('prod_rem.wagons', 0)) % self.per_car
+        self.last_auto_push = None
+        names = (eng.cfg.get('kiln_doors') or {})
+        self.doors = [dict(d, label=names.get(d['key'], d['label'])) for d in self.K.get('doors', [])]
 
     # ------------------------------------------------------------------ helpers
     def _edge(self, key, v):
@@ -69,6 +77,25 @@ class KilnTracker:
             self.eng.hist.execute('INSERT INTO kiln_push VALUES(?,?,?,?)', (now, interval, target, int(late)))
             self.pushes.append({'ts': now, 'interval_s': interval, 'target_s': target, 'late': late})
             self.last_push = now
+            n = (int(self.eng.counters['kiln:car_pushes']) + 1) % self.per_car
+            self.eng.counters['kiln:car_pushes'] = n
+            if n == 0:                                        # 3rd push of this car: the car is in the kiln
+                self.eng.hist.execute('INSERT INTO production VALUES(?,?,?,?,?,?)', (now, 'kiln', 'wagons', 1, '', None))
+                self.eng.counters['prod.wagons'] += 1
+        # doors: open = closed switch 1 -> 0, close = 0 -> 1; automatic when the pusher is in automatic and a push
+        # sequence is running (order / push in progress / up to 3 min after the end of a push)
+        a = (lambda k: snap.get(P[k]) if P.get(k) else None)
+        seq = bool(a('order') or a('order_handling') or a('pushing') or (self.last_push and now - self.last_push < 180))
+        mode = 'auto' if a('auto') and seq else 'manual'
+        for d in self.doors:
+            v = snap.get(d['closed'])
+            p = self.prev.get(f'door:{d["key"]}')
+            self.prev[f'door:{d["key"]}'] = v
+            if p is None or v is None or p == v:
+                continue
+            act = 'close' if v else 'open'
+            self._add(f'door:{d["key"]}', f'{act}_{mode}', 1)
+            self.eng.hist.execute('INSERT INTO kiln_door VALUES(?,?,?,?)', (now, d['key'], act, mode))
         for b in self.K.get('burners', []):
             k = b['key']
             if b.get('stage'):
@@ -94,6 +121,30 @@ class KilnTracker:
                 self._add(k, 'out_s', dt)
         if now - self.last_flush > 300:
             self.flush(now)
+
+    def push_position(self):
+        """Push number of the LAST push on the car being pushed in (1-2-3; 3 = that push completed a car) and the PLC's
+        own count (FB300 MOD_VAG_PHOR = pushes still to do for this car) for comparison."""
+        n = int(self.eng.counters.get('kiln:car_pushes', 0)) % self.per_car
+        out = {'last_push': n if n else self.per_car, 'next_push': n + 1, 'per_car': self.per_car, 'plc_last_push': None}
+        P = self.K.get('pusher') or {}
+        snap = self.eng.snap
+        left = snap.get(P['modules_left']) if snap is not None and P.get('modules_left') else None
+        if left is not None and 1 <= left <= self.per_car:
+            m = (self.per_car - left) % self.per_car
+            out['plc_last_push'] = m if m else self.per_car
+        return out
+
+    def set_push_position(self, last_push, user=''):
+        k = int(last_push)
+        if not 1 <= k <= self.per_car:
+            raise ValueError(f'push number must be 1 to {self.per_car}')
+        old = self.push_position()['last_push']
+        self.eng.counters['kiln:car_pushes'] = k % self.per_car
+        self.eng.hist.save_counters(dict(self.eng.counters))
+        self.eng.hist.execute('INSERT INTO audit VALUES(?,?,?,?,?,?)',
+                              (time.time(), user, 'push position', str(old), str(k), 'kiln tracker'))
+        self.eng.hist.flush()
 
     def flush(self, now=None):
         now = now or time.time()
@@ -176,10 +227,16 @@ class KilnTracker:
                   'since_push_s': g('since_push_s'), 'since_order_s': g('since_order_s'),
                   'no_push_alarm_min': g('no_push_alarm_min'), 'modules_left': g('modules_left'),
                   'pushes_per_wagon': P.get('pushes_per_wagon'), 'recent': pushes,
-                  'last_push': self.last_push}
+                  'last_push': self.last_push, 'position': self.push_position()}
+        doors = []
+        for d in self.doors:
+            k = f'kiln:door:{d["key"]}:'
+            doors.append({'key': d['key'], 'label': d['label'], 'closed': snap.get(d['closed']),
+                          **{m: int(c.get(k + m, 0)) for m in ('open_auto', 'open_manual', 'close_auto', 'close_manual')}})
         gas = snap.get(self.K['gas']['m3']) if self.K.get('gas') else None
         return {'ok': True, 'ts': snap.ts, 'probes': probes, 'pressures': [self._sensor(snap, s) for s in self.K.get('pressures', [])],
-                'burners': burners, 'dampers': dampers, 'fans': fans, 'pusher': pusher, 'gas_m3': gas, 'stages': STAGES}
+                'burners': burners, 'dampers': dampers, 'fans': fans, 'pusher': pusher, 'gas_m3': gas, 'stages': STAGES,
+                'doors': doors}
 
     # ------------------------------------------------------------------ period summary (shift report)
     def summary(self, t0, t1):
@@ -215,4 +272,6 @@ class KilnTracker:
                 'gas_m3_per_wagon': round(gas / wagons, 1) if wagons else None,
                 'push_avg_s': round(sum(iv) / len(iv)) if iv else None, 'push_target_s': round(sum(tg) / len(tg)) if tg else None,
                 'push_max_s': max(iv) if iv else None, 'late_pushes': sum(1 for r in ps if r[2]),
-                'burners': burners, 'probes': sorted(probes, key=lambda p: -(p['out_min'] + p['errors']))}
+                'burners': burners, 'probes': sorted(probes, key=lambda p: -(p['out_min'] + p['errors'])),
+                'doors': [{'key': d['key'], 'label': d['label'], **{m: int(stats.get(f'door:{d["key"]}', {}).get(m, 0))
+                           for m in ('open_auto', 'open_manual', 'close_auto', 'close_manual')}} for d in self.doors]}

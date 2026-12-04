@@ -465,6 +465,14 @@ th{background:#f5f7fb;font-weight:600}.kpis{display:flex;gap:10px;flex-wrap:wrap
             for p in kl['probes'][:15]:
                 out.append(f'<tr><td>{e(p["label"])}</td><td class="num">{p["out_min"]}</td><td class="num">{p["errors"]}</td></tr>')
             out.append('</table>')
+        dr_ = [d for d in kl.get('doors', []) if any(d[m] for m in ('open_auto', 'open_manual', 'close_auto', 'close_manual'))]
+        if dr_:
+            out.append('<p><b>Kiln doors</b> – openings and closings (auto = during an automatic push sequence)</p><table>'
+                       '<tr><th>Door</th><th class="num">Opened auto</th><th class="num">Opened manual</th>'
+                       '<th class="num">Closed auto</th><th class="num">Closed manual</th></tr>' + ''.join(
+                           f'<tr><td>{e(d["label"])}</td><td class="num">{d["open_auto"]}</td><td class="num">{d["open_manual"]}</td>'
+                           f'<td class="num">{d["close_auto"]}</td><td class="num">{d["close_manual"]}</td></tr>' for d in dr_)
+                       + '</table>')
     bd = res.get('breakdowns') or {}
     if bd.get('groups'):
         out.append('<h2>Breakdowns explained</h2>')

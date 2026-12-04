@@ -1,0 +1,81 @@
+"""Kilns: push position on the car (1-2-3, operator can correct it, a car is counted at its 3rd push) and the
+kiln doors (open / close counts, automatic or manual)."""
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'tests'))
+from test_dryer import Snap, engine, T0  # noqa: E402
+
+
+def push(e, s, t, P):
+    s.bit(P['pushing']).bit(P['push_done'], 0)
+    e.kiln.update(s.build(t))
+    e._production(s.build(t), None)
+    s.bit(P['pushing'], 0).bit(P['push_done'])
+    e.kiln.update(s.build(t + 20))
+    s.bit(P['push_done'], 0)
+    e.kiln.update(s.build(t + 25))
+    return t + 600
+
+
+def wagons(e):
+    e.hist.flush()
+    return e.hist.db.execute("SELECT COALESCE(SUM(n),0) FROM production WHERE item='wagons'").fetchone()[0]
+
+
+def test_push_position_counts_a_car_every_third_push_and_can_be_corrected(tmp_path):
+    e = engine(tmp_path, 'FOUR1')
+    P = e.M['kiln']['pusher']
+    s = Snap(T0).bit(P['push_done'], 0)
+    e.kiln.update(s.build(T0))
+    t = T0 + 1
+    for _ in range(2):
+        t = push(e, s, t, P)
+    assert e.kiln.push_position()['last_push'] == 2 and wagons(e) == 0
+    t = push(e, s, t, P)
+    assert e.kiln.push_position()['last_push'] == 3 and wagons(e) == 1
+    e.kiln.set_push_position(2, 'op')                      # the operator sees the car has had 2 pushes, not 3
+    assert e.kiln.push_position()['last_push'] == 2
+    t = push(e, s, t, P)                                   # this push completes the car
+    assert wagons(e) == 2 and e.kiln.push_position()['last_push'] == 3
+
+
+def test_engine_no_longer_counts_cars_by_dividing_pushes(tmp_path):
+    e = engine(tmp_path, 'FOUR1')
+    c = next(c for c in e.prod_counters() if c['key'] == 'wagons')
+    assert c['kind'] == 'tracker'
+
+
+def test_doors_open_close_auto_and_manual(tmp_path):
+    e = engine(tmp_path, 'FOUR1')
+    P = e.M['kiln']['pusher']
+    d1 = e.M['kiln']['doors'][0]
+    s = Snap(T0).bit(d1['closed']).bit(P['auto'])
+    e.kiln.update(s.build(T0))
+    s.bit(P['order'])                                      # automatic push sequence: door opens, push, door closes
+    s.bit(d1['closed'], 0); e.kiln.update(s.build(T0 + 10))
+    s.bit(d1['closed']); e.kiln.update(s.build(T0 + 60))
+    s.bit(P['order'], 0).bit(P['auto'], 0)                 # pusher in manual: door opened by hand
+    e.kiln.update(s.build(T0 + 900))
+    s.bit(d1['closed'], 0); e.kiln.update(s.build(T0 + 1000))
+    s.bit(d1['closed']); e.kiln.update(s.build(T0 + 1100))
+    sm = {d['key']: d for d in e.kiln.summary(T0 - 1, T0 + 2000)['doors']}
+    k = d1['key']
+    assert (sm[k]['open_auto'], sm[k]['close_auto'], sm[k]['open_manual'], sm[k]['close_manual']) == (1, 1, 1, 1)
+    cur = {d['key']: d for d in e.kiln.current(s.build(T0 + 1100))['doors']}
+    assert cur[k]['closed'] == 1
+
+
+def test_push_position_api_needs_the_operator_pin_and_is_audited(tmp_path):
+    from web.server import create_app
+    e = engine(tmp_path, 'FOUR1')
+    ctx = {'engine': e, 'model': e.model, 'hist': e.hist, 'plc': None, 'force': None,
+           'cfg': dict(e.cfg, security={'pins': {'operator': '1111'}}), 'id': 'FOUR1', 'name': 'Four1', 'notifier': e.notifier}
+    c = create_app(ctx).test_client()
+    assert c.post('/api/kiln/push-position', json={'last_push': 2}).status_code == 403
+    r = c.post('/api/kiln/push-position', json={'last_push': 2}, headers={'X-PIN': '1111'})
+    assert r.status_code == 200 and r.get_json()['position']['last_push'] == 2
+    assert c.post('/api/kiln/push-position', json={'last_push': 5}, headers={'X-PIN': '1111'}).status_code == 400
+    e.hist.flush()
+    assert e.hist.db.execute("SELECT COUNT(*) FROM audit WHERE action='push position'").fetchone()[0] == 1

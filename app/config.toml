@@ -444,6 +444,12 @@ m_max = 400
 [machines.limits]
 stall_min = 60
 
+[machines.kiln_doors]          # names of the 4 kiln doors (closed limit switches ciH.iPH1…4_CE) – adjust to the site
+PH1 = "Door PH1"
+PH2 = "Door PH2"
+PH3 = "Door PH3"
+PH4 = "Door PH4"
+
 [[machines]]
 id = "FOUR2"
 group = "FOUR"
@@ -470,6 +476,12 @@ m_max = 400
 
 [machines.limits]
 stall_min = 60
+
+[machines.kiln_doors]          # names of the 4 kiln doors (closed limit switches ciH.iPH1…4_CE) – adjust to the site
+PH1 = "Door PH1"
+PH2 = "Door PH2"
+PH3 = "Door PH3"
+PH4 = "Door PH4"
 
 [[machines]]
 id = "DRY_B1"

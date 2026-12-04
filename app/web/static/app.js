@@ -302,6 +302,10 @@ function wagonSvg(w, L, T) {
   }
   return `<svg width="${nW * ww + (nW - 1) * 18}" height="${H + 14}" viewBox="0 0 ${nW * ww + (nW - 1) * 18} ${H + 14}">${g}</svg>`;
 }
+window.setPushPos = async (n) => {
+  if (!confirm(`Set: the last push was push ${n} of the car?`)) return;
+  try { await post('/api/kiln/push-position', {last_push: n}); route(); } catch (e) { alert(e.message + (/PIN/.test(e.message) ? ' – sign in with the PIN button (top right).' : '')); }
+};
 window.setWagonPos = async (n) => {
   if (!confirm(`Set: the pillar being filled now is pillar ${n} of the wagon?`)) return;
   try { await post('/api/pillars/wagon-position', {slot: n}); route(); } catch (e) { alert(e.message + (/PIN/.test(e.message) ? ' – sign in with the PIN button (top right).' : '')); }
@@ -416,6 +420,7 @@ function kilnProfileSvg(probes, w = 1100, h = 300, caption = null, unit = '°C')
 }
 routes.kiln = async () => {
   $('#view').innerHTML = `<div class="grid g4" id="kkpi"></div>
+    <div class="grid g2" style="margin-top:14px"><div class="card" id="kpos"></div><div class="card" id="kdoor"></div></div>
     <div class="card" style="margin-top:14px"><h2>Temperature profile</h2><div id="kprof"></div></div>
     <div class="card" style="margin-top:14px"><h2>Burners</h2><div class="tbl-wrap" id="kbur"></div></div>
     <div class="grid g2" style="margin-top:14px"><div class="card"><h2>Fans</h2><div class="tbl-wrap" style="max-height:520px" id="kfan"></div></div>
@@ -430,6 +435,14 @@ routes.kiln = async () => {
       <div class="card kpi"><div class="muted small">TARGET</div><div class="big">${P.wagons_day ?? '–'} <span class="small">cars/day</span></div><div class="small">push every ${mmss(P.interval_s)} · ${P.pushes_per_wagon} pushes per car</div></div>
       <div class="card kpi"><div class="muted small">LAST PUSHES (interval)</div><div>${rec.slice(-6).reverse().map(r => `<span class="badge ${r.late ? 'red' : 'green'}" title="${fmtT(r.ts)} · target ${mmss(r.target_s)}">${mmss(r.interval_s)}</span>`).join(' ') || '<span class="muted">none yet</span>'}</div><div class="small muted">since last push ${mmss(P.since_push_s)}</div></div>
       <div class="card kpi"><div class="muted small">THIS SHIFT</div><div class="big">${s.wagons} <span class="small">cars</span></div><div class="small">gas ${s.gas_m3} m³${s.gas_m3_per_wagon != null ? ` · <b>${s.gas_m3_per_wagon} m³/car</b>` : ''} · late pushes ${s.late_pushes}</div></div>`;
+    const pos = P.position || {};
+    $('#kpos').innerHTML = `<h2>Push position on the car</h2>
+      <div style="display:flex;gap:8px;align-items:center;margin:6px 0">${Array.from({length: pos.per_car || 3}, (_, i) => `<div style="flex:1;text-align:center;padding:10px 0;border-radius:6px;font-weight:600;background:${i < (pos.last_push || 0) ? '#17a35b' : '#e2e6ee'};color:${i < (pos.last_push || 0) ? '#fff' : 'inherit'}">push ${i + 1}</div>`).join('')}</div>
+      <div>Last push was <b>push ${pos.last_push ?? '?'} of ${pos.per_car ?? 3}</b>${pos.last_push === pos.per_car ? ' – that car is in; the next push starts a new car' : ` – next push: <b>${(pos.last_push || 0) + 1}</b>`}${pos.plc_last_push != null && pos.plc_last_push !== pos.last_push ? ` <span class="badge amber" title="FB300 MOD_VAG_PHOR">PLC count says push ${pos.plc_last_push}</span>` : ''}</div>
+      <div class="small muted" style="margin-top:8px">Wrong? Set the push number of the last push (operator PIN): ${Array.from({length: pos.per_car || 3}, (_, i) => `<button class="btn" onclick="setPushPos(${i + 1})">${i + 1}</button>`).join(' ')} – a car is counted at its ${pos.per_car || 3}rd push.</div>`;
+    const D = k.doors || [], SD = s.doors || [];
+    $('#kdoor').innerHTML = `<h2>Kiln doors</h2>${D.length ? `<table><tr><th>Door</th><th>Now</th><th class="num">Opened auto / manual</th><th class="num">Closed auto / manual</th><th class="num">This shift opened auto / manual</th></tr>${D.map(d => { const x = SD.find(y => y.key === d.key) || {}; return `<tr><td>${esc(d.label)}</td><td>${d.closed == null ? '–' : d.closed ? '<span class="badge green">closed</span>' : '<span class="badge amber">open</span>'}</td><td class="num">${d.open_auto} / ${d.open_manual}</td><td class="num">${d.close_auto} / ${d.close_manual}</td><td class="num">${x.open_auto ?? 0} / ${x.open_manual ?? 0}</td></tr>`; }).join('')}</table>
+      <div class="small muted">From the door-closed limit switches (iPH1…4_CE). <b>Auto</b> = the pusher is in automatic and a push sequence is running (order, push, or up to 3 min after it); otherwise <b>manual</b>. Totals since BrickMon started counting.</div>` : '<div class="empty">No door signals in this program.</div>'}`;
     $('#kprof').innerHTML = kilnProfileSvg(k.probes);
     $('#kbur').innerHTML = `<table><tr><th>Burner</th><th>Stage</th><th>Gas</th><th class="num">Temp / SP</th><th class="num">Fan Hz</th><th>Alarms</th><th class="num">Pulses</th><th class="num">Gas h</th><th>Time per stage (since start)</th></tr>${k.burners.map(b => `<tr>
       <td>${esc(b.label)}</td><td>${b.stage != null ? `<span class="badge ${STAGE_CLS[b.stage] || ''}">${b.stage} ${esc(b.stage_text || '')}</span>` : (b.gas ? '<span class="badge green">ON</span>' : '<span class="badge">off</span>')}</td>

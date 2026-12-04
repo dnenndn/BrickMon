@@ -628,9 +628,15 @@ class Simulator:
             m.set(P['pushing'], 1 if dl <= t < dl + 25 else 0)
             m.set(P['push_done'], 1 if dl + 25 <= t < dl + 40 else 0)
             m.set(P['no_push_alarm'], 1 if dl and t > 300 and t < dl else 0)
+            for i, d in enumerate(self.M['kiln'].get('doors', [])):     # entrance doors open for the push, exit after
+                o0 = dl - 10 + (i // 2) * 20
+                m.set(d['closed'], 0 if o0 <= t < o0 + 45 else 1)
             if t >= dl + 40:
                 st['push'] = None
                 st['left'] = interval
+        if st['push'] is None:
+            for d in self.M['kiln'].get('doors', []):
+                m.set(d['closed'], 0 if (getattr(self, '_man_door', 0) and d['key'] == 'PH1') else 1)
         m.set(P['time_left_s'], int(max(0, st['left'])))
         m.set(P['since_push_s'], int(interval - max(0, st['left'])))
         # gas: about 330 m3/h

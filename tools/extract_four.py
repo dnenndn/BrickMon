@@ -405,6 +405,15 @@ def main():
                       '864000 / (VAGx10 × 3) s. The push itself is done by the handling PLC (S7-300) on the order sent '
                       'through PUT (FC8).'}
     r(*[v for k, v in pusher.items() if isinstance(v, str) and v.startswith('DB')], *pusher['warn'])
+    # Kiln doors: ciH (DB4) holds the old S7-300's inputs; iPH1_CE … iPH4_CE = door 1-4 closed limit switches. The door
+    # control itself is in the S7-300 (not in this program): BrickMon counts open / close from these switches.
+    doors = []
+    for i in range(1, 5):
+        m_ = mem(4, f'iPH{i}_CE')
+        if m_:
+            doors.append({'key': f'PH{i}', 'label': f'Door PH{i}', 'closed': f'DB4.DBX{m_["byte"]}.{m_["bit"]}',
+                          'note': f'ciH.iPH{i}_CE – door closed limit switch (S7-300 input copied into DB4)'})
+    r(*[d['closed'] for d in doors])
     gas = {'m3': 'DB12.DBD2', 'note': 'FB8 CONTADOR_GAS → DB12 "Gas m3 Current" (UDInt, m³) + 30-day history'}
     r(gas['m3'])
 
@@ -421,8 +430,9 @@ def main():
     ]
     production = {
         'counters': [
-            {'key': 'wagons', 'label': 'Kiln cars pushed in (3 pushes)', 'kind': 'edge', 'addr': pusher['push_done'],
-             'div': 3, 'line': 'kiln', 'unit': 'wagons', 'note': 'end of push ciH.iFIN_AVANCE (DB4.DBX17.1) ÷ 3'},
+            {'key': 'wagons', 'label': 'Kiln cars pushed in (3 pushes)', 'kind': 'tracker', 'addr': pusher['push_done'],
+             'line': 'kiln', 'unit': 'wagons',
+             'note': 'counted by the kiln tracker at the 3rd push of each car (push position 1-2-3, operator can correct it)'},
             {'key': 'pushes', 'label': 'Pushes', 'kind': 'edge', 'addr': pusher['push_done'], 'line': 'pusher',
              'unit': 'pushes', 'note': 'rising edge of the end-of-push limit switch'},
             {'key': 'gas_m3', 'label': 'Gas (m³)', 'kind': 'counter', 'addr': gas['m3'], 'line': 'gas', 'unit': 'm³',
@@ -524,6 +534,7 @@ def main():
         'shifts': {'source': 'plant shifts (the kiln PLC has no shift logic)', 'starts': ['05:00', '13:00', '21:00']},
         'production': production,
         'kiln': {'probes': probes, 'pressures': pressures, 'burners': burners, 'dampers': dampers, 'pusher': pusher,
+                 'doors': doors,
                  'gas': gas, 'curve_db': 3, 'read': sorted(read)},
         'trend_points': trend_points,
         'clock': {}, 'clock_bytes': [], 'log_dbs': ['10', '11'], 'ob_faults': [], 'scan_time': {'last': 'MW50'},

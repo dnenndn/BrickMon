@@ -393,6 +393,18 @@ def create_app(ctx):
                 st.append({'start': since, 'end': now, 'grp': g, 'state': s0})
         return jsonify({'items': rows, 'states': st, 'stops': stops})
 
+    @app.route('/api/kiln/push-position', methods=['POST'])
+    def kiln_push_position():
+        if not need('operator'):
+            return jsonify({'error': 'PIN required (operator)'}), 403
+        if getattr(eng, 'kiln', None) is None:
+            return jsonify({'error': 'not a kiln'}), 404
+        try:
+            eng.kiln.set_push_position(int((request.get_json(silent=True) or {}).get('last_push', 0)), user())
+        except (ValueError, TypeError) as e:
+            return jsonify({'error': str(e)}), 400
+        return jsonify({'ok': True, 'position': eng.kiln.push_position()})
+
     @app.route('/api/pillars/wagon-position', methods=['POST'])
     def pillar_wagon_position():
         if not need('operator'):

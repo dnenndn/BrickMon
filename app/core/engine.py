@@ -1050,6 +1050,8 @@ class Engine:
             if v is None:
                 continue
             delta = 0
+            if c['kind'] == 'tracker':        # counted by a tracker (kiln cars: push position 1-2-3)
+                continue
             if c['kind'] == 'time':
                 if prev is not None and v == 1:
                     dt = now - prev.ts
