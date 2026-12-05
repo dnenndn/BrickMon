@@ -103,6 +103,8 @@ pdftotext -layout sechoir.pdf sechoir.txt && python tia_db_text.py --txt sechoir
 python alh_dryer.py "<Scada IDEAL>\Alarm" sources/DRYERS/dryer_alarms.json
 python extract_dryer.py --dryer 1 --model ../app/machines/DRY_B1/model_base.json --text sources/DRYERS/dryer_text.json --scada sources/DRYERS/dryer_alarms.json --fc60 sechoir.txt --out ../app/machines/DRY_B1/machine.json --ip 10.100.43.1
 REM same with --dryer 2 / 3 and DRY_B2 / DRY_B3, then export_lists.py for each
+REM ---- Clean PLC tag lists of every program (TIA import .xlsx + STEP 7 .sdf + overview); the source paths are in PROGRAMS
+python export_tags.py --uploads <folder with the .sdf / PLCTags.xlsx> --texts <folder with the printouts as text> --out ../docs/tags
 ```
 Restart BRICKMON.
 
