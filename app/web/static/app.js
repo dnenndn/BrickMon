@@ -826,6 +826,7 @@ routes.system = async () => {
   <table>${(m.findings || []).map(f => `<tr><td><span class="sev sev-${f.sev === 'info' ? 'info' : f.sev}"></span>${esc(f.sev)}</td><td><b>${esc(clean(f.title))}</b><div class="small">${esc(clean(f.detail))}</div></td></tr>`).join('') || '<tr><td>none</td></tr>'}</table></div>
   ${(m.changes || []).length ? `<div class="card" style="margin-top:14px"><h2>Program changes since the previous version</h2>
   ${m.changes.map(c => `<details><summary><b>${esc(c.what)}</b> (${c.items.length})</summary><ul class="small">${c.items.map(x => `<li>${esc(clean(x))}</li>`).join('')}</ul></details>`).join('')}</div>` : ''}
+  <div class="card" style="margin-top:14px"><h2>Telegram messages</h2><div id="tgset" class="small muted">…</div></div>
   <div class="card" style="margin-top:14px"><h2>Database and diagnostic export</h2><div id="dbsize" class="small muted">…</div><div id="dbtop"></div>
     <div class="flex" style="margin-top:8px;gap:8px;align-items:center">Last <input id="dgdays" type="number" min="1" max="31" value="3" style="width:60px"> days
     <a class="btn" id="dglink" href="#">Download diagnostic export (.zip)</a></div>
@@ -835,6 +836,15 @@ routes.system = async () => {
   <div class="card"><h2>Configuration (read-only, edit config.toml)</h2><pre class="small" style="max-height:360px;overflow:auto">${esc(JSON.stringify(c, null, 2))}</pre></div></div>`;
   const dg = () => { $('#dglink').href = `${BASE}/api/diag/export?days=${encodeURIComponent($('#dgdays').value || 3)}`; };
   $('#dgdays').oninput = dg; dg();
+  const tgDraw = j => {
+    $('#tgset').innerHTML = `<table>${j.categories.map(c => `<tr><td><label style="cursor:pointer"><input type="checkbox" data-tg="${c.key}" ${c.enabled ? 'checked' : ''}> ${esc(c.label)}</label></td><td class="small muted">${c.enabled === c.default ? '' : 'changed'}</td></tr>`).join('')}</table>
+      <div class="small muted" style="margin-top:6px">Applies to every machine. Changing it needs the maintenance PIN and is written to the audit log. E-mail is not affected.</div>`;
+    $('#tgset').querySelectorAll('input[data-tg]').forEach(cb => cb.onchange = async () => {
+      try { tgDraw(await post('/api/notify/telegram-settings', {[cb.dataset.tg]: cb.checked})); }
+      catch (e) { cb.checked = !cb.checked; alert(e.message + (/PIN/.test(e.message) ? ' – sign in with the PIN button (top right).' : '')); }
+    });
+  };
+  api('/api/notify/telegram-settings').then(tgDraw).catch(() => {});
   api('/api/db/top?hours=24').then(t => {
     const row = r => `<tr><td>${esc(r.addr)}</td><td class="small">${esc(r.name || '')}</td><td class="num">${r.rows.toLocaleString()}</td><td class="num">${r.per_min}</td></tr>`;
     $('#dbtop').innerHTML = `<details style="margin-top:8px"><summary class="small">Which signals fill it (last 24 h)</summary><div class="grid g2"><div><b class="small">Bit changes</b><table><tr><th>Signal</th><th></th><th class="num">Rows</th><th class="num">/min</th></tr>${t.events.map(row).join('')}</table></div><div><b class="small">Analog trend</b><table><tr><th>Value</th><th></th><th class="num">Rows</th><th class="num">/min</th></tr>${t.trend.map(row).join('')}</table></div></div><div class="small muted">A bit changing more than 30 times a minute is a flashing lamp or a clock pulse: it is no longer written (logging.noisy_toggles_per_min). compact_db.bat also removes the ones already stored.</div></details>`;

@@ -9062,7 +9062,7 @@
   {
    "sev": "info",
    "title": "Pusher and production",
-   "detail": "FC52 network 4 calls FB300 IMP_HORNO (DB50) with NIMP_VAG = 3 pushes per kiln car, IMP_ON = ciH.iIMP_VAG_AV (push in progress), FIN_IMP = ciH.iFIN_AVANCE (end of push). Push interval = 864000 / (VAGx10 × 3) s. The push itself is done by the handling PLC (S7-300) on the order sent through PUT (FC8). BrickMon counts pushes on the end-of-push signal, kiln cars = pushes ÷ 3, and compares the real interval between pushes with the PLC target."
+   "detail": "FC52 network 4 calls FB300 IMP_HORNO (DB50) with NIMP_VAG = 3 pushes per kiln car, IMP_ON = ciH.iIMP_VAG_AV (push in progress), FIN_IMP = ciH.iFIN_AVANCE (end of push). Push interval = 864000 / (VAGx10 × 3) s. The push itself is done by the handling PLC (S7-300) on the order sent through PUT (FC8). BrickMon counts pushes on the end-of-push signal, a car at the 3rd push of its push position (1-2-3, the operator can correct it), alerts when the push rate VAGx10 is changed in the PLC, and compares the real interval between pushes with the PLC target."
   },
   {
    "sev": "info",

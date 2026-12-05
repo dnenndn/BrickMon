@@ -410,6 +410,22 @@ def create_app(ctx):
                 st.append({'start': since, 'end': now, 'grp': g, 'state': s0})
         return jsonify({'items': rows, 'states': st, 'stops': stops})
 
+    @app.route('/api/notify/telegram-settings', methods=['GET', 'POST'])
+    def telegram_settings():
+        n = ctx['notifier']
+        if request.method == 'POST':
+            if not need('maintenance'):
+                return jsonify({'error': 'PIN required (maintenance)'}), 403
+            ch = request.get_json(silent=True) or {}
+            before = n.settings.load()
+            after = n.settings.save(ch)
+            diff = {k: after[k] for k in after if after[k] != before.get(k)}
+            if diff:
+                hist.execute('INSERT INTO audit VALUES(?,?,?,?,?,?)', (time.time(), user(), 'telegram settings',
+                             json.dumps({k: before.get(k) for k in diff}), json.dumps(diff), 'all machines'))
+                hist.flush()
+        return jsonify({'categories': n.settings.listing()})
+
     @app.route('/api/kiln/push-position', methods=['POST'])
     def kiln_push_position():
         if not need('operator'):

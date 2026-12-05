@@ -512,7 +512,7 @@ def main():
             'blocks used (TEMP DB101, PRES DB100, ALR DB10, AVI DB11, IMP_HOR DB51, CONT_GAS DB12, burner, fan and damper '
             'DBs) have standard access, so they can be read.')
     finding('info', 'Pusher and production',
-            pusher['note'] + ' BrickMon counts pushes on the end-of-push signal, kiln cars = pushes ÷ 3, and compares the '
+            pusher['note'] + ' BrickMon counts pushes on the end-of-push signal, a car at the 3rd push of its push position (1-2-3, the operator can correct it), alerts when the push rate VAGx10 is changed in the PLC, and compares the '
             'real interval between pushes with the PLC target.')
     finding('info', 'Pulse-fired burners ICV1–8 (FB2 CONTROL_ICV)',
             'Stage 0 = below ignition temperature (no gas), 1 = continuous firing, 2–4 = pulsing (on/off times by '

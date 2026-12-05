@@ -21,6 +21,8 @@ class Notifier:
     def __init__(self, cfg):
         from core.outbox import Outbox
         self.cfg = cfg or {}
+        from core.notify_settings import TelegramSettings
+        self.settings = TelegramSettings(self.cfg.get('settings_path'), self.cfg.get('telegram_alerts', self.TELEGRAM_DEFAULT))
         self.sent = []  # recent log for UI
         self.rate = {}
         self.outbox = Outbox(self.cfg.get('outbox_path') or ':memory:')
@@ -32,6 +34,10 @@ class Notifier:
     @staticmethod
     def category(key, severity):
         k = key or ''
+        if k.startswith('KPUSHSET'):
+            return 'push_setting'
+        if k.startswith(('HDW:', 'HPID:', 'HHZ:', 'HACT:', 'HOC:', 'HFZ:', 'HJP:', 'HBLO:')) or k in ('HFROZEN', 'HPUSH'):
+            return 'health'
         if k.startswith('PILLAR'):
             return 'pillar'
         if severity == 'breakdown':
@@ -40,13 +46,19 @@ class Notifier:
             return 'not_running'
         return severity
 
-    def channels_for(self, kind, key, severity):
+    def channels_for(self, kind, key, severity, category=None):
         if kind == 'report':
-            return list(self.cfg.get('report_channels', ['email', 'telegram']))
+            chans = list(self.cfg.get('report_channels', ['email', 'telegram']))
+            if 'telegram' in chans and not self.settings.enabled(category or 'shift_report'):
+                chans.remove('telegram')
+            return chans
         chans = list(self.cfg.get('alert_channels', ['telegram', 'email']))
         if severity == 'warning':
             chans = list(self.cfg.get('warning_channels', ['telegram']))
-        if 'telegram' in chans and key != 'TEST' and self.category(key, severity) not in self.cfg.get('telegram_alerts', self.TELEGRAM_DEFAULT):
+        if 'telegram' not in chans and self.category(key, severity) in ('push_setting', 'health') and \
+                self.settings.enabled(self.category(key, severity)):
+            chans.append('telegram')
+        if 'telegram' in chans and key != 'TEST' and not self.settings.enabled(self.category(key, severity)):
             chans.remove('telegram')
         return chans
 
@@ -89,7 +101,8 @@ class Notifier:
     def report(self, title, html, text, attachments=None, wa_kind='report'):
         att = [(n, base64.b64encode(d).decode('ascii'), m) for n, d, m in (attachments or [])]
         try:
-            self._enqueue('report', self.channels_for('report', None, 'info'),
+            self._enqueue('report', self.channels_for('report', None, 'info',
+                                                      category='weekly_ai' if wa_kind == 'weekly' else 'shift_report'),
                           {'title': title, 'html': html, 'text': text, 'attachments': att})
         except Exception as e:
             log.warning('outbox: %s', e)

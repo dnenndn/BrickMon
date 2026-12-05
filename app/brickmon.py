@@ -95,7 +95,8 @@ def start_machine(i, mdef, cfg, simulate):
     plc = PlcLink(mcfg['plc'])
     hist = Historian(dbp)
     notifier = Notifier(dict(mcfg.get('notify', {}), site=mcfg['site']['name'], machine_id=mid, machine_name=name,
-                             outbox_path=str(HERE / 'var' / f'outbox_{mid}{"_sim" if simulate else ""}.db')))
+                             outbox_path=str(HERE / 'var' / f'outbox_{mid}{"_sim" if simulate else ""}.db'),
+                             settings_path=str(HERE / 'var' / f'telegram_settings{"_sim" if simulate else ""}.json')))
     eng = Engine(mcfg, model, plc, hist, notifier)
     force = ForceManager(plc, hist, mcfg.get('force', {}))
     eng.force_mgr = force

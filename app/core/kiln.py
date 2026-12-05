@@ -69,6 +69,7 @@ class KilnTracker:
             dt = 0
         self.last_ts = now
         P = self.K.get('pusher') or {}
+        self._push_rate_watch(snap, P)
         v = snap.get(P['push_done']) if P.get('push_done') else None
         if v is not None and self._edge('push', v):
             target = snap.get(P['interval_s']) if P.get('interval_s') else None
@@ -121,6 +122,31 @@ class KilnTracker:
                 self._add(k, 'out_s', dt)
         if now - self.last_flush > 300:
             self.flush(now)
+
+    def _push_rate_watch(self, snap, P):
+        """Alert when the push rate (cars per day ×10, FB300 VAGx10 in DB51) is changed in the PLC. The last value is
+        kept with the counters, so a change made while BrickMon was off is reported at its start."""
+        ad = P.get('wagons_day_x10')
+        v = snap.get(ad) if ad else None
+        if v is None or not 0 < v < 2000:
+            return
+        last = self.eng.counters.get('kiln:push_rate_x10')
+        if last is None:
+            self.eng.counters['kiln:push_rate_x10'] = v
+            return
+        if int(last) == v:
+            return
+        self.eng.counters['kiln:push_rate_x10'] = v
+        per = int(P.get('pushes_per_wagon') or 3)
+
+        def every(x10):
+            sec = round(864000 / (x10 * per))
+            return f'{sec // 60}:{sec % 60:02d}'
+        name = self.eng.cfg.get('name', '')
+        text = (f'{name}: push rate changed in the PLC – {int(last) / 10:g} → {v / 10:g} cars/day '
+                f'(one push every {every(int(last))} → {every(v)} min:s)')
+        self.eng.event_alarm(f'KPUSHSET{int(snap.ts)}', text, 'warning', 'Pusher',
+                             hint=f'FB300 VAGx10 {ad}: {int(last)} → {v}', hold_s=600)
 
     def push_position(self):
         """Push number of the LAST push on the car being pushed in (1-2-3; 3 = that push completed a car) and the PLC's
