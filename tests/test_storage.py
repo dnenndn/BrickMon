@@ -126,3 +126,19 @@ def test_storage_top_signals(tmp_path):
            'id': 'B3_DECH', 'name': 'B3', 'notifier': e.notifier}
     j = create_app(ctx).test_client().get('/api/db/top?hours=24').get_json()
     assert j['events'][0]['addr'] == 'Q0.0' and j['events'][0]['rows'] == 50
+
+
+def test_compact_reports_a_locked_file_and_goes_on(tmp_path, capsys):
+    from core import compact as C
+    a, b = tmp_path / 'a.db', tmp_path / 'b.db'
+    for p in (a, b):
+        c = sqlite3.connect(p)
+        c.execute('CREATE TABLE t(x)')
+        c.commit()
+        c.close()
+    hold = sqlite3.connect(a)
+    hold.execute('BEGIN EXCLUSIVE')                     # BrickMon still running on a.db
+    rc = C.main([str(a), str(b)], wait_s=0.2)
+    out = capsys.readouterr().out
+    hold.rollback()
+    assert rc == 1 and 'still in use' in out and "'file': '" + str(b) in out
