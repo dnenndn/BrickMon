@@ -145,6 +145,8 @@ def main():
         add_ca_file(ca if Path(ca).is_absolute() else str(HERE / ca))
     logging.basicConfig(level=getattr(logging, cfg.get('log_level', 'INFO')),
                         format='%(asctime)s %(levelname)s %(name)s: %(message)s')
+    from core import i18n
+    i18n.load((cfg.get('ui') or {}).get('language', 'fr'))
     mdefs = machine_list(cfg)
     if a.machine:
         mdefs = [m for m in mdefs if m['id'] in a.machine or m.get('group') in a.machine]   # id or group (B2 = both B2 PLCs)

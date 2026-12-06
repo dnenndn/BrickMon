@@ -18,6 +18,9 @@ poll_ms = 300              # fast cycle: I, Q, M, alarm/production DBs
 slow_ms = 1000             # slow cycle: timers, robot data, energy meter, DP diagnostics
 max_chunk = 200
 
+[ui]
+language = "fr"                  # language of the web page, reports and Telegram: "fr" (French) or "en" (English)
+
 [web]
 host = "0.0.0.0"
 port = 8080
@@ -31,7 +34,7 @@ port = 8080
 enabled = false
 api_key = ""                     # <<< SET: sk-ant-...
 model = "claude-sonnet-5-5"
-language = "English"             # language of answers and reports, e.g. "French"
+language = "French"              # language of answers and reports, e.g. "French"
 chat_role = "operator"           # PIN needed to ask questions: operator / maintenance / engineer / none
 max_tokens = 4000
 

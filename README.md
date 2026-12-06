@@ -41,6 +41,15 @@ It reads the CPUs over S7 communication. **No PLC program change is needed for m
 | **Watch & force** | Watch table, write/hold M and DB values, force I/Q (with the add-on), audit log, CPU force table check |
 | **System** | Connection, read plan, **program-analysis findings of the machine** (dead blocks, disabled alarms, address overlaps…) |
 
+## Language (French)
+The web page, the shift reports and the Telegram / e-mail messages are in **French** (`[ui] language = "fr"` in
+`config.toml`; `"en"` = English). The program is written in English and every text is translated when it is shown,
+from `app/i18n/fr.json`: `exact` (whole texts), `templates` (`{}` = any text or number, `{1} {2}` to change the order)
+and `words` (technical words used for the PLC alarm texts that have no full translation). To correct a translation,
+edit `fr.json` and reload the page (restart BrickMon for reports and Telegram). `tools/i18n_extract.py` lists the texts
+of the program that are not in `fr.json` yet. Long technical notes of the program analysis (System page) are still in
+English.
+
 ## Install (Windows or Linux PC)
 1. Install **Python 3.11+** (python.org – tick "Add to PATH").
 2. Copy this folder to the PC, e.g. `C:\brickmon`.

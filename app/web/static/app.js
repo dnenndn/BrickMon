@@ -13,8 +13,94 @@ const PIN = () => sessionStorage.getItem('pin') || '';
 let MACHINES = [];
 let MID = new URLSearchParams(location.search).get('m') || localStorage.getItem('bm_machine') || '';
 let BASE = MID ? '/m/' + encodeURIComponent(MID) : '';
-const U = u => (/^\/(api|report)/.test(u) && !/^\/api\/(plant|machines|ai|whatsapp|share)\b/.test(u)) ? BASE + u : u;
+const U = u => (/^\/(api|report)/.test(u) && !/^\/api\/(plant|machines|ai|whatsapp|share|i18n)\b/.test(u)) ? BASE + u : u;
 const USER = () => sessionStorage.getItem('user') || '';
+
+/* ------------------------------------------------------------------ language
+   The page is written in English; every text that reaches the screen is translated with the dictionary from
+   /api/i18n (app/i18n/<lang>.json, [ui] language in config.toml). Unknown texts stay as they are. */
+const I18N = {on: false, exact: {}, tpl: [], words: {}, wrx: null, cache: new Map()};
+const TR_SEPS = /( · | \| | – | — |; |\n|: )/, TR_STRONG = /( · | \| |; |\n|\u00a0+ ?)/, TR_WEAK = /( – | — |: |\. )/, TR_ALL = /( · | \| |; |\n|\u00a0+ ?| – | — |: |\. )/g;
+const trSeps = x => new Set((x.match(TR_ALL) || []));
+const reEsc = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+function i18nLoad(d) {
+  if (!d || d.lang === 'en') return;
+  I18N.exact = d.exact || {};
+  I18N.tpl = Object.entries(d.templates || {}).map(([en, fr]) => [en.replace(/\{\}/g, '').length,
+    new RegExp('^' + en.split('{}').map(reEsc).join('([\\s\\S]+?)') + '$'), fr, trSeps(en.replace(/\{\}/g, ''))]).sort((a, b) => b[0] - a[0]);
+  I18N.words = {};
+  for (const [k, v] of Object.entries(d.words || {})) I18N.words[k.toLowerCase()] = v;
+  const ks = Object.keys(I18N.words).sort((a, b) => b.length - a.length);
+  if (ks.length) I18N.wrx = new RegExp('(?<![\\w\\-])(' + ks.map(reEsc).join('|') + ')(?![\\w\\-])', 'gi');
+  I18N.on = true;
+  document.documentElement.lang = d.lang;
+}
+function trFill(fr, g) {
+  if (/\{\d\}/.test(fr)) return fr.replace(/\{(\d)\}/g, (_, n) => g[n - 1] ?? '');
+  let i = 0; return fr.replace(/\{\}/g, () => g[i++] ?? '');
+}
+function trOne(s, depth) {
+  const ex = I18N.exact;
+  if (Object.prototype.hasOwnProperty.call(ex, s)) return ex[s];
+  const k = s.replace(/[.:!]+$/, '');
+  if (k !== s && Object.prototype.hasOwnProperty.call(ex, k)) return ex[k] + s.slice(k.length);
+  if (depth > 2 || s.length > 600) return null;
+  for (const [n, rx, fr, hasSep] of I18N.tpl) {
+    const m = rx.exec(s);
+    if (m && trOk(m.slice(1), n, hasSep)) return trFill(fr, m.slice(1).map(x => tr(x, depth + 1)));
+  }
+  return null;
+}
+/* a template's {} may not swallow a whole sentence (no separator inside), a short template ('Fan {}') only takes a word */
+const trOk = (g, n, seps) => g.every(x => [...trSeps(x)].every(z => seps.has(z)) && !(n < 10 && (x.trim().includes(' ') || x.length > 14)));
+const trCase = (src, fr) => src === src.toUpperCase() && /[A-Z]/.test(src) ? fr.toUpperCase() : /^[A-Z]/.test(src) ? fr[0].toUpperCase() + fr.slice(1) : fr;
+function trAlarmLike(s) {
+  const L = s.replace(/[^A-Za-zÀ-ÿ]/g, '');
+  return s.split(/\s+/).length <= 8 || (L.length && L.replace(/[^A-Z]/g, '').length / L.length > 0.6);
+}
+function trWords(s) {
+  if (!I18N.wrx) return null;
+  const o = s.replace(I18N.wrx, m => trCase(m, I18N.words[m.toLowerCase()]));
+  return o !== s ? o : null;
+}
+function tr(s, depth = 0) {
+  if (!I18N.on || typeof s !== 'string' || !/[A-Za-z]{2}/.test(s)) return s;
+  const c = I18N.cache.get(s); if (c !== undefined) return c;
+  const core = s.trim(), lead = s.slice(0, s.indexOf(core)), trail = s.slice(lead.length + core.length);
+  let out = trOne(core, depth);
+  if (out === null) {
+    const m = TR_AFFIX.exec(core);
+    if (m && m[2] && (m[1] || m[3])) { const inner = trOne(m[2], depth); if (inner !== null) out = m[1] + inner + m[3]; }
+  }
+  if (out === null) out = trFull(core, depth);
+  const res = lead + (out ?? core) + trail;
+  if (I18N.cache.size < 50000) I18N.cache.set(s, res);
+  return res;
+}
+const TR_AFFIX = /^((?:[·•–\-]\s*|[A-Z]{1,2}\d{1,4}\s+)?)([\s\S]*?)([\s.:]*)$/;
+function trFull(core, depth) {
+  let out = trOne(core, depth);
+  if (out === null && depth < 4) for (const rx of [TR_STRONG, TR_WEAK]) if (rx.test(core)) {
+    out = core.split(rx).map((p, i) => i % 2 ? p : tr(p, depth + 1)).join(''); if (out === core) out = null; break;
+  }
+  if (out === null && trAlarmLike(core)) out = trWords(core);
+  return out;
+}
+const TR_SKIP = new Set(['SCRIPT', 'STYLE', 'TEXTAREA', 'PRE', 'CODE', 'INPUT']);
+function trNode(n) {
+  if (!I18N.on || !n) return;
+  if (n.nodeType === 3) { const p = n.parentNode; if (p && !TR_SKIP.has(p.nodeName) && !(p.closest && p.closest('.notr,.addr,.mono'))) { const t = tr(n.nodeValue); if (t !== n.nodeValue) n.nodeValue = t; } return; }
+  if (n.nodeType !== 1 || TR_SKIP.has(n.nodeName) || n.classList.contains('notr') || n.classList.contains('addr')) return;
+  for (const a of ['title', 'placeholder', 'aria-label', 'label']) if (n.hasAttribute(a)) { const v = n.getAttribute(a), t = tr(v); if (t !== v) n.setAttribute(a, t); }
+  if (n.nodeName === 'INPUT' && /^(button|submit)$/i.test(n.type) && n.value) n.value = tr(n.value);
+  for (const c of n.childNodes) trNode(c);
+}
+new MutationObserver(ms => { if (!I18N.on) return; for (const m of ms) {
+  if (m.type === 'characterData') trNode(m.target);
+  else if (m.type === 'attributes') trNode(m.target);
+  else m.addedNodes.forEach(trNode);
+} }).observe(document.documentElement, {childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['title', 'placeholder']});
+for (const f of ['alert', 'confirm', 'prompt']) { const o = window[f].bind(window); window[f] = (msg, ...r) => o(typeof msg === 'string' ? msg.split('\n').map(x => tr(x)).join('\n') : msg, ...r); }
 
 async function api(url, opts = {}) {
   opts.headers = Object.assign({'X-Pin': PIN(), 'X-User': USER(), 'Content-Type': 'application/json'}, opts.headers || {});
@@ -902,6 +988,7 @@ routes.plant = async () => {
 
 /* ------------------------------------------------------------------ boot */
 async function boot() {
+  try { i18nLoad(await api('/api/i18n')); trNode(document.body); document.title = tr(document.title); } catch (e) { /* stays English */ }
   try { MACHINES = await api('/api/machines'); } catch (e) { MACHINES = []; }
   if (MACHINES.length) {
     if (!MACHINES.find(m => m.id === MID)) MID = MACHINES[0].id;

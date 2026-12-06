@@ -966,6 +966,11 @@ def create_root_app(machines, assistant=None, plant_cfg=None, wa=None):
     def index():
         return send_from_directory(static, 'index.html')
 
+    @app.route('/api/i18n')
+    def i18n_data():
+        from core import i18n
+        return jsonify(i18n.data())
+
     @app.route('/api/machines')
     def machine_list():
         return jsonify([{'id': c['id'], 'name': c['name'], 'group': c.get('group', c['id']), 'type': c['engine'].M.get('machine', {}).get('type'),

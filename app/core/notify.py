@@ -81,6 +81,8 @@ class Notifier:
 
     # public -------------------------------------------------------------
     def alert(self, title, body, severity='critical', key=None):
+        from core import i18n
+        title, body = i18n.tr(title), i18n.tr_lines(body)
         rl = float(self.cfg.get('repeat_suppress_min', 10)) * 60
         if key:
             last = self.rate.get(key, 0)
@@ -99,6 +101,8 @@ class Notifier:
                 log.warning('WhatsApp: %s', e)
 
     def report(self, title, html, text, attachments=None, wa_kind='report'):
+        from core import i18n
+        title = i18n.tr(title)
         att = [(n, base64.b64encode(d).decode('ascii'), m) for n, d, m in (attachments or [])]
         try:
             self._enqueue('report', self.channels_for('report', None, 'info',

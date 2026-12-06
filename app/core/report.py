@@ -7,6 +7,8 @@ import time
 from collections import defaultdict
 from datetime import datetime
 
+from core import i18n as I18N
+
 
 def _fmt_dur(s):
     s = int(s or 0)
@@ -359,8 +361,8 @@ table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:5px 8px;b
 th{background:#f5f7fb;font-weight:600}.kpis{display:flex;gap:10px;flex-wrap:wrap}.kpi{background:#f5f7fb;border-radius:8px;padding:10px 14px;min-width:120px}
 .kpi b{display:block;font-size:22px}.muted{color:#6b7385}.bad{color:#c62828;font-weight:600}.warn{color:#b26a00;font-weight:600}.ok{color:#1b7f4b}
 .num{text-align:right}"""
-    out = [f'<!doctype html><html><head><meta charset="utf-8"><title>{e(title)}</title><style>{css}</style></head><body>']
-    out.append(f'<h1>{e(title)}</h1><div class="muted">{e(site)} · {st:%a %d %b %Y %H:%M} → {en:%H:%M} · generated {datetime.fromtimestamp(res["generated"]):%H:%M}</div>')
+    out = [f'<!doctype html><html lang="{I18N.lang()}"><head><meta charset="utf-8"><title>{e(title)}</title><style>{css}</style></head><body>']
+    out.append(f'<h1>{e(title)}</h1><div class="muted">{e(site)} · {I18N.date_long(st)} {st:%H:%M} → {en:%H:%M} · generated {datetime.fromtimestamp(res["generated"]):%H:%M}</div>')
     prim = res.get('primary') or ['pallets_l1', 'pallets_l2']
     cdefs = res.get('counter_defs') or [{'key': k, 'label': k} for k in ('pallets_l1', 'pallets_l2', 'wagons')]
     pal = sum(P.get(k, 0) for k in prim)
@@ -591,7 +593,7 @@ th{background:#f5f7fb;font-weight:600}.kpis{display:flex;gap:10px;flex-wrap:wrap
     if res['active_now']:
         out.append('<h2>Still active at report time</h2><ul>' + ''.join(f'<li>{e(a["text"])}</li>' for a in res['active_now']) + '</ul>')
     out.append('</body></html>')
-    return ''.join(out)
+    return I18N.tr_html(''.join(out))
 
 
 def render_text(res, title):
@@ -637,4 +639,4 @@ def render_text(res, title):
     due = [p for p in res['pm'] if p['due']]
     if due:
         lines.append('PM due: ' + '; '.join(f'{p["task"]} {p["counter"]}' for p in due[:5]))
-    return _re.sub('\ufffd+', '…', '\n'.join(lines))
+    return I18N.tr_lines(_re.sub('\ufffd+', '…', '\n'.join(lines)))
