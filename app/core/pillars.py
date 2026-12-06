@@ -273,16 +273,27 @@ class PillarTracker:
         self.last_L, self.last_done = L, done
         self._save()
 
+    def wagon_at_now(self):
+        """Positions on the wagon (1..per_wagon) of the pillar(s) being filled now, or of the next one when none is."""
+        done, src = self.wagon_done()
+        if done is None:
+            return None
+        sl = (self.cur or {}).get('slots') if src != 'PLC' else None
+        sl = sl or self.slots(done)
+        return {'slots': [s['slot'] for s in sl], 'per_wagon': self.per_wagon(), 'source': src}
+
     # ------------------------------------------------------------------ shift change
     def shift_change(self, old, new):
         if not self.enabled:
             return
         c = self.cur
         state = {'layers': c['max'], 'target': c['target'], 'since': c['start']} if c else None
+        wag = self.wagon_at_now()
         rec = self.eng.hist.kv_get(f'pillar_shift@{int(old["start"])}') or {}
         rec['end'] = state
+        rec['end_wagon'] = wag
         self.eng.hist.kv_set(f'pillar_shift@{int(old["start"])}', rec)
-        self.eng.hist.kv_set(f'pillar_shift@{int(new["start"])}', {'begin': state})
+        self.eng.hist.kv_set(f'pillar_shift@{int(new["start"])}', {'begin': state, 'begin_wagon': wag})
         if c:
             c['crossings'].append({'at': old['end'], 'layers_before': c['max']})
             self._save(force=True)

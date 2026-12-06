@@ -376,7 +376,7 @@ async function pillarCard(t0, t1) {
   const c = d.counts || {};
   const sh = Object.entries(d.shifts || {}).sort((a, b) => a[0] - b[0]);
   const st = (x, w) => x ? `${w} a ${esc(d.unit)} at <b>${x.layers}/${x.target || '?'}</b> layers (started ${fmtT(x.since)})` : `${w} no ${esc(d.unit)} in progress`;
-  const shiftLines = sh.map(([ts, v]) => `<div class="small">Shift from ${fmtT(+ts)}: ${'begin' in v ? st(v.begin, 'began with') : 'begin not recorded'}; ${'end' in v ? st(v.end, 'ended with') : '<span class="muted">not ended yet</span>'}</div>`).join('');
+  const shiftLines = sh.map(([ts, v]) => `<div class="small">Shift from ${fmtT(+ts)}: ${'begin' in v ? st(v.begin, 'began with') : 'begin not recorded'}${v.begin_wagon ? ` · <b>wagon position at the start: ${v.begin_wagon.slots.join(' + ')} of ${v.begin_wagon.per_wagon}</b>` : ''}; ${'end' in v ? st(v.end, 'ended with') : '<span class="muted">not ended yet</span>'}</div>`).join('');
   const un = d.per_unit > 1 ? d.unit + 's' : 'pillars';
   const k = [['Pillars finished', d.pillars_complete], [`${un} filled in the same shift`, c.full || 0], [`Half-filled at shift change (finished / open)`, `${c.carried_in || 0} / ${(c.carried_out || 0) + (c.open || 0)}`],
     ['Incomplete / abandoned', `${c.incomplete || 0} / ${c.abandoned || 0}`], ['Median fill time', d.median_fill_s ? fmtDur(d.median_fill_s) : '–']];

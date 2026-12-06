@@ -281,6 +281,50 @@ def pillar_svg(d, w=940, h=260):
     return f'<svg viewBox="0 0 {w} {h}" width="100%" xmlns="http://www.w3.org/2000/svg">{"".join(g)}</svg>'
 
 
+def _slots_txt(sl):
+    """[{'wagon':0,'slot':2},{'wagon':0,'slot':3}] or [2, 3] -> '2 + 3'"""
+    if not sl:
+        return '–'
+    return ' + '.join(str(s['slot'] if isinstance(s, dict) else s) for s in sl)
+
+
+def shift_start_position(pd, start):
+    """Text: on which position of the wagon the shift started (recorded at the shift change, else from the first
+    pillar of the shift)."""
+    rec = (pd.get('shifts') or {}).get(int(start)) or {}
+    w = rec.get('begin_wagon')
+    pw = (w or {}).get('per_wagon') or 3
+    if w and w.get('slots'):
+        sl = w['slots']
+        how = ''
+    else:
+        first = next((p for p in sorted(pd.get('items') or [], key=lambda p: p['start'])
+                      if p.get('wagon_slots') and (p.get('end') or 0) >= start), None)
+        if not first:
+            return ''
+        sl = first['wagon_slots']
+        how = ' (from the first pillar of the shift)'
+    word = 'Positions' if len(sl) > 1 else 'Position'
+    return f'Shift started on the wagon at: {word} {_slots_txt(sl)} of {pw}{how}'
+
+
+def pillar_table(pd):
+    """Every pillar finished in the window, with its finish time and its position on the wagon."""
+    items = [p for p in pd.get('items') or [] if p.get('end') and p.get('category') != 'carried_out']
+    if not items:
+        return ''
+    rows = []
+    for i, p in enumerate(sorted(items, key=lambda p: p['end']), 1):
+        cls = ' class="num bad"' if p['status'] in ('incomplete', 'abandoned') else ' class="num"'
+        rows.append(f'<tr><td class="num">{i}</td><td>{datetime.fromtimestamp(p["start"]):%H:%M:%S}</td>'
+                    f'<td><b>{datetime.fromtimestamp(p["end"]):%H:%M:%S}</b></td><td>{_slots_txt(p.get("wagon_slots"))}</td>'
+                    f'<td{cls}>{p["layers"]}/{p["target"] or "?"}</td><td class="num">{_fmt_dur(p.get("fill_s"))}</td>'
+                    f'<td>{html.escape(PCAT.get(p.get("category"), ("", p["status"]))[1])}</td></tr>')
+    return ('<h3>Pillars finished in this shift</h3><table><tr><th class="num">#</th><th>Started</th><th>Finished</th>'
+            '<th>Position on the wagon</th><th class="num">Layers</th><th class="num">Fill time</th><th>Status</th></tr>'
+            + ''.join(rows) + '</table>')
+
+
 def _breakdowns(engine, db, stop_list, now):
     """Stored explanation per stop (built now for stops recorded before the feature existed), grouped by cause."""
     from core import breakdowns as BD
@@ -357,6 +401,9 @@ th{background:#f5f7fb;font-weight:600}.kpis{display:flex;gap:10px;flex-wrap:wrap
             ('Half-filled at start / end', f'{c.get("carried_in", 0)} / {c.get("carried_out", 0) + c.get("open", 0)}'),
             ('Incomplete / abandoned', f'{c.get("incomplete", 0)} / {c.get("abandoned", 0)}'),
             ('Median fill time', _fmt_dur(pd['median_fill_s']) if pd.get('median_fill_s') else '–'))) + '</div>')
+        pos = shift_start_position(pd, res['start'])
+        if pos:
+            out.append(f'<p><b>{e(pos)}</b></p>')
         out.append(pillar_svg(pd))
         out.append('<p class="muted">' + ' &nbsp; '.join(f'<span style="color:{v[0]}">■</span> {e(v[1])}' for v in PCAT.values())
                    + f' &nbsp; <span style="color:{PBEFORE}">■</span> time spent before this shift &nbsp; ┄ shift change</p>')
@@ -366,6 +413,7 @@ th{background:#f5f7fb;font-weight:600}.kpis{display:flex;gap:10px;flex-wrap:wrap
                         f'{datetime.fromtimestamp(x["since"]):%d/%m %H:%M})') if x else f'{w_} no {pd["unit"]} in progress'
             out.append(f'<p>Shift began {e(stx(v.get("begin"), "with")) if "begin" in v else "– not recorded"}; '
                        f'ended {e(stx(v.get("end"), "with")) if "end" in v else "– not yet"}.</p>')
+        out.append(pillar_table(pd))
         bad = [p for p in pd['items'] if p['category'] in ('incomplete', 'abandoned')]
         if bad:
             out.append('<table><tr><th>Start</th><th>End</th><th class="num">Layers</th><th>Problem</th></tr>' + ''.join(
@@ -583,6 +631,9 @@ def render_text(res, title):
         lines.append(f'Pillars: {pd["pillars_complete"]} finished · filled in shift {c.get("full", 0)} · carried in/out '
                      f'{c.get("carried_in", 0)}/{c.get("carried_out", 0) + c.get("open", 0)} · incomplete {c.get("incomplete", 0)} · '
                      f'abandoned {c.get("abandoned", 0)}' + (f' · median fill {_fmt_dur(pd["median_fill_s"])}' if pd.get('median_fill_s') else ''))
+        pos = shift_start_position(pd, res['start'])
+        if pos:
+            lines.append(pos)
     due = [p for p in res['pm'] if p['due']]
     if due:
         lines.append('PM due: ' + '; '.join(f'{p["task"]} {p["counter"]}' for p in due[:5]))
