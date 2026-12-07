@@ -14,6 +14,40 @@ from core import addr as A
 from core import report as R
 
 
+
+STATIC = Path(__file__).parent / 'static'
+
+
+def asset_version():
+    """Changes whenever app.js / style.css / the French texts change (their modification times)."""
+    import hashlib
+    h = hashlib.sha1()
+    for f in (STATIC / 'app.js', STATIC / 'style.css', STATIC.parent.parent / 'i18n' / 'fr.json'):
+        try:
+            st = f.stat()
+            h.update(f'{f.name}:{st.st_mtime_ns}:{st.st_size};'.encode())
+        except OSError:
+            pass
+    return h.hexdigest()[:10]
+
+
+def index_page():
+    """index.html with ?v=<version> on the script and style sheet, so a browser or a proxy (Cloudflare, nginx…) in
+    front of BrickMon fetches the new files after an update instead of keeping old ones."""
+    v = asset_version()
+    html = (STATIC / 'index.html').read_text(encoding='utf-8')
+    html = html.replace('/static/app.js"', f'/static/app.js?v={v}"').replace('/static/style.css"', f'/static/style.css?v={v}"')
+    r = Response(html, mimetype='text/html')
+    r.headers['Cache-Control'] = 'no-cache, no-store, must-revalidate'
+    return r
+
+
+def no_cache_api(resp):
+    """API answers are live data: never stored by a browser or a proxy."""
+    if request.path.startswith(('/api/', '/m/')) and '/static/' not in request.path:
+        resp.headers['Cache-Control'] = 'no-store'
+    return resp
+
 def create_app(ctx):
     eng = ctx['engine']
     model = ctx['model']
@@ -23,6 +57,7 @@ def create_app(ctx):
     cfg = ctx['cfg']
     static = Path(__file__).parent / 'static'
     app = Flask(__name__, static_folder=str(static), static_url_path='/static')
+    app.after_request(no_cache_api)
 
     # ------------------------------------------------------------ helpers
     def role_of(pin):
@@ -88,7 +123,7 @@ def create_app(ctx):
 
     @app.route('/')
     def index():
-        return send_from_directory(static, 'index.html')
+        return index_page()
 
     # ------------------------------------------------------------ status / overview
     @app.route('/api/status')
@@ -957,6 +992,7 @@ def create_root_app(machines, assistant=None, plant_cfg=None, wa=None):
     Each machine's own API is mounted under /m/<id>/ (see brickmon.py)."""
     static = Path(__file__).parent / 'static'
     app = Flask(__name__ + '_root', static_folder=str(static), static_url_path='/static')
+    app.after_request(no_cache_api)
 
     @app.route('/favicon.ico')
     def favicon():
@@ -964,7 +1000,7 @@ def create_root_app(machines, assistant=None, plant_cfg=None, wa=None):
 
     @app.route('/')
     def index():
-        return send_from_directory(static, 'index.html')
+        return index_page()
 
     @app.route('/api/i18n')
     def i18n_data():
