@@ -48,3 +48,8 @@ def test_shift_start_position_falls_back_to_first_pillar():
     it = {'start': T + 60, 'end': T + 900, 'wagon_slots': [{'wagon': 0, 'slot': 3}], 'status': 'complete'}
     txt = report.shift_start_position(_pd([it]), T)
     assert '3' in txt
+
+
+def test_pillar_query_gives_wagon_size_for_the_production_page(tmp_path):
+    e = make_engine(tmp_path, [])
+    assert e.pillars.query(T - 3600, T)['per_wagon'] == 3

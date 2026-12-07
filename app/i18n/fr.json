@@ -769,7 +769,8 @@
   "– not yet": "– pas encore",
   "┄ shift change": "┄ changement de poste",
   "📤 Share last shift": "📤 Partager le dernier poste",
-  "📤 Share this shift so far": "📤 Partager ce poste jusqu'ici"
+  "📤 Share this shift so far": "📤 Partager ce poste jusqu'ici",
+  "Position at the start of the shift": "Position au début du poste"
  },
  "templates": {
   "(90 % within {} s)": "(90 % en moins de {} s)",
@@ -1168,7 +1169,10 @@
   "• Pillars finished: {}": "• Piliers terminés : {}",
   "≈ {} per layer": "≈ {} par couche",
   "⏱ {} timer, preset {}, remaining {} ms": "⏱ temporisation {}, présélection {}, reste {} ms",
-  "⚠️ {} incomplete/abandoned": "⚠️ {} incomplets/abandonnés"
+  "⚠️ {} incomplete/abandoned": "⚠️ {} incomplets/abandonnés",
+  "of {} (from the first pillar)": "sur {} (d'après le premier pilier)",
+  "of {}": "sur {}",
+  "{} = {} pillars": "{} = {} piliers"
  },
  "words": {
   "long bench": "banc long",

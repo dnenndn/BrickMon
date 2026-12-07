@@ -377,7 +377,8 @@ class PillarTracker:
         for d in out:
             cats[d['category']] = cats.get(d['category'], 0) + 1
         done = [d for d in out if d['status'] == 'complete' and d['category'] == 'full']
-        return {'unit': self.unit(), 'per_unit': int(self.P.get('per_unit', 1)), 'items': out, 'shifts': shifts,
+        return {'unit': self.unit(), 'per_unit': int(self.P.get('per_unit', 1)), 'per_wagon': self.per_wagon(),
+                'items': out, 'shifts': shifts,
                 'counts': cats, 'pillars_complete': sum(d['pillars'] for d in out if d['end'] and t0 <= d['end'] <= t1),
                 'median_fill_s': sorted(d['fill_s'] for d in done)[len(done) // 2] if done else None,
                 'signals': {k: self.P.get(k) for k in ('layers', 'target', 'done')}}
