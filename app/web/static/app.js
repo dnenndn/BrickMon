@@ -426,6 +426,7 @@ const PCAT = {
   carried_in: ['#3b8ee0', 'Half-filled at a shift change, finished in the next shift'],
   carried_out: ['#e39b16', 'Half-filled at the end of this period (continued later)'],
   open: ['#8a94a6', 'Being filled now'],
+  near: ['#7a5af5', 'Pushed 1–2 layers short (8/10, 9/10) – counted as finished'],
   incomplete: ['#c2399b', 'Pushed with missing layers'],
   abandoned: ['#d93636', 'Left unfinished – a new one was started'],
 };
@@ -473,9 +474,9 @@ async function pillarCard(t0, t1) {
   const startPos = sw ? `${sw[1].begin_wagon.slots.join(' + ')} <span class="muted small">of ${sw[1].begin_wagon.per_wagon}</span>`
     : fp ? `${fp.wagon_slots.map(w => w.slot).join(' + ')} <span class="muted small">of ${d.per_wagon || 3} (from the first pillar)</span>` : '–';
   const k = [['Position at the start of the shift', startPos], ['Pillars finished', d.pillars_complete], [`${un} filled in the same shift`, c.full || 0], [`Half-filled at shift change (finished / open)`, `${c.carried_in || 0} / ${(c.carried_out || 0) + (c.open || 0)}`],
-    ['Incomplete / abandoned', `${c.incomplete || 0} / ${c.abandoned || 0}`], ['Median fill time', d.median_fill_s ? fmtDur(d.median_fill_s) : '–']];
+    ['Pushed 1–2 layers short (counted)', c.near || 0], ['Incomplete / abandoned', `${c.incomplete || 0} / ${c.abandoned || 0}`], ['Median fill time', d.median_fill_s ? fmtDur(d.median_fill_s) : '–']];
   return `<div class="card" style="margin-top:14px"><h2>Pillars <span class="muted small">(${esc(d.unit)}${d.per_unit > 1 ? ` = ${d.per_unit} pillars` : ''} · layers ${esc(d.signals.layers)} / recipe ${esc(d.signals.target)})</span></h2>
-    <div class="grid g4" style="grid-template-columns:repeat(6,minmax(0,1fr))">${k.map(x => `<div class="kpi"><div class="l">${x[0]}</div><div class="v" style="font-size:22px">${x[1]}</div></div>`).join('')}</div>
+    <div class="grid g4" style="grid-template-columns:repeat(7,minmax(0,1fr))">${k.map(x => `<div class="kpi"><div class="l">${x[0]}</div><div class="v" style="font-size:22px">${x[1]}</div></div>`).join('')}</div>
     <div class="legend" style="margin:10px 0">${Object.entries(PCAT).map(([kk, v]) => `<span><i style="background:${v[0]}"></i>${v[1]}</span>`).join('')}<span><i style="background:${PBEFORE}"></i>Time spent before this period</span><span><i style="background:none;border-top:2px dashed #14213d;height:0;border-radius:0"></i>Shift change</span></div>
     ${d.current && t1 > Date.now() / 1000 - 300 ? pillarNow(d.current) : ''}${pillarChart(d, t0, t1)}${shiftLines ? `<h3>Shift start / end</h3>${shiftLines}` : ''}
     <h3>List</h3><div class="tbl-wrap" style="max-height:260px"><table><tr><th>#</th><th>Start</th><th>End</th><th class="num">Fill time</th><th class="num">Layers</th><th>On wagon</th><th>Status</th><th>Note</th></tr>${d.items.map((p, i) => `<tr><td>${i + 1}</td><td class="small">${fmtT(p.start)}</td><td class="small">${p.end ? fmtT(p.end) : '–'}</td><td class="num">${fmtDur(p.fill_s)}</td><td class="num" style="${p.layers < (p.target || 0) ? 'color:var(--fault);font-weight:600' : ''}">${p.layers}/${p.target || '?'}</td><td class="small">${slotTxt(p.wagon_slots)}</td><td><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${PCAT[p.category][0]}"></i> ${esc(PCAT[p.category][1])}</td><td class="small muted">${esc((p.crossed ? `crossed shift change at ${p.layers_before} layers. ` : '') + (p.joined ? 'monitoring started mid-pillar. ' : '') + (p.note || ''))}</td></tr>`).join('')}</table></div></div>`;

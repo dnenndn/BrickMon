@@ -237,6 +237,7 @@ PCAT = {'full': ('#17a35b', 'Filled completely within the same shift'),
         'carried_in': ('#3b8ee0', 'Half-filled at the shift start, finished in this shift'),
         'carried_out': ('#e39b16', 'Half-filled at the end of the shift (continued next shift)'),
         'open': ('#8a94a6', 'Being filled now'),
+        'near': ('#7a5af5', 'Pushed 1–2 layers short (8/10, 9/10) – counted as finished'),
         'incomplete': ('#c2399b', 'Pushed with missing layers'),
         'abandoned': ('#d93636', 'Left unfinished – a new one was started')}
 PBEFORE = '#a9cdf3'
@@ -319,7 +320,8 @@ def pillar_table(pd):
         return ''
     rows = []
     for i, p in enumerate(sorted(items, key=lambda p: p['end']), 1):
-        cls = ' class="num bad"' if p['status'] in ('incomplete', 'abandoned') else ' class="num"'
+        cls = (' class="num warn"' if p.get('category') == 'near' else ' class="num bad"'
+               if p['status'] in ('incomplete', 'abandoned') else ' class="num"')
         rows.append(f'<tr><td class="num">{i}</td><td>{datetime.fromtimestamp(p["start"]):%H:%M:%S}</td>'
                     f'<td><b>{datetime.fromtimestamp(p["end"]):%H:%M:%S}</b></td><td>{_slots_txt(p.get("wagon_slots"))}</td>'
                     f'<td{cls}>{p["layers"]}/{p["target"] or "?"}</td><td class="num">{_fmt_dur(p.get("fill_s"))}</td>'
@@ -406,6 +408,7 @@ th{background:#f5f7fb;font-weight:600}.kpis{display:flex;gap:10px;flex-wrap:wrap
         out.append('<div class="kpis">' + ''.join(f'<div class="kpi"><span class="muted">{e(a)}</span><b>{e(b)}</b></div>' for a, b in (
             ('Pillars finished', pd['pillars_complete']), (f'{pd["unit"].capitalize()}s filled in the shift', c.get('full', 0)),
             ('Half-filled at start / end', f'{c.get("carried_in", 0)} / {c.get("carried_out", 0) + c.get("open", 0)}'),
+            ('Pushed 1–2 layers short (counted)', c.get('near', 0)),
             ('Incomplete / abandoned', f'{c.get("incomplete", 0)} / {c.get("abandoned", 0)}'),
             ('Median fill time', _fmt_dur(pd['median_fill_s']) if pd.get('median_fill_s') else '–'))) + '</div>')
         pos = shift_start_position(pd, res['start'])
@@ -648,7 +651,7 @@ def render_text(res, title):
     if pd:
         c = pd.get('counts', {})
         lines.append(f'Pillars: {pd["pillars_complete"]} finished · filled in shift {c.get("full", 0)} · carried in/out '
-                     f'{c.get("carried_in", 0)}/{c.get("carried_out", 0) + c.get("open", 0)} · incomplete {c.get("incomplete", 0)} · '
+                     f'{c.get("carried_in", 0)}/{c.get("carried_out", 0) + c.get("open", 0)} · 1–2 layers short (counted) {c.get("near", 0)} · incomplete {c.get("incomplete", 0)} · '
                      f'abandoned {c.get("abandoned", 0)}' + (f' · median fill {_fmt_dur(pd["median_fill_s"])}' if pd.get('median_fill_s') else ''))
         pos = shift_start_position(pd, res['start'])
         if pos:

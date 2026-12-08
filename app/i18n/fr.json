@@ -771,7 +771,9 @@
   "📤 Share last shift": "📤 Partager le dernier poste",
   "📤 Share this shift so far": "📤 Partager ce poste jusqu'ici",
   "Position at the start of the shift": "Position au début du poste",
-  "Kiln wagons (finished pillars ÷ 3)": "Wagons four (piliers terminés ÷ 3)"
+  "Kiln wagons (finished pillars ÷ 3)": "Wagons four (piliers terminés ÷ 3)",
+  "Pushed 1–2 layers short (8/10, 9/10) – counted as finished": "Poussé avec 1–2 couches en moins (8/10, 9/10) – compté comme terminé",
+  "Pushed 1–2 layers short (counted)": "Poussés avec 1–2 couches en moins (comptés)"
  },
  "templates": {
   "(90 % within {} s)": "(90 % en moins de {} s)",
@@ -1180,7 +1182,8 @@
   "Kiln wagons (finished pillars ÷ 3) {}": "Wagons four (piliers terminés ÷ 3) {}",
   "Pillars pushed {}": "Piliers poussés {}",
   "Pillars (FB190) {}": "Piliers (FB190) {}",
-  "Pusher strokes {}": "Courses du pousseur {}"
+  "Pusher strokes {}": "Courses du pousseur {}",
+  "1–2 layers short (counted) {}": "1–2 couches en moins (comptés) {}"
  },
  "words": {
   "long bench": "banc long",

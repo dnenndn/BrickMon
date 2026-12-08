@@ -110,3 +110,23 @@ def test_old_false_records_after_a_long_pause_are_removed(tmp_path):
     e.hist.kv_set('pillars_fix_late_eoc_v2', 0)
     PillarTracker(e)
     assert [r[0] for r in db.execute('SELECT layers FROM pillars ORDER BY start')] == [10]
+
+
+def test_pairs_pushed_with_8_or_9_layers_count_as_finished_with_their_own_colour(tmp_path):
+    e = engine(tmp_path, 'B3/dechargeur')
+    s = Snap(T0)
+    t = feed(e, s, T0, 0)
+    for short in (9, 8, 7):
+        for L in range(1, short + 1):
+            t = feed(e, s, t, L)
+        t = feed(e, s, t, short, done=1)
+        t = feed(e, s, t, short, done=0)
+        t = feed(e, s, t, 0)
+    e.hist.flush()
+    pd = e.pillars.query(T0 - 10, t + 10)
+    cats = [p['category'] for p in pd['items'] if p['end']]
+    assert cats == ['near', 'near', 'incomplete']
+    assert pd['pillars_complete'] == 4               # 2 pairs × 2 pillars; the 7/10 pair is not counted
+    assert pd['counts'].get('near') == 2 and pd['counts'].get('incomplete') == 1
+    from core.report import PCAT
+    assert 'near' in PCAT and PCAT['near'][0] not in (PCAT['full'][0], PCAT['incomplete'][0])

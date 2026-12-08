@@ -39,7 +39,8 @@ class PillarTracker:
         self.P = dict(eng.M.get('pillars') or {})
         pc = eng.cfg.get('pillars', {})
         self.P.update({k: v for k, v in pc.items() if k in ('layers', 'target', 'done', 'per_unit', 'default_target',
-                                                             'expected_layers', 'notify', 'severity', 'enabled')})
+                                                             'expected_layers', 'notify', 'severity', 'enabled',
+                                                             'near_missing')})
         self.recipe_warned = None
         self.enabled = bool(self.P.get('layers')) and self.P.get('enabled', True)
         if not self.enabled:
@@ -373,11 +374,16 @@ class PillarTracker:
                         'wagon_slots': c.get('slots')})
             if c['crossings']:
                 out[-1]['end_shift'] = c['crossings'][0]['at']
+        near = int(self.P.get('near_missing', 2) or 0)
         for d in out:
             d['category'] = self.category(d, t0, t1)
+            # pushed only 1–2 layers short (8/10, 9/10): counted as a finished pillar, shown in its own colour
+            if (d['category'] == 'incomplete' and near and d['target'] and d['layers']
+                    and 0 < d['target'] - d['layers'] <= near):
+                d['category'] = 'near'
             end = d['end'] or time.time()
             d['fill_s'] = round(end - d['start'], 1)
-            d['pillars'] = d['per_unit'] if d['status'] == 'complete' else 0
+            d['pillars'] = d['per_unit'] if d['status'] == 'complete' or d['category'] == 'near' else 0
             # part of the fill time that falls inside the window (a carried pillar is only partly this shift's work)
             d['fill_in_window_s'] = round(max(0, min(end, t1) - max(d['start'], t0)), 1)
             d['cross_at'] = (d['end_shift'] if d['end_shift'] and d['end_shift'] > d['start'] else None) if d['crossed'] else None
