@@ -198,8 +198,10 @@ def compute(engine, start, end):
     res['active_now'] = engine.active_list()[:30]
     try:
         res['pillars'] = engine.pillars.query(start, end) if getattr(engine, 'pillars', None) else None
+        res['wagons_split'] = engine.pillars.wagons(start, end, res['pillars']) if res['pillars'] else None
     except Exception:
         res['pillars'] = None
+        res['wagons_split'] = None
     db.close()
     return res
 
@@ -369,14 +371,17 @@ th{background:#f5f7fb;font-weight:600}.kpis{display:flex;gap:10px;flex-wrap:wrap
     av = [g['availability'] for g in res['groups'] if g['states']]
     kl = res.get('kpi_label', 'Pallets')
     kp = [(f'{kl} total', pal)] if len(prim) > 1 else []
-    kp += [(c['label'], P.get(c['key'], 0)) for c in cdefs]
+    ws = res.get('wagons_split')
+    kp += [('Kiln wagons (finished pillars ÷ 3)', ws['text'], f'{ws["detail"]} · {ws["pillars"]} pillars') if ws and c['key'] == 'wagons'
+           else (c['label'], P.get(c['key'], 0)) for c in cdefs]
     kp += [('Avg availability', f'{sum(av) / len(av):.0f} %' if av else '–'),
            ('Alarms (critical)', f'{res["alarm_total"]} ({res["alarm_critical"]})')]
     if res.get('energy_kwh') is not None:
         kp += [('Energy', f'{res["energy_kwh"]} kWh'), (f'kWh / {kl.lower().rstrip("s")}', res.get('kwh_per_pallet') or '–')]
     out.append('<div class="kpis" style="margin-top:14px">')
-    for lab, val in kp:
-        out.append(f'<div class="kpi"><span class="muted">{e(lab)}</span><b>{e(val)}</b></div>')
+    for lab, val, *sub in kp:
+        out.append(f'<div class="kpi"><span class="muted">{e(lab)}</span><b>{e(val)}</b>'
+                   + (f'<span class="muted">{e(sub[0])}</span>' if sub else '') + '</div>')
     out.append('</div>')
     out.append('<h2>Production per hour</h2>' + _bar_svg(res['hourly'], prim))
     colors = ['#2f6fdb', '#19a974', '#e08a00', '#8e44ad']
@@ -596,12 +601,24 @@ th{background:#f5f7fb;font-weight:600}.kpis{display:flex;gap:10px;flex-wrap:wrap
     return I18N.tr_html(''.join(out))
 
 
+def _wtxt(res, c):
+    """'11 1/3 (1/3 + 10 + 1/3)' for the kiln wagons of a machine with pillar tracking, else ''."""
+    ws = res.get('wagons_split')
+    if not ws or c['key'] != 'wagons':
+        return ''
+    return ws['text'] + (f' ({ws["detail"]})' if ws['detail'] != ws['text'] else '')
+
+
+def _wlabel(res, c):
+    return 'Kiln wagons (finished pillars ÷ 3)' if _wtxt(res, c) else c['label']
+
+
 def render_text(res, title):
     import re as _re
     P = res['production']
     cdefs = res.get('counter_defs') or [{'key': k, 'label': k} for k in ('pallets_l1', 'pallets_l2', 'wagons')]
     lines = [title,
-             ' | '.join(f'{c["label"]} {P.get(c["key"], 0)}' for c in cdefs),
+             ' | '.join(f'{_wlabel(res, c)} {_wtxt(res, c) or P.get(c["key"], 0)}' for c in cdefs),
              'Availability: ' + ', '.join(f'G{g["n"]} {g["availability"]}%' for g in res['groups'] if g['states']),
              f'Alarms: {res["alarm_total"]} (critical {res["alarm_critical"]})']
     kl = res.get('kiln')

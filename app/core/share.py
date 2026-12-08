@@ -43,6 +43,9 @@ def production_post(machines, t0, t1, label, ids=None):
         units = {c['key']: c.get('unit', '') for c in eng.prod_counters()}
 
         def v(c):
+            from core.report import _wtxt
+            if _wtxt(res, c):
+                return f'*{_wtxt(res, c)}*'
             x = P.get(c['key'], 0)
             x = int(x) if isinstance(x, (int, float)) else x
             u = units.get(c['key'], '')

@@ -172,7 +172,11 @@ def create_app(ctx):
         st_ = eng.M.get('scan_time', {})
         energy = {k: v for k, v in (eng.analog_ring[-1][1].items() if eng.analog_ring else []) if k.startswith('energy.')}
         pillar = eng.pillars.current(s) if s else None
-        return jsonify({'shift': sh, 'production': prod, 'last_item_ts': last, 'hourly': hourly, 'groups': groups, 'pillar': pillar,
+        try:
+            wsplit = eng.pillars.wagons(sh['start'], time.time())
+        except Exception:
+            wsplit = None
+        return jsonify({'shift': sh, 'production': prod, 'wagons_split': wsplit, 'last_item_ts': last, 'hourly': hourly, 'groups': groups, 'pillar': pillar,
                         'plc_list': plc_list, 'counters': counters, 'kpi_label': P.get('kpi_label', 'Production'),
                         'primary': P.get('primary', []), 'machine': eng.M.get('machine', {}),
                         'robots': robots, 'alarms': eng.active_list()[:40],
@@ -1022,7 +1026,12 @@ def create_root_app(machines, assistant=None, plant_cfg=None, wa=None):
             prod = {r[0]: r[1] for r in db.execute('SELECT item, SUM(n) FROM production WHERE ts>=? GROUP BY item', (sh['start'],))}
             db.close()
             act = eng.active_list()
-            kpis = [{'label': p.get('label', p['key']), 'value': prod.get(p['key'], 0)} for p in eng.prod_counters()][:3]
+            try:
+                ws = eng.pillars.wagons(sh['start'], time.time())
+            except Exception:
+                ws = None
+            kpis = [{'label': 'Kiln wagons (finished pillars ÷ 3)' if ws and p['key'] == 'wagons' else p.get('label', p['key']), 'value': ws['text'] if ws and p['key'] == 'wagons' else prod.get(p['key'], 0),
+                     'sub': ws['detail'] if ws and p['key'] == 'wagons' else ''} for p in eng.prod_counters()][:3]
             out.append({'id': c['id'], 'name': c['name'], 'group': c.get('group', c['id']), 'description': eng.M.get('machine', {}).get('description', ''),
                         'connected': eng.status.get('connected'), 'cpu': eng.status.get('cpu'), 'kpis': kpis,
                         'alarms': len(act), 'critical': sum(1 for a in act if a['severity'] == 'critical'),

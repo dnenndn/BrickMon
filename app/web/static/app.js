@@ -175,7 +175,9 @@ routes.overview = async () => {
     const o = await api('/api/overview');
     $('#shiftlbl').textContent = `· ${o.shift.label}`;
     const P = o.production;
-    const kp = (o.counters || []).slice(0, 3).map(c => [c.label, P[c.key] || 0, c.format ? `format: ${clean(c.format)}` : 'this shift']);
+    const W = o.wagons_split;
+    const kp = (o.counters || []).slice(0, 3).map(c => W && c.key === 'wagons' ? ['Kiln wagons (finished pillars ÷ 3)', W.text, `${W.pillars ? W.detail + ' · ' : ''}${W.pillars} pillars finished`]
+      : [c.label, P[c.key] || 0, c.format ? `format: ${clean(c.format)}` : 'this shift']);
     kp.push(['Active alarms', o.alarms.length, `${o.alarms.filter(a => a.severity === 'critical').length} critical`]);
     $('#kpis').innerHTML = kp.map(k => `<div class="card kpi"><div class="l">${k[0]}</div><div class="v">${k[1]}</div><div class="s">${k[2]}</div></div>`).join('');
     $('#groups').innerHTML = o.groups.map(g => `<a href="#/diagnose/${encodeURIComponent(g.auto_run)}" title="Click: why is this group (not) in automatic?" style="text-decoration:none">
@@ -335,9 +337,10 @@ routes.production = async () => {
     $('#prep').href = U(`/report?from=${t0}&to=${t1}`);
     const [r, ser] = await Promise.all([api(`/api/report?from=${t0}&to=${t1}`), api(`/api/production/series?from=${t0}&to=${t1}`)]);
     const P = r.production;
-    const kk = (r.counter_defs || []).slice(0, 3).map(c => [c.label, P[c.key] || 0]);
-    kk.push(['Energy', r.energy_kwh != null ? r.energy_kwh + ' kWh' : '–']);
-    let h = `<div class="grid g4">${kk.map(k => `<div class="card kpi"><div class="l">${k[0]}</div><div class="v">${k[1]}</div></div>`).join('')}</div>`;
+    const W = r.wagons_split;
+    const kk = (r.counter_defs || []).slice(0, 3).map(c => W && c.key === 'wagons' ? ['Kiln wagons (finished pillars ÷ 3)', W.text, `${W.pillars ? W.detail + ' · ' : ''}${W.pillars} pillars finished`] : [c.label, P[c.key] || 0, '']);
+    kk.push(['Energy', r.energy_kwh != null ? r.energy_kwh + ' kWh' : '–', '']);
+    let h = `<div class="grid g4">${kk.map(k => `<div class="card kpi"><div class="l">${k[0]}</div><div class="v">${k[1]}</div>${k[2] ? `<div class="s">${esc(k[2])}</div>` : ''}</div>`).join('')}</div>`;
     h += `<div class="card" style="margin-top:14px"><h2>Group timeline</h2><div class="legend">${['RUN', 'FAULT', 'MANUAL', 'STARTING', 'STOPPED'].map(s => `<span><i class="st-${s}"></i>${s}</span>`).join('')}</div>`;
     r.groups.forEach(g => {
       const segs = ser.states.filter(x => x.grp === g.n).map(x => { const a = Math.max(t0, x.start), b = Math.min(t1, x.end); if (b <= a) return ''; return `<div class="st-${x.state}" style="left:${(a - t0) / (t1 - t0) * 100}%;width:${(b - a) / (t1 - t0) * 100}%" title="${x.state} ${fmtTime(a)}–${fmtTime(b)}"></div>`; }).join('');
@@ -983,7 +986,7 @@ routes.plant = async () => {
       return `<div style="grid-column:1/-1"><h2 style="margin:10px 0 0">${esc(g)}${xs.length > 1 ? ` <span class="muted small">${xs.length} PLCs</span>` : ''}</h2></div>` + xs.map(x => `<div class="card"><h2><a href="?m=${encodeURIComponent(x.id)}#/overview">${esc(x.name)}</a>
       <span class="right pill ${!x.connected ? 'bad' : x.cpu === 'STOP' ? 'bad' : 'ok'}">${!x.connected ? 'OFFLINE' : 'CPU ' + esc(x.cpu)}</span></h2>
       <div class="small muted">${esc(x.description || '')}</div>
-      <div class="grid g4" style="margin-top:8px">${x.kpis.map(k => `<div class="card kpi"><div class="l">${esc(k.label)}</div><div class="v">${k.value}</div></div>`).join('')}
+      <div class="grid g4" style="margin-top:8px">${x.kpis.map(k => `<div class="card kpi"><div class="l">${esc(k.label)}</div><div class="v">${k.value}</div>${k.sub ? `<div class="s">${esc(k.sub)}</div>` : ''}</div>`).join('')}
         <div class="card kpi"><div class="l">Active alarms</div><div class="v">${x.alarms}</div><div class="s">${x.critical} critical</div></div></div>
       <div class="grid g4" style="margin-top:8px">${x.groups.map(g => `<div class="tile st-${g.state}" style="min-height:56px"><div class="t">G${g.n} · ${esc(g.area)}</div><div class="st" style="font-size:14px">${g.state}</div></div>`).join('')}</div>
       ${pillarNow(x.pillar, true)}

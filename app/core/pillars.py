@@ -383,6 +383,13 @@ class PillarTracker:
                 'median_fill_s': sorted(d['fill_s'] for d in done)[len(done) // 2] if done else None,
                 'signals': {k: self.P.get(k) for k in ('layers', 'target', 'done')}}
 
+    def wagons(self, t0, t1, pd=None):
+        """Kiln wagons from the finished pillars (see wagon_split), None when this machine has no pillar tracking."""
+        if not self.enabled:
+            return None
+        pd = pd or self.query(t0, t1)
+        return wagon_split(pd, t0) if pd else None
+
     @staticmethod
     def category(d, t0, t1):
         """full: built completely inside the window · carried_in: started before the window (shift) and finished in it
@@ -396,3 +403,39 @@ class PillarTracker:
         if d['start'] < t0 or d.get('crossed'):
             return 'carried_in'
         return 'full'
+
+
+def _frac(n, per):
+    return f'{n}/{per}'
+
+
+def wagon_split(pd, start):
+    """Kiln wagons from the pillars finished in a window: N pillars / pillars per wagon, split into the end of the
+    wagon that was being filled when the window started (lead), complete wagons (full) and the start of the wagon
+    still being filled at the end (tail). The position at the start comes from the shift change record, else from
+    the first pillar finished in the window. Returns text '11 1/3' and detail '1/3 + 10 + 2/3'."""
+    per = int(pd.get('per_wagon') or 3)
+    n = int(pd.get('pillars_complete') or 0)
+    rec = (pd.get('shifts') or {}).get(int(start)) or {}
+    bw = rec.get('begin_wagon') or next((v.get('begin_wagon') for k, v in sorted((pd.get('shifts') or {}).items())
+                                         if v.get('begin_wagon')), None)
+    first = None
+    if bw and bw.get('slots'):
+        first = int(bw['slots'][0])
+    else:
+        it = next((p for p in sorted(pd.get('items') or [], key=lambda p: p.get('end') or 9e18)
+                   if p.get('wagon_slots') and (p.get('end') or 0) >= start), None)
+        if it:
+            s0 = it['wagon_slots'][0]
+            first = int(s0['slot'] if isinstance(s0, dict) else s0)
+    before = (first - 1) % per if first else 0          # pillars already on the wagon at the start
+    lead = min(n, (per - before) % per)
+    rest = n - lead
+    full, tail = divmod(rest, per)
+    whole, part = divmod(n, per)
+    text = f'{whole}' + (f' {_frac(part, per)}' if part else '')
+    if whole == 0 and part:
+        text = _frac(part, per)
+    parts = ([_frac(lead, per)] if lead else []) + ([str(full)] if full else []) + ([_frac(tail, per)] if tail else [])
+    return {'pillars': n, 'per_wagon': per, 'start_position': first, 'lead': lead, 'full': full, 'tail': tail,
+            'thirds': n, 'text': text, 'detail': ' + '.join(parts) or '0'}

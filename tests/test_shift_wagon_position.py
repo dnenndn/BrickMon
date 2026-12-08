@@ -53,3 +53,45 @@ def test_shift_start_position_falls_back_to_first_pillar():
 def test_pillar_query_gives_wagon_size_for_the_production_page(tmp_path):
     e = make_engine(tmp_path, [])
     assert e.pillars.query(T - 3600, T)['per_wagon'] == 3
+
+
+# ---------------------------------------------------------------- wagons from the finished pillars
+from core.pillars import wagon_split  # noqa: E402
+
+
+def _pdw(n_pillars, begin_slots=None, first_slot=None, per_unit=1):
+    items = []
+    if first_slot:
+        items.append({'start': T + 10, 'end': T + 100, 'status': 'complete', 'pillars': per_unit,
+                      'wagon_slots': [{'wagon': 0, 'slot': s} for s in first_slot]})
+    shifts = {int(T): {'begin_wagon': {'slots': begin_slots, 'per_wagon': 3}}} if begin_slots else {}
+    return {'per_wagon': 3, 'per_unit': per_unit, 'pillars_complete': n_pillars, 'items': items, 'shifts': shifts}
+
+
+def test_b2_shift_starting_on_third_pillar_ending_with_two_on_a_new_wagon():
+    # starts filling the 3rd pillar of a wagon, then 10 full wagons, then 2 pillars on a new wagon = 33 pillars
+    w = wagon_split(_pdw(33, begin_slots=[3]), T)
+    assert (w['lead'], w['full'], w['tail']) == (1, 10, 2)
+    assert w['text'] == '11' and w['detail'] == '1/3 + 10 + 2/3'
+
+
+def test_mixed_fraction_total():
+    w = wagon_split(_pdw(35, begin_slots=[1]), T)
+    assert w['text'] == '11 2/3' and w['detail'] == '11 + 2/3'
+    assert wagon_split(_pdw(34, begin_slots=[1]), T)['text'] == '11 1/3'
+
+
+def test_b3_pairs_starting_on_position_2_and_3():
+    # B3: pair at positions 2+3 at the start → 2 pillars finish that wagon; 30 pillars in total
+    w = wagon_split(_pdw(30, begin_slots=[2, 3], per_unit=2), T)
+    assert (w['lead'], w['full'], w['tail']) == (2, 9, 1)
+    assert w['detail'] == '2/3 + 9 + 1/3' and w['text'] == '10'
+
+
+def test_start_position_from_first_pillar_when_not_recorded():
+    w = wagon_split(_pdw(4, first_slot=[3]), T)
+    assert (w['lead'], w['full'], w['tail']) == (1, 1, 0)
+
+
+def test_no_pillars():
+    assert wagon_split(_pdw(0, begin_slots=[2]), T)['text'] == '0'
