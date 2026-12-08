@@ -68,3 +68,45 @@ def test_old_false_one_layer_records_are_removed_once(tmp_path):
     PillarTracker(e)
     PillarTracker(e)                                                   # second start: nothing more removed
     assert [r[0] for r in db.execute('SELECT layers FROM pillars ORDER BY start')] == [10, 10, 4]
+
+
+def _full_pair_then_drop(e, s, t):
+    for L in range(1, 11):
+        t = feed(e, s, t, L)
+    return feed(e, s, t, 0)        # counter drops to 0 before the end of cycle
+
+
+def test_end_of_cycle_33_min_after_the_counter_drop(tmp_path):
+    # on site 02-12: pair finished 06:44:52, end of cycle only at 07:18:24 (break at the start of the shift)
+    e = engine(tmp_path, 'B3/dechargeur')
+    s = Snap(T0)
+    t = _full_pair_then_drop(e, s, feed(e, s, T0, 0))
+    t = feed(e, s, t + 2000, 1)
+    t = feed(e, s, t, 1, done=1)
+    t = feed(e, s, t, 1, done=0)
+    assert [x for x in rows(e) if x[0] == 1] == [], rows(e)
+
+
+def test_late_end_of_cycle_remembered_across_a_restart(tmp_path):
+    from core.pillars import PillarTracker
+    e = engine(tmp_path, 'B3/dechargeur')
+    s = Snap(T0)
+    t = _full_pair_then_drop(e, s, feed(e, s, T0, 0))
+    e.pillars = PillarTracker(e)        # BrickMon restarted (service restart, update) before the end of cycle
+    t = feed(e, s, t + 300, 1)
+    t = feed(e, s, t, 1, done=1)
+    t = feed(e, s, t, 1, done=0)
+    assert [x for x in rows(e) if x[0] == 1] == [], rows(e)
+
+
+def test_old_false_records_after_a_long_pause_are_removed(tmp_path):
+    from core.pillars import PillarTracker
+    e = engine(tmp_path, 'B3/dechargeur')
+    db = e.hist.db
+    ins = 'INSERT INTO pillars(start, end, layers, target, status, per_unit) VALUES(?,?,?,?,?,2)'
+    db.execute(ins, (T0, T0 + 1200, 10, 10, 'complete'))
+    db.execute(ins, (T0 + 3212, T0 + 3212, 1, 10, 'incomplete'))     # 33 min after: the old window (10 min) missed it
+    db.commit()
+    e.hist.kv_set('pillars_fix_late_eoc_v2', 0)
+    PillarTracker(e)
+    assert [r[0] for r in db.execute('SELECT layers FROM pillars ORDER BY start')] == [10]

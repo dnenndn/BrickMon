@@ -53,17 +53,23 @@ class PillarTracker:
         if not eng.hist.kv_get('pillars_fix_late_eoc_v1'):
             self._drop_false_one_layer_records()
             eng.hist.kv_set('pillars_fix_late_eoc_v1', 1)
+        if not eng.hist.kv_get('pillars_fix_late_eoc_v2'):
+            # the end of cycle can come long after the counter drop (break at the start of a shift: 33 min seen)
+            self._drop_false_one_layer_records(window=4 * 3600)
+            eng.hist.kv_set('pillars_fix_late_eoc_v2', 1)
         st = eng.hist.kv_get('pillar_state') or {}
         self.cur = st.get('cur')
         self.wpos = int(st.get('wagon_pos', 0) or 0)       # pillars already on the wagon in progress (counted, B2)
         self.wsync = st.get('wagon_sync')
         self.woff = int(st.get('wagon_off', 0) or 0)       # B3: correction added to the PLC's position (operator / daily reset)
         self.wlast = st.get('wagon_last')                   # B3: last PLC code seen, to notice the daily reset to 0
+        # B3: a pair closed by the counter drop whose end-of-cycle bit has not come yet (kept across restarts)
+        self.pending_eoc = st.get('pending_eoc')
         self.last_L = None            # first reading after a start is taken as reference
         self.last_done = None
         self.last_save = 0
 
-    def _drop_false_one_layer_records(self):
+    def _drop_false_one_layer_records(self, window=600):
         """Once: remove the '1 layer, pushed short' records made by a late end-of-cycle bit (counter dropped to 0 before
         M410.3): ≤ 1 layer, under 2 min long, starting within 10 min after a complete record."""
         db = self.eng.hist.db
@@ -73,7 +79,7 @@ class PillarTracker:
             for r in rows:
                 i, st, en, L, status = r
                 if (status == 'incomplete' and (L or 0) <= 1 and en is not None and en - st < 120 and prev
-                        and prev[4] == 'complete' and prev[2] is not None and 0 <= st - prev[2] < 600):
+                        and prev[4] == 'complete' and prev[2] is not None and 0 <= st - prev[2] < window):
                     bad.append(i)
                     continue
                 prev = r
@@ -168,7 +174,8 @@ class PillarTracker:
         now = time.time()
         if force or now - self.last_save > 20:
             self.eng.hist.kv_set('pillar_state', {'cur': self.cur, 'wagon_pos': self.wpos, 'wagon_sync': self.wsync,
-                                                  'wagon_off': self.woff, 'wagon_last': self.wlast})
+                                                  'wagon_off': self.woff, 'wagon_last': self.wlast,
+                                                  'pending_eoc': self.pending_eoc})
             self.last_save = now
 
     def _close(self, status, end, note=''):
@@ -249,16 +256,22 @@ class PillarTracker:
         # finished / pushed (rising edge) – after the layer update of this poll, before a counter reset
         if done is not None and done and not self.last_done and self.cur is not None:
             c = self.cur
-            late = getattr(self, 'closed_without_done', None)
-            if c['max'] <= 1 and late and now - late < 600:
+            late = self.pending_eoc
+            if c['max'] <= 1 and late and now - late < 12 * 3600:
                 # B3: the layer counter dropped before the end-of-cycle bit; this end of cycle belongs to the pair
-                # that was just finished, not to the 1 layer the counter shows now (that is layer 1 of the next pair)
-                self.closed_without_done = None
+                # that was just finished, not to the 1 layer the counter shows now (that is layer 1 of the next pair).
+                # It can come long after the drop (break at the start of a shift: 33 min seen on site).
+                self.pending_eoc = None
                 c['note'] = (c.get('note', '') + ' late end-of-cycle of the previous pair ignored').strip()
+                self._save(force=True)
             elif c['target'] and c['max'] < c['target']:
                 self._close('incomplete', now)
             else:
                 self._close('complete', now)
+            self.pending_eoc = None
+        elif done is not None and done and not self.last_done and self.cur is None:
+            self.pending_eoc = None           # the end of cycle of the pair closed by the counter drop
+            self._save(force=True)
         if L < self.last_L:
             if self.cur is not None:
                 c = self.cur
@@ -266,7 +279,8 @@ class PillarTracker:
                     self._close('abandoned', now)
                 else:
                     self._close('complete', c['layer_ts'][-1] if c['layer_ts'] else now)
-                    self.closed_without_done = now        # its end-of-cycle bit may still come
+                    self.pending_eoc = now if self.P.get('done') else None   # its end-of-cycle bit may still come
+                    self._save(force=True)
             if L > 0:
                 self.cur = self._new(now, L, T)
                 self._save(force=True)
