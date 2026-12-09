@@ -157,3 +157,15 @@ def test_api_and_report(tmp_path):
     html = R.render_html(res, 'T', 's')
     assert 'Dryer' in html and 'Burner firing' in html
     assert 'Dryer: gas 40 m³' in R.render_text(res, 'T') if hasattr(R, 'render_text') else True
+
+
+def test_burner_temperature_and_setpoint_are_trended_for_the_three_air_veins(tmp_path):
+    for mid in ('DRY_B1', 'DRY_B2', 'DRY_B3'):
+        tp = prof(mid)['trend_points']
+        for va in ('VA1', 'VA2', 'VA3'):
+            assert {f'{va}.ctrl', f'{va}.ctrl_sp', f'{va}.duct', f'{va}.duct_sp'} <= set(tp), (mid, va)
+    e = engine(tmp_path, 'DRY_B2')
+    v = prof('DRY_B2')['dryer']['veins'][1]
+    s = Snap(T0).word(v['ctrl_pv'], 87).word(v['ctrl_sp'], 90).word(v['duct_pv'], 160).word(v['duct_sp'], 170)
+    out = e.analog_tags(s.build())
+    assert (out['VA2.ctrl'], out['VA2.ctrl_sp'], out['VA2.duct'], out['VA2.duct_sp']) == (87, 90, 160, 170)

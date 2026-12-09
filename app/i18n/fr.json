@@ -798,7 +798,17 @@
   "Kiln cars in (door PH1 after 3 pushes)": "Wagons entrés au four (porte PH1 après 3 poussées)",
   "Kiln cars out (door PH4 after 2 pushes)": "Wagons sortis du four (porte PH4 après 2 poussées)",
   "cars in": "wagons entrés",
-  "out": "sortis"
+  "out": "sortis",
+  "Burner temperature and setpoint": "Température et consigne des brûleurs",
+  "Per air vein: control temperature (solid) and its setpoint (dashed), duct temperature (solid) and its setpoint (dashed). Recorded since this version was installed": "Par veine d'air : température de régulation (trait plein) et sa consigne (pointillés), température du conduit (trait plein) et sa consigne (pointillés). Enregistré depuis l'installation de cette version",
+  "Control °C": "Régulation °C",
+  "Control SP": "Consigne régulation",
+  "Duct °C": "Conduit °C",
+  "Duct SP": "Consigne conduit",
+  "No data recorded yet for this period": "Pas encore de données enregistrées pour cette période",
+  "3 days": "3 jours",
+  "8 h": "8 h",
+  "24 h": "24 h"
  },
  "templates": {
   "(90 % within {} s)": "(90 % en moins de {} s)",

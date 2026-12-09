@@ -831,6 +831,42 @@
   "gas.m3": [
    "DB12.DBD488",
    "int"
+  ],
+  "VA1.duct_sp": [
+   "DB1221.DBW102",
+   "int"
+  ],
+  "VA1.ctrl": [
+   "DB1221.DBW42",
+   "int"
+  ],
+  "VA1.ctrl_sp": [
+   "DB1221.DBW66",
+   "int"
+  ],
+  "VA2.duct_sp": [
+   "DB1222.DBW102",
+   "int"
+  ],
+  "VA2.ctrl": [
+   "DB1222.DBW42",
+   "int"
+  ],
+  "VA2.ctrl_sp": [
+   "DB1222.DBW66",
+   "int"
+  ],
+  "VA3.duct_sp": [
+   "DB1223.DBW102",
+   "int"
+  ],
+  "VA3.ctrl": [
+   "DB1223.DBW42",
+   "int"
+  ],
+  "VA3.ctrl_sp": [
+   "DB1223.DBW66",
+   "int"
   ]
  },
  "clock": {},

@@ -312,7 +312,7 @@ function plotSeries(el, series, w, h, markTs) {
     data.push(xs.map(x => { if (m.has(x)) last = m.get(x); return last; }));
   });
   const colors = ['#2457c5', '#17a35b', '#d93636', '#e39b16', '#7b3fd1', '#0aa2b5', '#a0522d', '#555'];
-  const opts = {width: w || el.clientWidth || 900, height: h || 300, series: [{}].concat(series.map((s, i) => ({label: s.name, stroke: colors[i % 8], width: 1.5}))),
+  const opts = {width: w || el.clientWidth || 900, height: h || 300, series: [{}].concat(series.map((s, i) => ({label: s.name, stroke: s.color || colors[i % 8], width: 1.5, ...(s.dash ? {dash: s.dash} : {})}))),
     axes: [{}, {size: 60}], scales: {x: {time: true}}, cursor: {drag: {x: true, y: false}},
     hooks: markTs ? {draw: [u => { const x = u.valToPos(markTs, 'x', true); const c = u.ctx; c.save(); c.strokeStyle = '#d93636'; c.setLineDash([4, 4]); c.beginPath(); c.moveTo(x, u.bbox.top); c.lineTo(x, u.bbox.top + u.bbox.height); c.stroke(); c.restore(); }]} : {}};
   return new uPlot(opts, data, el);
@@ -563,6 +563,10 @@ routes.dryer = async () => {
     <div class="grid g2" style="margin-top:14px"><div class="card"><h2>Temperatures</h2><div id="dtemp"></div></div>
     <div class="card"><h2>Humidity</h2><div id="dhum"></div></div></div>
     <div class="card" style="margin-top:14px"><h2>Burners (air veins)</h2><div class="tbl-wrap" id="dvein"></div></div>
+    <div class="card" style="margin-top:14px"><h2>Burner temperature and setpoint
+      <select id="dvp" class="small" style="margin-left:10px"><option value="8">8 h</option><option value="24" selected>24 h</option><option value="72">3 days</option><option value="168">7 days</option></select></h2>
+      <div class="small muted">Per air vein: control temperature (solid) and its setpoint (dashed), duct temperature (solid) and its setpoint (dashed). Recorded since this version was installed.</div>
+      <div class="grid g3" id="dvtrend" style="margin-top:8px"></div></div>
     <div class="grid g2" style="margin-top:14px"><div class="card"><h2>Fans</h2><div class="tbl-wrap" id="dfan"></div></div>
     <div class="card"><h2>Probes</h2><div class="tbl-wrap" id="dprobe"></div></div></div>`;
   const badge = st => `<span class="badge ${st === 'ok' ? 'green' : st === 'error' ? 'red' : st === 'no data' ? '' : st === 'not read by PLC' ? '' : 'amber'}">${esc(st)}</span>`;
@@ -590,8 +594,30 @@ routes.dryer = async () => {
     const L = [...d.temps, ...d.hums, ...d.pressures, ...d.common];
     $('#dprobe').innerHTML = `<table><tr><th>Probe</th><th class="num">Actual</th><th class="num">Setpoint</th><th class="num">Limits</th><th>State</th><th class="num">Raw</th><th class="num">Errors</th></tr>${L.map(p => `<tr><td>${esc(p.label)}${p.note ? ` <span class="small muted" title="${esc(p.note)}">ⓘ</span>` : ''}</td><td class="num">${p.pv ?? '–'} <span class="small muted">${esc(p.unit || '')}</span></td><td class="num">${p.sp ?? '–'}</td><td class="num small">${p.lo ?? ''}–${p.hi ?? ''}</td><td>${badge(p.state)}</td><td class="num small">${p.raw ?? ''}</td><td class="num">${p.errors_total || ''}</td></tr>`).join('')}</table>`;
   };
+  const drawTrends = async () => {
+    const d = await api('/api/dryer');
+    if (!d.ok) return;
+    const hrs = +($('#dvp')?.value || 24), t1 = Date.now() / 1000, t0 = t1 - hrs * 3600;
+    const box = $('#dvtrend');
+    if (!box) return;
+    if (!box.children.length) box.innerHTML = d.veins.map(v => `<div><div class="small"><b>${esc(v.label)}</b></div><div id="dvt_${v.key}"></div></div>`).join('');
+    for (const v of d.veins) {
+      const tags = ['ctrl', 'ctrl_sp', 'duct', 'duct_sp'].map(x => `${v.key}.${x}`);
+      const r = await api(`/api/trend?tags=${tags.join(',')}&from=${t0}&to=${t1}`);
+      const el = $(`#dvt_${v.key}`);
+      if (!el) return;
+      const ser = [
+        {name: 'Control °C', pts: r[tags[0]] || [], color: '#d93636'}, {name: 'Control SP', pts: r[tags[1]] || [], color: '#d93636', dash: [6, 4]},
+        {name: 'Duct °C', pts: r[tags[2]] || [], color: '#2457c5'}, {name: 'Duct SP', pts: r[tags[3]] || [], color: '#2457c5', dash: [6, 4]}];
+      if (!ser.some(x => x.pts.length)) { el.innerHTML = '<div class="empty small">No data recorded yet for this period.</div>'; continue; }
+      plotSeries(el, ser, Math.max(320, el.clientWidth || 420), 230);
+    }
+  };
   await draw();
+  await drawTrends();
+  $('#dvp').onchange = () => { $('#dvtrend').innerHTML = ''; drawTrends(); };
   timers.push(setInterval(draw, 5000));
+  timers.push(setInterval(drawTrends, 60000));
 };
 
 routes.insights = async () => {

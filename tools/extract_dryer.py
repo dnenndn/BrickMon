@@ -330,6 +330,9 @@ def main():
     for v in veins:
         trend_points[f'{v["key"]}.pos'] = [v['pos'], 'real']
         trend_points[f'{v["key"]}.duct'] = [v['duct_pv'], 'int']
+        trend_points[f'{v["key"]}.duct_sp'] = [v['duct_sp'], 'int']
+        trend_points[f'{v["key"]}.ctrl'] = [v['ctrl_pv'], 'int']       # burner control temperature and its setpoint
+        trend_points[f'{v["key"]}.ctrl_sp'] = [v['ctrl_sp'], 'int']
     trend_points['gas.m3'] = [gas['m3'], 'int']
 
     # ------------------------------------------------------------------ findings
