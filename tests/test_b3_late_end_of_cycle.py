@@ -130,3 +130,51 @@ def test_pairs_pushed_with_8_or_9_layers_count_as_finished_with_their_own_colour
     assert pd['counts'].get('near') == 2 and pd['counts'].get('incomplete') == 1
     from core.report import PCAT
     assert 'near' in PCAT and PCAT['near'][0] not in (PCAT['full'][0], PCAT['incomplete'][0])
+
+
+def test_end_of_cycle_before_the_last_layers_does_not_split_the_pair(tmp_path):
+    # site 09-12 19:30: end of cycle came at 8/10, the gripper then laid layers 9 (and 10) on the same pair:
+    # BrickMon showed 8/10 then a separate 9/10 bar
+    e = engine(tmp_path, 'B3/dechargeur')
+    s = Snap(T0)
+    t = feed(e, s, T0, 0)
+    for L in range(1, 9):
+        t = feed(e, s, t, L)
+    t = feed(e, s, t, 8, done=1)
+    t = feed(e, s, t, 8, done=0)
+    t = feed(e, s, t, 9)
+    t = feed(e, s, t, 10)
+    t = feed(e, s, t, 0)                 # counter drop = pair finished
+    r = rows(e)
+    assert r == [(10, 'complete')], r
+
+
+def test_a_real_push_followed_by_a_new_pair_is_not_merged(tmp_path):
+    e = engine(tmp_path, 'B3/dechargeur')
+    s = Snap(T0)
+    t = feed(e, s, T0, 0)
+    for L in range(1, 11):
+        t = feed(e, s, t, L)
+    t = feed(e, s, t, 10, done=1)
+    t = feed(e, s, t, 0, done=0)
+    for L in range(1, 4):
+        t = feed(e, s, t, L)
+    assert rows(e) == [(10, 'complete')]
+
+
+def test_old_split_pairs_are_merged_once(tmp_path):
+    import json as _j
+    from core.pillars import PillarTracker
+    e = engine(tmp_path, 'B3/dechargeur')
+    db = e.hist.db
+    ins = 'INSERT INTO pillars(start, end, layers, target, status, per_unit, layer_ts) VALUES(?,?,?,?,?,2,?)'
+    db.execute(ins, (T0, T0 + 1500, 8, 10, 'incomplete', _j.dumps([T0 + 100 * i for i in range(8)])))
+    db.execute(ins, (T0 + 1560, T0 + 1700, 9, 10, 'incomplete', _j.dumps([T0 + 1560])))   # layer 9 only = same pair
+    db.execute(ins, (T0 + 1800, T0 + 3000, 10, 10, 'complete', _j.dumps([T0 + 1800 + 100 * i for i in range(10)])))
+    db.commit()
+    e.hist.kv_set('pillars_fix_early_eoc_v1', 0)
+    PillarTracker(e)
+    r = db.execute('SELECT layers, status, start, end FROM pillars ORDER BY start').fetchall()
+    assert [(x[0], x[1]) for x in r] == [(9, 'near_merged'), (10, 'complete')] or \
+        [(x[0], x[1]) for x in r] == [(9, 'incomplete'), (10, 'complete')]
+    assert r[0][2] == T0 and r[0][3] == T0 + 1700

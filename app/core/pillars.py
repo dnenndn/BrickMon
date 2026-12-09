@@ -58,6 +58,9 @@ class PillarTracker:
             # the end of cycle can come long after the counter drop (break at the start of a shift: 33 min seen)
             self._drop_false_one_layer_records(window=4 * 3600)
             eng.hist.kv_set('pillars_fix_late_eoc_v2', 1)
+        if not eng.hist.kv_get('pillars_fix_early_eoc_v1'):
+            self._merge_split_pillars()
+            eng.hist.kv_set('pillars_fix_early_eoc_v1', 1)
         st = eng.hist.kv_get('pillar_state') or {}
         self.cur = st.get('cur')
         self.wpos = int(st.get('wagon_pos', 0) or 0)       # pillars already on the wagon in progress (counted, B2)
@@ -88,6 +91,40 @@ class PillarTracker:
                 db.execute('DELETE FROM pillars WHERE id=?', (i,))
             db.commit()
         return len(bad)
+
+    def _merge_split_pillars(self):
+        """Once: an end-of-cycle bit that came before the last layers split one pillar into two records (8/10 then a
+        '9/10' that only has layer 9). Merge them: the second starts within 2 min of the first, has more layers and only
+        the layers above the first one were logged in it."""
+        db = self.eng.hist.db
+        n = 0
+        with self.eng.hist.lock:
+            rows = db.execute('SELECT id, start, end, layers, target, status, layer_ts FROM pillars ORDER BY start').fetchall()
+            gone = set()
+            for a, b in zip(rows, rows[1:]):
+                if a[0] in gone:
+                    continue
+                if not (a[5] == 'incomplete' and a[2] is not None and b[2] is not None and 0 <= b[1] - a[2] < 120
+                        and b[3] and a[3] and b[3] > a[3]):
+                    continue
+                try:
+                    nb = len(json.loads(b[6] or '[]'))
+                except ValueError:
+                    continue
+                if nb > b[3] - a[3]:
+                    continue
+                try:
+                    ts = json.loads(a[6] or '[]') + json.loads(b[6] or '[]')
+                except ValueError:
+                    ts = []
+                st = 'complete' if b[4] and b[3] >= b[4] else ('abandoned' if b[5] == 'abandoned' else 'incomplete')
+                db.execute('UPDATE pillars SET end=?, layers=?, status=?, layer_ts=?, note=TRIM(COALESCE(note, \'\') || ?) '
+                           'WHERE id=?', (b[2], b[3], st, json.dumps(ts[-60:]), ' merged: end of cycle came before the last layers', a[0]))
+                db.execute('DELETE FROM pillars WHERE id=?', (b[0],))
+                gone.add(b[0])
+                n += 1
+            db.commit()
+        return n
 
     # ------------------------------------------------------------------ helpers
     def unit(self):
@@ -179,11 +216,15 @@ class PillarTracker:
                                                   'pending_eoc': self.pending_eoc})
             self.last_save = now
 
-    def _close(self, status, end, note=''):
+    def _close(self, status, end, note='', how=''):
         c = self.cur
         self.cur = None
         if not c:
             return
+        # kept for a short while: an end-of-cycle bit can come before the last layers of the same pillar (site 09-12:
+        # end of cycle at 8/10, then layer 9 on the same pair) – then the record is re-opened, see update()
+        self.last_closed = {'rec': dict(c), 'status': status, 'end': end, 'how': how,
+                            'wpos': self.wpos} if how == 'done' else None
         cr = c.get('crossings') or []
         lb = cr[0]['layers_before'] if cr else None
         self.eng.hist.execute(
@@ -241,6 +282,23 @@ class PillarTracker:
         if self.cur is not None and T:
             self.cur['target'] = T
         if L > self.last_L:
+            lc = getattr(self, 'last_closed', None)
+            if (self.cur is None and lc and self.last_L >= 2 and L == self.last_L + 1 and self.last_L >= lc['rec']['max']
+                    and now - lc['end'] < 3600):
+                # the counter goes on from where the closed pillar stopped (no drop to 0/1): the end-of-cycle bit came
+                # too early, this is the same pillar – re-open it and remove the record written at that bit
+                self.last_closed = None
+                self.eng.hist.execute('DELETE FROM pillars WHERE start=? AND end=?', (lc['rec']['start'], lc['end']))
+                self.wpos = lc['wpos']                       # B2: the push did not happen, back to its position
+                self.cur = lc['rec']
+                self.cur['note'] = (self.cur.get('note', '') + f' end of cycle at {lc["rec"]["max"]} layers before the last '
+                                    'layers – same pillar').strip()
+                self.cur['layers'] = L
+                self.cur['max'] = max(self.cur['max'], L)
+                self.cur['layer_ts'].append(round(now, 1))
+                self._save(force=True)
+                self.last_L, self.last_done = L, done
+                return
             if self.cur is None:
                 self.cur = self._new(now, L, T)
                 if L - self.last_L > 1:
@@ -266,9 +324,9 @@ class PillarTracker:
                 c['note'] = (c.get('note', '') + ' late end-of-cycle of the previous pair ignored').strip()
                 self._save(force=True)
             elif c['target'] and c['max'] < c['target']:
-                self._close('incomplete', now)
+                self._close('incomplete', now, how='done')
             else:
-                self._close('complete', now)
+                self._close('complete', now, how='done')
             self.pending_eoc = None
         elif done is not None and done and not self.last_done and self.cur is None:
             self.pending_eoc = None           # the end of cycle of the pair closed by the counter drop
