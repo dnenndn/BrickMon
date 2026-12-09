@@ -681,19 +681,21 @@ def main():
         heads = []    # (y, kind, payload)
         for y, x, txt, ws in tl:
             m = re.match(r'^(.+?)\s*\[(OB|FB|FC|DB)(\d+)\]$', txt)
-            if m and x < 70 and not txt.startswith(('Name', 'Network')):
+            if m and x < 70 and not txt.startswith(('Name', 'Network', 'Nom', 'Réseau')):
                 heads.append((y, 'block', (m.group(1), m.group(2) + m.group(3))))
                 continue
-            m = re.match(r'^Name\s+(.+?)\s+Number\s+(\d+)\s+Type\s+(\S+)\s+Language\s+(\S+)', txt)
+            m = re.match(r'^(?:Name|Nom)\s+(.+?)\s+(?:Number|Numéro)\s+(\d+)\s+Type\s+(\S+)\s+(?:Language|Langage)\s+(\S+)', txt)
             if m:
-                heads.append((y, 'props', (m.group(3), m.group(4))))
+                # French TIA Portal printouts: CONT = LAD, LOG = FBD, LIST = STL (German: KOP, FUP, AWL)
+                lang = {'CONT': 'LAD', 'KOP': 'LAD', 'LOG': 'FBD', 'FUP': 'FBD', 'LIST': 'STL', 'AWL': 'STL'}.get(m.group(4), m.group(4))
+                heads.append((y, 'props', (m.group(3), lang)))
                 continue
-            m = re.match(r'^Network (\d+):\s*(.*)$', txt)
+            m = re.match(r'^(?:Network|Réseau) (\d+)\s?:\s*(.*)$', txt)
             if m and x < 70:
                 heads.append((y, 'net', (int(m.group(1)), m.group(2).strip())))
                 continue
-            if txt.startswith('Name  Data type'):
-                heads.append((y, 'tblhdr', 'Offset' in txt))
+            if txt.startswith(('Name  Data type', 'Nom  Type de don')):
+                heads.append((y, 'tblhdr', 'Offset' in txt or 'Décalage' in txt))
                 continue
             mm = re.match(r'^(Input|Output|InOut|Static|Temp|Constant|Return)$', txt.strip())
             if mm:

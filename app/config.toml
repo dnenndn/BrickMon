@@ -558,3 +558,33 @@ m_max = 400
 
 [machines.limits]
 stall_min = 60
+
+[[machines]]
+id = "COSMEC"
+group = "COSMEC"
+name = "COSMEC"
+data = "machines/COSMEC"
+database = "var/COSMEC.db"
+enabled = true
+
+[machines.plc]
+# Cosmec kiln-car unloading and packing line (TIA Portal). The CPU type and IP are not in the printout received.
+# In TIA: CPU properties › Protection & Security › Connection mechanisms › tick
+# "Permit access with PUT/GET communication from remote partner", then download the hardware.
+ip = ""                        # <<< SET: IP address of the CPU (BrickMon shows "API HORS LIGNE" until it is set)
+rack = 0
+slot = 1                       # S7-1500 / S7-1200: slot 1
+poll_ms = 500
+slow_ms = 3000
+max_chunk = 900
+
+[machines.read]
+m_max = 1300                   # ALL.nnn alarm bits live in MB1200..MB1291
+
+[machines.read.db_slow]
+"190" = [0, 60]                # packs per shift (FB190)
+"197" = [0, 60]                # kiln cars per shift (FB190)
+"193" = [0, 220]               # alarm words for the HMI (SEGN_ALLARME…)
+
+[machines.limits]
+stall_min = 15

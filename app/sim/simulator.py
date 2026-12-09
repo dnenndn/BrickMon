@@ -134,7 +134,7 @@ class Simulator:
         self.cfg = cfg
         self.speed = float(cfg.get('speed', 1.0))
         self.kind = self.M.get('machine', {}).get('type', 'packing')
-        sizes = {'I': 4096, 'Q': 4096, 'M': 2048, 'T': 4096, 'C': 512}
+        sizes = {'I': 8192, 'Q': 8192, 'M': 2048, 'T': 4096, 'C': 512}   # drives on PROFINET up to I/Q 5100 (COSMEC)
         self.areas = {(k, None): bytearray(v) for k, v in sizes.items()}
         need = {900: 530}
         if self.kind == 'packing':
@@ -223,7 +223,7 @@ class Simulator:
             for i in range(13):
                 self._own(f'M{100 + i}.7', f'M{100 + i}.5')
             self._own('M17.0', 'M23.0', 'M23.1', 'M23.5', 'M23.7', 'M802.0', 'M812.0', 'M822.4', 'M832.4')
-        elif self.kind == 'setting_tia':
+        elif self.kind in ('setting_tia', 'unloading_packing_tia'):
             m.set('M1.2', 1)
             self._own('M1.2', 'M1.3')
             for c in (self.M.get('production') or {}).get('counters', []):
@@ -407,6 +407,23 @@ class Simulator:
                         if v % 10 >= 3:                           # 3 pillars on the wagon -> next wagon (+10)
                             v = v - 3 + 10
                         m.set(pc['addr'], v)
+        elif self.kind == 'unloading_packing_tia':
+            # COSMEC: zone 1 unloads a kiln car in 3 cycles (FB190 DB197: +1, at 3 → -3 +10), the pack grippers add
+            # 2 packs per cycle (DB190)
+            run = {g['n']: m.get(g['auto_run']) for g in self.groups}
+            line_run = {1: all(run.values()), 2: all(run.values()), 3: all(run.values())}
+            if all(run.values()):
+                for pc in (self.M.get('production') or {}).get('plc_counters', []):
+                    lab = pc.get('label', '')
+                    if not re.search(r'(today|current shift 1)', lab):
+                        continue
+                    if lab.startswith('Kiln cars') and self.every('cos_car_' + lab, 80, now):
+                        v = (m.get(pc['addr']) or 0) + 1
+                        if v % 10 >= 3:
+                            v = v - 3 + 10
+                        m.set(pc['addr'], v)
+                    elif lab.startswith('Packs') and self.every('cos_pack_' + lab, 60, now):
+                        m.set(pc['addr'], (m.get(pc['addr']) or 0) + 2)
         elif self.kind == 'extrusion':
             r = m.get('M2.2')
             line_run = {1: r, 2: r, 3: r}
