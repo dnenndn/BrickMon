@@ -66,8 +66,8 @@ Z5 ROT TESTA 1;Z5 rotation head 1;4810;;;;M1225.0;FC181;FC52;False
 Z5 ROT TESTA 2;Z5 rotation head 2;4820;;;;M1225.1;FC181;FC52;False
 Z5 SOLL;Z5 lift;4790;;;;M1222.7;FC181;FC51;False
 Z5 TRASL;Z5 travel;4770;;;;M1222.6;FC181;FC51;False
-Z6 IPE;Z6 pack conveyor;4890;;;;;FC181;FC60;False
-Z7 IPE;Z7 pack conveyor;4910;;;;;FC181;FC70;False
+Z6 IPE;Z6 pack conveyor;4890;;;;M1225.2;FC181;FC60;False
+Z7 IPE;Z7 pack conveyor;4910;;;;M1229.0;FC181;FC70;False
 Z8 LON_TESTE;Z8 far_TESTE;4970;;;;M1228.1;FC181;FC82;False
 Z8 ROT TESTA 1;Z8 rotation head 1;4950;;;;M1229.7;FC181;FC82;False
 Z8 ROT TESTA 2;Z8 rotation head 2;4960;;;;M1228.0;FC181;FC82;False

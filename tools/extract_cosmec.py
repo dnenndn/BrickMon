@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """
 Machine profile for COSMEC (kiln-car unloading and packing line, TIA Portal), built from the model produced by
-tia_pdf_model.py. The program came as a French TIA printout only (no tag table): the tag names were rebuilt from the
-printout (tools: see README "COSMEC").
+tia_pdf_model.py from the French TIA printout and the PLC tag table PLCTagsCosmec.xlsx (no comments).
 
   python extract_cosmec.py --model ../app/machines/COSMEC/model_base.json --out ../app/machines/COSMEC/machine.json
 
@@ -412,16 +411,15 @@ def main():
             f'(contacts, NC contacts, coils, boxes and wires), STL networks with the STEP 7 parser. {len(unk)} of '
             f'{len(m["assigns"])} assignments contain a part that cannot be evaluated live (edge pulses, IEC timers, '
             'local temporaries); the "why is it OFF" tracer shows those parts as "?".')
-    finding('warning', 'No tag table and no hardware configuration in the files received',
-            'Only the program printout was sent. Tag names were read back from the drawing (names wrapped on two lines may be '
-            'slightly off) and there are no tag comments. The I/O goes up to I192 / Q190 on PROFINET stations (ST.5 … ST.19) '
-            'and the drives are on PROFINET too. Send the PLC tag table (PLC tags → Export, .xlsx) and a screenshot of the '
-            'device / network view (or Tools → Export CAx data, .aml) to get the exact names, comments and device list.')
-    finding('critical', 'Before connecting: CPU type, IP address and PUT/GET',
-            'The CPU type and IP address are not in the printout. On an S7-1500 (rack 0, slot 1) or S7-1200 enable "Permit '
+    finding('warning', 'No hardware configuration in the files received',
+            'The program printout and the PLC tag table (4200 tags, no comments) were sent. The I/O goes up to I192 / Q190 on '
+            'PROFINET stations (ST.5 … ST.19) and the drives are on PROFINET too. Send a screenshot of the device / network '
+            'view (or Tools → Export CAx data, .aml) to get the CPU type and the device list.')
+    finding('critical', 'Before connecting: PUT/GET',
+            f'CPU IP {a.ip or "(not set)"}; the CPU type is not in the files received. On an S7-1500 (rack 0, slot 1) or S7-1200 enable "Permit '
             'access with PUT/GET communication from remote partner" (CPU properties → Protection & Security → Connection '
             'mechanisms) and download. DB190, DB193, DB197 and the zone DBs must have "Optimized block access" off to be '
-            'read (they show offsets in the printout, so they are standard). Enter the IP in config.toml.')
+            'read (they show offsets in the printout, so they are standard).')
     if nc:
         finding('info', 'Uncalled blocks', ', '.join(f'{b} "{blocks[b]["name"]}"' for b in sorted(nc) if b in blocks))
 

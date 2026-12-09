@@ -8,7 +8,7 @@
  },
  "plc": {
   "cpu": "not in the printout (TIA Portal project)",
-  "ip": "",
+  "ip": "192.168.1.4",
   "rack": 0,
   "slot": 1,
   "mpi": null,
@@ -267,6 +267,10 @@
    "what": "Motor protection / contactors zone 8"
   },
   {
+   "addr": "I6.3",
+   "what": "Motor protection / contactors zone 9"
+  },
+  {
    "addr": "I6.4",
    "what": "Motor protection / contactors zone 10"
   },
@@ -309,7 +313,7 @@
    "dword": "MD1204",
    "problem_bit": null,
    "new_bit": null,
-   "area": ""
+   "area": "General"
   },
   {
    "index": 2,
@@ -322,7 +326,7 @@
    "dword": "MD1208",
    "problem_bit": null,
    "new_bit": null,
-   "area": ""
+   "area": "General"
   },
   {
    "index": 3,
@@ -335,7 +339,7 @@
    "dword": "MD1212",
    "problem_bit": null,
    "new_bit": null,
-   "area": ""
+   "area": "General"
   },
   {
    "index": 4,
@@ -348,7 +352,7 @@
    "dword": "MD1216",
    "problem_bit": null,
    "new_bit": null,
-   "area": "Zone 1 – kiln-car unloading gripper (6 heads)"
+   "area": "General"
   },
   {
    "index": 5,
@@ -1064,6 +1068,1851 @@
    "area": "General"
   },
   {
+   "no": 20,
+   "group": 0,
+   "addr": "M1203.3",
+   "fc": "FC110",
+   "net": 6,
+   "line": 10756,
+   "text": "PROFINET device 20 missing (FB35 DP_ALLARMI[20])",
+   "text2": "ALL.020 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX8.4"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 21,
+   "group": 0,
+   "addr": "M1203.4",
+   "fc": "FC110",
+   "net": 6,
+   "line": 10758,
+   "text": "PROFINET device 21 missing (FB35 DP_ALLARMI[21])",
+   "text2": "ALL.021 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX8.5"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 22,
+   "group": 0,
+   "addr": "M1203.5",
+   "fc": "FC110",
+   "net": 6,
+   "line": 10760,
+   "text": "PROFINET device 22 missing (FB35 DP_ALLARMI[22])",
+   "text2": "ALL.022 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX8.6"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 23,
+   "group": 0,
+   "addr": "M1203.6",
+   "fc": "FC110",
+   "net": 6,
+   "line": 10762,
+   "text": "PROFINET device 23 missing (FB35 DP_ALLARMI[23])",
+   "text2": "ALL.023 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX8.7"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 24,
+   "group": 0,
+   "addr": "M1203.7",
+   "fc": "FC110",
+   "net": 6,
+   "line": 10764,
+   "text": "PROFINET device 24 missing (FB35 DP_ALLARMI[24])",
+   "text2": "ALL.024 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX9.0"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 25,
+   "group": 0,
+   "addr": "M1202.0",
+   "fc": "FC110",
+   "net": 6,
+   "line": 10766,
+   "text": "PROFINET device 25 missing (FB35 DP_ALLARMI[25])",
+   "text2": "ALL.025 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX9.1"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 26,
+   "group": 0,
+   "addr": "M1202.1",
+   "fc": "FC110",
+   "net": 6,
+   "line": 10768,
+   "text": "PROFINET device 26 missing (FB35 DP_ALLARMI[26])",
+   "text2": "ALL.026 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX9.2"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 27,
+   "group": 0,
+   "addr": "M1202.2",
+   "fc": "FC110",
+   "net": 6,
+   "line": 10770,
+   "text": "PROFINET device 27 missing (FB35 DP_ALLARMI[27])",
+   "text2": "ALL.027 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX9.3"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 28,
+   "group": 0,
+   "addr": "M1202.3",
+   "fc": "FC110",
+   "net": 6,
+   "line": 10772,
+   "text": "PROFINET device 28 missing (FB35 DP_ALLARMI[28])",
+   "text2": "ALL.028 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX9.4"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 29,
+   "group": 0,
+   "addr": "M1202.4",
+   "fc": "FC110",
+   "net": 7,
+   "line": 10783,
+   "text": "PROFINET device 29 missing (FB35 DP_ALLARMI[29])",
+   "text2": "ALL.029 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX9.5"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 30,
+   "group": 0,
+   "addr": "M1202.5",
+   "fc": "FC110",
+   "net": 7,
+   "line": 10785,
+   "text": "PROFINET device 30 missing (FB35 DP_ALLARMI[30])",
+   "text2": "ALL.030 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX9.6"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 31,
+   "group": 0,
+   "addr": "M1202.6",
+   "fc": "FC110",
+   "net": 7,
+   "line": 10787,
+   "text": "PROFINET device 31 missing (FB35 DP_ALLARMI[31])",
+   "text2": "ALL.031 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX9.7"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 32,
+   "group": 0,
+   "addr": "M1202.7",
+   "fc": "FC110",
+   "net": 8,
+   "line": 10794,
+   "text": "PROFINET device 32 missing (FB35 DP_ALLARMI[32])",
+   "text2": "ALL.032 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX10.0"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 33,
+   "group": 1,
+   "addr": "M1205.0",
+   "fc": "FC110",
+   "net": 8,
+   "line": 10796,
+   "text": "PROFINET device 33 missing (FB35 DP_ALLARMI[33])",
+   "text2": "ALL.033 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX10.1"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 34,
+   "group": 1,
+   "addr": "M1205.1",
+   "fc": "FC110",
+   "net": 8,
+   "line": 10798,
+   "text": "PROFINET device 34 missing (FB35 DP_ALLARMI[34])",
+   "text2": "ALL.034 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX10.2"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 35,
+   "group": 1,
+   "addr": "M1205.2",
+   "fc": "FC110",
+   "net": 8,
+   "line": 10800,
+   "text": "PROFINET device 35 missing (FB35 DP_ALLARMI[35])",
+   "text2": "ALL.035 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX10.3"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 36,
+   "group": 1,
+   "addr": "M1205.3",
+   "fc": "FC110",
+   "net": 8,
+   "line": 10802,
+   "text": "PROFINET device 36 missing (FB35 DP_ALLARMI[36])",
+   "text2": "ALL.036 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX10.4"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 37,
+   "group": 1,
+   "addr": "M1205.4",
+   "fc": "FC110",
+   "net": 8,
+   "line": 10804,
+   "text": "PROFINET device 37 missing (FB35 DP_ALLARMI[37])",
+   "text2": "ALL.037 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX10.5"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 39,
+   "group": 1,
+   "addr": "M1205.6",
+   "fc": "FC110",
+   "net": 8,
+   "line": 10808,
+   "text": "PROFINET device 39 missing (FB35 DP_ALLARMI[39])",
+   "text2": "ALL.039 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX10.7"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 41,
+   "group": 1,
+   "addr": "M1204.0",
+   "fc": "FC110",
+   "net": 8,
+   "line": 10812,
+   "text": "PROFINET device 41 missing (FB35 DP_ALLARMI[41])",
+   "text2": "ALL.041 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX11.1"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 42,
+   "group": 1,
+   "addr": "M1204.1",
+   "fc": "FC110",
+   "net": 8,
+   "line": 10814,
+   "text": "PROFINET device 42 missing (FB35 DP_ALLARMI[42])",
+   "text2": "ALL.042 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX11.2"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 43,
+   "group": 1,
+   "addr": "M1204.2",
+   "fc": "FC110",
+   "net": 8,
+   "line": 10816,
+   "text": "PROFINET device 43 missing (FB35 DP_ALLARMI[43])",
+   "text2": "ALL.043 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX11.3"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 44,
+   "group": 1,
+   "addr": "M1204.3",
+   "fc": "FC110",
+   "net": 8,
+   "line": 10818,
+   "text": "PROFINET device 44 missing (FB35 DP_ALLARMI[44])",
+   "text2": "ALL.044 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX11.4"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 45,
+   "group": 1,
+   "addr": "M1204.4",
+   "fc": "FC110",
+   "net": 8,
+   "line": 10820,
+   "text": "PROFINET device 45 missing (FB35 DP_ALLARMI[45])",
+   "text2": "ALL.045 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX11.5"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 46,
+   "group": 1,
+   "addr": "M1204.5",
+   "fc": "FC110",
+   "net": 8,
+   "line": 10822,
+   "text": "PROFINET device 46 missing (FB35 DP_ALLARMI[46])",
+   "text2": "ALL.046 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX11.6"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 47,
+   "group": 1,
+   "addr": "M1204.6",
+   "fc": "FC110",
+   "net": 8,
+   "line": 10824,
+   "text": "PROFINET device 47 missing (FB35 DP_ALLARMI[47])",
+   "text2": "ALL.047 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX11.7"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 48,
+   "group": 1,
+   "addr": "M1204.7",
+   "fc": "FC110",
+   "net": 8,
+   "line": 10826,
+   "text": "PROFINET device 48 missing (FB35 DP_ALLARMI[48])",
+   "text2": "ALL.048 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX12.0"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 49,
+   "group": 1,
+   "addr": "M1207.0",
+   "fc": "FC110",
+   "net": 8,
+   "line": 10828,
+   "text": "PROFINET device 49 missing (FB35 DP_ALLARMI[49])",
+   "text2": "ALL.049 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX12.1"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 50,
+   "group": 1,
+   "addr": "M1207.1",
+   "fc": "FC110",
+   "net": 8,
+   "line": 10830,
+   "text": "PROFINET device 50 missing (FB35 DP_ALLARMI[50])",
+   "text2": "ALL.050 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX12.2"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 51,
+   "group": 1,
+   "addr": "M1207.2",
+   "fc": "FC110",
+   "net": 8,
+   "line": 10832,
+   "text": "PROFINET device 51 missing (FB35 DP_ALLARMI[51])",
+   "text2": "ALL.051 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX12.3"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 52,
+   "group": 1,
+   "addr": "M1207.3",
+   "fc": "FC110",
+   "net": 7,
+   "line": 10789,
+   "text": "PROFINET device 52 missing (FB35 DP_ALLARMI[52])",
+   "text2": "ALL.052 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX12.4"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 53,
+   "group": 1,
+   "addr": "M1207.4",
+   "fc": "FC110",
+   "net": 9,
+   "line": 10849,
+   "text": "PROFINET device 53 missing (FB35 DP_ALLARMI[53])",
+   "text2": "ALL.053 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX12.5"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 54,
+   "group": 1,
+   "addr": "M1207.5",
+   "fc": "FC110",
+   "net": 9,
+   "line": 10851,
+   "text": "PROFINET device 54 missing (FB35 DP_ALLARMI[54])",
+   "text2": "ALL.054 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX12.6"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 55,
+   "group": 1,
+   "addr": "M1207.6",
+   "fc": "FC110",
+   "net": 9,
+   "line": 10853,
+   "text": "PROFINET device 55 missing (FB35 DP_ALLARMI[55])",
+   "text2": "ALL.055 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX12.7"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 56,
+   "group": 1,
+   "addr": "M1207.7",
+   "fc": "FC110",
+   "net": 9,
+   "line": 10855,
+   "text": "PROFINET device 56 missing (FB35 DP_ALLARMI[56])",
+   "text2": "ALL.056 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX13.0"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 57,
+   "group": 1,
+   "addr": "M1206.0",
+   "fc": "FC110",
+   "net": 9,
+   "line": 10857,
+   "text": "PROFINET device 57 missing (FB35 DP_ALLARMI[57])",
+   "text2": "ALL.057 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX13.1"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 58,
+   "group": 1,
+   "addr": "M1206.1",
+   "fc": "FC110",
+   "net": 9,
+   "line": 10859,
+   "text": "PROFINET device 58 missing (FB35 DP_ALLARMI[58])",
+   "text2": "ALL.058 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX13.2"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 59,
+   "group": 1,
+   "addr": "M1206.2",
+   "fc": "FC110",
+   "net": 9,
+   "line": 10861,
+   "text": "PROFINET device 59 missing (FB35 DP_ALLARMI[59])",
+   "text2": "ALL.059 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX13.3"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 60,
+   "group": 1,
+   "addr": "M1206.3",
+   "fc": "FC110",
+   "net": 9,
+   "line": 10863,
+   "text": "PROFINET device 60 missing (FB35 DP_ALLARMI[60])",
+   "text2": "ALL.060 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX13.4"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 61,
+   "group": 1,
+   "addr": "M1206.4",
+   "fc": "FC110",
+   "net": 9,
+   "line": 10865,
+   "text": "PROFINET device 61 missing (FB35 DP_ALLARMI[61])",
+   "text2": "ALL.061 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX13.5"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 62,
+   "group": 1,
+   "addr": "M1206.5",
+   "fc": "FC110",
+   "net": 9,
+   "line": 10867,
+   "text": "PROFINET device 62 missing (FB35 DP_ALLARMI[62])",
+   "text2": "ALL.062 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX13.6"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 63,
+   "group": 1,
+   "addr": "M1206.6",
+   "fc": "FC110",
+   "net": 9,
+   "line": 10869,
+   "text": "PROFINET device 63 missing (FB35 DP_ALLARMI[63])",
+   "text2": "ALL.063 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX13.7"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 64,
+   "group": 1,
+   "addr": "M1206.7",
+   "fc": "FC110",
+   "net": 9,
+   "line": 10871,
+   "text": "PROFINET device 64 missing (FB35 DP_ALLARMI[64])",
+   "text2": "ALL.064 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX14.0"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 65,
+   "group": 2,
+   "addr": "M1209.0",
+   "fc": "FC110",
+   "net": 9,
+   "line": 10873,
+   "text": "PROFINET device 65 missing (FB35 DP_ALLARMI[65])",
+   "text2": "ALL.065 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX14.1"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 66,
+   "group": 2,
+   "addr": "M1209.1",
+   "fc": "FC110",
+   "net": 9,
+   "line": 10875,
+   "text": "PROFINET device 66 missing (FB35 DP_ALLARMI[66])",
+   "text2": "ALL.066 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX14.2"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 67,
+   "group": 2,
+   "addr": "M1209.2",
+   "fc": "FC110",
+   "net": 9,
+   "line": 10877,
+   "text": "PROFINET device 67 missing (FB35 DP_ALLARMI[67])",
+   "text2": "ALL.067 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX14.3"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 68,
+   "group": 2,
+   "addr": "M1209.3",
+   "fc": "FC110",
+   "net": 9,
+   "line": 10879,
+   "text": "PROFINET device 68 missing (FB35 DP_ALLARMI[68])",
+   "text2": "ALL.068 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX14.4"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 69,
+   "group": 2,
+   "addr": "M1209.4",
+   "fc": "FC110",
+   "net": 9,
+   "line": 10881,
+   "text": "PROFINET device 69 missing (FB35 DP_ALLARMI[69])",
+   "text2": "ALL.069 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX14.5"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 70,
+   "group": 2,
+   "addr": "M1209.5",
+   "fc": "FC110",
+   "net": 9,
+   "line": 10883,
+   "text": "PROFINET device 70 missing (FB35 DP_ALLARMI[70])",
+   "text2": "ALL.070 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX14.6"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 71,
+   "group": 2,
+   "addr": "M1209.6",
+   "fc": "FC110",
+   "net": 9,
+   "line": 10885,
+   "text": "PROFINET device 71 missing (FB35 DP_ALLARMI[71])",
+   "text2": "ALL.071 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX14.7"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 72,
+   "group": 2,
+   "addr": "M1209.7",
+   "fc": "FC110",
+   "net": 9,
+   "line": 10887,
+   "text": "PROFINET device 72 missing (FB35 DP_ALLARMI[72])",
+   "text2": "ALL.072 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX15.0"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 73,
+   "group": 2,
+   "addr": "M1208.0",
+   "fc": "FC110",
+   "net": 9,
+   "line": 10889,
+   "text": "PROFINET device 73 missing (FB35 DP_ALLARMI[73])",
+   "text2": "ALL.073 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX15.1"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 74,
+   "group": 2,
+   "addr": "M1208.1",
+   "fc": "FC110",
+   "net": 10,
+   "line": 10904,
+   "text": "PROFINET device 74 missing (FB35 DP_ALLARMI[74])",
+   "text2": "ALL.074 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX15.2"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 75,
+   "group": 2,
+   "addr": "M1208.2",
+   "fc": "FC110",
+   "net": 10,
+   "line": 10906,
+   "text": "PROFINET device 75 missing (FB35 DP_ALLARMI[75])",
+   "text2": "ALL.075 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX15.3"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 76,
+   "group": 2,
+   "addr": "M1208.3",
+   "fc": "FC110",
+   "net": 10,
+   "line": 10908,
+   "text": "PROFINET device 76 missing (FB35 DP_ALLARMI[76])",
+   "text2": "ALL.076 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX15.4"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 77,
+   "group": 2,
+   "addr": "M1208.4",
+   "fc": "FC110",
+   "net": 10,
+   "line": 10910,
+   "text": "PROFINET device 77 missing (FB35 DP_ALLARMI[77])",
+   "text2": "ALL.077 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX15.5"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 78,
+   "group": 2,
+   "addr": "M1208.5",
+   "fc": "FC110",
+   "net": 11,
+   "line": 10919,
+   "text": "PROFINET device 78 missing (FB35 DP_ALLARMI[78])",
+   "text2": "ALL.078 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX15.6"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 79,
+   "group": 2,
+   "addr": "M1208.6",
+   "fc": "FC110",
+   "net": 11,
+   "line": 10921,
+   "text": "PROFINET device 79 missing (FB35 DP_ALLARMI[79])",
+   "text2": "ALL.079 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX15.7"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 80,
+   "group": 2,
+   "addr": "M1208.7",
+   "fc": "FC110",
+   "net": 11,
+   "line": 10923,
+   "text": "PROFINET device 80 missing (FB35 DP_ALLARMI[80])",
+   "text2": "ALL.080 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX16.0"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 81,
+   "group": 2,
+   "addr": "M1211.0",
+   "fc": "FC110",
+   "net": 11,
+   "line": 10925,
+   "text": "PROFINET device 81 missing (FB35 DP_ALLARMI[81])",
+   "text2": "ALL.081 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX16.1"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 82,
+   "group": 2,
+   "addr": "M1211.1",
+   "fc": "FC110",
+   "net": 12,
+   "line": 10934,
+   "text": "PROFINET device 82 missing (FB35 DP_ALLARMI[82])",
+   "text2": "ALL.082 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX16.2"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 83,
+   "group": 2,
+   "addr": "M1211.2",
+   "fc": "FC110",
+   "net": 13,
+   "line": 10939,
+   "text": "PROFINET device 83 missing (FB35 DP_ALLARMI[83])",
+   "text2": "ALL.083 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX16.3"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 84,
+   "group": 2,
+   "addr": "M1211.3",
+   "fc": "FC110",
+   "net": 14,
+   "line": 10944,
+   "text": "PROFINET device 84 missing (FB35 DP_ALLARMI[84])",
+   "text2": "ALL.084 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX16.4"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 85,
+   "group": 2,
+   "addr": "M1211.4",
+   "fc": "FC110",
+   "net": 14,
+   "line": 10946,
+   "text": "PROFINET device 85 missing (FB35 DP_ALLARMI[85])",
+   "text2": "ALL.085 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX16.5"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 86,
+   "group": 2,
+   "addr": "M1211.5",
+   "fc": "FC110",
+   "net": 14,
+   "line": 10948,
+   "text": "PROFINET device 86 missing (FB35 DP_ALLARMI[86])",
+   "text2": "ALL.086 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX16.6"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 87,
+   "group": 2,
+   "addr": "M1211.6",
+   "fc": "FC110",
+   "net": 14,
+   "line": 10950,
+   "text": "PROFINET device 87 missing (FB35 DP_ALLARMI[87])",
+   "text2": "ALL.087 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX16.7"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 88,
+   "group": 2,
+   "addr": "M1211.7",
+   "fc": "FC110",
+   "net": 14,
+   "line": 10952,
+   "text": "PROFINET device 88 missing (FB35 DP_ALLARMI[88])",
+   "text2": "ALL.088 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX17.0"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 89,
+   "group": 2,
+   "addr": "M1210.0",
+   "fc": "FC110",
+   "net": 15,
+   "line": 10961,
+   "text": "PROFINET device 89 missing (FB35 DP_ALLARMI[89])",
+   "text2": "ALL.089 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX17.1"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 90,
+   "group": 2,
+   "addr": "M1210.1",
+   "fc": "FC110",
+   "net": 8,
+   "line": 10834,
+   "text": "PROFINET device 90 missing (FB35 DP_ALLARMI[90])",
+   "text2": "ALL.090 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX17.2"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 93,
+   "group": 2,
+   "addr": "M1210.4",
+   "fc": "FC110",
+   "net": 16,
+   "line": 10970,
+   "text": "PROFINET device 91 missing (FB35 DP_ALLARMI[91])",
+   "text2": "ALL.093 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "and",
+    "c": [
+     {
+      "t": "bit",
+      "a": "DB400.DBX17.3"
+     },
+     {
+      "t": "bit",
+      "a": "DB400.DBX17.5"
+     }
+    ]
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 94,
+   "group": 2,
+   "addr": "M1210.5",
+   "fc": "FC110",
+   "net": 16,
+   "line": 10972,
+   "text": "PROFINET device 94 missing (FB35 DP_ALLARMI[94])",
+   "text2": "ALL.094 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX17.6"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 100,
+   "group": 3,
+   "addr": "M1213.3",
+   "fc": "FC110",
+   "net": 6,
+   "line": 10774,
+   "text": "PROFINET device 100 missing (FB35 DP_ALLARMI[100])",
+   "text2": "ALL.100 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX18.4"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 101,
+   "group": 3,
+   "addr": "M1213.4",
+   "fc": "FC110",
+   "net": 6,
+   "line": 10776,
+   "text": "PROFINET device 101 missing (FB35 DP_ALLARMI[101])",
+   "text2": "ALL.101 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX18.5"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 102,
+   "group": 3,
+   "addr": "M1213.5",
+   "fc": "FC110",
+   "net": 7,
+   "line": 10791,
+   "text": "PROFINET device 102 missing (FB35 DP_ALLARMI[102])",
+   "text2": "ALL.102 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX18.6"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 103,
+   "group": 3,
+   "addr": "M1213.6",
+   "fc": "FC110",
+   "net": 8,
+   "line": 10836,
+   "text": "PROFINET device 103 missing (FB35 DP_ALLARMI[103])",
+   "text2": "ALL.103 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX18.7"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 104,
+   "group": 3,
+   "addr": "M1213.7",
+   "fc": "FC110",
+   "net": 9,
+   "line": 10891,
+   "text": "PROFINET device 104 missing (FB35 DP_ALLARMI[104])",
+   "text2": "ALL.104 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX19.0"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 105,
+   "group": 3,
+   "addr": "M1212.0",
+   "fc": "FC110",
+   "net": 12,
+   "line": 10936,
+   "text": "PROFINET device 105 missing (FB35 DP_ALLARMI[105])",
+   "text2": "ALL.105 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX19.1"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 106,
+   "group": 3,
+   "addr": "M1212.1",
+   "fc": "FC110",
+   "net": 10,
+   "line": 10912,
+   "text": "PROFINET device 106 missing (FB35 DP_ALLARMI[106])",
+   "text2": "ALL.106 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX19.2"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 107,
+   "group": 3,
+   "addr": "M1212.2",
+   "fc": "FC110",
+   "net": 14,
+   "line": 10954,
+   "text": "PROFINET device 107 missing (FB35 DP_ALLARMI[107])",
+   "text2": "ALL.107 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX19.3"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 108,
+   "group": 3,
+   "addr": "M1212.3",
+   "fc": "FC110",
+   "net": 5,
+   "line": 10749,
+   "text": "PROFINET device 108 missing (FB35 DP_ALLARMI[108])",
+   "text2": "ALL.108 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX19.4"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 109,
+   "group": 3,
+   "addr": "M1212.4",
+   "fc": "FC110",
+   "net": 5,
+   "line": 10751,
+   "text": "PROFINET device 109 missing (FB35 DP_ALLARMI[109])",
+   "text2": "ALL.109 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX19.5"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 114,
+   "group": 3,
+   "addr": "M1215.1",
+   "fc": "FC110",
+   "net": 11,
+   "line": 10927,
+   "text": "PROFINET device 114 missing (FB35 DP_ALLARMI[114])",
+   "text2": "ALL.114 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX20.2"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 115,
+   "group": 3,
+   "addr": "M1215.2",
+   "fc": "FC110",
+   "net": 5,
+   "line": 10753,
+   "text": "PROFINET device 115 missing (FB35 DP_ALLARMI[115])",
+   "text2": "ALL.115 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX20.3"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 120,
+   "group": 3,
+   "addr": "M1215.7",
+   "fc": "FC110",
+   "net": 6,
+   "line": 10778,
+   "text": "PROFINET device 120 missing (FB35 DP_ALLARMI[120])",
+   "text2": "ALL.120 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX21.0"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 121,
+   "group": 3,
+   "addr": "M1214.0",
+   "fc": "FC110",
+   "net": 6,
+   "line": 10780,
+   "text": "PROFINET device 121 missing (FB35 DP_ALLARMI[121])",
+   "text2": "ALL.121 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX21.1"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 122,
+   "group": 3,
+   "addr": "M1214.1",
+   "fc": "FC110",
+   "net": 8,
+   "line": 10838,
+   "text": "PROFINET device 122 missing (FB35 DP_ALLARMI[122])",
+   "text2": "ALL.122 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX21.2"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 123,
+   "group": 3,
+   "addr": "M1214.2",
+   "fc": "FC110",
+   "net": 8,
+   "line": 10840,
+   "text": "PROFINET device 123 missing (FB35 DP_ALLARMI[123])",
+   "text2": "ALL.123 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX21.3"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 124,
+   "group": 3,
+   "addr": "M1214.3",
+   "fc": "FC110",
+   "net": 8,
+   "line": 10842,
+   "text": "PROFINET device 124 missing (FB35 DP_ALLARMI[124])",
+   "text2": "ALL.124 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX21.4"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 125,
+   "group": 3,
+   "addr": "M1214.4",
+   "fc": "FC110",
+   "net": 8,
+   "line": 10844,
+   "text": "PROFINET device 125 missing (FB35 DP_ALLARMI[125])",
+   "text2": "ALL.125 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX21.5"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 126,
+   "group": 3,
+   "addr": "M1214.5",
+   "fc": "FC110",
+   "net": 8,
+   "line": 10846,
+   "text": "PROFINET device 126 missing (FB35 DP_ALLARMI[126])",
+   "text2": "ALL.126 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX21.6"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 127,
+   "group": 3,
+   "addr": "M1214.6",
+   "fc": "FC110",
+   "net": 9,
+   "line": 10893,
+   "text": "PROFINET device 127 missing (FB35 DP_ALLARMI[127])",
+   "text2": "ALL.127 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX21.7"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 128,
+   "group": 3,
+   "addr": "M1214.7",
+   "fc": "FC110",
+   "net": 9,
+   "line": 10895,
+   "text": "PROFINET device 128 missing (FB35 DP_ALLARMI[128])",
+   "text2": "ALL.128 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX22.0"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 129,
+   "group": 4,
+   "addr": "M1217.0",
+   "fc": "FC110",
+   "net": 9,
+   "line": 10897,
+   "text": "PROFINET device 129 missing (FB35 DP_ALLARMI[129])",
+   "text2": "ALL.129 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX22.1"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 130,
+   "group": 4,
+   "addr": "M1217.1",
+   "fc": "FC110",
+   "net": 9,
+   "line": 10899,
+   "text": "PROFINET device 130 missing (FB35 DP_ALLARMI[130])",
+   "text2": "ALL.130 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX22.2"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 131,
+   "group": 4,
+   "addr": "M1217.2",
+   "fc": "FC110",
+   "net": 9,
+   "line": 10901,
+   "text": "PROFINET device 131 missing (FB35 DP_ALLARMI[131])",
+   "text2": "ALL.131 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX22.3"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 132,
+   "group": 4,
+   "addr": "M1217.3",
+   "fc": "FC110",
+   "net": 10,
+   "line": 10914,
+   "text": "PROFINET device 132 missing (FB35 DP_ALLARMI[132])",
+   "text2": "ALL.132 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX22.4"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 133,
+   "group": 4,
+   "addr": "M1217.4",
+   "fc": "FC110",
+   "net": 10,
+   "line": 10916,
+   "text": "PROFINET device 133 missing (FB35 DP_ALLARMI[133])",
+   "text2": "ALL.133 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX22.5"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 134,
+   "group": 4,
+   "addr": "M1217.5",
+   "fc": "FC110",
+   "net": 11,
+   "line": 10929,
+   "text": "PROFINET device 134 missing (FB35 DP_ALLARMI[134])",
+   "text2": "ALL.134 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX22.6"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 135,
+   "group": 4,
+   "addr": "M1217.6",
+   "fc": "FC110",
+   "net": 11,
+   "line": 10931,
+   "text": "PROFINET device 135 missing (FB35 DP_ALLARMI[135])",
+   "text2": "ALL.135 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX22.7"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 136,
+   "group": 4,
+   "addr": "M1217.7",
+   "fc": "FC110",
+   "net": 15,
+   "line": 10963,
+   "text": "PROFINET device 136 missing (FB35 DP_ALLARMI[136])",
+   "text2": "ALL.136 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX23.0"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 137,
+   "group": 4,
+   "addr": "M1216.0",
+   "fc": "FC110",
+   "net": 14,
+   "line": 10956,
+   "text": "PROFINET device 137 missing (FB35 DP_ALLARMI[137])",
+   "text2": "ALL.137 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX23.1"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
+   "no": 138,
+   "group": 4,
+   "addr": "M1216.1",
+   "fc": "FC110",
+   "net": 14,
+   "line": 10958,
+   "text": "PROFINET device 138 missing (FB35 DP_ALLARMI[138])",
+   "text2": "ALL.138 – FC110 ALLARMI PROFINET",
+   "latched": true,
+   "possibly_disabled": false,
+   "expr": {
+    "t": "bit",
+    "a": "DB400.DBX23.2"
+   },
+   "zone": 0,
+   "area": "General"
+  },
+  {
    "no": 150,
    "group": 4,
    "addr": "M1219.5",
@@ -1697,6 +3546,21 @@
    "area": "Zone 5 – line 1 pack gripper"
   },
   {
+   "no": 195,
+   "group": 6,
+   "addr": "M1225.2",
+   "fc": "FC60",
+   "net": 24,
+   "line": 8095,
+   "text": "Inverter Z6 pack conveyor fault (I/O address 4890)",
+   "text2": "ALL.195 – FC60 Z6 COMANDO",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": null,
+   "zone": 6,
+   "area": "Zone 6 – line 1 pack conveyor (IPE)"
+  },
+  {
    "no": 200,
    "group": 6,
    "addr": "M1225.7",
@@ -2133,6 +3997,21 @@
    "expr": null,
    "zone": 11,
    "area": "Zone 11 – line 2 pack gripper"
+  },
+  {
+   "no": 225,
+   "group": 7,
+   "addr": "M1229.0",
+   "fc": "FC70",
+   "net": 24,
+   "line": 8287,
+   "text": "Inverter Z7 pack conveyor fault (I/O address 4910)",
+   "text2": "ALL.225 – FC70 Z7 COMANDO",
+   "latched": false,
+   "possibly_disabled": false,
+   "expr": null,
+   "zone": 7,
+   "area": "Zone 7 – line 2 pack conveyor (IPE)"
   },
   {
    "no": 230,
@@ -11912,9 +13791,9 @@
    "area": "Zone 1 – kiln-car unloading gripper (6 heads)",
    "auto_run": "M11.0",
    "manual_run": "M21.6",
-   "aux_auto": null,
+   "aux_auto": "M21.1",
    "aux_man": null,
-   "lamp": null,
+   "lamp": "Q130.0",
    "start_horn": "M21.0",
    "timer": "",
    "block": "FC1",
@@ -11931,18 +13810,18 @@
    "problem_bits": [],
    "local_bit": null,
    "prod_key": "cars",
-   "standby": null,
-   "note": "FC101 MAN-AUT instance 1: AUTO M11.0, MAN M21.6, cycle None"
+   "standby": "M21.4",
+   "note": "FC101 MAN-AUT instance 1: AUTO M11.0, MAN M21.6, cycle M21.1"
   },
   {
    "n": 2,
    "title": "Zone 2 – infeed rollers / layer laying (L1, L2)",
    "area": "Zone 2 – infeed rollers / layer laying (L1, L2)",
    "auto_run": "M12.0",
-   "manual_run": null,
-   "aux_auto": null,
+   "manual_run": "M22.6",
+   "aux_auto": "M22.1",
    "aux_man": null,
-   "lamp": null,
+   "lamp": "Q130.1",
    "start_horn": "M22.0",
    "timer": "",
    "block": "FC1",
@@ -11957,18 +13836,18 @@
    "problem_bits": [],
    "local_bit": null,
    "prod_key": "cars",
-   "standby": null,
-   "note": "FC101 MAN-AUT instance 2: AUTO M12.0, MAN None, cycle None"
+   "standby": "M22.4",
+   "note": "FC101 MAN-AUT instance 2: AUTO M12.0, MAN M22.6, cycle M22.1"
   },
   {
    "n": 3,
    "title": "Zone 3 – line 1: chains, layer turner, tipper, paddles",
    "area": "Zone 3 – line 1: chains, layer turner, tipper, paddles",
    "auto_run": "M13.0",
-   "manual_run": null,
-   "aux_auto": null,
+   "manual_run": "M23.6",
+   "aux_auto": "M23.1",
    "aux_man": null,
-   "lamp": null,
+   "lamp": "Q130.2",
    "start_horn": "M23.0",
    "timer": "",
    "block": "FC1",
@@ -11983,18 +13862,18 @@
    "problem_bits": [],
    "local_bit": null,
    "prod_key": "cars",
-   "standby": null,
-   "note": "FC101 MAN-AUT instance 3: AUTO M13.0, MAN None, cycle None"
+   "standby": "M23.4",
+   "note": "FC101 MAN-AUT instance 3: AUTO M13.0, MAN M23.6, cycle M23.1"
   },
   {
    "n": 4,
    "title": "Zone 4 – line 2: chains, layer turner, tipper, paddles",
    "area": "Zone 4 – line 2: chains, layer turner, tipper, paddles",
    "auto_run": "M14.0",
-   "manual_run": null,
-   "aux_auto": null,
+   "manual_run": "M24.6",
+   "aux_auto": "M24.1",
    "aux_man": null,
-   "lamp": null,
+   "lamp": "Q130.3",
    "start_horn": "M24.0",
    "timer": "",
    "block": "FC1",
@@ -12010,18 +13889,18 @@
    "problem_bits": [],
    "local_bit": null,
    "prod_key": "cars",
-   "standby": null,
-   "note": "FC101 MAN-AUT instance 4: AUTO M14.0, MAN None, cycle None"
+   "standby": "M24.4",
+   "note": "FC101 MAN-AUT instance 4: AUTO M14.0, MAN M24.6, cycle M24.1"
   },
   {
    "n": 5,
    "title": "Zone 5 – line 1 pack gripper",
    "area": "Zone 5 – line 1 pack gripper",
    "auto_run": "M15.0",
-   "manual_run": null,
-   "aux_auto": null,
+   "manual_run": "M25.6",
+   "aux_auto": "M25.1",
    "aux_man": null,
-   "lamp": null,
+   "lamp": "Q130.4",
    "start_horn": "M25.0",
    "timer": "",
    "block": "FC1",
@@ -12037,55 +13916,57 @@
    "problem_bits": [],
    "local_bit": null,
    "prod_key": "packs",
-   "standby": null,
-   "note": "FC101 MAN-AUT instance 5: AUTO M15.0, MAN None, cycle None"
+   "standby": "M25.4",
+   "note": "FC101 MAN-AUT instance 5: AUTO M15.0, MAN M25.6, cycle M25.1"
   },
   {
    "n": 6,
    "title": "Zone 6 – line 1 pack conveyor (IPE)",
    "area": "Zone 6 – line 1 pack conveyor (IPE)",
    "auto_run": "M16.0",
-   "manual_run": null,
-   "aux_auto": null,
+   "manual_run": "M26.6",
+   "aux_auto": "M26.1",
    "aux_man": null,
-   "lamp": null,
+   "lamp": "Q132.0",
    "start_horn": "M26.0",
    "timer": "",
    "block": "FC1",
    "line": 586,
    "status_byte": null,
    "alarm_groups": [
+    6,
     15,
     16
    ],
    "problem_bits": [],
    "local_bit": null,
    "prod_key": "packs",
-   "standby": null,
-   "note": "FC101 MAN-AUT instance 6: AUTO M16.0, MAN None, cycle None"
+   "standby": "M26.4",
+   "note": "FC101 MAN-AUT instance 6: AUTO M16.0, MAN M26.6, cycle M26.1"
   },
   {
    "n": 7,
    "title": "Zone 7 – line 2 pack conveyor (IPE)",
    "area": "Zone 7 – line 2 pack conveyor (IPE)",
    "auto_run": "M17.0",
-   "manual_run": null,
-   "aux_auto": null,
+   "manual_run": "M27.6",
+   "aux_auto": "M27.1",
    "aux_man": null,
-   "lamp": null,
+   "lamp": "Q132.1",
    "start_horn": "M27.0",
    "timer": "",
    "block": "FC1",
    "line": 664,
    "status_byte": null,
    "alarm_groups": [
+    7,
     19
    ],
    "problem_bits": [],
    "local_bit": null,
    "prod_key": "packs",
-   "standby": null,
-   "note": "FC101 MAN-AUT instance 7: AUTO M17.0, MAN None, cycle None"
+   "standby": "M27.4",
+   "note": "FC101 MAN-AUT instance 7: AUTO M17.0, MAN M27.6, cycle M27.1"
   },
   {
    "n": 8,
@@ -12093,9 +13974,9 @@
    "area": "Zone 8 – overlap gripper (pack stacking)",
    "auto_run": "M18.0",
    "manual_run": "M28.6",
-   "aux_auto": null,
+   "aux_auto": "M28.1",
    "aux_man": null,
-   "lamp": null,
+   "lamp": "Q132.2",
    "start_horn": "M28.0",
    "timer": "",
    "block": "FC1",
@@ -12111,8 +13992,8 @@
    "problem_bits": [],
    "local_bit": null,
    "prod_key": "packs",
-   "standby": null,
-   "note": "FC101 MAN-AUT instance 8: AUTO M18.0, MAN M28.6, cycle None"
+   "standby": "M28.4",
+   "note": "FC101 MAN-AUT instance 8: AUTO M18.0, MAN M28.6, cycle M28.1"
   },
   {
    "n": 9,
@@ -12120,9 +14001,9 @@
    "area": "Zone 9 – slat conveyor / fork centring",
    "auto_run": "M19.0",
    "manual_run": "M29.6",
-   "aux_auto": null,
+   "aux_auto": "M29.1",
    "aux_man": null,
-   "lamp": null,
+   "lamp": "Q132.3",
    "start_horn": "M29.0",
    "timer": "",
    "block": "FC1",
@@ -12136,8 +14017,8 @@
    "problem_bits": [],
    "local_bit": null,
    "prod_key": "packs",
-   "standby": null,
-   "note": "FC101 MAN-AUT instance 9: AUTO M19.0, MAN M29.6, cycle None"
+   "standby": "M29.4",
+   "note": "FC101 MAN-AUT instance 9: AUTO M19.0, MAN M29.6, cycle M29.1"
   },
   {
    "n": 10,
@@ -12145,9 +14026,9 @@
    "area": "Zone 10 – fork gantry, truck loading (X, Y, lift, rotation, tilt)",
    "auto_run": "M20.0",
    "manual_run": "M30.6",
-   "aux_auto": null,
+   "aux_auto": "M30.1",
    "aux_man": null,
-   "lamp": null,
+   "lamp": "Q132.4",
    "start_horn": "M30.0",
    "timer": "",
    "block": "FC1",
@@ -12161,18 +14042,18 @@
    "problem_bits": [],
    "local_bit": null,
    "prod_key": "packs",
-   "standby": null,
-   "note": "FC101 MAN-AUT instance 10: AUTO M20.0, MAN M30.6, cycle None"
+   "standby": "M30.4",
+   "note": "FC101 MAN-AUT instance 10: AUTO M20.0, MAN M30.6, cycle M30.1"
   },
   {
    "n": 11,
    "title": "Zone 11 – line 2 pack gripper",
    "area": "Zone 11 – line 2 pack gripper",
    "auto_run": "M10.0",
-   "manual_run": null,
-   "aux_auto": null,
+   "manual_run": "M31.6",
+   "aux_auto": "M31.1",
    "aux_man": null,
-   "lamp": null,
+   "lamp": "Q132.5",
    "start_horn": "M31.0",
    "timer": "",
    "block": "FC1",
@@ -12186,8 +14067,8 @@
    "problem_bits": [],
    "local_bit": null,
    "prod_key": "packs",
-   "standby": null,
-   "note": "FC101 MAN-AUT instance 11: AUTO M10.0, MAN None, cycle None"
+   "standby": "M31.4",
+   "note": "FC101 MAN-AUT instance 11: AUTO M10.0, MAN M31.6, cycle M31.1"
   }
  ],
  "drives": [
@@ -14665,7 +16546,7 @@
    "pq": 4890,
    "cmd_byte": null,
    "run_bit": null,
-   "fault_bit": null,
+   "fault_bit": "M1225.2",
    "ready_bit": null,
    "warn_bit": "M3.3",
    "dp_address": null,
@@ -14702,7 +16583,7 @@
    "pq": 4910,
    "cmd_byte": null,
    "run_bit": null,
-   "fault_bit": null,
+   "fault_bit": "M1229.0",
    "ready_bit": null,
    "warn_bit": "M3.3",
    "dp_address": null,
@@ -14994,130 +16875,6 @@
   },
   {
    "index": 1,
-   "title": "Z5 PINZA 1",
-   "name": "Z5 PINZA 1",
-   "area": "Zone 5 – line 1 pack gripper",
-   "bench": "Zone 5 – line 1 pack gripper",
-   "Q_UP": {
-    "addr": "Q110.2",
-    "alt": [],
-    "neg": false,
-    "name": "5LAP_PINZA 1"
-   },
-   "I_UP": {
-    "addr": "I111.5",
-    "alt": [],
-    "neg": false,
-    "name": "5KAP_PINZA 1"
-   },
-   "Q_DN": null,
-   "I_DN": null,
-   "err_up": null,
-   "err_dn": null,
-   "sp_word": null,
-   "cnt_word": null,
-   "timeout_s": 15.0,
-   "timeout_src": "PLC FC53 N16 (VAL_SET 150)",
-   "source": "name",
-   "confirmed": true,
-   "plc_timeout_disabled": false,
-   "plc_alarm": "M1263.2"
-  },
-  {
-   "index": 2,
-   "title": "Z5 PINZA 2",
-   "name": "Z5 PINZA 2",
-   "area": "Zone 5 – line 1 pack gripper",
-   "bench": "Zone 5 – line 1 pack gripper",
-   "Q_UP": {
-    "addr": "Q110.4",
-    "alt": [],
-    "neg": false,
-    "name": "5LAP_PINZA 2"
-   },
-   "I_UP": {
-    "addr": "I111.6",
-    "alt": [],
-    "neg": false,
-    "name": "5KAP_PINZA 2"
-   },
-   "Q_DN": null,
-   "I_DN": null,
-   "err_up": null,
-   "err_dn": null,
-   "sp_word": null,
-   "cnt_word": null,
-   "timeout_s": 15.0,
-   "timeout_src": "PLC FC53 N17 (VAL_SET 150)",
-   "source": "name",
-   "confirmed": true,
-   "plc_timeout_disabled": false,
-   "plc_alarm": "M1263.3"
-  },
-  {
-   "index": 3,
-   "title": "Z8 TESTA 2",
-   "name": "Z8 TESTA 2",
-   "area": "Zone 8 – overlap gripper (pack stacking)",
-   "bench": "Zone 8 – overlap gripper (pack stacking)",
-   "Q_UP": {
-    "addr": "Q120.1",
-    "alt": [],
-    "neg": false,
-    "name": "8LCH_TESTA 2"
-   },
-   "I_UP": {
-    "addr": "I121.1",
-    "alt": [],
-    "neg": false,
-    "name": "8KCH_TESTA 2"
-   },
-   "Q_DN": null,
-   "I_DN": null,
-   "err_up": null,
-   "err_dn": null,
-   "sp_word": null,
-   "cnt_word": null,
-   "timeout_s": 30.0,
-   "timeout_src": "PLC FC83 N18 (VAL_SET 300)",
-   "source": "name",
-   "confirmed": true,
-   "plc_timeout_disabled": false,
-   "plc_alarm": "M1283.3"
-  },
-  {
-   "index": 4,
-   "title": "Z8 TESTA 1",
-   "name": "Z8 TESTA 1",
-   "area": "Zone 8 – overlap gripper (pack stacking)",
-   "bench": "Zone 8 – overlap gripper (pack stacking)",
-   "Q_UP": {
-    "addr": "Q120.3",
-    "alt": [],
-    "neg": false,
-    "name": "8LCH_TESTA 1"
-   },
-   "I_UP": {
-    "addr": "I121.5",
-    "alt": [],
-    "neg": false,
-    "name": "8KCH_TESTA 1"
-   },
-   "Q_DN": null,
-   "I_DN": null,
-   "err_up": null,
-   "err_dn": null,
-   "sp_word": null,
-   "cnt_word": null,
-   "timeout_s": 30.0,
-   "timeout_src": "PLC FC83 N17 (VAL_SET 300)",
-   "source": "name",
-   "confirmed": true,
-   "plc_timeout_disabled": false,
-   "plc_alarm": "M1283.2"
-  },
-  {
-   "index": 5,
    "title": "Z4 RIB",
    "name": "Z4 RIB",
    "area": "Zone 4 – line 2: chains, layer turner, tipper, paddles",
@@ -15158,7 +16915,7 @@
    "plc_alarm": "M1268.6"
   },
   {
-   "index": 6,
+   "index": 2,
    "title": "Z1 PINZA 1",
    "name": "Z1 PINZA 1",
    "area": "Zone 1 – kiln-car unloading gripper (6 heads)",
@@ -15189,7 +16946,7 @@
    "plc_alarm": "M1249.2"
   },
   {
-   "index": 7,
+   "index": 3,
    "title": "Z1 PINZA 2",
    "name": "Z1 PINZA 2",
    "area": "Zone 1 – kiln-car unloading gripper (6 heads)",
@@ -15220,131 +16977,7 @@
    "plc_alarm": "M1249.4"
   },
   {
-   "index": 8,
-   "title": "Z1 PINZA 3",
-   "name": "Z1 PINZA 3",
-   "area": "Zone 1 – kiln-car unloading gripper (6 heads)",
-   "bench": "Zone 1 – kiln-car unloading gripper (6 heads)",
-   "Q_UP": {
-    "addr": "Q50.4",
-    "alt": [],
-    "neg": false,
-    "name": "1lAP_PINZA 3"
-   },
-   "I_UP": {
-    "addr": "I50.2",
-    "alt": [],
-    "neg": false,
-    "name": "1KAP_PINZA 3"
-   },
-   "Q_DN": null,
-   "I_DN": null,
-   "err_up": null,
-   "err_dn": null,
-   "sp_word": null,
-   "cnt_word": null,
-   "timeout_s": 60.0,
-   "timeout_src": "PLC FC13 N36 (VAL_SET 600, switched off)",
-   "source": "name",
-   "confirmed": true,
-   "plc_timeout_disabled": true,
-   "plc_alarm": "M1249.6"
-  },
-  {
-   "index": 9,
-   "title": "Z1 PINZA 4",
-   "name": "Z1 PINZA 4",
-   "area": "Zone 1 – kiln-car unloading gripper (6 heads)",
-   "bench": "Zone 1 – kiln-car unloading gripper (6 heads)",
-   "Q_UP": {
-    "addr": "Q60.0",
-    "alt": [],
-    "neg": false,
-    "name": "1LAP_PINZA 4"
-   },
-   "I_UP": {
-    "addr": "I60.0",
-    "alt": [],
-    "neg": false,
-    "name": "1KAP_PINZA 4"
-   },
-   "Q_DN": null,
-   "I_DN": null,
-   "err_up": null,
-   "err_dn": null,
-   "sp_word": null,
-   "cnt_word": null,
-   "timeout_s": 60.0,
-   "timeout_src": "PLC FC13 N37 (VAL_SET 600, switched off)",
-   "source": "name",
-   "confirmed": true,
-   "plc_timeout_disabled": true,
-   "plc_alarm": "M1248.0"
-  },
-  {
-   "index": 10,
-   "title": "Z1 PINZA 5",
-   "name": "Z1 PINZA 5",
-   "area": "Zone 1 – kiln-car unloading gripper (6 heads)",
-   "bench": "Zone 1 – kiln-car unloading gripper (6 heads)",
-   "Q_UP": {
-    "addr": "Q60.2",
-    "alt": [],
-    "neg": false,
-    "name": "1LAP_PINZA 5"
-   },
-   "I_UP": {
-    "addr": "I60.1",
-    "alt": [],
-    "neg": false,
-    "name": "1KAP_PINZA 5"
-   },
-   "Q_DN": null,
-   "I_DN": null,
-   "err_up": null,
-   "err_dn": null,
-   "sp_word": null,
-   "cnt_word": null,
-   "timeout_s": 60.0,
-   "timeout_src": "PLC FC13 N38 (VAL_SET 600, switched off)",
-   "source": "name",
-   "confirmed": true,
-   "plc_timeout_disabled": true,
-   "plc_alarm": "M1248.2"
-  },
-  {
-   "index": 11,
-   "title": "Z1 PINZA 6",
-   "name": "Z1 PINZA 6",
-   "area": "Zone 1 – kiln-car unloading gripper (6 heads)",
-   "bench": "Zone 1 – kiln-car unloading gripper (6 heads)",
-   "Q_UP": {
-    "addr": "Q60.4",
-    "alt": [],
-    "neg": false,
-    "name": "1LAP_PINZA 6"
-   },
-   "I_UP": {
-    "addr": "I60.2",
-    "alt": [],
-    "neg": false,
-    "name": "1KAP_PINZA 6"
-   },
-   "Q_DN": null,
-   "I_DN": null,
-   "err_up": null,
-   "err_dn": null,
-   "sp_word": null,
-   "cnt_word": null,
-   "timeout_s": 60.0,
-   "timeout_src": "PLC FC13 N39 (VAL_SET 600, switched off)",
-   "source": "name",
-   "confirmed": true,
-   "plc_timeout_disabled": true,
-   "plc_alarm": "M1248.4"
-  },
-  {
-   "index": 12,
+   "index": 4,
    "title": "Z2 POSA",
    "name": "Z2 POSA",
    "area": "Zone 2 – infeed rollers / layer laying (L1, L2)",
@@ -15374,7 +17007,7 @@
    "plc_timeout_disabled": false
   },
   {
-   "index": 13,
+   "index": 5,
    "title": "Z2 PALETTA",
    "name": "Z2 PALETTA",
    "area": "Zone 2 – infeed rollers / layer laying (L1, L2)",
@@ -15415,7 +17048,7 @@
    "plc_alarm": "M1253.6"
   },
   {
-   "index": 14,
+   "index": 6,
    "title": "Z3 DENTI SOLAIO",
    "name": "Z3 DENTI SOLAIO",
    "area": "Zone 3 – line 1: chains, layer turner, tipper, paddles",
@@ -15445,7 +17078,7 @@
    "plc_timeout_disabled": false
   },
   {
-   "index": 15,
+   "index": 7,
    "title": "Z3 DENTI",
    "name": "Z3 DENTI",
    "area": "Zone 3 – line 1: chains, layer turner, tipper, paddles",
@@ -15475,7 +17108,7 @@
    "plc_timeout_disabled": false
   },
   {
-   "index": 16,
+   "index": 8,
    "title": "Z3 PINZA",
    "name": "Z3 PINZA",
    "area": "Zone 3 – line 1: chains, layer turner, tipper, paddles",
@@ -15505,7 +17138,7 @@
    "plc_timeout_disabled": false
   },
   {
-   "index": 17,
+   "index": 9,
    "title": "Z3 PAL.MIS",
    "name": "Z3 PAL.MIS",
    "area": "Zone 3 – line 1: chains, layer turner, tipper, paddles",
@@ -15546,7 +17179,38 @@
    "plc_alarm": "M1254.5"
   },
   {
-   "index": 18,
+   "index": 10,
+   "title": "Z1 PINZA 3",
+   "name": "Z1 PINZA 3",
+   "area": "Zone 1 – kiln-car unloading gripper (6 heads)",
+   "bench": "Zone 1 – kiln-car unloading gripper (6 heads)",
+   "Q_UP": {
+    "addr": "Q50.4",
+    "alt": [],
+    "neg": false,
+    "name": "1lAP_PINZA 3"
+   },
+   "I_UP": {
+    "addr": "I50.2",
+    "alt": [],
+    "neg": false,
+    "name": "1KAP_PINZA 3"
+   },
+   "Q_DN": null,
+   "I_DN": null,
+   "err_up": null,
+   "err_dn": null,
+   "sp_word": null,
+   "cnt_word": null,
+   "timeout_s": 60.0,
+   "timeout_src": "PLC FC13 N36 (VAL_SET 600, switched off)",
+   "source": "name",
+   "confirmed": true,
+   "plc_timeout_disabled": true,
+   "plc_alarm": "M1249.6"
+  },
+  {
+   "index": 11,
    "title": "Z3 RULLI RESTI",
    "name": "Z3 RULLI RESTI",
    "area": "Zone 3 – line 1: chains, layer turner, tipper, paddles",
@@ -15576,7 +17240,7 @@
    "plc_timeout_disabled": false
   },
   {
-   "index": 19,
+   "index": 12,
    "title": "Z3 PAL.PROGR",
    "name": "Z3 PAL.PROGR",
    "area": "Zone 3 – line 1: chains, layer turner, tipper, paddles",
@@ -15617,52 +17281,22 @@
    "plc_alarm": "M1254.7"
   },
   {
-   "index": 20,
-   "title": "Z3 BANCO REG.",
-   "name": "Z3 BANCO REG.",
-   "area": "Zone 3 – line 1: chains, layer turner, tipper, paddles",
-   "bench": "Zone 3 – line 1: chains, layer turner, tipper, paddles",
-   "Q_UP": null,
-   "I_UP": null,
-   "Q_DN": {
-    "addr": "Q83.3",
-    "alt": [],
-    "neg": false,
-    "name": "3LGIU_BANCO REG."
-   },
-   "I_DN": {
-    "addr": "I85.4",
-    "alt": [],
-    "neg": false,
-    "name": "3KGIU_BANCO REG."
-   },
-   "err_up": null,
-   "err_dn": null,
-   "sp_word": null,
-   "cnt_word": null,
-   "timeout_s": 5.0,
-   "timeout_src": "monitor default",
-   "source": "name",
-   "confirmed": true,
-   "plc_timeout_disabled": false
-  },
-  {
-   "index": 21,
-   "title": "Z3 STRINGIPEZZI",
-   "name": "Z3 STRINGIPEZZI",
-   "area": "Zone 3 – line 1: chains, layer turner, tipper, paddles",
-   "bench": "Zone 3 – line 1: chains, layer turner, tipper, paddles",
+   "index": 13,
+   "title": "Z1 PINZA 4",
+   "name": "Z1 PINZA 4",
+   "area": "Zone 1 – kiln-car unloading gripper (6 heads)",
+   "bench": "Zone 1 – kiln-car unloading gripper (6 heads)",
    "Q_UP": {
-    "addr": "Q83.6",
+    "addr": "Q60.0",
     "alt": [],
     "neg": false,
-    "name": "3LAP_STRINGIPEZZI"
+    "name": "1LAP_PINZA 4"
    },
    "I_UP": {
-    "addr": "I83.4",
+    "addr": "I60.0",
     "alt": [],
     "neg": false,
-    "name": "3KAP_STRINGIPEZZI"
+    "name": "1KAP_PINZA 4"
    },
    "Q_DN": null,
    "I_DN": null,
@@ -15670,14 +17304,77 @@
    "err_dn": null,
    "sp_word": null,
    "cnt_word": null,
-   "timeout_s": 5.0,
-   "timeout_src": "monitor default",
+   "timeout_s": 60.0,
+   "timeout_src": "PLC FC13 N37 (VAL_SET 600, switched off)",
    "source": "name",
    "confirmed": true,
-   "plc_timeout_disabled": false
+   "plc_timeout_disabled": true,
+   "plc_alarm": "M1248.0"
   },
   {
-   "index": 22,
+   "index": 14,
+   "title": "Z1 PINZA 5",
+   "name": "Z1 PINZA 5",
+   "area": "Zone 1 – kiln-car unloading gripper (6 heads)",
+   "bench": "Zone 1 – kiln-car unloading gripper (6 heads)",
+   "Q_UP": {
+    "addr": "Q60.2",
+    "alt": [],
+    "neg": false,
+    "name": "1LAP_PINZA 5"
+   },
+   "I_UP": {
+    "addr": "I60.1",
+    "alt": [],
+    "neg": false,
+    "name": "1KAP_PINZA 5"
+   },
+   "Q_DN": null,
+   "I_DN": null,
+   "err_up": null,
+   "err_dn": null,
+   "sp_word": null,
+   "cnt_word": null,
+   "timeout_s": 60.0,
+   "timeout_src": "PLC FC13 N38 (VAL_SET 600, switched off)",
+   "source": "name",
+   "confirmed": true,
+   "plc_timeout_disabled": true,
+   "plc_alarm": "M1248.2"
+  },
+  {
+   "index": 15,
+   "title": "Z1 PINZA 6",
+   "name": "Z1 PINZA 6",
+   "area": "Zone 1 – kiln-car unloading gripper (6 heads)",
+   "bench": "Zone 1 – kiln-car unloading gripper (6 heads)",
+   "Q_UP": {
+    "addr": "Q60.4",
+    "alt": [],
+    "neg": false,
+    "name": "1LAP_PINZA 6"
+   },
+   "I_UP": {
+    "addr": "I60.2",
+    "alt": [],
+    "neg": false,
+    "name": "1KAP_PINZA 6"
+   },
+   "Q_DN": null,
+   "I_DN": null,
+   "err_up": null,
+   "err_dn": null,
+   "sp_word": null,
+   "cnt_word": null,
+   "timeout_s": 60.0,
+   "timeout_src": "PLC FC13 N39 (VAL_SET 600, switched off)",
+   "source": "name",
+   "confirmed": true,
+   "plc_timeout_disabled": true,
+   "plc_alarm": "M1248.4"
+  },
+  {
+   "index": 16,
    "title": "Z4 DENTI SOLAIO",
    "name": "Z4 DENTI SOLAIO",
    "area": "Zone 4 – line 2: chains, layer turner, tipper, paddles",
@@ -15707,7 +17404,7 @@
    "plc_timeout_disabled": false
   },
   {
-   "index": 23,
+   "index": 17,
    "title": "Z4 DENTI",
    "name": "Z4 DENTI",
    "area": "Zone 4 – line 2: chains, layer turner, tipper, paddles",
@@ -15737,7 +17434,7 @@
    "plc_timeout_disabled": false
   },
   {
-   "index": 24,
+   "index": 18,
    "title": "Z4 PINZA",
    "name": "Z4 PINZA",
    "area": "Zone 4 – line 2: chains, layer turner, tipper, paddles",
@@ -15767,7 +17464,7 @@
    "plc_timeout_disabled": false
   },
   {
-   "index": 25,
+   "index": 19,
    "title": "Z4 PAL.MIS",
    "name": "Z4 PAL.MIS",
    "area": "Zone 4 – line 2: chains, layer turner, tipper, paddles",
@@ -15808,7 +17505,7 @@
    "plc_alarm": "M1269.1"
   },
   {
-   "index": 26,
+   "index": 20,
    "title": "Z4 RULLI RESTI",
    "name": "Z4 RULLI RESTI",
    "area": "Zone 4 – line 2: chains, layer turner, tipper, paddles",
@@ -15838,7 +17535,7 @@
    "plc_timeout_disabled": false
   },
   {
-   "index": 27,
+   "index": 21,
    "title": "Z4 PAL.PROGR",
    "name": "Z4 PAL.PROGR",
    "area": "Zone 4 – line 2: chains, layer turner, tipper, paddles",
@@ -15879,7 +17576,131 @@
    "plc_alarm": "M1269.3"
   },
   {
-   "index": 28,
+   "index": 22,
+   "title": "Z5 PINZA 1",
+   "name": "Z5 PINZA 1",
+   "area": "Zone 5 – line 1 pack gripper",
+   "bench": "Zone 5 – line 1 pack gripper",
+   "Q_UP": {
+    "addr": "Q110.2",
+    "alt": [],
+    "neg": false,
+    "name": "5LAP_PINZA 1"
+   },
+   "I_UP": {
+    "addr": "I111.5",
+    "alt": [],
+    "neg": false,
+    "name": "5KAP_PINZA 1"
+   },
+   "Q_DN": null,
+   "I_DN": null,
+   "err_up": null,
+   "err_dn": null,
+   "sp_word": null,
+   "cnt_word": null,
+   "timeout_s": 15.0,
+   "timeout_src": "PLC FC53 N16 (VAL_SET 150)",
+   "source": "name",
+   "confirmed": true,
+   "plc_timeout_disabled": false,
+   "plc_alarm": "M1263.2"
+  },
+  {
+   "index": 23,
+   "title": "Z5 PINZA 2",
+   "name": "Z5 PINZA 2",
+   "area": "Zone 5 – line 1 pack gripper",
+   "bench": "Zone 5 – line 1 pack gripper",
+   "Q_UP": {
+    "addr": "Q110.4",
+    "alt": [],
+    "neg": false,
+    "name": "5LAP_PINZA 2"
+   },
+   "I_UP": {
+    "addr": "I111.6",
+    "alt": [],
+    "neg": false,
+    "name": "5KAP_PINZA 2"
+   },
+   "Q_DN": null,
+   "I_DN": null,
+   "err_up": null,
+   "err_dn": null,
+   "sp_word": null,
+   "cnt_word": null,
+   "timeout_s": 15.0,
+   "timeout_src": "PLC FC53 N17 (VAL_SET 150)",
+   "source": "name",
+   "confirmed": true,
+   "plc_timeout_disabled": false,
+   "plc_alarm": "M1263.3"
+  },
+  {
+   "index": 24,
+   "title": "Z8 TESTA 2",
+   "name": "Z8 TESTA 2",
+   "area": "Zone 8 – overlap gripper (pack stacking)",
+   "bench": "Zone 8 – overlap gripper (pack stacking)",
+   "Q_UP": {
+    "addr": "Q120.1",
+    "alt": [],
+    "neg": false,
+    "name": "8LCH_TESTA 2"
+   },
+   "I_UP": {
+    "addr": "I121.1",
+    "alt": [],
+    "neg": false,
+    "name": "8KCH_TESTA 2"
+   },
+   "Q_DN": null,
+   "I_DN": null,
+   "err_up": null,
+   "err_dn": null,
+   "sp_word": null,
+   "cnt_word": null,
+   "timeout_s": 30.0,
+   "timeout_src": "PLC FC83 N18 (VAL_SET 300)",
+   "source": "name",
+   "confirmed": true,
+   "plc_timeout_disabled": false,
+   "plc_alarm": "M1283.3"
+  },
+  {
+   "index": 25,
+   "title": "Z8 TESTA 1",
+   "name": "Z8 TESTA 1",
+   "area": "Zone 8 – overlap gripper (pack stacking)",
+   "bench": "Zone 8 – overlap gripper (pack stacking)",
+   "Q_UP": {
+    "addr": "Q120.3",
+    "alt": [],
+    "neg": false,
+    "name": "8LCH_TESTA 1"
+   },
+   "I_UP": {
+    "addr": "I121.5",
+    "alt": [],
+    "neg": false,
+    "name": "8KCH_TESTA 1"
+   },
+   "Q_DN": null,
+   "I_DN": null,
+   "err_up": null,
+   "err_dn": null,
+   "sp_word": null,
+   "cnt_word": null,
+   "timeout_s": 30.0,
+   "timeout_src": "PLC FC83 N17 (VAL_SET 300)",
+   "source": "name",
+   "confirmed": true,
+   "plc_timeout_disabled": false,
+   "plc_alarm": "M1283.2"
+  },
+  {
+   "index": 26,
    "title": "Z4 BANCO REG.",
    "name": "Z4 BANCO REG.",
    "area": "Zone 4 – line 2: chains, layer turner, tipper, paddles",
@@ -15909,7 +17730,37 @@
    "plc_timeout_disabled": false
   },
   {
-   "index": 29,
+   "index": 27,
+   "title": "Z3 BANCO REG.",
+   "name": "Z3 BANCO REG.",
+   "area": "Zone 3 – line 1: chains, layer turner, tipper, paddles",
+   "bench": "Zone 3 – line 1: chains, layer turner, tipper, paddles",
+   "Q_UP": null,
+   "I_UP": null,
+   "Q_DN": {
+    "addr": "Q83.3",
+    "alt": [],
+    "neg": false,
+    "name": "3LGIU_BANCO REG."
+   },
+   "I_DN": {
+    "addr": "I85.4",
+    "alt": [],
+    "neg": false,
+    "name": "3KGIU_BANCO REG."
+   },
+   "err_up": null,
+   "err_dn": null,
+   "sp_word": null,
+   "cnt_word": null,
+   "timeout_s": 5.0,
+   "timeout_src": "monitor default",
+   "source": "name",
+   "confirmed": true,
+   "plc_timeout_disabled": false
+  },
+  {
+   "index": 28,
    "title": "Z4 STRINGIPEZZI",
    "name": "Z4 STRINGIPEZZI",
    "area": "Zone 4 – line 2: chains, layer turner, tipper, paddles",
@@ -15925,6 +17776,36 @@
     "alt": [],
     "neg": false,
     "name": "4KAP_STRINGIPEZZI"
+   },
+   "Q_DN": null,
+   "I_DN": null,
+   "err_up": null,
+   "err_dn": null,
+   "sp_word": null,
+   "cnt_word": null,
+   "timeout_s": 5.0,
+   "timeout_src": "monitor default",
+   "source": "name",
+   "confirmed": true,
+   "plc_timeout_disabled": false
+  },
+  {
+   "index": 29,
+   "title": "Z3 STRINGIPEZZI",
+   "name": "Z3 STRINGIPEZZI",
+   "area": "Zone 3 – line 1: chains, layer turner, tipper, paddles",
+   "bench": "Zone 3 – line 1: chains, layer turner, tipper, paddles",
+   "Q_UP": {
+    "addr": "Q83.6",
+    "alt": [],
+    "neg": false,
+    "name": "3LAP_STRINGIPEZZI"
+   },
+   "I_UP": {
+    "addr": "I83.4",
+    "alt": [],
+    "neg": false,
+    "name": "3KAP_STRINGIPEZZI"
    },
    "Q_DN": null,
    "I_DN": null,
@@ -16670,7 +18551,7 @@
    "block": "FC1",
    "net": 1,
    "title": "",
-   "name": "",
+   "name": "T51",
    "comment": ""
   },
   {
@@ -16680,7 +18561,7 @@
    "block": "FC1",
    "net": 2,
    "title": "",
-   "name": "",
+   "name": "T52",
    "comment": ""
   },
   {
@@ -16690,7 +18571,7 @@
    "block": "FC1",
    "net": 3,
    "title": "",
-   "name": "",
+   "name": "T53",
    "comment": ""
   },
   {
@@ -16700,7 +18581,7 @@
    "block": "FC1",
    "net": 4,
    "title": "",
-   "name": "",
+   "name": "T54",
    "comment": ""
   },
   {
@@ -16710,7 +18591,7 @@
    "block": "FC1",
    "net": 5,
    "title": "",
-   "name": "",
+   "name": "T55",
    "comment": ""
   },
   {
@@ -16720,7 +18601,7 @@
    "block": "FC1",
    "net": 6,
    "title": "",
-   "name": "",
+   "name": "T56",
    "comment": ""
   },
   {
@@ -16730,7 +18611,7 @@
    "block": "FC1",
    "net": 7,
    "title": "",
-   "name": "",
+   "name": "T57",
    "comment": ""
   },
   {
@@ -16740,7 +18621,7 @@
    "block": "FC1",
    "net": 8,
    "title": "",
-   "name": "",
+   "name": "T58",
    "comment": ""
   },
   {
@@ -16750,7 +18631,7 @@
    "block": "FC1",
    "net": 9,
    "title": "",
-   "name": "",
+   "name": "T59",
    "comment": ""
   },
   {
@@ -16760,7 +18641,7 @@
    "block": "FC1",
    "net": 10,
    "title": "",
-   "name": "",
+   "name": "T60",
    "comment": ""
   },
   {
@@ -16770,7 +18651,7 @@
    "block": "FC1",
    "net": 11,
    "title": "",
-   "name": "",
+   "name": "T61",
    "comment": ""
   },
   {
@@ -16780,7 +18661,7 @@
    "block": "FC12",
    "net": 4,
    "title": "",
-   "name": "",
+   "name": "T100",
    "comment": ""
   },
   {
@@ -16790,7 +18671,7 @@
    "block": "FC12",
    "net": 6,
    "title": "",
-   "name": "",
+   "name": "T101",
    "comment": ""
   },
   {
@@ -16800,7 +18681,7 @@
    "block": "FC12",
    "net": 6,
    "title": "",
-   "name": "",
+   "name": "T102",
    "comment": ""
   },
   {
@@ -16820,7 +18701,7 @@
    "block": "FC12",
    "net": 4,
    "title": "",
-   "name": "",
+   "name": "T104",
    "comment": ""
   },
   {
@@ -16830,7 +18711,7 @@
    "block": "FC12",
    "net": 4,
    "title": "",
-   "name": "",
+   "name": "T105",
    "comment": ""
   },
   {
@@ -16840,7 +18721,7 @@
    "block": "FC12",
    "net": 4,
    "title": "",
-   "name": "",
+   "name": "T106",
    "comment": ""
   },
   {
@@ -16850,7 +18731,7 @@
    "block": "FC12",
    "net": 4,
    "title": "",
-   "name": "",
+   "name": "T107",
    "comment": ""
   },
   {
@@ -16860,7 +18741,7 @@
    "block": "FC12",
    "net": 4,
    "title": "",
-   "name": "",
+   "name": "T108",
    "comment": ""
   },
   {
@@ -17020,7 +18901,7 @@
    "block": "FC20",
    "net": 11,
    "title": "",
-   "name": "T126_SU2KSU_PAL",
+   "name": "T126_SU 2KSU_PAL",
    "comment": ""
   },
   {
@@ -17090,7 +18971,7 @@
    "block": "FC110",
    "net": 1,
    "title": "",
-   "name": "",
+   "name": "T210",
    "comment": ""
   },
   {
@@ -18680,7 +20561,7 @@
    "block": "FC52",
    "net": 4,
    "title": "",
-   "name": "",
+   "name": "T503",
    "comment": ""
   },
   {
@@ -18720,7 +20601,7 @@
    "block": "FC52",
    "net": 4,
    "title": "",
-   "name": "",
+   "name": "T508",
    "comment": ""
   },
   {
@@ -18750,7 +20631,7 @@
    "block": "FC36",
    "net": 7,
    "title": "",
-   "name": "",
+   "name": "T519",
    "comment": ""
   },
   {
@@ -18830,7 +20711,7 @@
    "block": "FC57",
    "net": 4,
    "title": "",
-   "name": "",
+   "name": "T553",
    "comment": ""
   },
   {
@@ -18870,7 +20751,7 @@
    "block": "FC57",
    "net": 4,
    "title": "",
-   "name": "",
+   "name": "T558",
    "comment": ""
   },
   {
@@ -18900,7 +20781,7 @@
    "block": "FC46",
    "net": 7,
    "title": "",
-   "name": "",
+   "name": "T569",
    "comment": ""
   },
   {
@@ -19471,6 +21352,12 @@
    "spare": false
   },
   {
+   "addr": "I0.3",
+   "name": "E0.3",
+   "comment": "",
+   "spare": false
+  },
+  {
    "addr": "I0.4",
    "name": "24V_ELETTROV.",
    "comment": "",
@@ -19485,6 +21372,12 @@
   {
    "addr": "I0.6",
    "name": "EMERG_GENERALE",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I0.7",
+   "name": "E0.7",
    "comment": "",
    "spare": false
   },
@@ -19519,6 +21412,24 @@
    "spare": false
   },
   {
+   "addr": "I1.5",
+   "name": "E1.5",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I1.6",
+   "name": "E1.6",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I1.7",
+   "name": "E1.7",
+   "comment": "",
+   "spare": false
+  },
+  {
    "addr": "I2.0",
    "name": "MAGN_Z1",
    "comment": "",
@@ -19549,6 +21460,18 @@
    "spare": false
   },
   {
+   "addr": "I2.5",
+   "name": "E2.5",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I2.6",
+   "name": "E2.6",
+   "comment": "",
+   "spare": false
+  },
+  {
    "addr": "I2.7",
    "name": "MANCA_FASE",
    "comment": "",
@@ -19567,8 +21490,38 @@
    "spare": false
   },
   {
+   "addr": "I3.2",
+   "name": "E3.2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I3.3",
+   "name": "E3.3",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I3.4",
+   "name": "E3.4",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I3.5",
+   "name": "E3.5",
+   "comment": "",
+   "spare": false
+  },
+  {
    "addr": "I3.6",
    "name": "1KRES_M402",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I3.7",
+   "name": "10KRES_M501",
    "comment": "",
    "spare": false
   },
@@ -19687,6 +21640,12 @@
    "spare": false
   },
   {
+   "addr": "I6.3",
+   "name": "MAGN_Z9",
+   "comment": "",
+   "spare": false
+  },
+  {
    "addr": "I6.4",
    "name": "MAGN_Z10",
    "comment": "",
@@ -19705,6 +21664,12 @@
    "spare": false
   },
   {
+   "addr": "I6.7",
+   "name": "%E6.7",
+   "comment": "",
+   "spare": false
+  },
+  {
    "addr": "I7.0",
    "name": "3CDREG_SIC",
    "comment": "",
@@ -19717,6 +21682,18 @@
    "spare": false
   },
   {
+   "addr": "I7.2",
+   "name": "%E7.2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I7.3",
+   "name": "%E7.3",
+   "comment": "",
+   "spare": false
+  },
+  {
    "addr": "I7.4",
    "name": "4CDREG_SIC",
    "comment": "",
@@ -19725,6 +21702,18 @@
   {
    "addr": "I7.5",
    "name": "4CDREG",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I7.6",
+   "name": "%E7.6",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I7.7",
+   "name": "%E7.7",
    "comment": "",
    "spare": false
   },
@@ -19743,6 +21732,24 @@
   {
    "addr": "I50.2",
    "name": "1KAP_PINZA 3",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I50.3",
+   "name": "%E50.3",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I50.4",
+   "name": "%E50.4",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I50.5",
+   "name": "%E50.5",
    "comment": "",
    "spare": false
   },
@@ -19849,6 +21856,12 @@
    "spare": false
   },
   {
+   "addr": "I52.7",
+   "name": "1KPRESOSTATO",
+   "comment": "",
+   "spare": false
+  },
+  {
    "addr": "I60.0",
    "name": "1KAP_PINZA 4",
    "comment": "",
@@ -19863,6 +21876,24 @@
   {
    "addr": "I60.2",
    "name": "1KAP_PINZA 6",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I60.3",
+   "name": "%E60.3",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I60.4",
+   "name": "%E60.4",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I60.5",
+   "name": "%E60.5",
    "comment": "",
    "spare": false
   },
@@ -19933,14 +21964,32 @@
    "spare": false
   },
   {
+   "addr": "I70.1",
+   "name": "%E70.1",
+   "comment": "",
+   "spare": false
+  },
+  {
    "addr": "I70.2",
    "name": "2KGIU_RULLI M415 L.1",
    "comment": "",
    "spare": false
   },
   {
+   "addr": "I70.3",
+   "name": "%E70.3",
+   "comment": "",
+   "spare": false
+  },
+  {
    "addr": "I70.4",
    "name": "2KGIU_RULLI M447 L.2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I70.5",
+   "name": "%E70.5",
    "comment": "",
    "spare": false
   },
@@ -19957,6 +22006,18 @@
    "spare": false
   },
   {
+   "addr": "I71.0",
+   "name": "%E71.0",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I71.1",
+   "name": "%E71.1",
+   "comment": "",
+   "spare": false
+  },
+  {
    "addr": "I71.2",
    "name": "2K1_OK GIU PINZA",
    "comment": "",
@@ -19965,6 +22026,18 @@
   {
    "addr": "I71.3",
    "name": "2K2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I71.4",
+   "name": "%E71.4",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I71.5",
+   "name": "%E71.5",
    "comment": "",
    "spare": false
   },
@@ -19981,6 +22054,18 @@
    "spare": false
   },
   {
+   "addr": "I72.0",
+   "name": "%E72.0",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I72.1",
+   "name": "%E72.1",
+   "comment": "",
+   "spare": false
+  },
+  {
    "addr": "I72.2",
    "name": "1KFOT.SIC",
    "comment": "",
@@ -19989,6 +22074,36 @@
   {
    "addr": "I72.3",
    "name": "PA2_REM",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I72.4",
+   "name": "%E72.4",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I72.5",
+   "name": "%E72.5",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I72.6",
+   "name": "%E72.6",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I72.7",
+   "name": "%E72.7",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I80.0",
+   "name": "%E80.0",
    "comment": "",
    "spare": false
   },
@@ -20041,6 +22156,12 @@
    "spare": false
   },
   {
+   "addr": "I81.1",
+   "name": "3K2",
+   "comment": "",
+   "spare": false
+  },
+  {
    "addr": "I81.2",
    "name": "3K6",
    "comment": "",
@@ -20079,6 +22200,12 @@
   {
    "addr": "I82.0",
    "name": "3KPASSO_RIB",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I82.1",
+   "name": "3KRALL_RIB",
    "comment": "",
    "spare": false
   },
@@ -20155,6 +22282,18 @@
    "spare": false
   },
   {
+   "addr": "I83.6",
+   "name": "3K8",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I83.7",
+   "name": "%E83.7",
+   "comment": "",
+   "spare": false
+  },
+  {
    "addr": "I84.0",
    "name": "3KSU PAL.PROGR",
    "comment": "",
@@ -20227,6 +22366,12 @@
    "spare": false
   },
   {
+   "addr": "I85.5",
+   "name": "%E85.5",
+   "comment": "",
+   "spare": false
+  },
+  {
    "addr": "I85.6",
    "name": "24V_SENSORI ZONA 3 ST.8",
    "comment": "",
@@ -20239,8 +22384,26 @@
    "spare": false
   },
   {
+   "addr": "I86.0",
+   "name": "E86.0",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I86.1",
+   "name": "%E86.1",
+   "comment": "",
+   "spare": false
+  },
+  {
    "addr": "I86.2",
    "name": "PA3_REM",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I86.3",
+   "name": "%E86.3",
    "comment": "",
    "spare": false
   },
@@ -20253,6 +22416,18 @@
   {
    "addr": "I86.5",
    "name": "3KCH_RULLI SOTTO GIRASTRATO",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I86.6",
+   "name": "%E86.6",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I86.7",
+   "name": "%E86.7",
    "comment": "",
    "spare": false
   },
@@ -20311,6 +22486,12 @@
    "spare": false
   },
   {
+   "addr": "I91.1",
+   "name": "4K2",
+   "comment": "",
+   "spare": false
+  },
+  {
    "addr": "I91.2",
    "name": "4K6",
    "comment": "",
@@ -20349,6 +22530,12 @@
   {
    "addr": "I92.0",
    "name": "4KPASSO_RIB",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I92.1",
+   "name": "4KRALL_RIB",
    "comment": "",
    "spare": false
   },
@@ -20401,6 +22588,12 @@
    "spare": false
   },
   {
+   "addr": "I93.2",
+   "name": "%E93.2",
+   "comment": "",
+   "spare": false
+  },
+  {
    "addr": "I93.3",
    "name": "4K10",
    "comment": "",
@@ -20415,6 +22608,18 @@
   {
    "addr": "I93.5",
    "name": "4K7",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I93.6",
+   "name": "4K8",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I93.7",
+   "name": "%E93.7",
    "comment": "",
    "spare": false
   },
@@ -20473,6 +22678,12 @@
    "spare": false
   },
   {
+   "addr": "I95.2",
+   "name": "4K11",
+   "comment": "",
+   "spare": false
+  },
+  {
    "addr": "I95.3",
    "name": "4KIND_PAL.RESTI",
    "comment": "",
@@ -20481,6 +22692,12 @@
   {
    "addr": "I95.4",
    "name": "4KGIU_BANCO REG.",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I95.5",
+   "name": "%E95.5",
    "comment": "",
    "spare": false
   },
@@ -20497,8 +22714,26 @@
    "spare": false
   },
   {
+   "addr": "I96.0",
+   "name": "E96.0",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I96.1",
+   "name": "%E96.1",
+   "comment": "",
+   "spare": false
+  },
+  {
    "addr": "I96.2",
    "name": "PA4_REM",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I96.3",
+   "name": "%E96.3",
    "comment": "",
    "spare": false
   },
@@ -20515,6 +22750,18 @@
    "spare": false
   },
   {
+   "addr": "I96.6",
+   "name": "%E96.6",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I96.7",
+   "name": "%E96.7",
+   "comment": "",
+   "spare": false
+  },
+  {
    "addr": "I100.0",
    "name": "6CDREG_SIC",
    "comment": "",
@@ -20523,6 +22770,18 @@
   {
    "addr": "I100.1",
    "name": "6CDREG",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I100.2",
+   "name": "%E100.2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I100.3",
+   "name": "%E100.3",
    "comment": "",
    "spare": false
   },
@@ -20559,6 +22818,18 @@
   {
    "addr": "I101.1",
    "name": "7CDREG",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I101.2",
+   "name": "%E101.2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I101.3",
+   "name": "%E101.3",
    "comment": "",
    "spare": false
   },
@@ -20617,8 +22888,26 @@
    "spare": false
   },
   {
+   "addr": "I102.5",
+   "name": "%E102.5",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I102.6",
+   "name": "E102.6",
+   "comment": "",
+   "spare": false
+  },
+  {
    "addr": "I102.7",
    "name": "24V_SENSORI ZONA 6 ST.10",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I110.0",
+   "name": "%E110.0",
    "comment": "",
    "spare": false
   },
@@ -20703,6 +22992,48 @@
   {
    "addr": "I111.6",
    "name": "5KAP_PINZA 2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I111.7",
+   "name": "%E111.7",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I112.0",
+   "name": "%E112.0",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I112.1",
+   "name": "%E112.1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I112.2",
+   "name": "%E112.2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I112.3",
+   "name": "%E112.3",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I112.4",
+   "name": "%E112.4",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I112.5",
+   "name": "%E112.5",
    "comment": "",
    "spare": false
   },
@@ -20809,6 +23140,48 @@
    "spare": false
   },
   {
+   "addr": "I121.7",
+   "name": "%E121.7",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I122.0",
+   "name": "%E122.0",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I122.1",
+   "name": "%E122.1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I122.2",
+   "name": "%E122.2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I122.3",
+   "name": "%E122.3",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I122.4",
+   "name": "%E122.4",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I122.5",
+   "name": "%E122.5",
+   "comment": "",
+   "spare": false
+  },
+  {
    "addr": "I122.6",
    "name": "24V_SENSORI ZONA 8 ST.12",
    "comment": "",
@@ -20821,8 +23194,104 @@
    "spare": false
   },
   {
+   "addr": "I130.0",
+   "name": "SAUT1_PT1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I130.1",
+   "name": "PM1_PT1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I130.2",
+   "name": "SAUT2_PT1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I130.3",
+   "name": "PM2_PT1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I130.4",
+   "name": "SAUT3_PT1",
+   "comment": "",
+   "spare": false
+  },
+  {
    "addr": "I130.5",
    "name": "PM3_PT1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I130.6",
+   "name": "SAUT4_PT1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I130.7",
+   "name": "PM4_PT1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I131.0",
+   "name": "SAUT5_PT1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I131.1",
+   "name": "PM5_PT1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I131.2",
+   "name": "SAUT6_PT1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I131.3",
+   "name": "PM6_PT1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I131.4",
+   "name": "SAUT7_PT1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I131.5",
+   "name": "PM7_PT1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I131.6",
+   "name": "SAUT8_PT1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I131.7",
+   "name": "PM8_PT1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I132.0",
+   "name": "PTACIT_PT1",
    "comment": "",
    "spare": false
   },
@@ -20845,14 +23314,176 @@
    "spare": false
   },
   {
+   "addr": "I132.4",
+   "name": "SEL_CERNITA L.1_PT1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I132.5",
+   "name": "SEL_CERNITA L.2_PT1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I132.6",
+   "name": "%E132.6",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I132.7",
+   "name": "%E132.7",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I133.0",
+   "name": "SAUT9_PT1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I133.1",
+   "name": "PM9_PT1",
+   "comment": "",
+   "spare": false
+  },
+  {
    "addr": "I133.2",
    "name": "SAUT10_PT1",
    "comment": "",
    "spare": false
   },
   {
+   "addr": "I133.3",
+   "name": "PM10_PT1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I133.4",
+   "name": "SAUT11_PT1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I133.5",
+   "name": "PM11_PT1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I133.6",
+   "name": "%E133.6",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I133.7",
+   "name": "%E133.7",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I140.0",
+   "name": "SAUT1_PT2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I140.1",
+   "name": "PM1_PT2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I140.2",
+   "name": "SAUT2_PT2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I140.3",
+   "name": "PM2_PT2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I140.4",
+   "name": "SAUT3_PT2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I140.5",
+   "name": "PM3_PT2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I140.6",
+   "name": "SAUT4_PT2",
+   "comment": "",
+   "spare": false
+  },
+  {
    "addr": "I140.7",
    "name": "PM4_PT2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I141.0",
+   "name": "SAUT5_PT2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I141.1",
+   "name": "PM5_PT2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I141.2",
+   "name": "SAUT6_PT2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I141.3",
+   "name": "PM6_PT2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I141.4",
+   "name": "SAUT7_PT2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I141.5",
+   "name": "PM7_PT2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I141.6",
+   "name": "SAUT8_PT2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I141.7",
+   "name": "PM8_PT2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I142.0",
+   "name": "PTACIT_PT2",
    "comment": "",
    "spare": false
   },
@@ -20875,14 +23506,86 @@
    "spare": false
   },
   {
+   "addr": "I142.4",
+   "name": "SEL_CERNITA L.1_PT2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I142.5",
+   "name": "SEL_CERNITA L.2_PT2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I142.6",
+   "name": "%E142.6",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I142.7",
+   "name": "%E142.7",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I143.0",
+   "name": "SAUT9_PT2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I143.1",
+   "name": "PM9_PT2",
+   "comment": "",
+   "spare": false
+  },
+  {
    "addr": "I143.2",
    "name": "SAUT10_PT2",
    "comment": "",
    "spare": false
   },
   {
+   "addr": "I143.3",
+   "name": "PM10_PT2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I143.4",
+   "name": "SAUT11_PT2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I143.5",
+   "name": "PM11_PT2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I143.6",
+   "name": "%E143.6",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I143.7",
+   "name": "%E143.7",
+   "comment": "",
+   "spare": false
+  },
+  {
    "addr": "I150.0",
    "name": "SAUT8_REM",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I150.1",
+   "name": "PM8_REM",
    "comment": "",
    "spare": false
   },
@@ -20936,25 +23639,25 @@
   },
   {
    "addr": "I151.2",
-   "name": "PAP_SOVRAP.TESTA 1",
+   "name": "PAP_SOVRAP. TESTA 1",
    "comment": "",
    "spare": false
   },
   {
    "addr": "I151.3",
-   "name": "PCH_SOVRAP.TESTA 1",
+   "name": "PCH_SOVRAP. TESTA 1",
    "comment": "",
    "spare": false
   },
   {
    "addr": "I151.4",
-   "name": "PAP_SOVRAP.TESTA 2",
+   "name": "PAP_SOVRAP. TESTA 2",
    "comment": "",
    "spare": false
   },
   {
    "addr": "I151.5",
-   "name": "PCH_SOVRAP.TESTA 2",
+   "name": "PCH_SOVRAP. TESTA 2",
    "comment": "",
    "spare": false
   },
@@ -20967,6 +23670,12 @@
   {
    "addr": "I151.7",
    "name": "PROT.90 SOVRP.TESTA 1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I152.0",
+   "name": "PROT.0 SOVRP.TESTA 2",
    "comment": "",
    "spare": false
   },
@@ -21229,6 +23938,12 @@
    "spare": false
   },
   {
+   "addr": "I183.6",
+   "name": "%E183.6",
+   "comment": "",
+   "spare": false
+  },
+  {
    "addr": "I183.7",
    "name": "10PRESET",
    "comment": "",
@@ -21255,6 +23970,36 @@
   {
    "addr": "I184.3",
    "name": "10PVEL_ROT",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I184.4",
+   "name": "PM10_REM",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I184.5",
+   "name": "%E184.5",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I184.6",
+   "name": "%E184.6",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I184.7",
+   "name": "%E184.7",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I190.0",
+   "name": "%E190.0",
    "comment": "",
    "spare": false
   },
@@ -21343,6 +24088,48 @@
    "spare": false
   },
   {
+   "addr": "I191.7",
+   "name": "%E191.7",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I192.0",
+   "name": "%E192.0",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I192.1",
+   "name": "%E192.1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I192.2",
+   "name": "%E192.2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I192.3",
+   "name": "%E192.3",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I192.4",
+   "name": "%E192.4",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "I192.5",
+   "name": "%E192.5",
+   "comment": "",
+   "spare": false
+  },
+  {
    "addr": "I192.6",
    "name": "24V_SENSORI ZONA 11 ST.19",
    "comment": "",
@@ -21361,6 +24148,18 @@
    "spare": false
   },
   {
+   "addr": "Q0.1",
+   "name": "%A0.1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q0.2",
+   "name": "%A0.2",
+   "comment": "",
+   "spare": false
+  },
+  {
    "addr": "Q0.3",
    "name": "1CAMOV",
    "comment": "",
@@ -21373,8 +24172,38 @@
    "spare": false
   },
   {
+   "addr": "Q0.5",
+   "name": "%A0.5",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q0.6",
+   "name": "%A0.6",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q0.7",
+   "name": "%A0.7",
+   "comment": "",
+   "spare": false
+  },
+  {
    "addr": "Q1.0",
    "name": "1LF_TRASL",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q1.1",
+   "name": "1LF_SOLL",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q1.2",
+   "name": "1LF_LON",
    "comment": "",
    "spare": false
   },
@@ -21411,6 +24240,18 @@
   {
    "addr": "Q2.0",
    "name": "3LF_PAL.PROGR",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q2.1",
+   "name": "%A2.1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q2.2",
+   "name": "%A2.2",
    "comment": "",
    "spare": false
   },
@@ -21523,6 +24364,18 @@
    "spare": false
   },
   {
+   "addr": "Q4.5",
+   "name": "5LF_SOLL",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q4.6",
+   "name": "%A4.6",
+   "comment": "",
+   "spare": false
+  },
+  {
    "addr": "Q4.7",
    "name": "6LF_IPE",
    "comment": "",
@@ -21541,6 +24394,18 @@
    "spare": false
   },
   {
+   "addr": "Q5.2",
+   "name": "8LF_SOLL.SOVRAP",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q5.3",
+   "name": "8LF_LON_SOVRAP",
+   "comment": "",
+   "spare": false
+  },
+  {
    "addr": "Q5.4",
    "name": "9LF_TAP",
    "comment": "",
@@ -21549,6 +24414,18 @@
   {
    "addr": "Q5.5",
    "name": "11LF_TRASL",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q5.6",
+   "name": "11LF_SOLL",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q5.7",
+   "name": "%A5.7",
    "comment": "",
    "spare": false
   },
@@ -21589,6 +24466,18 @@
    "spare": false
   },
   {
+   "addr": "Q6.6",
+   "name": "%A6.6",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q6.7",
+   "name": "%A6.7",
+   "comment": "",
+   "spare": false
+  },
+  {
    "addr": "Q7.0",
    "name": "3LRULLI__1 SOTTO PINZA SX",
    "comment": "",
@@ -21609,6 +24498,30 @@
   {
    "addr": "Q7.3",
    "name": "3LRULLI__2 SOTTO PINZA DX",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q7.4",
+   "name": "%A7.4",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q7.5",
+   "name": "%A7.5",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q7.6",
+   "name": "%A7.6",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q7.7",
+   "name": "%A7.7",
    "comment": "",
    "spare": false
   },
@@ -21649,6 +24562,18 @@
    "spare": false
   },
   {
+   "addr": "Q50.6",
+   "name": "%A50.6",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q50.7",
+   "name": "%A50.7",
+   "comment": "",
+   "spare": false
+  },
+  {
    "addr": "Q60.0",
    "name": "1LAP_PINZA 4",
    "comment": "",
@@ -21681,6 +24606,18 @@
   {
    "addr": "Q60.5",
    "name": "1LCH_PINZA 6",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q60.6",
+   "name": "%A60.6",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q60.7",
+   "name": "%A60.7",
    "comment": "",
    "spare": false
   },
@@ -22141,6 +25078,18 @@
    "spare": false
   },
   {
+   "addr": "Q100.2",
+   "name": "%A100.2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q100.3",
+   "name": "%A100.3",
+   "comment": "",
+   "spare": false
+  },
+  {
    "addr": "Q100.4",
    "name": "7CAREG_START",
    "comment": "",
@@ -22149,6 +25098,18 @@
   {
    "addr": "Q100.5",
    "name": "7CAREG_IPE FERMO",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q100.6",
+   "name": "%A100.6",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q100.7",
+   "name": "%A100.7",
    "comment": "",
    "spare": false
   },
@@ -22189,6 +25150,18 @@
    "spare": false
   },
   {
+   "addr": "Q110.6",
+   "name": "%A110.6",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q110.7",
+   "name": "%A110.7",
+   "comment": "",
+   "spare": false
+  },
+  {
    "addr": "Q120.0",
    "name": "8LAP_TESTA 2",
    "comment": "",
@@ -22209,6 +25182,90 @@
   {
    "addr": "Q120.3",
    "name": "8LCH_TESTA 1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q120.4",
+   "name": "%A120.4",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q120.5",
+   "name": "%A120.5",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q120.6",
+   "name": "%A120.6",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q120.7",
+   "name": "%A120.7",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q130.0",
+   "name": "LAMP_AUT1_PT1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q130.1",
+   "name": "LAMP_AUT2_PT1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q130.2",
+   "name": "LAMP_AUT3_PT1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q130.3",
+   "name": "LAMP_AUT4_PT1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q130.4",
+   "name": "LAMP_AUT5_PT1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q130.5",
+   "name": "A130.5",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q130.6",
+   "name": "A130.6",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q130.7",
+   "name": "A130.7",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q131.0",
+   "name": "%A131.0",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q131.1",
+   "name": "%A131.1",
    "comment": "",
    "spare": false
   },
@@ -22249,6 +25306,114 @@
    "spare": false
   },
   {
+   "addr": "Q132.0",
+   "name": "LAMP_AUT6_PT1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q132.1",
+   "name": "LAMP_AUT7_PT1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q132.2",
+   "name": "LAMP_AUT8_PT1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q132.3",
+   "name": "LAMP_AUT9_PT1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q132.4",
+   "name": "LAMP_AUT10_PT1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q132.5",
+   "name": "LAMP_AUT11_PT1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q132.6",
+   "name": "%A132.6",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q132.7",
+   "name": "%A132.7",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q140.0",
+   "name": "LAMP_AUT1_PT2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q140.1",
+   "name": "LAMP_AUT2_PT2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q140.2",
+   "name": "LAMP_AUT3_PT2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q140.3",
+   "name": "LAMP_AUT4_PT2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q140.4",
+   "name": "LAMP_AUT5_PT2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q140.5",
+   "name": "a140.5",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q140.6",
+   "name": "a140.6",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q140.7",
+   "name": "a140.7",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q141.0",
+   "name": "%A141.0",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q141.1",
+   "name": "%A141.1",
+   "comment": "",
+   "spare": false
+  },
+  {
    "addr": "Q141.2",
    "name": "ALLARME_PT2",
    "comment": "",
@@ -22281,6 +25446,102 @@
   {
    "addr": "Q141.7",
    "name": "LAMP_ROSSA_PT2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q142.0",
+   "name": "LAMP_AUT6_PT2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q142.1",
+   "name": "LAMP_AUT7_PT2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q142.2",
+   "name": "LAMP_AUT8_PT2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q142.3",
+   "name": "LAMP_AUT9_PT2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q142.4",
+   "name": "LAMP_AUT10_PT2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q142.5",
+   "name": "LAMP_AUT11_PT2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q142.6",
+   "name": "%a142.6",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q142.7",
+   "name": "%a142.7",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q150.0",
+   "name": "LAMP_AUT8 REM",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q150.1",
+   "name": "%A150.1",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q150.2",
+   "name": "%A150.2",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q150.3",
+   "name": "%A150.3",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q150.4",
+   "name": "%A150.4",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q150.5",
+   "name": "%A150.5",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q150.6",
+   "name": "%A150.6",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q150.7",
+   "name": "%A150.7",
    "comment": "",
    "spare": false
   },
@@ -22321,6 +25582,12 @@
    "spare": false
   },
   {
+   "addr": "Q180.0",
+   "name": "LAMP_AUT10_REM",
+   "comment": "",
+   "spare": false
+  },
+  {
    "addr": "Q180.1",
    "name": "%A180.1",
    "comment": "",
@@ -22335,6 +25602,36 @@
   {
    "addr": "Q180.3",
    "name": "%A180.3",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q180.4",
+   "name": "%A180.4",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q180.5",
+   "name": "%A180.5",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q180.6",
+   "name": "%A180.6",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q180.7",
+   "name": "%A180.7",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q181.2",
+   "name": "Tag_16",
    "comment": "",
    "spare": false
   },
@@ -22373,6 +25670,18 @@
    "name": "11LCH_PINZA 2",
    "comment": "",
    "spare": false
+  },
+  {
+   "addr": "Q190.6",
+   "name": "%A190.6",
+   "comment": "",
+   "spare": false
+  },
+  {
+   "addr": "Q190.7",
+   "name": "%A190.7",
+   "comment": "",
+   "spare": false
   }
  ],
  "not_called_blocks": [
@@ -22389,8 +25698,8 @@
  "findings": [
   {
    "sev": "critical",
-   "title": "Before connecting: CPU type, IP address and PUT/GET",
-   "detail": "The CPU type and IP address are not in the printout. On an S7-1500 (rack 0, slot 1) or S7-1200 enable \"Permit access with PUT/GET communication from remote partner\" (CPU properties → Protection & Security → Connection mechanisms) and download. DB190, DB193, DB197 and the zone DBs must have \"Optimized block access\" off to be read (they show offsets in the printout, so they are standard). Enter the IP in config.toml."
+   "title": "Before connecting: PUT/GET",
+   "detail": "CPU IP 192.168.1.4; the CPU type is not in the files received. On an S7-1500 (rack 0, slot 1) or S7-1200 enable \"Permit access with PUT/GET communication from remote partner\" (CPU properties → Protection & Security → Connection mechanisms) and download. DB190, DB193, DB197 and the zone DBs must have \"Optimized block access\" off to be read (they show offsets in the printout, so they are standard)."
   },
   {
    "sev": "warning",
@@ -22405,7 +25714,7 @@
   {
    "sev": "warning",
    "title": "Alarm texts are not in this export",
-   "detail": "422 alarm bits \"ALL.nnn\" (M1200–M1299, copied to DB193 for the HMI) are set in the alarm FCs; their texts live in the HMI project (Discrete alarms). BrickMon names each alarm from its trigger condition. Export the HMI alarm list (HMI alarms → Discrete alarms → Export, .xlsx) and send it to get the operator texts."
+   "detail": "526 alarm bits \"ALL.nnn\" (M1200–M1299, copied to DB193 for the HMI) are set in the alarm FCs; their texts live in the HMI project (Discrete alarms). BrickMon names each alarm from its trigger condition. Export the HMI alarm list (HMI alarms → Discrete alarms → Export, .xlsx) and send it to get the operator texts."
   },
   {
    "sev": "warning",
@@ -22414,8 +25723,8 @@
   },
   {
    "sev": "warning",
-   "title": "No tag table and no hardware configuration in the files received",
-   "detail": "Only the program printout was sent. Tag names were read back from the drawing (names wrapped on two lines may be slightly off) and there are no tag comments. The I/O goes up to I192 / Q190 on PROFINET stations (ST.5 … ST.19) and the drives are on PROFINET too. Send the PLC tag table (PLC tags → Export, .xlsx) and a screenshot of the device / network view (or Tools → Export CAx data, .aml) to get the exact names, comments and device list."
+   "title": "No hardware configuration in the files received",
+   "detail": "The program printout and the PLC tag table (4200 tags, no comments) were sent. The I/O goes up to I192 / Q190 on PROFINET stations (ST.5 … ST.19) and the drives are on PROFINET too. Send a screenshot of the device / network view (or Tools → Export CAx data, .aml) to get the CPU type and the device list."
   },
   {
    "sev": "info",
@@ -22440,7 +25749,7 @@
   {
    "sev": "info",
    "title": "How this program was read",
-   "detail": "TIA Portal printout (PDF) + tag table: 196 blocks, 1953 networks. Ladder networks were rebuilt from the drawing (contacts, NC contacts, coils, boxes and wires), STL networks with the STEP 7 parser. 174 of 4111 assignments contain a part that cannot be evaluated live (edge pulses, IEC timers, local temporaries); the \"why is it OFF\" tracer shows those parts as \"?\"."
+   "detail": "TIA Portal printout (PDF) + tag table: 196 blocks, 1953 networks. Ladder networks were rebuilt from the drawing (contacts, NC contacts, coils, boxes and wires), STL networks with the STEP 7 parser. 180 of 4583 assignments contain a part that cannot be evaluated live (edge pulses, IEC timers, local temporaries); the \"why is it OFF\" tracer shows those parts as \"?\"."
   },
   {
    "sev": "info",
@@ -22450,10 +25759,10 @@
  ],
  "sequence_bits": [],
  "counts": {
-  "alarms": 422,
+  "alarms": 526,
   "drives": 75,
   "cylinders": 42,
   "timers": 278,
-  "io": 487
+  "io": 725
  }
 }

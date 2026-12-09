@@ -571,7 +571,7 @@ enabled = true
 # Cosmec kiln-car unloading and packing line (TIA Portal). The CPU type and IP are not in the printout received.
 # In TIA: CPU properties › Protection & Security › Connection mechanisms › tick
 # "Permit access with PUT/GET communication from remote partner", then download the hardware.
-ip = ""                        # <<< SET: IP address of the CPU (BrickMon shows "API HORS LIGNE" until it is set)
+ip = "192.168.1.4"             # COSMEC CPU (given by the site 2026-12-09)
 rack = 0
 slot = 1                       # S7-1500 / S7-1200: slot 1
 poll_ms = 500
