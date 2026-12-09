@@ -500,7 +500,8 @@ th{background:#f5f7fb;font-weight:600}.kpis{display:flex;gap:10px;flex-wrap:wrap
     kl = res.get('kiln')
     if kl:
         out.append('<h2>Kiln</h2><table>')
-        out.append(f'<tr><td>Kiln cars pushed in</td><td class="num">{kl["wagons"]}</td></tr>'
+        out.append(f'<tr><td>Kiln cars in (door PH1 after 3 pushes)</td><td class="num">{kl["wagons"]}</td></tr>'
+                   f'<tr><td>Kiln cars out (door PH4 after 2 pushes)</td><td class="num">{kl.get("wagons_out", 0)}</td></tr>'
                    f'<tr><td>Pushes</td><td class="num">{kl["pushes"]}</td></tr>'
                    f'<tr><td>Average interval between pushes / PLC target</td><td class="num">'
                    f'{_fmt_dur(kl["push_avg_s"]) if kl["push_avg_s"] else "–"} / {_fmt_dur(kl["push_target_s"]) if kl["push_target_s"] else "–"}</td></tr>'
@@ -626,7 +627,7 @@ def render_text(res, title):
              f'Alarms: {res["alarm_total"]} (critical {res["alarm_critical"]})']
     kl = res.get('kiln')
     if kl:
-        lines.append(f'Kiln: {kl["wagons"]} cars, {kl["late_pushes"]} late pushes, gas {kl["gas_m3"]} m³'
+        lines.append(f'Kiln: {kl["wagons"]} cars in, {kl.get("wagons_out", 0)} out, {kl["late_pushes"]} late pushes, gas {kl["gas_m3"]} m³'
                      + (f' ({kl["gas_m3_per_wagon"]} m³/car)' if kl['gas_m3_per_wagon'] is not None else ''))
         ds = [d for d in kl.get('doors', []) if any(d[m] for m in ('open_auto', 'open_manual', 'close_auto', 'close_manual'))]
         if ds:

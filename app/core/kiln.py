@@ -45,6 +45,14 @@ class KilnTracker:
         self.last_auto_push = None
         names = (eng.cfg.get('kiln_doors') or {})
         self.doors = [dict(d, label=names.get(d['key'], d['label'])) for d in self.K.get('doors', [])]
+        # cars in / out (site): after the 3rd push of a car the entrance door PH1 opens and the car goes in; after every
+        # 2nd push the exit door PH4 opens and a car comes out. A car is counted when its door opens; a door opened
+        # without those pushes (by hand, maintenance) is not a car. config.toml [machines.kiln_flow] changes the doors.
+        fl = eng.cfg.get('kiln_flow') or {}
+        keys = {d['key'] for d in self.doors}
+        self.in_door = fl.get('in_door', 'PH1') if fl.get('in_door', 'PH1') in keys else None
+        self.out_door = fl.get('out_door', 'PH4') if fl.get('out_door', 'PH4') in keys else None
+        self.out_pushes = int(fl.get('out_pushes', 2) or 2)
 
     # ------------------------------------------------------------------ helpers
     def _edge(self, key, v):
@@ -55,6 +63,10 @@ class KilnTracker:
     def _add(self, key, metric, v):
         self.eng.counters[f'kiln:{key}:{metric}'] += v
         self.acc[(key, metric)] += v
+
+    def _car(self, now, item):
+        self.eng.hist.execute('INSERT INTO production VALUES(?,?,?,?,?,?)', (now, 'kiln', item, 1, '', None))
+        self.eng.counters[f'prod.{item}'] += 1
 
     @staticmethod
     def _real(snap, ad):
@@ -80,9 +92,17 @@ class KilnTracker:
             self.last_push = now
             n = (int(self.eng.counters['kiln:car_pushes']) + 1) % self.per_car
             self.eng.counters['kiln:car_pushes'] = n
-            if n == 0:                                        # 3rd push of this car: the car is in the kiln
-                self.eng.hist.execute('INSERT INTO production VALUES(?,?,?,?,?,?)', (now, 'kiln', 'wagons', 1, '', None))
-                self.eng.counters['prod.wagons'] += 1
+            C = self.eng.counters
+            if n == 0:                                        # 3rd push of this car: the entrance door opens next
+                if not self.in_door or C.get('kiln:in_due'):
+                    self._car(now, 'wagons')                  # no door signal, or the last opening was missed
+                C['kiln:in_due'] = 1 if self.in_door else 0
+            C['kiln:out_pushes'] = int(C.get('kiln:out_pushes', 0)) + 1
+            if C['kiln:out_pushes'] >= self.out_pushes:       # every 2nd push: a car is ready to come out
+                C['kiln:out_pushes'] = 0
+                if not self.out_door or C.get('kiln:out_due'):
+                    self._car(now, 'wagons_out')
+                C['kiln:out_due'] = 1 if self.out_door else 0
         # doors: open = closed switch 1 -> 0, close = 0 -> 1; automatic when the pusher is in automatic and a push
         # sequence is running (order / push in progress / up to 3 min after the end of a push)
         a = (lambda k: snap.get(P[k]) if P.get(k) else None)
@@ -95,6 +115,12 @@ class KilnTracker:
             if p is None or v is None or p == v:
                 continue
             act = 'close' if v else 'open'
+            if act == 'open' and d['key'] == self.in_door and self.eng.counters.get('kiln:in_due'):
+                self.eng.counters['kiln:in_due'] = 0
+                self._car(now, 'wagons')                      # PH1 opened after the 3rd push: the car goes in
+            if act == 'open' and d['key'] == self.out_door and self.eng.counters.get('kiln:out_due'):
+                self.eng.counters['kiln:out_due'] = 0
+                self._car(now, 'wagons_out')                  # PH4 opened after 2 pushes: a car comes out
             self._add(f'door:{d["key"]}', f'{act}_{mode}', 1)
             self.eng.hist.execute('INSERT INTO kiln_door VALUES(?,?,?,?)', (now, d['key'], act, mode))
         for b in self.K.get('burners', []):
@@ -270,7 +296,7 @@ class KilnTracker:
         db = self.eng.hist.db
         with self.eng.hist.lock:
             prod = dict(db.execute("SELECT item, SUM(n) FROM production WHERE ts>=? AND ts<? AND item IN "
-                                   "('wagons','pushes','gas_m3') GROUP BY item", (t0, t1)).fetchall())
+                                   "('wagons','wagons_out','pushes','gas_m3') GROUP BY item", (t0, t1)).fetchall())
             ps = db.execute('SELECT interval_s, target_s, late FROM kiln_push WHERE ts>=? AND ts<? AND interval_s IS NOT NULL',
                             (t0, t1)).fetchall()
             st = db.execute('SELECT key, metric, SUM(value) FROM kiln_stats WHERE ts>=? AND ts<? GROUP BY key, metric',
@@ -294,7 +320,8 @@ class KilnTracker:
                                'errors': int(s.get('errors', 0))})
         iv = [r[0] for r in ps]
         tg = [r[1] for r in ps if r[1]]
-        return {'wagons': wagons, 'pushes': int(prod.get('pushes') or 0), 'gas_m3': round(gas),
+        return {'wagons': wagons, 'wagons_out': int(prod.get('wagons_out') or 0), 'pushes': int(prod.get('pushes') or 0),
+                'gas_m3': round(gas),
                 'gas_m3_per_wagon': round(gas / wagons, 1) if wagons else None,
                 'push_avg_s': round(sum(iv) / len(iv)) if iv else None, 'push_target_s': round(sum(tg) / len(tg)) if tg else None,
                 'push_max_s': max(iv) if iv else None, 'late_pushes': sum(1 for r in ps if r[2]),

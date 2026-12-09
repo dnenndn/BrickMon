@@ -794,7 +794,11 @@
   "Before connecting: CPU type, IP address and PUT/GET": "Avant de connecter : type de CPU, adresse IP et PUT/GET",
   "Shift production is counted in the PLC (FB190 → DB197 cars, DB190 packs)": "La production par poste est comptée dans l'API (FB190 → DB197 wagons, DB190 paquets)",
   "today": "aujourd'hui",
-  "yesterday": "hier"
+  "yesterday": "hier",
+  "Kiln cars in (door PH1 after 3 pushes)": "Wagons entrés au four (porte PH1 après 3 poussées)",
+  "Kiln cars out (door PH4 after 2 pushes)": "Wagons sortis du four (porte PH4 après 2 poussées)",
+  "cars in": "wagons entrés",
+  "out": "sortis"
  },
  "templates": {
   "(90 % within {} s)": "(90 % en moins de {} s)",
@@ -1215,7 +1219,9 @@
   "Kiln cars unloaded (FB190 → DB197) {} / Packs (FB190 → DB190) {}": "Wagons four déchargés (FB190 → DB197) {} / Paquets (FB190 → DB190) {}",
   "Kiln cars unloaded par heure (ce poste)": "Wagons four déchargés par heure (ce poste)",
   "current shift {}": "poste actuel {}",
-  "previous shift {}": "poste précédent {}"
+  "previous shift {}": "poste précédent {}",
+  "Kiln: {} cars in, {} out, {} late pushes, gas {} m³ ({} m³/car)": "Four : {} wagons entrés, {} sortis, {} poussées en retard, gaz {} m³ ({} m³/wagon)",
+  "Kiln: {} cars in, {} out, {} late pushes, gas {} m³": "Four : {} wagons entrés, {} sortis, {} poussées en retard, gaz {} m³"
  },
  "words": {
   "long bench": "banc long",

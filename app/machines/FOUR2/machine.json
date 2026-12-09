@@ -28,12 +28,21 @@
   "counters": [
    {
     "key": "wagons",
-    "label": "Kiln cars pushed in (3 pushes)",
+    "label": "Kiln cars in (door PH1 after 3 pushes)",
     "kind": "tracker",
     "addr": "DB4.DBX17.1",
     "line": "kiln",
     "unit": "wagons",
-    "note": "counted by the kiln tracker at the 3rd push of each car (push position 1-2-3, operator can correct it)"
+    "note": "counted by the kiln tracker when the entrance door PH1 opens after the 3rd push of a car (push position 1-2-3, operator can correct it)"
+   },
+   {
+    "key": "wagons_out",
+    "label": "Kiln cars out (door PH4 after 2 pushes)",
+    "kind": "tracker",
+    "addr": "DB4.DBX17.1",
+    "line": "kiln",
+    "unit": "wagons",
+    "note": "counted by the kiln tracker when the exit door PH4 opens after every 2nd push"
    },
    {
     "key": "pushes",

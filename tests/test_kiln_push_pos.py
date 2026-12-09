@@ -27,17 +27,20 @@ def wagons(e):
 def test_push_position_counts_a_car_every_third_push_and_can_be_corrected(tmp_path):
     e = engine(tmp_path, 'FOUR1')
     P = e.M['kiln']['pusher']
-    s = Snap(T0).bit(P['push_done'], 0)
+    s = Snap(T0).bit(P['push_done'], 0).bit(e.M['kiln']['doors'][0]['closed'])
     e.kiln.update(s.build(T0))
     t = T0 + 1
     for _ in range(2):
         t = push(e, s, t, P)
     assert e.kiln.push_position()['last_push'] == 2 and wagons(e) == 0
     t = push(e, s, t, P)
-    assert e.kiln.push_position()['last_push'] == 3 and wagons(e) == 1
+    assert e.kiln.push_position()['last_push'] == 3
+    t = door(e, s, t, e.M['kiln']['doors'][0])             # PH1 opens after the 3rd push: the car goes in
+    assert wagons(e) == 1
     e.kiln.set_push_position(2, 'op')                      # the operator sees the car has had 2 pushes, not 3
     assert e.kiln.push_position()['last_push'] == 2
     t = push(e, s, t, P)                                   # this push completes the car
+    t = door(e, s, t, e.M['kiln']['doors'][0])
     assert wagons(e) == 2 and e.kiln.push_position()['last_push'] == 3
 
 
@@ -94,3 +97,75 @@ def test_shift_report_lists_door_openings_and_closings(tmp_path):
     html = R.render_html(res, 'T', 's')
     assert 'Kiln doors' in html and 'Door PH1' in html
     assert 'Doors: Door PH1 opened 1 (0 auto, 1 manual), closed 1' in R.render_text(res, 'T')
+
+
+# ---------------------------------------------------------------- cars in (door PH1) and out (door PH4)
+def door(e, s, t, d, P=None):
+    """door opens (closed switch 1 -> 0) then closes again"""
+    s.bit(d['closed'], 0); e.kiln.update(s.build(t))
+    s.bit(d['closed']); e.kiln.update(s.build(t + 40))
+    return t + 60
+
+
+def count(e, item):
+    e.hist.flush()
+    return e.hist.db.execute("SELECT COALESCE(SUM(n),0) FROM production WHERE item=?", (item,)).fetchone()[0]
+
+
+def _kiln(tmp_path):
+    e = engine(tmp_path, 'FOUR1')
+    P = e.M['kiln']['pusher']
+    D = {d['key']: d for d in e.M['kiln']['doors']}
+    s = Snap(T0).bit(P['push_done'], 0)
+    for d in D.values():
+        s.bit(d['closed'])
+    e.kiln.update(s.build(T0))
+    return e, P, D, s
+
+
+def test_car_in_is_counted_when_ph1_opens_after_the_third_push(tmp_path):
+    e, P, D, s = _kiln(tmp_path)
+    t = T0 + 1
+    t = door(e, s, t, D['PH1'])                       # door opened by hand before: not a car
+    for _ in range(3):
+        t = push(e, s, t, P)
+    assert count(e, 'wagons') == 0                    # 3 pushes done, the car is not in yet
+    t = door(e, s, t, D['PH1'])
+    assert count(e, 'wagons') == 1
+    t = door(e, s, t, D['PH1'])                       # opened again without pushes: no new car
+    assert count(e, 'wagons') == 1
+
+
+def test_car_out_is_counted_when_ph4_opens_after_two_pushes(tmp_path):
+    e, P, D, s = _kiln(tmp_path)
+    t = T0 + 1
+    t = push(e, s, t, P)
+    t = door(e, s, t, D['PH4'])                       # only 1 push: not a car out
+    assert count(e, 'wagons_out') == 0
+    t = push(e, s, t, P)
+    t = door(e, s, t, D['PH4'])
+    assert count(e, 'wagons_out') == 1
+    t = push(e, s, t, P)
+    t = push(e, s, t, P)
+    t = door(e, s, t, D['PH4'])
+    assert count(e, 'wagons_out') == 2
+
+
+def test_missed_door_opening_is_not_lost(tmp_path):
+    # BrickMon down while PH1 opened: the car is counted at the next 3rd push instead
+    e, P, D, s = _kiln(tmp_path)
+    t = T0 + 1
+    for _ in range(6):
+        t = push(e, s, t, P)
+    assert count(e, 'wagons') == 1
+    t = door(e, s, t, D['PH1'])
+    assert count(e, 'wagons') == 2
+
+
+def test_report_summary_has_cars_out(tmp_path):
+    e, P, D, s = _kiln(tmp_path)
+    t = T0 + 1
+    for _ in range(2):
+        t = push(e, s, t, P)
+    t = door(e, s, t, D['PH4'])
+    assert e.kiln.summary(T0, t + 10)['wagons_out'] == 1

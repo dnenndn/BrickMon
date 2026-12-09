@@ -430,9 +430,13 @@ def main():
     ]
     production = {
         'counters': [
-            {'key': 'wagons', 'label': 'Kiln cars pushed in (3 pushes)', 'kind': 'tracker', 'addr': pusher['push_done'],
+            {'key': 'wagons', 'label': 'Kiln cars in (door PH1 after 3 pushes)', 'kind': 'tracker', 'addr': pusher['push_done'],
              'line': 'kiln', 'unit': 'wagons',
-             'note': 'counted by the kiln tracker at the 3rd push of each car (push position 1-2-3, operator can correct it)'},
+             'note': 'counted by the kiln tracker when the entrance door PH1 opens after the 3rd push of a car '
+                     '(push position 1-2-3, operator can correct it)'},
+            {'key': 'wagons_out', 'label': 'Kiln cars out (door PH4 after 2 pushes)', 'kind': 'tracker',
+             'addr': pusher['push_done'], 'line': 'kiln', 'unit': 'wagons',
+             'note': 'counted by the kiln tracker when the exit door PH4 opens after every 2nd push'},
             {'key': 'pushes', 'label': 'Pushes', 'kind': 'edge', 'addr': pusher['push_done'], 'line': 'pusher',
              'unit': 'pushes', 'note': 'rising edge of the end-of-push limit switch'},
             {'key': 'gas_m3', 'label': 'Gas (m³)', 'kind': 'counter', 'addr': gas['m3'], 'line': 'gas', 'unit': 'm³',
