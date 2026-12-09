@@ -808,7 +808,12 @@
   "No data recorded yet for this period": "Pas encore de données enregistrées pour cette période",
   "3 days": "3 jours",
   "8 h": "8 h",
-  "24 h": "24 h"
+  "24 h": "24 h",
+  "Slow pages (more than 1 s, all machines, since BrickMon started)": "Pages lentes (plus de 1 s, toutes les machines, depuis le démarrage de BrickMon)",
+  "None – every request answered in less than 1 s": "Aucune – toutes les requêtes ont répondu en moins de 1 s",
+  "Seconds": "Secondes",
+  "Request": "Requête",
+  "kB": "ko"
  },
  "templates": {
   "(90 % within {} s)": "(90 % en moins de {} s)",

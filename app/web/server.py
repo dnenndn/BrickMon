@@ -5,10 +5,11 @@ import json
 import logging
 import re
 import time
+from collections import deque
 from datetime import datetime
 from pathlib import Path
 
-from flask import Flask, Response, jsonify, request, send_from_directory
+from flask import Flask, Response, g, jsonify, request, send_from_directory
 
 from core import addr as A
 from core import report as R
@@ -42,10 +43,27 @@ def index_page():
     return r
 
 
+SLOW = deque(maxlen=200)      # requests that took longer than SLOW_S (shown on the System page)
+SLOW_S = 1.0
+
+
+def start_timer():
+    g.t0 = time.perf_counter()
+
+
 def no_cache_api(resp):
-    """API answers are live data: never stored by a browser or a proxy."""
+    """API answers are live data: never stored by a browser or a proxy. Slow requests are remembered."""
     if request.path.startswith(('/api/', '/m/')) and '/static/' not in request.path:
         resp.headers['Cache-Control'] = 'no-store'
+    t0 = getattr(g, 't0', None)
+    if t0 is not None:
+        dt = time.perf_counter() - t0
+        if dt >= SLOW_S and not request.path.startswith('/static/'):
+            path = (request.script_root or '') + request.path
+            q = request.query_string.decode(errors='replace')
+            SLOW.append({'ts': time.time(), 'path': path + (f'?{q}' if q else ''), 's': round(dt, 2),
+                         'kb': round((resp.calculate_content_length() or 0) / 1024)})
+            logging.getLogger('web').warning('slow request %.1f s: %s', dt, path)
     return resp
 
 def create_app(ctx):
@@ -57,6 +75,7 @@ def create_app(ctx):
     cfg = ctx['cfg']
     static = Path(__file__).parent / 'static'
     app = Flask(__name__, static_folder=str(static), static_url_path='/static')
+    app.before_request(start_timer)
     app.after_request(no_cache_api)
 
     # ------------------------------------------------------------ helpers
@@ -402,7 +421,7 @@ def create_app(ctx):
     def report_json():
         t1 = tsarg('to', time.time())
         t0 = tsarg('from', eng.shift['start'])
-        return jsonify(R.compute(eng, t0, t1))
+        return jsonify(R.compute(eng, t0, t1, breakdowns=False))
 
     @app.route('/report')
     def report_html():
@@ -627,6 +646,10 @@ def create_app(ctx):
         return jsonify({'ok': True})
 
     # ------------------------------------------------------------ trends / events
+    @app.route('/api/diag/slow')
+    def slow_requests_m():
+        return jsonify(sorted(SLOW, key=lambda r: -r['ts']))
+
     @app.route('/api/trend/tags')
     def trend_tags():
         cur = eng.analog_ring[-1][1] if eng.analog_ring else {}
@@ -996,6 +1019,7 @@ def create_root_app(machines, assistant=None, plant_cfg=None, wa=None):
     Each machine's own API is mounted under /m/<id>/ (see brickmon.py)."""
     static = Path(__file__).parent / 'static'
     app = Flask(__name__ + '_root', static_folder=str(static), static_url_path='/static')
+    app.before_request(start_timer)
     app.after_request(no_cache_api)
 
     @app.route('/favicon.ico')
@@ -1005,6 +1029,10 @@ def create_root_app(machines, assistant=None, plant_cfg=None, wa=None):
     @app.route('/')
     def index():
         return index_page()
+
+    @app.route('/api/diag/slow')
+    def slow_requests():
+        return jsonify(sorted(SLOW, key=lambda r: -r['ts']))
 
     @app.route('/api/i18n')
     def i18n_data():

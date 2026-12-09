@@ -35,7 +35,7 @@ def pm_items(counters, cfg_pm, kv_get):
     return out
 
 
-def compute(engine, start, end):
+def compute(engine, start, end, breakdowns=True):
     hist = engine.hist
     M = engine.M
     db = hist.reader()
@@ -105,7 +105,8 @@ def compute(engine, start, end):
         g['mtbf_min'] = round(run / pg['fault_n'] / 60, 1) if pg['fault_n'] else None
         g['mttr_min'] = round(pg['fault_dur'] / pg['fault_n'] / 60, 1) if pg['fault_n'] else None
     res['stops'] = stop_list[-200:]
-    res['breakdowns'] = _breakdowns(engine, db, stop_list, now)
+    if breakdowns:            # the web page does not show them: only the printed / sent reports
+        res['breakdowns'] = _breakdowns(engine, db, stop_list, now)
     if getattr(engine, 'kiln', None) is not None:
         try:
             res['kiln'] = engine.kiln.summary(start, end)

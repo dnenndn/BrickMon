@@ -932,6 +932,9 @@ routes.network = async () => {
 /* ------------------------------------------------------------------ system */
 routes.system = async () => {
   const [m, c, n] = await Promise.all([api('/api/model'), api('/api/config'), api('/api/notify/log')]);
+  api('/api/diag/slow').then(L => { const el = $('#slowreq'); if (!el) return;
+    el.innerHTML = L.length ? `<table><tr><th>Time</th><th class="num">Seconds</th><th class="num">kB</th><th>Request</th></tr>${L.slice(0, 40).map(r =>
+      `<tr><td>${fmtT(r.ts)}</td><td class="num">${r.s}</td><td class="num">${r.kb}</td><td class="mono">${esc(r.path)}</td></tr>`).join('')}</table>` : 'None – every request answered in less than 1 s.'; }).catch(() => {});
   api('/api/notify/pending').then(p => { const el = $('#obpend'); if (!el) return;
     const t = p.telegram || {}; const chats = (t.chat_ids || []).map(String);
     let h = p.pending ? `<span class="badge amber">${p.pending} waiting to be sent</span> since ${fmtT(p.oldest)} – they go out by themselves when the connection works.` : 'Outbox empty – everything sent.';
@@ -947,6 +950,7 @@ routes.system = async () => {
   <table>${(m.findings || []).map(f => `<tr><td><span class="sev sev-${f.sev === 'info' ? 'info' : f.sev}"></span>${esc(f.sev)}</td><td><b>${esc(clean(f.title))}</b><div class="small">${esc(clean(f.detail))}</div></td></tr>`).join('') || '<tr><td>none</td></tr>'}</table></div>
   ${(m.changes || []).length ? `<div class="card" style="margin-top:14px"><h2>Program changes since the previous version</h2>
   ${m.changes.map(c => `<details><summary><b>${esc(c.what)}</b> (${c.items.length})</summary><ul class="small">${c.items.map(x => `<li>${esc(clean(x))}</li>`).join('')}</ul></details>`).join('')}</div>` : ''}
+  <div class="card" style="margin-top:14px"><h2>Slow pages (more than 1 s, all machines, since BrickMon started)</h2><div id="slowreq" class="small muted">…</div></div>
   <div class="card" style="margin-top:14px"><h2>Telegram messages</h2><div id="tgset" class="small muted">…</div></div>
   <div class="card" style="margin-top:14px"><h2>Database and diagnostic export</h2><div id="dbsize" class="small muted">…</div><div id="dbtop"></div>
     <div class="flex" style="margin-top:8px;gap:8px;align-items:center">Last <input id="dgdays" type="number" min="1" max="31" value="3" style="width:60px"> days
