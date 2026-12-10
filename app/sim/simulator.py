@@ -412,6 +412,9 @@ class Simulator:
             # 2 packs per cycle (DB190)
             run = {g['n']: m.get(g['auto_run']) for g in self.groups}
             line_run = {1: all(run.values()), 2: all(run.values()), 3: all(run.values())}
+            for b_ in ('M100.0', 'M510.3', 'M560.3'):          # end-of-cycle memories, held a few seconds
+                if m.get(b_) and now - self.next_ev.get('eoc_' + b_, 0) > 4:
+                    m.set(b_, 0)
             if all(run.values()):
                 for pc in (self.M.get('production') or {}).get('plc_counters', []):
                     lab = pc.get('label', '')
@@ -422,8 +425,15 @@ class Simulator:
                         if v % 10 >= 3:
                             v = v - 3 + 10
                         m.set(pc['addr'], v)
+                        if lab.startswith('Kiln cars today'):
+                            m.set('M100.0', 1)
+                            self.next_ev['eoc_M100.0'] = now
                     elif lab.startswith('Packs') and self.every('cos_pack_' + lab, 60, now):
                         m.set(pc['addr'], (m.get(pc['addr']) or 0) + 2)
+                        if lab.startswith('Packs today'):
+                            b_ = 'M510.3' if (m.get(pc['addr']) // 2) % 2 else 'M560.3'
+                            m.set(b_, 1)
+                            self.next_ev['eoc_' + b_] = now
         elif self.kind == 'extrusion':
             r = m.get('M2.2')
             line_run = {1: r, 2: r, 3: r}

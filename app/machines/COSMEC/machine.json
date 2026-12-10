@@ -37,11 +37,28 @@
     "per_wagon": 3,
     "line": "car",
     "unit": "cars",
+    "thirds_of": "car_stacks",
     "note": "DB197.Attuale_giorno = cars × 10 + unloading cycles already done on the car in progress (3 zone-1 cycles per car; FB190 in FC10 network 28)"
+   },
+   {
+    "key": "car_stacks",
+    "label": "Kiln-car stacks unloaded (zone 1, FB190 → DB197)",
+    "kind": "coded",
+    "part": "pillars",
+    "addr": "DB197.DBW30",
+    "base": 10,
+    "per_wagon": 3,
+    "line": "car",
+    "unit": "stacks",
+    "hidden": true,
+    "cycle_chart": "Stacks unloaded from the kiln cars (zone 1)",
+    "per_group": 3,
+    "note": "units digit of DB197 = stacks already unloaded from the car in progress; the time between two counts is the unloading time of a stack"
    },
    {
     "key": "packs",
     "label": "Packs (FB190 → DB190)",
+    "cycle_chart": "Pack gripper cycles (2 packs each)",
     "kind": "counter",
     "addr": "DB190.DBW30",
     "unit": "packs",

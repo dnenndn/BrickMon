@@ -588,3 +588,28 @@ m_max = 1300                   # ALL.nnn alarm bits live in MB1200..MB1291
 
 [machines.limits]
 stall_min = 15
+
+[machines.production]
+# independent checks of the PLC counters (BrickMon counts these bits itself and compares, see the Production page)
+[[machines.production.check_counters]]
+key = "z1_cycles"
+label = "Zone 1 end of cycle (M100.0 \"1MEM_fine ciclo\") – stack emptied"
+kind = "edge"
+addr = "M100.0"
+compare = "car_stacks"            # one PLC count per stack
+[[machines.production.check_counters]]
+key = "pack_cycles_l1"
+label = "Line 1 pack gripper end of cycle (M510.3 \"5MEM_FINE CICLO\")"
+kind = "edge"
+addr = "M510.3"
+group = "pack_cycles"
+compare = "packs"
+compare_per = 2                   # the PLC adds 2 packs per cycle
+[[machines.production.check_counters]]
+key = "pack_cycles_l2"
+label = "Line 2 pack gripper end of cycle (M560.3 \"11MEM_FINE CICLO\")"
+kind = "edge"
+addr = "M560.3"
+group = "pack_cycles"
+compare = "packs"
+compare_per = 2

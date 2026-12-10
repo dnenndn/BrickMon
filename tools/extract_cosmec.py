@@ -331,9 +331,18 @@ def main():
         per_car = 3
     counters.append({'key': 'cars', 'label': 'Kiln cars unloaded (FB190 → DB197)', 'kind': 'coded', 'part': 'wagons',
                      'addr': cars_day, 'base': 10, 'per_wagon': per_car, 'line': 'car', 'unit': 'cars',
+                     'thirds_of': 'car_stacks',
                      'note': f'DB197.Attuale_giorno = cars × 10 + unloading cycles already done on the car in progress '
                              f'({per_car} zone-1 cycles per car; FB190 in FC10 network 28)'})
-    counters.append({'key': 'packs', 'label': 'Packs (FB190 → DB190)', 'kind': 'counter', 'addr': packs_day, 'unit': 'packs',
+    # every count of DB197 = one stack (pile) of the kiln car fully unloaded by zone 1: the FB190 pulse is the end of
+    # cycle of zone 1 (M150.1 = edge of M100.0 "1MEM_fine ciclo", set when the layer counter DB10.DBW220 reaches its
+    # maximum) and only when the gripper took layer 3 or 4 of that stack (M137.2 / M137.3) – 3 stacks = 1 car
+    counters.append({'key': 'car_stacks', 'label': 'Kiln-car stacks unloaded (zone 1, FB190 → DB197)', 'kind': 'coded',
+                     'part': 'pillars', 'addr': cars_day, 'base': 10, 'per_wagon': per_car, 'line': 'car', 'unit': 'stacks',
+                     'hidden': True, 'cycle_chart': 'Stacks unloaded from the kiln cars (zone 1)', 'per_group': per_car,
+                     'note': 'units digit of DB197 = stacks already unloaded from the car in progress; the time between two '
+                             'counts is the unloading time of a stack'})
+    counters.append({'key': 'packs', 'label': 'Packs (FB190 → DB190)', 'cycle_chart': 'Pack gripper cycles (2 packs each)', 'kind': 'counter', 'addr': packs_day, 'unit': 'packs',
                      'note': 'DB190.Attuale_giorno: +2 per end of cycle of a pack gripper (zone 5 L1 / zone 11 L2), '
                              'reset by the PLC at the start of shift 1'})
     lay = [c for c in m['calls'] if c['callee_id'] == 'FC130' and c['caller'] not in nc]

@@ -180,7 +180,8 @@ def create_app(ctx):
                 plc_list.append({'label': c['label'], 'addr': c['addr'], 'value': v,
                                  'text': fmt.get(str(v)) if (c.get('format') or c['addr'] == P.get('recipe_addr')) else None})
         counters = [{'key': c['key'], 'label': c.get('label', c['key']), 'line': c.get('line'), 'unit': c.get('unit', ''),
-                     'primary': c['key'] in P.get('primary', []),
+                     'primary': c['key'] in P.get('primary', []), 'hidden': c.get('hidden', False),
+                     'compare': c.get('compare'),
                      'format': fmt.get(str(s.get(c['recipe']))) if s and c.get('recipe') else None}
                     for c in eng.prod_counters()]
         robots = []
@@ -195,7 +196,7 @@ def create_app(ctx):
             wsplit = eng.pillars.wagons(sh['start'], time.time())
         except Exception:
             wsplit = None
-        return jsonify({'shift': sh, 'production': prod, 'wagons_split': wsplit, 'last_item_ts': last, 'hourly': hourly, 'groups': groups, 'pillar': pillar,
+        return jsonify({'shift': sh, 'production': prod, 'wagons_split': wsplit, 'thirds': R.thirds(eng.prod_counters(), prod), 'last_item_ts': last, 'hourly': hourly, 'groups': groups, 'pillar': pillar,
                         'plc_list': plc_list, 'counters': counters, 'kpi_label': P.get('kpi_label', 'Production'),
                         'primary': P.get('primary', []), 'machine': eng.M.get('machine', {}),
                         'robots': robots, 'alarms': eng.active_list()[:40],
@@ -451,6 +452,43 @@ def create_app(ctx):
             return jsonify({'error': 'PIN required (maintenance)'}), 403
         ctx['make_report'](dict(eng.shift, end=time.time(), label='On demand ' + datetime.now().strftime('%Y-%m-%d %H:%M')))
         return jsonify({'ok': True})
+
+    @app.route('/api/production/cycles')
+    def production_cycles():
+        """Every count of a PLC production counter with the time since the previous count (COSMEC: a kiln-car stack
+        unloaded by zone 1, a pack-gripper cycle) and its position in the car (1..3) when the counter is per car."""
+        key = request.args.get('key', '')
+        t1 = tsarg('to', time.time())
+        t0 = tsarg('from', eng.shift['start'])
+        c = next((x for x in eng.prod_counters() if x['key'] == key), None)
+        if not c:
+            return jsonify({'error': 'unknown counter'}), 404
+        db = hist.reader()
+        rows = [dict(r) for r in db.execute('SELECT ts, n, cycle_s FROM production WHERE item=? AND ts>=? AND ts<? ORDER BY ts',
+                                            (key, t0, t1))]
+        per = int(c.get('per_group') or 0)
+        done = set()
+        if per:
+            whole = next((x['key'] for x in eng.prod_counters() if x.get('thirds_of') == key), None)
+            done = {round(r[0]) for r in db.execute('SELECT ts FROM production WHERE item=? AND ts>=? AND ts<?',
+                                                     (whole, t0, t1))} if whole else set()
+        db.close()
+        if per:        # position in the car: the stack counted together with a car is the last one (per)
+            nxt = None
+            for r in reversed(rows):
+                if round(r['ts']) in done or round(r['ts']) - 1 in done or round(r['ts']) + 1 in done:
+                    nxt = per
+                elif nxt is not None:
+                    nxt = nxt - 1 if nxt > 1 else None
+                r['pos'] = nxt
+            last = None
+            for r in rows:          # stacks after the last finished car: count on from the previous one
+                if r['pos'] is None:
+                    r['pos'] = (last % per) + 1 if last else None
+                last = r['pos']
+        cs = sorted(r['cycle_s'] for r in rows if r['cycle_s'])
+        return jsonify({'key': key, 'label': c.get('cycle_chart') or c.get('label'), 'per': per or None, 'items': rows,
+                        'median_s': cs[len(cs) // 2] if cs else None})
 
     @app.route('/api/production/series')
     def production_series():
@@ -1058,8 +1096,12 @@ def create_root_app(machines, assistant=None, plant_cfg=None, wa=None):
                 ws = eng.pillars.wagons(sh['start'], time.time())
             except Exception:
                 ws = None
-            kpis = [{'label': 'Kiln wagons (finished pillars ÷ 3)' if ws and p['key'] == 'wagons' else p.get('label', p['key']), 'value': ws['text'] if ws and p['key'] == 'wagons' else prod.get(p['key'], 0),
-                     'sub': ws['detail'] if ws and p['key'] == 'wagons' else ''} for p in eng.prod_counters()][:3]
+            pcs = eng.prod_counters()
+            th = R.thirds(pcs, prod)
+            kpis = [{'label': 'Kiln wagons (finished pillars ÷ 3)' if ws and p['key'] == 'wagons' else p.get('label', p['key']),
+                     'value': ws['text'] if ws and p['key'] == 'wagons' else th[p['key']]['text'] if p['key'] in th else prod.get(p['key'], 0),
+                     'sub': ws['detail'] if ws and p['key'] == 'wagons' else f'{th[p["key"]]["parts"]} stacks' if p['key'] in th else ''}
+                    for p in pcs if not p.get('hidden') and not p.get('compare')][:3]
             out.append({'id': c['id'], 'name': c['name'], 'group': c.get('group', c['id']), 'description': eng.M.get('machine', {}).get('description', ''),
                         'connected': eng.status.get('connected'), 'cpu': eng.status.get('cpu'), 'kpis': kpis,
                         'alarms': len(act), 'critical': sum(1 for a in act if a['severity'] == 'critical'),

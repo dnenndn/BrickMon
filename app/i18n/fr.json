@@ -813,7 +813,24 @@
   "None – every request answered in less than 1 s": "Aucune – toutes les requêtes ont répondu en moins de 1 s",
   "Seconds": "Secondes",
   "Request": "Requête",
-  "kB": "ko"
+  "kB": "ko",
+  "Are the PLC counters right? (independent check)": "Les compteurs de l'API sont-ils justes ? (contrôle indépendant)",
+  "BrickMon counts these signals itself and compares them with the PLC production counters. A difference means the PLC missed or added counts (or a cycle was aborted)": "BrickMon compte lui-même ces signaux et les compare aux compteurs de production de l'API. Une différence veut dire que l'API a manqué ou ajouté des comptages (ou qu'un cycle a été interrompu)",
+  "Signal counted by BrickMon": "Signal compté par BrickMon",
+  "Difference": "Différence",
+  "PLC": "API",
+  "check": "à vérifier",
+  "Stacks unloaded from the kiln cars (zone 1)": "Piles déchargées des wagons four (zone 1)",
+  "Pack gripper cycles (2 packs each)": "Cycles des pinces à paquets (2 paquets chacun)",
+  "Kiln-car stacks unloaded (zone 1, FB190 → DB197)": "Piles déchargées des wagons four (zone 1, FB190 → DB197)",
+  "stack 1": "pile 1",
+  "stack 2": "pile 2",
+  "stack 3 (car finished)": "pile 3 (wagon terminé)",
+  "No counts in this period": "Aucun comptage sur cette période",
+  "Zone 1 end of cycle (M100.0 \"1MEM_fine ciclo\") – stack emptied": "Fin de cycle zone 1 (M100.0 « 1MEM_fine ciclo ») – pile vidée",
+  "Line 1 pack gripper end of cycle (M510.3 \"5MEM_FINE CICLO\")": "Fin de cycle pince à paquets ligne 1 (M510.3 « 5MEM_FINE CICLO »)",
+  "Line 2 pack gripper end of cycle (M560.3 \"11MEM_FINE CICLO\")": "Fin de cycle pince à paquets ligne 2 (M560.3 « 11MEM_FINE CICLO »)",
+  "Each bar = time since the previous count (median": "Chaque barre = temps depuis le comptage précédent (médiane"
  },
  "templates": {
   "(90 % within {} s)": "(90 % en moins de {} s)",
@@ -1236,7 +1253,15 @@
   "current shift {}": "poste actuel {}",
   "previous shift {}": "poste précédent {}",
   "Kiln: {} cars in, {} out, {} late pushes, gas {} m³ ({} m³/car)": "Four : {} wagons entrés, {} sortis, {} poussées en retard, gaz {} m³ ({} m³/wagon)",
-  "Kiln: {} cars in, {} out, {} late pushes, gas {} m³": "Four : {} wagons entrés, {} sortis, {} poussées en retard, gaz {} m³"
+  "Kiln: {} cars in, {} out, {} late pushes, gas {} m³": "Four : {} wagons entrés, {} sortis, {} poussées en retard, gaz {} m³",
+  "{} stacks unloaded": "{} piles déchargées",
+  "{} stacks unloaded this shift": "{} piles déchargées ce poste",
+  "{} stacks": "{} piles",
+  "Each bar = time since the previous count (median {}, {} counts)": "Chaque barre = temps depuis le comptage précédent (médiane {}, {} comptages)",
+  "colour = stack 1, 2, 3 of the car": "couleur = pile 1, 2, 3 du wagon",
+  "faded bars include a stop and are cut": "les barres pâles contiennent un arrêt et sont coupées",
+  "{} – {} – stack {}/{}": "{} – {} – pile {}/{}",
+  "{} counts)": "{} comptages)"
  },
  "words": {
   "long bench": "banc long",

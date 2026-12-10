@@ -35,6 +35,18 @@ def pm_items(counters, cfg_pm, kv_get):
     return out
 
 
+def thirds(pcs, tot):
+    """COSMEC: kiln cars shown as '7 1/3' from the stacks unloaded (3 stacks per car)."""
+    out = {}
+    for c in pcs:
+        if c.get('thirds_of'):
+            n = int(tot.get(c['thirds_of'], 0) or 0)
+            per = int(c.get('per_wagon', 3))
+            w, r_ = divmod(n, per)
+            out[c['key']] = {'text': (f'{w} {r_}/{per}' if w else f'{r_}/{per}') if r_ else str(w), 'parts': n, 'per': per}
+    return out
+
+
 def compute(engine, start, end, breakdowns=True):
     hist = engine.hist
     M = engine.M
@@ -56,7 +68,25 @@ def compute(engine, start, end, breakdowns=True):
             cyc[r['item']].append(r['cycle_s'])
     res['production'] = dict(tot)
     Pm = M['production']
-    res['counter_defs'] = [{'key': c['key'], 'label': c.get('label', c['key'])} for c in engine.prod_counters()]
+    pcs = engine.prod_counters()
+    # tiles: not the helper counters (hidden) nor the checks that have their own comparison table
+    res['counter_defs'] = [{'key': c['key'], 'label': c.get('label', c['key'])} for c in pcs
+                           if not c.get('hidden') and not c.get('compare')]
+    res['thirds'] = thirds(pcs, tot)
+    res['cycle_charts'] = [c['key'] for c in pcs if c.get('cycle_chart')]
+    checks = {}
+    for c in pcs:            # independent checks: bits counted by BrickMon against the PLC counter
+        if not c.get('compare'):
+            continue
+        g = checks.setdefault(c.get('group') or c['key'], {'key': c.get('group') or c['key'], 'labels': [], 'brickmon': 0,
+                                                           'compare': c['compare'], 'per': c.get('compare_per', 1)})
+        g['labels'].append(c.get('label', c['key']))
+        g['brickmon'] += int(tot.get(c['key'], 0))
+    for g in checks.values():
+        g['plc'] = round(tot.get(g['compare'], 0) / (g['per'] or 1), 1)
+        g['diff'] = round(g['brickmon'] - g['plc'], 1)
+        g['ok'] = abs(g['diff']) <= max(1, 0.02 * max(g['plc'], g['brickmon']))
+    res['checks'] = list(checks.values())
     res['primary'] = Pm.get('primary') or ['pallets_l1', 'pallets_l2']
     res['kpi_label'] = Pm.get('kpi_label', 'Pallets')
     res['machine'] = M.get('machine', {})
@@ -375,7 +405,9 @@ th{background:#f5f7fb;font-weight:600}.kpis{display:flex;gap:10px;flex-wrap:wrap
     kl = res.get('kpi_label', 'Pallets')
     kp = [(f'{kl} total', pal)] if len(prim) > 1 else []
     ws = res.get('wagons_split')
+    th = res.get('thirds') or {}
     kp += [('Kiln wagons (finished pillars ÷ 3)', ws['text'], f'{ws["detail"]} · {ws["pillars"]} pillars') if ws and c['key'] == 'wagons'
+           else (c['label'], th[c['key']]['text'], f'{th[c["key"]]["parts"]} stacks') if c['key'] in th
            else (c['label'], P.get(c['key'], 0)) for c in cdefs]
     kp += [('Avg availability', f'{sum(av) / len(av):.0f} %' if av else '–'),
            ('Alarms (critical)', f'{res["alarm_total"]} ({res["alarm_critical"]})')]
@@ -608,6 +640,9 @@ th{background:#f5f7fb;font-weight:600}.kpis{display:flex;gap:10px;flex-wrap:wrap
 
 def _wtxt(res, c):
     """'11 1/3 (1/3 + 10 + 1/3)' for the kiln wagons of a machine with pillar tracking, else ''."""
+    th = (res.get('thirds') or {}).get(c['key'])
+    if th:
+        return th['text']
     ws = res.get('wagons_split')
     if not ws or c['key'] != 'wagons':
         return ''

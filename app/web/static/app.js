@@ -176,7 +176,9 @@ routes.overview = async () => {
     $('#shiftlbl').textContent = `· ${o.shift.label}`;
     const P = o.production;
     const W = o.wagons_split;
-    const kp = (o.counters || []).slice(0, 3).map(c => W && c.key === 'wagons' ? ['Kiln wagons (finished pillars ÷ 3)', W.text, `${W.pillars ? W.detail + ' · ' : ''}${W.pillars} pillars finished`]
+    const TH = o.thirds || {};
+    const kp = (o.counters || []).filter(c => !c.hidden && !c.compare).slice(0, 3).map(c => W && c.key === 'wagons' ? ['Kiln wagons (finished pillars ÷ 3)', W.text, `${W.pillars ? W.detail + ' · ' : ''}${W.pillars} pillars finished`]
+      : TH[c.key] ? [c.label, TH[c.key].text, `${TH[c.key].parts} stacks unloaded this shift`]
       : [c.label, P[c.key] || 0, c.format ? `format: ${clean(c.format)}` : 'this shift']);
     kp.push(['Active alarms', o.alarms.length, `${o.alarms.filter(a => a.severity === 'critical').length} critical`]);
     $('#kpis').innerHTML = kp.map(k => `<div class="card kpi"><div class="l">${k[0]}</div><div class="v">${k[1]}</div><div class="s">${k[2]}</div></div>`).join('');
@@ -338,7 +340,9 @@ routes.production = async () => {
     const [r, ser] = await Promise.all([api(`/api/report?from=${t0}&to=${t1}`), api(`/api/production/series?from=${t0}&to=${t1}`)]);
     const P = r.production;
     const W = r.wagons_split;
-    const kk = (r.counter_defs || []).slice(0, 3).map(c => W && c.key === 'wagons' ? ['Kiln wagons (finished pillars ÷ 3)', W.text, `${W.pillars ? W.detail + ' · ' : ''}${W.pillars} pillars finished`] : [c.label, P[c.key] || 0, '']);
+    const TH = r.thirds || {};
+    const kk = (r.counter_defs || []).slice(0, 3).map(c => W && c.key === 'wagons' ? ['Kiln wagons (finished pillars ÷ 3)', W.text, `${W.pillars ? W.detail + ' · ' : ''}${W.pillars} pillars finished`]
+      : TH[c.key] ? [c.label, TH[c.key].text, `${TH[c.key].parts} stacks unloaded`] : [c.label, P[c.key] || 0, '']);
     kk.push(['Energy', r.energy_kwh != null ? r.energy_kwh + ' kWh' : '–', '']);
     let h = `<div class="grid g4">${kk.map(k => `<div class="card kpi"><div class="l">${k[0]}</div><div class="v">${k[1]}</div>${k[2] ? `<div class="s">${esc(k[2])}</div>` : ''}</div>`).join('')}</div>`;
     h += `<div class="card" style="margin-top:14px"><h2>Group timeline</h2><div class="legend">${['RUN', 'FAULT', 'MANUAL', 'STARTING', 'STOPPED'].map(s => `<span><i class="st-${s}"></i>${s}</span>`).join('')}</div>`;
@@ -351,8 +355,13 @@ routes.production = async () => {
       <h3>Cycle times</h3><table><tr><th>Item</th><th class="num">Median s</th><th class="num">P90 s</th><th class="num">Best s</th></tr>${Object.entries(r.cycle).map(([k, v]) => `<tr><td>${k}</td><td class="num">${v.median}</td><td class="num">${v.p90}</td><td class="num">${v.best}</td></tr>`).join('')}</table>
       <h3>Per format</h3><table>${Object.entries(r.formats).map(([k, v]) => Object.entries(v).map(([f, n]) => `<tr><td>${k}</td><td>${esc(clean(f))}</td><td class="num">${n}</td></tr>`).join('')).join('')}</table></div>
       <div class="card"><h2>Downtime Pareto</h2>${pareto(r.pareto)}<h3>Stops</h3><div class="tbl-wrap" style="max-height:300px"><table><tr><th>Start</th><th>Group</th><th>Duration</th><th>Cause</th></tr>${r.stops.slice().reverse().map(x => `<tr style="cursor:pointer" title="Click for the explanation" onclick="showStop(${x.id})"><td class="small">${fmtT(x.start)}</td><td>G${x.grp}</td><td>${fmtDur(x.dur)}</td><td class="small">${esc(clean(x.cause))}</td></tr>`).join('')}</table></div></div></div>`;
-    $('#pbody').innerHTML = h + '<div id="pillars"></div>';
+    if ((r.checks || []).length) h += `<div class="card" style="margin-top:14px"><h2>Are the PLC counters right? (independent check)</h2>
+      <div class="small muted">BrickMon counts these signals itself and compares them with the PLC production counters. A difference means the PLC missed or added counts (or a cycle was aborted).</div>
+      <table><tr><th>Signal counted by BrickMon</th><th class="num">BrickMon</th><th class="num">PLC</th><th class="num">Difference</th><th></th></tr>${r.checks.map(c =>
+        `<tr><td>${c.labels.map(esc).join('<br>')}</td><td class="num">${c.brickmon}</td><td class="num">${c.plc}</td><td class="num">${c.diff > 0 ? '+' : ''}${c.diff}</td><td>${c.ok ? '<span class="badge green">OK</span>' : '<span class="badge red">check</span>'}</td></tr>`).join('')}</table></div>`;
+    $('#pbody').innerHTML = h + '<div id="pcycles"></div><div id="pillars"></div>';
     try { $('#pillars').innerHTML = await pillarCard(t0, t1); } catch (e) { $('#pillars').innerHTML = ''; }
+    try { $('#pcycles').innerHTML = await cycleCards(t0, t1, r.cycle_charts || []); } catch (e) { $('#pcycles').innerHTML = ''; }
   };
   document.querySelectorAll('[data-r]').forEach(b => b.onclick = () => load(...ranges[b.dataset.r]()));
   $('#pgo').onclick = () => load(toTs($('#pf').value), toTs($('#pt').value));
@@ -619,6 +628,29 @@ routes.dryer = async () => {
   timers.push(setInterval(draw, 5000));
   timers.push(setInterval(drawTrends, 60000));
 };
+
+/* COSMEC: one bar per count of a PLC production counter (a kiln-car stack unloaded, a pack-gripper cycle) = time since the
+   previous count; colour = position in the car (stack 1, 2, 3), very long bars (stops, breaks) are cut at 3 × the median */
+async function cycleCards(t0, t1, keys) {
+  let out = '';
+  for (const key of keys) {
+    const d = await api(`/api/production/cycles?key=${key}&from=${t0}&to=${t1}`);
+    const it = d.items.filter(x => x.cycle_s);
+    if (!it.length) { out += `<div class="card" style="margin-top:14px"><h2>${esc(d.label)}</h2><div class="empty">No counts in this period</div></div>`; continue; }
+    const med = d.median_s || 0, cap = med ? med * 3 : Math.max(...it.map(x => x.cycle_s));
+    const W = Math.max(600, it.length * 14), H = 200, bw = Math.max(4, Math.min(28, W / it.length - 3));
+    const col = p => ({1: '#2457c5', 2: '#1b9e77', 3: '#e08a00'}[p] || '#6b7385');
+    const bars = it.map((x, i) => { const v = Math.min(x.cycle_s, cap), h = v / cap * (H - 30), xx = i * (W / it.length) + 2;
+      return `<rect x="${xx}" y="${H - 20 - h}" width="${bw}" height="${h}" fill="${col(x.pos)}" ${x.cycle_s > cap ? 'opacity="0.45"' : ''}><title>${fmtT(x.ts)} – ${fmtDur(x.cycle_s)}${x.pos ? ` – stack ${x.pos}/${d.per}` : ''}${x.cycle_s > cap ? ' (includes a stop)' : ''}</title></rect>` +
+        (i % Math.ceil(it.length / 12) === 0 ? `<text x="${xx}" y="${H - 5}" font-size="10" fill="#6b7385">${new Date(x.ts * 1000).toTimeString().slice(0, 5)}</text>` : ''); }).join('');
+    const my = H - 20 - med / cap * (H - 30);
+    out += `<div class="card" style="margin-top:14px"><h2>${esc(d.label)}</h2>
+      <div class="small muted">Each bar = time since the previous count (median <b>${fmtDur(med)}</b>, ${it.length} counts)${d.per ? ' · colour = stack 1, 2, 3 of the car' : ''} · faded bars include a stop and are cut</div>
+      ${d.per ? `<div class="legend"><span><i style="background:#2457c5"></i>stack 1</span><span><i style="background:#1b9e77"></i>stack 2</span><span><i style="background:#e08a00"></i>stack 3 (car finished)</span></div>` : ''}
+      <div style="overflow-x:auto"><svg width="${W}" height="${H}">${bars}<line x1="0" x2="${W}" y1="${my}" y2="${my}" stroke="#d93636" stroke-dasharray="5,4"/></svg></div></div>`;
+  }
+  return out;
+}
 
 routes.insights = async () => {
   $('#view').innerHTML = `<h1>Insights <span class="muted small">what the logged data says about this machine</span></h1>
