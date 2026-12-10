@@ -86,3 +86,18 @@ def test_stack_cycle_times_from_the_api(tmp_path):
     j = create_app(ctx).test_client().get(f'/api/production/cycles?key=car_stacks&from={T0 - 1}&to={t + 1}').get_json()
     assert [round(x['cycle_s']) for x in j['items'][1:]] == [270, 270]
     assert [x['pos'] for x in j['items']] == [1, 2, 3]
+
+
+def test_pieces_in_out_and_lost(tmp_path):
+    from core import report as R
+    e = eng(tmp_path)
+    e.cfg['pieces'] = {'per_stack': 1080, 'per_pack': 152}
+    s = Snap(T0)
+    t = feed(e, s, T0, code=70, packs=0)
+    for code in (71, 72, 80):                         # 3 stacks = 1 car = 3240 pieces in
+        t = feed(e, s, t, code=code)
+    t = feed(e, s, t, packs=20)                       # 20 packs = 3040 pieces out
+    e.hist.flush()
+    pc = R.compute(e, T0 - 1, t + 1)['pieces']
+    assert (pc['in'], pc['out'], pc['lost']) == (3240, 3040, 200)
+    assert pc['lost_pct'] == 6.2

@@ -589,6 +589,12 @@ m_max = 1300                   # ALL.nnn alarm bits live in MB1200..MB1291
 [machines.limits]
 stall_min = 15
 
+[machines.pieces]
+# Pieces lost between the kiln-car unloading and the packing (Production page, shift report):
+# lost = stacks emptied × per_stack − packs made × per_pack. One car = 3 stacks = 3240 pieces.
+per_stack = 1080
+per_pack = 152
+
 [machines.production]
 # independent checks of the PLC counters (BrickMon counts these bits itself and compares, see the Production page)
 [[machines.production.check_counters]]

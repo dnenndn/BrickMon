@@ -47,6 +47,22 @@ def thirds(pcs, tot):
     return out
 
 
+def pieces(cfg, tot):
+    """COSMEC: pieces taken from the kiln cars (stacks × pieces per stack) against pieces leaving in packs (packs ×
+    pieces per pack); the difference is what was lost (broken, rejected) – plus or minus what is still on the line
+    between the unloading and the packing at the start and end of the period."""
+    if not cfg:
+        return None
+    n_st = tot.get(cfg.get('stacks_key', 'car_stacks'), 0) or 0
+    n_pk = tot.get(cfg.get('packs_key', 'packs'), 0) or 0
+    pin = int(n_st * int(cfg.get('per_stack', 1080)))
+    pout = int(n_pk * int(cfg.get('per_pack', 152)))
+    lost = pin - pout
+    return {'in': pin, 'out': pout, 'lost': lost, 'lost_pct': round(100 * lost / pin, 1) if pin else None,
+            'stacks': n_st, 'packs': n_pk, 'per_stack': int(cfg.get('per_stack', 1080)),
+            'per_pack': int(cfg.get('per_pack', 152)), 'per_car': int(cfg.get('per_stack', 1080)) * 3}
+
+
 def compute(engine, start, end, breakdowns=True):
     hist = engine.hist
     M = engine.M
@@ -74,6 +90,7 @@ def compute(engine, start, end, breakdowns=True):
                            if not c.get('hidden') and not c.get('compare')]
     res['thirds'] = thirds(pcs, tot)
     res['cycle_charts'] = [c['key'] for c in pcs if c.get('cycle_chart')]
+    res['pieces'] = pieces(engine.cfg.get('pieces'), tot)
     checks = {}
     for c in pcs:            # independent checks: bits counted by BrickMon against the PLC counter
         if not c.get('compare'):
@@ -409,6 +426,10 @@ th{background:#f5f7fb;font-weight:600}.kpis{display:flex;gap:10px;flex-wrap:wrap
     kp += [('Kiln wagons (finished pillars ÷ 3)', ws['text'], f'{ws["detail"]} · {ws["pillars"]} pillars') if ws and c['key'] == 'wagons'
            else (c['label'], th[c['key']]['text'], f'{th[c["key"]]["parts"]} stacks') if c['key'] in th
            else (c['label'], P.get(c['key'], 0)) for c in cdefs]
+    pz = res.get('pieces')
+    if pz:
+        kp += [('Pieces lost', f'{pz["lost"]} ({pz["lost_pct"] if pz["lost_pct"] is not None else "–"} %)',
+                f'{pz["in"]} in − {pz["out"]} packed')]
     kp += [('Avg availability', f'{sum(av) / len(av):.0f} %' if av else '–'),
            ('Alarms (critical)', f'{res["alarm_total"]} ({res["alarm_critical"]})')]
     if res.get('energy_kwh') is not None:
@@ -661,6 +682,11 @@ def render_text(res, title):
              ' | '.join(f'{_wlabel(res, c)} {_wtxt(res, c) or P.get(c["key"], 0)}' for c in cdefs),
              'Availability: ' + ', '.join(f'G{g["n"]} {g["availability"]}%' for g in res['groups'] if g['states']),
              f'Alarms: {res["alarm_total"]} (critical {res["alarm_critical"]})']
+    pz = res.get('pieces')
+    if pz:
+        lines.append(f'Pieces: {pz["in"]} unloaded ({pz["stacks"]} stacks × {pz["per_stack"]}) − {pz["out"]} packed '
+                     f'({pz["packs"]} packs × {pz["per_pack"]}) = {pz["lost"]} lost'
+                     + (f' ({pz["lost_pct"]} %)' if pz['lost_pct'] is not None else ''))
     kl = res.get('kiln')
     if kl:
         lines.append(f'Kiln: {kl["wagons"]} cars in, {kl.get("wagons_out", 0)} out, {kl["late_pushes"]} late pushes, gas {kl["gas_m3"]} m³'

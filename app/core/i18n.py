@@ -1,7 +1,7 @@
 """Language of the app. The program is written in English; texts are translated at the output (web page, reports,
 Telegram) from app/i18n/<lang>.json:
 
-    {"exact":     {"Pillars finished": "Piliers terminés", ...},
+    {"exact":     {"Pillars finished": "Piles terminées", ...},
      "templates": {"Pushed with {}/{} layers": "Poussé avec {}/{} couches", ...}}
 
 In a template every {} matches any text (that text is translated too, when it is known); the French side uses {} in
