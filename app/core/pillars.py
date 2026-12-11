@@ -40,7 +40,7 @@ class PillarTracker:
         pc = eng.cfg.get('pillars', {})
         self.P.update({k: v for k, v in pc.items() if k in ('layers', 'target', 'done', 'per_unit', 'default_target',
                                                              'expected_layers', 'notify', 'severity', 'enabled',
-                                                             'near_missing')})
+                                                             'near_missing', 'wagon_sensors')})
         self.recipe_warned = None
         self.enabled = bool(self.P.get('layers')) and self.P.get('enabled', True)
         if not self.enabled:
@@ -69,6 +69,8 @@ class PillarTracker:
         self.wlast = st.get('wagon_last')                   # B3: last PLC code seen, to notice the daily reset to 0
         # B3: a pair closed by the counter drop whose end-of-cycle bit has not come yet (kept across restarts)
         self.pending_eoc = st.get('pending_eoc')
+        from core.wagon_sensor import WagonSensor
+        self.ws = WagonSensor(self)   # car sensor study / automatic position (read-only)
         self.last_L = None            # first reading after a start is taken as reference
         self.last_done = None
         self.last_save = 0
@@ -249,6 +251,7 @@ class PillarTracker:
         if not self.enabled:
             return
         self._track_wagon_code(snap)
+        self.ws.update(snap)
         now = snap.ts
         L = snap.get(self.P['layers'])
         if L is None:
@@ -313,6 +316,8 @@ class PillarTracker:
                 self._close('complete', now)      # no finish signal: full = finished
             self._save(force=True)
         # finished / pushed (rising edge) – after the layer update of this poll, before a counter reset
+        if done is not None and done and not self.last_done:
+            self.ws.pushed(snap)
         if done is not None and done and not self.last_done and self.cur is not None:
             c = self.cur
             late = self.pending_eoc

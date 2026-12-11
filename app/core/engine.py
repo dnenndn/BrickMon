@@ -166,6 +166,11 @@ class Engine:
         prof += [c.get('addr') for c in (self.M.get('production') or {}).get('counters', [])]
         prof += [(c.get(k) or {}).get('addr') for c in self.M.get('cylinders', []) for k in ('Q_UP', 'Q_DN', 'I_UP', 'I_DN')]
         prof += list((self.M.get('cycle_counters') or {}).values())
+        # car sensors watched by the wagon sensor study (B2 / B3 Déchargeur)
+        wsc = self.cfg.get('wagon_sensor') or {}
+        prof += [w.get('addr') for w in (self.M.get('pillars') or {}).get('wagon_sensors', [])]
+        prof += [w.get('addr') if isinstance(w, dict) else w for w in wsc.get('watch', [])]
+        prof += [(wsc.get('auto') or {}).get('addr')]
         for ad in prof:
             a = A.parse(ad) if isinstance(ad, str) else None
             if a and a.area in ('I', 'Q') and a.byte < 16384:

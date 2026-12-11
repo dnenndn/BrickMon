@@ -395,7 +395,9 @@ def main():
                     # position on the wagon: units digit of DB190.Attuale_giorno = pillars already on the wagon in progress
                     'wagon_code': {'addr': 'DB190.DBW30', 'base': 10, 'per_wagon': 3},
                     # B12 pillar = 10 layers (site); DB41 RIC.NR_MAX_STRATI start value is 10 as well
-                    'default_target': 10, 'expected_layers': 10},
+                    'default_target': 10, 'expected_layers': 10,
+                    # car sensors for the wagon sensor study (core/wagon_sensor.py)
+                    'wagon_sensors': [{'addr': 'I5.0', 'name': 'car present at end of line (FB50 KPRES_FINE_LINEA, NC)'}, {'addr': 'I6.4', 'name': 'pusher condition, probably car in place (FC51)'}, {'addr': 'I4.4', 'name': 'car present at start of line (FB50 KPRES_INIZIO_LINEA)'}, {'addr': 'I4.7', 'name': 'car approaching end of line (FB50 KAVVIC_FINE_LINEA)'}, {'addr': 'I4.0', 'name': '5KIND_FUNE – rope tug back end'}, {'addr': 'I4.1', 'name': '5KAVP_FUNE – rope tug forward slow'}, {'addr': 'I4.2', 'name': '5KAV_FUNE – rope tug forward end'}, {'addr': 'Q3.1', 'name': '5LAV_FUNE – rope tug forward command'}, {'addr': 'Q3.2', 'name': '5LIND_FUNE – rope tug back command'}]},
         'clock': {'plc_dt': 'RD_SYS_T (FB201 Time Tp-Plc → DB201)'},
         'clock_bytes': [0],
         'log_dbs': ['190', '193', '900'],

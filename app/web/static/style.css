@@ -40,7 +40,7 @@ tr:hover td{background:#f8faff}td.num,th.num{text-align:right}
 .sev{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
 .sev-critical{background:var(--fault)}.sev-warning{background:var(--manual)}.sev-info{background:var(--start)}
 .badge{display:inline-block;padding:1px 7px;border-radius:9px;font-size:11px;background:#eef1f7;color:#445}
-.badge.red{background:#fde3e3;color:#a11}.badge.green{background:#dff5e8;color:#0d6b3a}.badge.amber{background:#fff0d0;color:#8a5a00}
+.badge.red{background:#fde3e3;color:#a11}.badge.green{background:#dff5e8;color:#0d6b3a}.badge.amber{background:#fff0d0;color:#8a5a00}.badge.grey{background:#eceff3;color:#556}
 .toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
 .tabs{display:flex;gap:4px;margin-bottom:12px;border-bottom:1px solid var(--line)}
 .tabs a{padding:8px 12px;text-decoration:none;color:var(--muted);border-bottom:2px solid transparent;cursor:pointer}

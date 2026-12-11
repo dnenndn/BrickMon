@@ -6643,7 +6643,25 @@
    "per_wagon": 3
   },
   "default_target": 10,
-  "expected_layers": 10
+  "expected_layers": 10,
+  "wagon_sensors": [
+   {
+    "addr": "I1.6",
+    "name": "Ft_emptyWagon – empty wagon photocell"
+   },
+   {
+    "addr": "I1.7",
+    "name": "wagon_IN_Position – wagon under setting machine"
+   },
+   {
+    "addr": "I1.5",
+    "name": "hydraulic_stop_frw – wagon pusher forward end"
+   },
+   {
+    "addr": "I1.4",
+    "name": "stop backward hydraulic – wagon pusher back end"
+   }
+  ]
  },
  "timers": [
   {

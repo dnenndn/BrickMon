@@ -544,6 +544,14 @@ def create_app(ctx):
             return jsonify({'error': str(e)}), 400
         return jsonify({'ok': True, 'current': eng.pillars.current()})
 
+    @app.route('/api/pillars/wagon-sensor')
+    def pillar_wagon_sensor():
+        if not getattr(eng, 'pillars', None) or not eng.pillars.enabled:
+            return jsonify({'enabled': False})
+        t1 = tsarg('to', time.time())
+        t0 = tsarg('from', t1 - 2 * 86400)
+        return jsonify(eng.pillars.ws.study(t0, t1))
+
     @app.route('/api/movements/confirm', methods=['POST'])
     def movement_confirm():
         if not need('engineer'):

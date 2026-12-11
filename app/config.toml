@@ -345,6 +345,12 @@ kind = "edge"
 addr = "I1.5"
 
 
+
+[machines.wagon_sensor]
+# Car sensor study: BrickMon records the car sensors at every push (Production page, "Car sensor study").
+# When one shows "Marks the car change", uncomment auto with its address and edge:
+# auto = { addr = "I1.7", edge = "rise", slot = 1 }   # after this edge the next pile is pile 1
+
 [[machines]]
 id = "B2_MOUL"
 group = "B2"
@@ -419,6 +425,13 @@ addr = "I6.0"
 
 [machines.limits]
 stall_min = 15
+
+
+[machines.wagon_sensor]
+# Car sensor study: BrickMon records the car sensors at every push (Production page, "Car sensor study").
+# When one shows "Marks the car change", uncomment auto with its address and edge:
+# auto = { addr = "I5.0", edge = "rise", slot = 1 }   # after this edge the next pile is pile 1
+# correct = true inside auto also corrects the position read from the PLC (default: warning only)
 
 [[machines]]
 id = "FOUR1"

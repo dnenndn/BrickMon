@@ -364,8 +364,9 @@ routes.production = async () => {
       <div class="small muted">BrickMon counts these signals itself and compares them with the PLC production counters. A difference means the PLC missed or added counts (or a cycle was aborted).</div>
       <table><tr><th>Signal counted by BrickMon</th><th class="num">BrickMon</th><th class="num">PLC</th><th class="num">Difference</th><th></th></tr>${r.checks.map(c =>
         `<tr><td>${c.labels.map(esc).join('<br>')}</td><td class="num">${c.brickmon}</td><td class="num">${c.plc}</td><td class="num">${c.diff > 0 ? '+' : ''}${c.diff}</td><td>${c.ok ? '<span class="badge green">OK</span>' : '<span class="badge red">check</span>'}</td></tr>`).join('')}</table></div>`;
-    $('#pbody').innerHTML = h + '<div id="pcycles"></div><div id="pillars"></div>';
+    $('#pbody').innerHTML = h + '<div id="pcycles"></div><div id="pillars"></div><div id="wsens"></div>';
     try { $('#pillars').innerHTML = await pillarCard(t0, t1); } catch (e) { $('#pillars').innerHTML = ''; }
+    try { $('#wsens').innerHTML = await wagonSensorCard(); } catch (e) { $('#wsens').innerHTML = ''; }
     try { $('#pcycles').innerHTML = await cycleCards(t0, t1, r.cycle_charts || []); } catch (e) { $('#pcycles').innerHTML = ''; }
   };
   document.querySelectorAll('[data-r]').forEach(b => b.onclick = () => load(...ranges[b.dataset.r]()));
@@ -473,6 +474,22 @@ function pillarChart(d, t0, t1) {
   });
   g += `<line x1="${L}" x2="${W - R}" y1="${y(0)}" y2="${y(0)}" stroke="#6a7386"/><text x="${(W + L) / 2}" y="${H - 8}" text-anchor="middle" font-size="11" fill="#6a7386">each bar = one ${esc(d.unit)}, in order (label = time it was finished)</text>`;
   return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-height:340px">${g}</svg>`;
+}
+const WSV = {candidate: ['green', 'Marks the car change'], 'not once per car': ['amber', 'Not once per car'],
+  'not enough data': ['grey', 'Not enough data yet'], 'no change': ['grey', 'No change seen']};
+async function wagonSensorCard() {
+  const d = await api('/api/pillars/wagon-sensor');
+  if (!d || d.enabled === false || !(d.signals || []).length) return '';
+  const ed = (e, k) => { const x = e[k]; if (!x || !x.n) return '<span class="muted">–</span>';
+    const pos = Object.entries(x.at_position || {}).sort((a, b) => b[1] - a[1]).map(([p, n]) => `pile ${p} ×${n}`).join(', ');
+    return `<span>${x.n} edges${x.every_piles != null ? ` · every ${x.every_piles} piles (${x.match_pct} % match)` : ''}</span>${pos ? `<br><span class="muted small">position when it came: ${pos}</span>` : ''}`; };
+  const auto = d.auto ? `Automatic position ON: sensor ${esc(d.auto.addr)} (${d.auto.edge === 'fall' ? 'falling edge' : 'rising edge'}) → pile ${d.auto.slot || 1}${d.auto.correct ? ' – PLC offset corrected' : ''}`
+    : 'Automatic position OFF – recording only. When one sensor shows "Marks the car change", set it in config.toml ([machines.wagon_sensor] auto).';
+  return `<div class="card" style="margin-top:14px"><h2>Car sensor study <span class="muted small">last 2 days · ${d.pushes} pushes · ${d.piles} piles · car = ${d.per_wagon} piles</span></h2>
+    <div class="small muted">BrickMon records these car sensors at every push and counts how many piles go by between two changes. The one whose edge comes every ${d.per_wagon} piles marks the car change.</div>
+    <div class="small" style="margin:6px 0">${auto}</div>
+    <table><tr><th>Sensor</th><th class="num">Changes</th><th>Rising edge (0 → 1)</th><th>Falling edge (1 → 0)</th><th>Verdict</th></tr>${d.signals.map(x =>
+      `<tr><td><span class="mono notr">${esc(x.addr)}</span> <span class="small">${esc(x.name || '')}</span></td><td class="num">${x.changes}</td><td class="small">${ed(x.edges, 'rise')}</td><td class="small">${ed(x.edges, 'fall')}</td><td><span class="badge ${WSV[x.verdict][0]}">${WSV[x.verdict][1]}</span>${x.verdict === 'candidate' ? ` <span class="small muted">(${x.best_edge === 'rise' ? 'rising' : 'falling'} edge)</span>` : ''}</td></tr>`).join('')}</table></div>`;
 }
 async function pillarCard(t0, t1) {
   const d = await api(`/api/pillars?from=${t0}&to=${t1}`);
