@@ -878,7 +878,22 @@
   "Piles counted": "Piles comptées",
   "Position after": "Position après",
   "5KAV_SPINTORE – pile pusher forward end": "5KAV_SPINTORE – fin de course avant du pousseur de piles",
-  "5KIND_SPINTORE – pile pusher back end": "5KIND_SPINTORE – fin de course arrière du pousseur de piles"
+  "5KIND_SPINTORE – pile pusher back end": "5KIND_SPINTORE – fin de course arrière du pousseur de piles",
+  "WAGON IN LINE 6 – from the kiln movement PLC (MPI)": "WAGON EN LIGNE 6 – de l’automate de mouvement four (MPI)",
+  "radio command karelino line 6 – from the kiln movement PLC (MPI)": "radiocommande karelino ligne 6 – de l’automate de mouvement four (MPI)",
+  "kiln movement ready 1 – pusher permission (MPI)": "mouvement four prêt 1 – autorisation pousseur (MPI)",
+  "kiln movement ready 2 – pusher permission (MPI)": "mouvement four prêt 2 – autorisation pousseur (MPI)",
+  "karelino L6 forward, manual – to the kiln movement PLC": "karelino L6 avant, manuel – vers l’automate de mouvement four",
+  "karelino L6 back, manual – to the kiln movement PLC": "karelino L6 arrière, manuel – vers l’automate de mouvement four",
+  "OP button karelino L6 → to robot": "bouton pupitre karelino L6 → vers robot",
+  "OP button karelino L6 → away from robot": "bouton pupitre karelino L6 → loin du robot",
+  "push button karelino L6 forward": "bouton poussoir karelino L6 avant",
+  "push button karelino L6 back": "bouton poussoir karelino L6 arrière",
+  "karelino L7 forward, manual": "karelino L7 avant, manuel",
+  "karelino L7 back, manual": "karelino L7 arrière, manuel",
+  "wagonPositionVisBut – wagon in position (OP lamp)": "wagonPositionVisBut – wagon en position (voyant pupitre)",
+  "unknown bit from the kiln movement PLC (MPI)": "bit inconnu de l’automate de mouvement four (MPI)",
+  "unknown bit of the kiln movement link (MPI)": "bit inconnu de la liaison mouvement four (MPI)"
  },
  "templates": {
   "(90 % within {} s)": "(90 % en moins de {} s)",
@@ -1335,7 +1350,8 @@
   "{} full": "{} complètes",
   "{} partial": "{} partielles",
   "usual forward time {} s": "temps d’avance habituel {} s",
-  "One stroke = the pusher leaves the back end switch {} and comes back; full = it reached the front end switch {}. Look for something that comes back every 3 piles: a partial stroke, a longer forward time.": "Une course = le pousseur quitte la fin de course arrière {} et revient ; complète = il a atteint la fin de course avant {}. Cherchez ce qui revient toutes les 3 piles : une course partielle, un temps d’avance plus long."
+  "One stroke = the pusher leaves the back end switch {} and comes back; full = it reached the front end switch {}. Look for something that comes back every 3 piles: a partial stroke, a longer forward time.": "Une course = le pousseur quitte la fin de course arrière {} et revient ; complète = il a atteint la fin de course avant {}. Cherchez ce qui revient toutes les 3 piles : une course partielle, un temps d’avance plus long.",
+  "{} other bits of the kiln movement link also watched: no change seen (shown here as soon as one changes).": "{} autres bits de la liaison avec l’automate de mouvement four aussi surveillés : aucun changement vu (affichés ici dès qu’un change)."
  },
  "words": {
   "long bench": "banc long",

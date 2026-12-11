@@ -213,7 +213,8 @@ class WagonSensor:
         for w in self.watch:
             a = w['addr']
             ch = [r for r in rows if r[1] == 'chg' and r[2] == a]
-            sig = {'addr': a, 'name': w.get('name', ''), 'changes': len(ch), 'now': self.last.get(a), 'edges': {}}
+            sig = {'addr': a, 'name': w.get('name', ''), 'changes': len(ch), 'now': self.last.get(a), 'edges': {},
+                   'optional': bool(w.get('optional'))}
             for edge, val in (('rise', 1), ('fall', 0)):
                 sig['edges'][edge] = self._gaps([(r[4], r[5]) for r in ch if r[3] == val], pw, out['per_unit'])
             out['signals'].append(self._verdict(sig, pw))

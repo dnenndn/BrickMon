@@ -219,3 +219,17 @@ def test_study_shows_current_state(tmp_path):
     r = e.pillars.ws.study(T0, f.t + 1)
     s = {x['addr']: x for x in r['signals']}
     assert s['I1.6']['now'] == 1 and s['I1.7']['now'] == 0
+
+
+def test_b2_watches_the_kiln_movement_link(tmp_path):
+    """M204.4 'WAGON IN LINE 6' comes from the kiln movement PLC by MPI global data (MW204); MB200-203 unknown bits."""
+    e = b2(tmp_path)
+    w = {x['addr']: x for x in e.pillars.ws.watch}
+    for a in ('M204.4', 'M204.3', 'M207.1', 'M207.2', 'M96.2', 'M96.3', 'I22.1', 'I22.2'):
+        assert a in w and not w[a].get('optional')
+    assert w['M200.0'].get('optional') and w['M203.7'].get('optional')
+    assert 'M204.0' not in w                  # life bit, toggles every PLC scan
+    f = Feeder(e, B2L, B2T, B2D)
+    f.poll(0)
+    s = {x['addr']: x for x in e.pillars.ws.study(T0, f.t + 1)['signals']}
+    assert s['M200.0']['optional'] is True
