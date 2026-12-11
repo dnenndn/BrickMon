@@ -859,7 +859,11 @@
   "5KAVP_FUNE – rope tug forward slow": "5KAVP_FUNE – ralentissement avant du tracteur à câble",
   "5KAV_FUNE – rope tug forward end": "5KAV_FUNE – fin de course avant du tracteur à câble",
   "5LAV_FUNE – rope tug forward command": "5LAV_FUNE – commande avant du tracteur à câble",
-  "5LIND_FUNE – rope tug back command": "5LIND_FUNE – commande arrière du tracteur à câble"
+  "5LIND_FUNE – rope tug back command": "5LIND_FUNE – commande arrière du tracteur à câble",
+  "Per burner: measured temperature (solid) and setpoint (dashed). Recorded since this version was installed": "Par brûleur : température mesurée (trait plein) et consigne (pointillés). Enregistré depuis l’installation de cette version",
+  "Measured": "Mesure",
+  "Measured °C": "Mesure °C",
+  "Setpoint °C": "Consigne °C"
  },
  "templates": {
   "(90 % within {} s)": "(90 % en moins de {} s)",
@@ -1311,7 +1315,8 @@
   "Automatic position ON: sensor {} (rising edge) → pile {} – PLC offset corrected": "Position automatique activée : capteur {} (front montant) → pile {} – décalage de l’automate corrigé",
   "Automatic position ON: sensor {} (falling edge) → pile {} – PLC offset corrected": "Position automatique activée : capteur {} (front descendant) → pile {} – décalage de l’automate corrigé",
   "Wagon position: the PLC says pile {} but the car sensor {} says a new car (pile {})": "Position wagon : l’automate indique la pile {} mais le capteur wagon {} indique un nouveau wagon (pile {})",
-  "Wagon position: the PLC says pile {} but the car sensor {} says a new car (pile {}) – corrected": "Position wagon : l’automate indique la pile {} mais le capteur wagon {} indique un nouveau wagon (pile {}) – corrigée"
+  "Wagon position: the PLC says pile {} but the car sensor {} says a new car (pile {}) – corrected": "Position wagon : l’automate indique la pile {} mais le capteur wagon {} indique un nouveau wagon (pile {}) – corrigée",
+  "Burner {}": "Brûleur {}"
  },
  "words": {
   "long bench": "banc long",

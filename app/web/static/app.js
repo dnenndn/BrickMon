@@ -596,7 +596,7 @@ routes.dryer = async () => {
     <div class="card" style="margin-top:14px"><h2>Burners (air veins)</h2><div class="tbl-wrap" id="dvein"></div></div>
     <div class="card" style="margin-top:14px"><h2>Burner temperature and setpoint
       <select id="dvp" class="small" style="margin-left:10px"><option value="8">8 h</option><option value="24" selected>24 h</option><option value="72">3 days</option><option value="168">7 days</option></select></h2>
-      <div class="small muted">Per air vein: control temperature (solid) and its setpoint (dashed), duct temperature (solid) and its setpoint (dashed). Recorded since this version was installed.</div>
+      <div class="small muted">Per burner: measured temperature (solid) and setpoint (dashed). Recorded since this version was installed.</div>
       <div class="grid g3" id="dvtrend" style="margin-top:8px"></div></div>
     <div class="grid g2" style="margin-top:14px"><div class="card"><h2>Fans</h2><div class="tbl-wrap" id="dfan"></div></div>
     <div class="card"><h2>Probes</h2><div class="tbl-wrap" id="dprobe"></div></div></div>`;
@@ -631,15 +631,19 @@ routes.dryer = async () => {
     const hrs = +($('#dvp')?.value || 24), t1 = Date.now() / 1000, t0 = t1 - hrs * 3600;
     const box = $('#dvtrend');
     if (!box) return;
-    if (!box.children.length) box.innerHTML = d.veins.map(v => `<div><div class="small"><b>${esc(v.label)}</b></div><div id="dvt_${v.key}"></div></div>`).join('');
+    if (!box.children.length) box.innerHTML = d.veins.map((v, i) => `<div><div class="small"><b>Burner ${i + 1}</b></div>
+      <div class="small muted"><span>Setpoint</span> <span class="mono notr">${esc(v.ctrl_sp_addr || '')}</span> <b class="notr" id="dvsp_${v.key}"></b>
+      · <span>Measured</span> <span class="mono notr">${esc(v.ctrl_pv_addr || '')}</span> <b class="notr" id="dvpv_${v.key}"></b></div><div id="dvt_${v.key}"></div></div>`).join('');
     for (const v of d.veins) {
-      const tags = ['ctrl', 'ctrl_sp', 'duct', 'duct_sp'].map(x => `${v.key}.${x}`);
+      const sp = $(`#dvsp_${v.key}`), pv = $(`#dvpv_${v.key}`);
+      if (sp) sp.textContent = v.ctrl_sp != null ? `${v.ctrl_sp} °C` : '–';
+      if (pv) pv.textContent = v.ctrl_pv != null ? `${v.ctrl_pv} °C` : '–';
+      const tags = ['ctrl', 'ctrl_sp'].map(x => `${v.key}.${x}`);
       const r = await api(`/api/trend?tags=${tags.join(',')}&from=${t0}&to=${t1}`);
       const el = $(`#dvt_${v.key}`);
       if (!el) return;
       const ser = [
-        {name: 'Control °C', pts: r[tags[0]] || [], color: '#d93636'}, {name: 'Control SP', pts: r[tags[1]] || [], color: '#d93636', dash: [6, 4]},
-        {name: 'Duct °C', pts: r[tags[2]] || [], color: '#2457c5'}, {name: 'Duct SP', pts: r[tags[3]] || [], color: '#2457c5', dash: [6, 4]}];
+        {name: 'Measured °C', pts: r[tags[0]] || [], color: '#d93636'}, {name: 'Setpoint °C', pts: r[tags[1]] || [], color: '#2457c5', dash: [6, 4]}];
       if (!ser.some(x => x.pts.length)) { el.innerHTML = '<div class="empty small">No data recorded yet for this period.</div>'; continue; }
       plotSeries(el, ser, Math.max(320, el.clientWidth || 420), 230);
     }

@@ -120,6 +120,7 @@ class DryerTracker:
                           'gas_close': g(v.get('gas_close')), 'duct_mode': g(v.get('duct_mode')),
                           'pos': self._val(snap, v.get('pos')), 'sp': g(v.get('sp')),
                           'ctrl_pv': g(v.get('ctrl_pv')), 'ctrl_sp': g(v.get('ctrl_sp')),
+                          'ctrl_pv_addr': v.get('ctrl_pv'), 'ctrl_sp_addr': v.get('ctrl_sp'),
                           'duct_pv': g(v.get('duct_pv')), 'duct_sp': g(v.get('duct_sp')), 'duct_alarm': g(v.get('duct_alarm')),
                           'blocks': g(v.get('blocks')),
                           'alarms': [n for n, ad in (v.get('alarms') or {}).items() if g(ad)],
