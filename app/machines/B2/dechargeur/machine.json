@@ -6661,7 +6661,11 @@
     "addr": "I1.4",
     "name": "stop backward hydraulic – wagon pusher back end"
    }
-  ]
+  ],
+  "wagon_stroke": {
+   "back": "I1.4",
+   "front": "I1.5"
+  }
  },
  "timers": [
   {

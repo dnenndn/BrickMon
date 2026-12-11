@@ -488,8 +488,17 @@ async function wagonSensorCard() {
   return `<div class="card" style="margin-top:14px"><h2>Car sensor study <span class="muted small">last 2 days · ${d.pushes} pushes · ${d.piles} piles · car = ${d.per_wagon} piles</span></h2>
     <div class="small muted">BrickMon records these car sensors at every push and counts how many piles go by between two changes. The one whose edge comes every ${d.per_wagon} piles marks the car change.</div>
     <div class="small" style="margin:6px 0">${auto}</div>
-    <table><tr><th>Sensor</th><th class="num">Changes</th><th>Rising edge (0 → 1)</th><th>Falling edge (1 → 0)</th><th>Verdict</th></tr>${d.signals.map(x =>
-      `<tr><td><span class="mono notr">${esc(x.addr)}</span> <span class="small">${esc(x.name || '')}</span></td><td class="num">${x.changes}</td><td class="small">${ed(x.edges, 'rise')}</td><td class="small">${ed(x.edges, 'fall')}</td><td><span class="badge ${WSV[x.verdict][0]}">${WSV[x.verdict][1]}</span>${x.verdict === 'candidate' ? ` <span class="small muted">(${x.best_edge === 'rise' ? 'rising' : 'falling'} edge)</span>` : ''}</td></tr>`).join('')}</table></div>`;
+    <table><tr><th>Sensor</th><th class="num">Now</th><th class="num">Changes</th><th>Rising edge (0 → 1)</th><th>Falling edge (1 → 0)</th><th>Verdict</th></tr>${d.signals.map(x =>
+      `<tr><td>${x.virtual ? `<b>${esc(x.addr)}</b>` : `<span class="mono notr">${esc(x.addr)}</span>`} <span class="small">${esc(x.name || '')}</span></td><td class="num">${x.now == null ? '<span class="muted">–</span>' : `<span class="badge ${x.now ? 'green' : ''}">${x.now}</span>`}</td><td class="num">${x.changes}</td><td class="small">${ed(x.edges, 'rise')}</td><td class="small">${ed(x.edges, 'fall')}</td><td><span class="badge ${WSV[x.verdict][0]}">${WSV[x.verdict][1]}</span>${x.verdict === 'candidate' && !x.virtual ? ` <span class="small muted">(${x.best_edge === 'rise' ? 'rising' : 'falling'} edge)</span>` : ''}</td></tr>`).join('')}</table>${strokeTable(d.strokes)}</div>`;
+}
+function strokeTable(st) {
+  if (!st || !(st.recent || []).length) return '';
+  const rows = st.recent.slice().reverse().map(x => `<tr${x.full ? '' : ' style="background:#fff6df"'}><td class="notr">${fmtT(x.ts)}</td><td>${x.full ? 'full' : '<b>partial</b>'}</td>
+    <td class="num">${x.fwd_s ?? '–'}${x.full && st.median_fwd_s && x.fwd_s > 1.3 * st.median_fwd_s ? ' <span class="badge amber">long</span>' : ''}</td><td class="num">${x.cycle_s ?? '–'}</td>
+    <td class="num">${x.piles}</td><td class="num">${x.pos != null ? x.pos + 1 : '–'}</td></tr>`).join('');
+  return `<h3 style="margin-top:14px">Pusher strokes <span class="muted small">${st.full} full · ${st.partial} partial · usual forward time ${st.median_fwd_s ?? '–'} s</span></h3>
+    <div class="small muted">One stroke = the pusher leaves the back end switch ${esc(st.back)} and comes back; full = it reached the front end switch ${esc(st.front)}. Look for something that comes back every 3 piles: a partial stroke, a longer forward time.</div>
+    <div class="tbl-wrap" style="max-height:340px;overflow:auto"><table><tr><th>Time</th><th>Stroke</th><th class="num">Forward s</th><th class="num">Cycle s</th><th class="num">Piles counted</th><th class="num">Position after</th></tr>${rows}</table></div>`;
 }
 async function pillarCard(t0, t1) {
   const d = await api(`/api/pillars?from=${t0}&to=${t1}`);

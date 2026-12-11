@@ -1100,7 +1100,7 @@ def main():
                     # Recipes B8 / B12 / H16 are stored in DB991 / DB992 / DB993 (loaded by the HMI).
                     'default_target': 10, 'expected_layers': 10,
                     # car sensors for the wagon sensor study (core/wagon_sensor.py)
-                    'wagon_sensors': [{'addr': 'I1.6', 'name': 'Ft_emptyWagon – empty wagon photocell'}, {'addr': 'I1.7', 'name': 'wagon_IN_Position – wagon under setting machine'}, {'addr': 'I1.5', 'name': 'hydraulic_stop_frw – wagon pusher forward end'}, {'addr': 'I1.4', 'name': 'stop backward hydraulic – wagon pusher back end'}]},
+                    'wagon_sensors': [{'addr': 'I1.6', 'name': 'Ft_emptyWagon – empty wagon photocell'}, {'addr': 'I1.7', 'name': 'wagon_IN_Position – wagon under setting machine'}, {'addr': 'I1.5', 'name': 'hydraulic_stop_frw – wagon pusher forward end'}, {'addr': 'I1.4', 'name': 'stop backward hydraulic – wagon pusher back end'}], 'wagon_stroke': {'back': 'I1.4', 'front': 'I1.5'}},
         'timers': timers,
         'network': {'profibus': dp_slaves, 'profibus_symbol_only': sym_only, 'profinet': pn_devs,
                     'profinet_replaced': pn_replaced, 'cpu_ip': m['hardware']['header'].get('cpu_ip'),

@@ -159,3 +159,63 @@ def test_b3_pairs_give_2_and_4_piles_between_cars_average_3(tmp_path):
     s = next(x for x in e.pillars.ws.study(T0, f.t + 1)['signals'] if x['addr'] == 'I5.0')
     assert abs(s['edges']['rise']['every_piles'] - 3) <= 0.2
     assert s['verdict'] == 'candidate'
+
+
+def _stroke(f, full=True, fwd_polls=1):
+    """Pusher leaves the back end (I1.4 off), reaches the front end (I1.5) if full, comes back."""
+    f.sensors['I1.4'] = 0
+    f.poll(0)
+    for _ in range(fwd_polls - 1):
+        f.poll(0)
+    if full:
+        f.sensors['I1.5'] = 1
+        f.poll(0, 1)                 # the push (M6.2) with the front end
+        f.sensors['I1.5'] = 0
+        f.poll(0)
+    f.sensors['I1.4'] = 1
+    f.poll(0)
+
+
+def test_partial_pusher_stroke_once_per_car_is_found(tmp_path):
+    e = b2(tmp_path)
+    f = Feeder(e, B2L, B2T, B2D)
+    f.sensors = {'I1.4': 1, 'I1.5': 0}
+    f.poll(0)
+    for n in range(1, 13):
+        for L in range(1, 11):
+            f.poll(L)
+        _stroke(f)
+        if n % 3 == 0:
+            _stroke(f, full=False)   # extra short stroke when the car changes
+    e.hist.flush()
+    r = e.pillars.ws.study(T0, f.t + 1)
+    st = r['strokes']
+    assert st['full'] == 12 and st['partial'] == 4
+    v = next(x for x in r['signals'] if x['addr'] == 'partial stroke')
+    assert v['verdict'] == 'candidate'
+    assert len(st['recent']) == 16 and st['recent'][-1]['full'] is False
+
+
+def test_long_pusher_stroke_once_per_car_is_found(tmp_path):
+    e = b2(tmp_path)
+    f = Feeder(e, B2L, B2T, B2D)
+    f.sensors = {'I1.4': 1, 'I1.5': 0}
+    f.poll(0)
+    for n in range(1, 13):
+        for L in range(1, 11):
+            f.poll(L)
+        _stroke(f, fwd_polls=3 if n % 3 == 1 else 1)   # first pile on a new car: longer stroke
+    e.hist.flush()
+    r = e.pillars.ws.study(T0, f.t + 1)
+    v = next(x for x in r['signals'] if x['addr'] == 'long stroke')
+    assert v['verdict'] == 'candidate'
+
+
+def test_study_shows_current_state(tmp_path):
+    e = b2(tmp_path)
+    f = Feeder(e, B2L, B2T, B2D)
+    f.sensors = {'I1.6': 1, 'I1.7': 0}
+    f.poll(0)
+    r = e.pillars.ws.study(T0, f.t + 1)
+    s = {x['addr']: x for x in r['signals']}
+    assert s['I1.6']['now'] == 1 and s['I1.7']['now'] == 0

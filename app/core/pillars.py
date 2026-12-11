@@ -40,7 +40,7 @@ class PillarTracker:
         pc = eng.cfg.get('pillars', {})
         self.P.update({k: v for k, v in pc.items() if k in ('layers', 'target', 'done', 'per_unit', 'default_target',
                                                              'expected_layers', 'notify', 'severity', 'enabled',
-                                                             'near_missing', 'wagon_sensors')})
+                                                             'near_missing', 'wagon_sensors', 'wagon_stroke')})
         self.recipe_warned = None
         self.enabled = bool(self.P.get('layers')) and self.P.get('enabled', True)
         if not self.enabled:

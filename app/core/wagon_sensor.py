@@ -39,6 +39,12 @@ class WagonSensor:
         for w in self.watch:
             if not w.get('name'):
                 w['name'] = self.eng.model.sym(w['addr']) if hasattr(self.eng, 'model') and self.eng.model else ''
+        # pusher stroke: back / front end switches – partial strokes and long strokes are studied as car markers
+        self.stroke = cfg.get('stroke') or tracker.P.get('wagon_stroke') or None
+        if self.stroke:
+            for k in ('back', 'front'):
+                if not any(w['addr'] == self.stroke[k] for w in self.watch):
+                    self.watch.append({'addr': self.stroke[k], 'name': ''})
         self.auto = cfg.get('auto') or None
         if self.auto and not any(w['addr'] == self.auto.get('addr') for w in self.watch):
             self.watch.append({'addr': self.auto['addr'], 'name': ''})
@@ -139,6 +145,55 @@ class WagonSensor:
                                'wagon sensor'))
 
     # ------------------------------------------------------------------ study
+    @staticmethod
+    def _gaps(ev, pw, pu):
+        """ev = [(piles counted so far, position) …] for one edge – piles between two edges and their statistics."""
+        piles = [p for p, _ in ev]
+        gaps = [b - a2 for a2, b in zip(piles, piles[1:]) if b - a2 > 0]   # no push in between = bounce, merged
+        pos = {}
+        for _, ps in ev:
+            if ps is not None:
+                pos[ps + 1] = pos.get(ps + 1, 0) + 1
+        # B3 pushes pairs: a car of 3 piles shows as 2 / 4 piles between edges – average 3
+        mode = round(sum(gaps) / len(gaps), 1) if gaps else None
+        match = round(100 * sum(1 for g in gaps if abs(g - pw) < pu) / len(gaps)) if gaps else None
+        return {'n': len(ev), 'every_piles': mode, 'match_pct': match, 'gaps': gaps[-30:], 'at_position': pos}
+
+    @staticmethod
+    def _verdict(sig, pw, has_change=None):
+        best = max(sig['edges'], key=lambda k: (sig['edges'][k]['match_pct'] or -1, sig['edges'][k]['n']))
+        b = sig['edges'][best]
+        sig['best_edge'] = best
+        if not (sig['changes'] if has_change is None else has_change):
+            sig['verdict'] = 'no change'
+        elif len(b['gaps']) < 3:
+            sig['verdict'] = 'not enough data'
+        elif abs(b['every_piles'] - pw) <= 0.3 and (b['match_pct'] or 0) >= 80:
+            sig['verdict'] = 'candidate'
+        else:
+            sig['verdict'] = 'not once per car'
+        return sig
+
+    def _strokes(self, rows):
+        """Pusher strokes from the back / front end switches: full (front end reached) or partial, forward time."""
+        back, front = self.stroke['back'], self.stroke['front']
+        out, cur = [], None
+        for ts, kind, addr, val, piles, pos, _ in rows:
+            if kind != 'chg':
+                continue
+            if addr == back and val == 0:
+                cur = {'ts': ts, 'full': False, 'fwd_s': None, 'piles': piles, 'pos': pos}
+            elif addr == front and val == 1 and cur is not None and not cur['full']:
+                cur['full'] = True
+                cur['fwd_s'] = round(ts - cur['ts'], 1)
+            elif addr == back and val == 1 and cur is not None:
+                cur['cycle_s'] = round(ts - cur['ts'], 1)
+                cur['piles'] = piles          # piles counted when the pusher is back (push included)
+                cur['pos'] = pos
+                out.append(cur)
+                cur = None
+        return out
+
     def study(self, t0, t1):
         pw = self.tr.per_wagon()
         out = {'per_wagon': pw, 'per_unit': int(self.tr.P.get('per_unit', 1)), 'auto': self.auto,
@@ -158,32 +213,24 @@ class WagonSensor:
         for w in self.watch:
             a = w['addr']
             ch = [r for r in rows if r[1] == 'chg' and r[2] == a]
-            sig = {'addr': a, 'name': w.get('name', ''), 'changes': len(ch), 'edges': {}}
+            sig = {'addr': a, 'name': w.get('name', ''), 'changes': len(ch), 'now': self.last.get(a), 'edges': {}}
             for edge, val in (('rise', 1), ('fall', 0)):
-                ed = [r for r in ch if r[3] == val]
-                # piles between two edges, edges without a push in between merged (sensor bounce)
-                piles = [r[4] for r in ed]
-                gaps = [b - a2 for a2, b in zip(piles, piles[1:]) if b - a2 > 0]
-                pos = {}
-                for r in ed:
-                    if r[5] is not None:
-                        pos[r[5] + 1] = pos.get(r[5] + 1, 0) + 1
-                # B3 pushes pairs: a car of 3 piles shows as 2 / 4 piles between edges – average 3
-                pu = out['per_unit']
-                mode = round(sum(gaps) / len(gaps), 1) if gaps else None
-                match = round(100 * sum(1 for g in gaps if abs(g - pw) < pu) / len(gaps)) if gaps else None
-                sig['edges'][edge] = {'n': len(ed), 'every_piles': mode, 'match_pct': match,
-                                      'gaps': gaps[-30:], 'at_position': pos}
-            best = max(sig['edges'], key=lambda k: (sig['edges'][k]['match_pct'] or -1, sig['edges'][k]['n']))
-            b = sig['edges'][best]
-            sig['best_edge'] = best
-            if not ch:
-                sig['verdict'] = 'no change'
-            elif len(b['gaps']) < 3:
-                sig['verdict'] = 'not enough data'
-            elif abs(b['every_piles'] - pw) <= 0.3 and (b['match_pct'] or 0) >= 80:
-                sig['verdict'] = 'candidate'
-            else:
-                sig['verdict'] = 'not once per car'
-            out['signals'].append(sig)
+                sig['edges'][edge] = self._gaps([(r[4], r[5]) for r in ch if r[3] == val], pw, out['per_unit'])
+            out['signals'].append(self._verdict(sig, pw))
+        if self.stroke:
+            st = self._strokes(rows)
+            fw = sorted(x['fwd_s'] for x in st if x['full'] and x['fwd_s'] is not None)
+            med = fw[len(fw) // 2] if fw else None
+            out['strokes'] = {'full': sum(1 for x in st if x['full']), 'partial': sum(1 for x in st if not x['full']),
+                              'median_fwd_s': med, 'back': self.stroke['back'], 'front': self.stroke['front'],
+                              'recent': st[-40:]}
+            virt = [('partial stroke', 'pusher left the back end and came back without reaching the front end',
+                     [x for x in st if not x['full']]),
+                    ('long stroke', 'pusher forward time more than 1.3 × the usual',
+                     [x for x in st if x['full'] and med and x['fwd_s'] is not None and x['fwd_s'] > 1.3 * med])]
+            for name, txt, ev in virt:
+                sig = {'addr': name, 'name': txt, 'changes': len(ev), 'now': None, 'virtual': True,
+                       'edges': {'rise': self._gaps([(x['piles'], x['pos']) for x in ev], pw, out['per_unit']),
+                                 'fall': self._gaps([], pw, out['per_unit'])}}
+                out['signals'].append(self._verdict(sig, pw, has_change=bool(ev)))
         return out

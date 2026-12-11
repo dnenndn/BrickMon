@@ -336,7 +336,7 @@
   "Nothing due yet": "Rien d'échu pour l'instant",
   "Nothing found": "Rien trouvé",
   "Notifications: Telegram bot, e-mail (SMTP), generic webhook (Teams/Slack) and WhatsApp (core/whatsapp.py, via Kapso)": "Notifications : bot Telegram, e-mail (SMTP), webhook générique (Teams/Slack) et WhatsApp (core/whatsapp.py, via Kapso)",
-  "Now": "État actuel",
+  "Now": "Maintenant",
   "OB82 I/O point": "OB82 point d'E/S",
   "OB87 comm": "OB87 communication",
   "On demand": "À la demande",
@@ -863,7 +863,22 @@
   "Per burner: measured temperature (solid) and setpoint (dashed). Recorded since this version was installed": "Par brûleur : température mesurée (trait plein) et consigne (pointillés). Enregistré depuis l’installation de cette version",
   "Measured": "Mesure",
   "Measured °C": "Mesure °C",
-  "Setpoint °C": "Consigne °C"
+  "Setpoint °C": "Consigne °C",
+  "partial stroke": "course partielle",
+  "long stroke": "course longue",
+  "pusher left the back end and came back without reaching the front end": "le pousseur a quitté la fin de course arrière et est revenu sans atteindre l’avant",
+  "pusher forward time more than 1.3 × the usual": "temps d’avance du pousseur plus de 1,3 × l’habituel",
+  "Pusher strokes": "Courses du pousseur",
+  "full": "complète",
+  "partial": "partielle",
+  "long": "longue",
+  "Stroke": "Course",
+  "Forward s": "Avance s",
+  "Cycle s": "Cycle s",
+  "Piles counted": "Piles comptées",
+  "Position after": "Position après",
+  "5KAV_SPINTORE – pile pusher forward end": "5KAV_SPINTORE – fin de course avant du pousseur de piles",
+  "5KIND_SPINTORE – pile pusher back end": "5KIND_SPINTORE – fin de course arrière du pousseur de piles"
  },
  "templates": {
   "(90 % within {} s)": "(90 % en moins de {} s)",
@@ -1316,7 +1331,11 @@
   "Automatic position ON: sensor {} (falling edge) → pile {} – PLC offset corrected": "Position automatique activée : capteur {} (front descendant) → pile {} – décalage de l’automate corrigé",
   "Wagon position: the PLC says pile {} but the car sensor {} says a new car (pile {})": "Position wagon : l’automate indique la pile {} mais le capteur wagon {} indique un nouveau wagon (pile {})",
   "Wagon position: the PLC says pile {} but the car sensor {} says a new car (pile {}) – corrected": "Position wagon : l’automate indique la pile {} mais le capteur wagon {} indique un nouveau wagon (pile {}) – corrigée",
-  "Burner {}": "Brûleur {}"
+  "Burner {}": "Brûleur {}",
+  "{} full": "{} complètes",
+  "{} partial": "{} partielles",
+  "usual forward time {} s": "temps d’avance habituel {} s",
+  "One stroke = the pusher leaves the back end switch {} and comes back; full = it reached the front end switch {}. Look for something that comes back every 3 piles: a partial stroke, a longer forward time.": "Une course = le pousseur quitte la fin de course arrière {} et revient ; complète = il a atteint la fin de course avant {}. Cherchez ce qui revient toutes les 3 piles : une course partielle, un temps d’avance plus long."
  },
  "words": {
   "long bench": "banc long",

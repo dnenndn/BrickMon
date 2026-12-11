@@ -171,8 +171,20 @@
    {
     "addr": "Q3.2",
     "name": "5LIND_FUNE – rope tug back command"
+   },
+   {
+    "addr": "I6.0",
+    "name": "5KAV_SPINTORE – pile pusher forward end"
+   },
+   {
+    "addr": "I6.1",
+    "name": "5KIND_SPINTORE – pile pusher back end"
    }
-  ]
+  ],
+  "wagon_stroke": {
+   "back": "I6.1",
+   "front": "I6.0"
+  }
  },
  "clock": {
   "plc_dt": "RD_SYS_T (FB201 Time Tp-Plc → DB201)"
