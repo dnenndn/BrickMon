@@ -732,7 +732,10 @@ def create_app(ctx):
             if len(rows) > 4000:
                 step = len(rows) // 4000 + 1
                 rows = rows[::step]
-            out[t] = [(x[0], x[1]) for x in rows]
+            # values are stored on change: the last one before the window still holds at its start
+            prev = db.execute('SELECT v FROM trend WHERE tag=? AND ts<? AND ts>=? ORDER BY ts DESC LIMIT 1',
+                              (r[0], t0, t0 - 86400)).fetchone()
+            out[t] = ([(t0, prev[0])] if prev else []) + [(x[0], x[1]) for x in rows]
         # digital tags (from event log) as step series
         for t in [x for x in tags if A.parse(x) and A.parse(x).is_bit][:12]:
             r = db.execute('SELECT id FROM tags WHERE addr=?', (t,)).fetchone()

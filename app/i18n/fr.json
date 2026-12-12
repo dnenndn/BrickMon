@@ -911,7 +911,9 @@
   "High limit": "Limite haute",
   "Maximum": "Maximum",
   "PEW752 scaled (FC30), 0 when the right piocheur KM03 is off": "PEW752 mis à l’échelle (FC30), 0 quand le piocheur droit KM03 est arrêté",
-  "FC30 REG_MAT: mean of the last 10 samples; under the low limit (DB30.DBD16) → M32.0, over the high limit (DB30.DBD20) → M32.1, over the maximum (DB30.DBD24) → alarm": "FC30 REG_MAT : moyenne des 10 derniers échantillons ; sous la limite basse (DB30.DBD16) → M32.0, au-dessus de la limite haute (DB30.DBD20) → M32.1, au-dessus du maximum (DB30.DBD24) → alarme"
+  "FC30 REG_MAT: mean of the last 10 samples; under the low limit (DB30.DBD16) → M32.0, over the high limit (DB30.DBD20) → M32.1, over the maximum (DB30.DBD24) → alarm": "FC30 REG_MAT : moyenne des 10 derniers échantillons ; sous la limite basse (DB30.DBD16) → M32.0, au-dessus de la limite haute (DB30.DBD20) → M32.1, au-dessus du maximum (DB30.DBD24) → alarme",
+  "day…": "jour…",
+  "30 days": "30 jours"
  },
  "templates": {
   "(90 % within {} s)": "(90 % en moins de {} s)",

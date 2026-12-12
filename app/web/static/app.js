@@ -162,23 +162,34 @@ function route() {
 window.addEventListener('hashchange', route);
 
 /* ------------------------------------------------------------------ overview */
-let KV_T = 0;
+let KV_T = 0, KV_P = '8';
 async function keyValues(kv) {
   const box = $('#keyvals');
   if (!box || !(kv || []).length) return;
-  if (!box.children.length) box.innerHTML = `<div class="card" style="margin-bottom:14px"><h2>Motor loads and currents <span class="muted small">last 8 h</span></h2>
+  if (!box.children.length) box.innerHTML = `<div class="card" style="margin-bottom:14px"><h2>Motor loads and currents
+    <select id="kvp" class="small" style="margin-left:10px"><option value="8">8 h</option><option value="24">24 h</option><option value="72">3 days</option><option value="168">7 days</option><option value="720">30 days</option><option value="d">day…</option></select>
+    <input type="date" id="kvd" class="small" style="display:none;margin-left:6px"></h2>
     <div class="grid g2">${kv.map((k, i) => `<div><div class="small"><b>${esc(k.label)}</b> <span class="mono notr muted">${esc(k.addr)}</span> · <b class="notr" id="kvv${i}">–</b></div>
     <div class="small muted">${esc(k.note || '')}</div><div id="kvc${i}"></div></div>`).join('')}</div></div>`;
+  const sel = $('#kvp'), day = $('#kvd');
+  if (sel && !sel.onchange) {
+    sel.value = KV_P;
+    sel.onchange = () => { KV_P = sel.value; day.style.display = KV_P === 'd' ? '' : 'none';
+      if (KV_P === 'd' && !day.value) day.value = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+      KV_T = 0; keyValues(kv); };
+    day.onchange = () => { KV_T = 0; keyValues(kv); };
+  }
   kv.forEach((k, i) => { const el = $(`#kvv${i}`); if (el) el.textContent = k.value != null ? (+k.value).toFixed(1) : 'no value read'; });
   if (Date.now() - KV_T < 60000) return;
   KV_T = Date.now();
-  const t1 = Date.now() / 1000, t0 = t1 - 8 * 3600;
+  let t1 = Date.now() / 1000, t0 = t1 - (+KV_P || 8) * 3600;
+  if (KV_P === 'd' && day && day.value) { t0 = new Date(day.value + 'T00:00').getTime() / 1000; t1 = Math.min(t0 + 86400, Date.now() / 1000); }
   const keys = kv.flatMap(k => [k.key, ...(k.refs || []).map(x => x.key)]);
   const r = await api(`/api/trend?tags=${keys.join(',')}&from=${t0}&to=${t1}`);
   const hold = p => p.length ? p.concat([[t1, p[p.length - 1][1]]]) : p;
   kv.forEach((k, i) => { const el = $(`#kvc${i}`); if (!el) return;
     const pts = (r[k.key] || []).slice();
-    if (pts.length) pts.push([t1, k.value != null ? +k.value : pts[pts.length - 1][1]]);   // stored on change: holds until now
+    if (pts.length) pts.push([t1, KV_P !== 'd' && k.value != null ? +k.value : pts[pts.length - 1][1]]);   // stored on change: holds until the end
     if (!pts.length) { el.innerHTML = '<div class="empty small">No data recorded yet for this period.</div>'; return; }
     const refs = (k.refs || []).map((x, j) => ({name: x.label, pts: hold(r[x.key] || []), color: ['#e08a00', '#e08a00', '#b42318'][j % 3], dash: [5, 4]})).filter(x => x.pts.length);
     plotSeries(el, [{name: k.label, pts, color: ['#d93636', '#2457c5', '#19a974', '#e08a00'][i % 4]}, ...refs], Math.max(320, el.clientWidth || 420), 180); });
