@@ -162,10 +162,30 @@ function route() {
 window.addEventListener('hashchange', route);
 
 /* ------------------------------------------------------------------ overview */
+let KV_T = 0;
+async function keyValues(kv) {
+  const box = $('#keyvals');
+  if (!box || !(kv || []).length) return;
+  if (!box.children.length) box.innerHTML = `<div class="card" style="margin-bottom:14px"><h2>Motor loads and currents <span class="muted small">last 8 h</span></h2>
+    <div class="grid g2">${kv.map((k, i) => `<div><div class="small"><b>${esc(k.label)}</b> <span class="mono notr muted">${esc(k.addr)}</span> · <b class="notr" id="kvv${i}">–</b></div>
+    <div class="small muted">${esc(k.note || '')}</div><div id="kvc${i}"></div></div>`).join('')}</div></div>`;
+  kv.forEach((k, i) => { const el = $(`#kvv${i}`); if (el) el.textContent = k.value != null ? (+k.value).toFixed(1) : 'no value read'; });
+  if (Date.now() - KV_T < 60000) return;
+  KV_T = Date.now();
+  const t1 = Date.now() / 1000, t0 = t1 - 8 * 3600;
+  const r = await api(`/api/trend?tags=${kv.map(k => k.key).join(',')}&from=${t0}&to=${t1}`);
+  kv.forEach((k, i) => { const el = $(`#kvc${i}`); if (!el) return;
+    const pts = (r[k.key] || []).slice();
+    if (pts.length) pts.push([t1, k.value != null ? +k.value : pts[pts.length - 1][1]]);   // stored on change: holds until now
+    if (!pts.length) { el.innerHTML = '<div class="empty small">No data recorded yet for this period.</div>'; return; }
+    plotSeries(el, [{name: k.label, pts, color: ['#d93636', '#2457c5', '#19a974', '#e08a00'][i % 4]}], Math.max(320, el.clientWidth || 420), 180); });
+}
 routes.overview = async () => {
+  KV_T = 0;
   $('#view').innerHTML = `<h1>Overview <span class="muted small" id="shiftlbl"></span></h1>
   <div class="grid g4" id="kpis"></div>
   <div id="curpil"></div>
+  <div id="keyvals"></div>
   <h3>Operating groups</h3><div class="grid g7" id="groups"></div>
   <div class="grid g2" style="margin-top:14px">
     <div class="card"><h2>Active alarms <a class="right small" href="#/alarms">all alarms →</a></h2><div id="act"></div></div>
@@ -188,6 +208,7 @@ routes.overview = async () => {
       <div class="tile st-${g.state}" title="${esc(g.area)}"><div class="t">G${g.n} · ${esc(g.area)}</div><div class="st">${g.state}</div>
       <div class="since">${g.since ? 'since ' + fmtDur(Date.now() / 1000 - g.since) : ''}</div></div></a>`).join('');
     $('#curpil').innerHTML = pillarNow(o.pillar);
+    keyValues(o.key_values);
     $('#act').innerHTML = alarmTable(o.alarms.slice(0, 12), true);
     // hourly bars
     const hours = {}; o.hourly.forEach(r => { hours[r.h] = hours[r.h] || {}; hours[r.h][r.item] = r.n; });

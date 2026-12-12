@@ -895,7 +895,18 @@
   "unknown bit from the kiln movement PLC (MPI)": "bit inconnu de l’automate de mouvement four (MPI)",
   "unknown bit of the kiln movement link (MPI)": "bit inconnu de la liaison mouvement four (MPI)",
   "Same measured value and setpoint as": "Même mesure et consigne que",
-  "Areas refused by the CPU": "Zones refusées par la CPU"
+  "Areas refused by the CPU": "Zones refusées par la CPU",
+  "Motor loads and currents": "Charges et courants moteurs",
+  "last 8 h": "8 dernières heures",
+  "no value read": "aucune valeur lue",
+  "Degasser (malaxeur) – drive G02 load": "Malaxeur – charge variateur G02",
+  "Extruder (mouleuse) – drive G01 load": "Mouleuse – charge variateur G01",
+  "Cutter-feeder current": "Courant alimentateur",
+  "Cutter-feeder current – average of 10": "Courant alimentateur – moyenne sur 10",
+  "FC11 alarms: > 210 for 10 s, > 230 for 6 s (stops AUTO)": "Alarmes FC11 : > 210 pendant 10 s, > 230 pendant 6 s (arrête l’AUTO)",
+  "Danfoss FC300 G01 value (FB215 output), FC12": "Valeur Danfoss FC300 G01 (sortie FB215), FC12",
+  "PEW752 scaled (FC30)": "PEW752 mis à l’échelle (FC30)",
+  "FC30 net 10: mean of DB30.DBD76…112, used by the speed regulation": "FC30 réseau 10 : moyenne de DB30.DBD76…112, utilisée par la régulation de vitesse"
  },
  "templates": {
   "(90 % within {} s)": "(90 % en moins de {} s)",

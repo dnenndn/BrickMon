@@ -176,6 +176,14 @@
   "degasser.g02_pcd_x0_01": [
    "DB21.DBD132",
    "real"
+  ],
+  "extruder.g01_load": [
+   "DB22.DBD132",
+   "real"
+  ],
+  "aspi.current_avg": [
+   "DB30.DBD40",
+   "real"
   ]
  },
  "alarm_groups": [
@@ -4169,5 +4177,31 @@
   "cylinders": 3,
   "timers": 99,
   "io": 152
- }
+ },
+ "key_values": [
+  {
+   "key": "degasser.g02_pcd_x0_01",
+   "addr": "DB21.DBD132",
+   "label": "Degasser (malaxeur) – drive G02 load",
+   "note": "FC11 alarms: > 210 for 10 s, > 230 for 6 s (stops AUTO)"
+  },
+  {
+   "key": "extruder.g01_load",
+   "addr": "DB22.DBD132",
+   "label": "Extruder (mouleuse) – drive G01 load",
+   "note": "Danfoss FC300 G01 value (FB215 output), FC12"
+  },
+  {
+   "key": "aspi.current",
+   "addr": "DB30.DBD0",
+   "label": "Cutter-feeder current",
+   "note": "PEW752 scaled (FC30)"
+  },
+  {
+   "key": "aspi.current_avg",
+   "addr": "DB30.DBD40",
+   "label": "Cutter-feeder current – average of 10",
+   "note": "FC30 net 10: mean of DB30.DBD76…112, used by the speed regulation"
+  }
+ ]
 }

@@ -404,9 +404,12 @@ def main():
         ],
         'cycle_counters': {'degasser_clutch': 'Q12.7', 'extruder_clutch': 'Q9.2' if v2 else 'Q13.2', 'vacuum_pump_starts': 'Q13.7',
                            'wetting_valve': 'Q13.5', 'aspi_right': 'Q13.3', 'aspi_left': 'Q13.4'},
-        'trend_points': ({'aspi.current': ['DB30.DBD0', 'real'], 'degasser.g02_pcd_x0_01': ['DB21.DBD132', 'real']} if v2 else
+        'trend_points': ({'aspi.current': ['DB30.DBD0', 'real'], 'degasser.g02_pcd_x0_01': ['DB21.DBD132', 'real'],
+                          'extruder.g01_load': ['DB22.DBD132', 'real'], 'aspi.current_avg': ['DB30.DBD40', 'real']} if v2 else
                          {'extrusion.pressure_bar': ['DB22.DBD196', 'real'], 'extrusion.pressure_max': ['DB22.DBD188', 'real'],
                           'aspi.current': ['DB30.DBD0', 'real']}),
+        # Overview card 'Motor loads and currents'
+        'key_values': [{'key': 'degasser.g02_pcd_x0_01', 'addr': 'DB21.DBD132', 'label': 'Degasser (malaxeur) – drive G02 load', 'note': 'FC11 alarms: > 210 for 10 s, > 230 for 6 s (stops AUTO)'}, {'key': 'extruder.g01_load', 'addr': 'DB22.DBD132', 'label': 'Extruder (mouleuse) – drive G01 load', 'note': 'Danfoss FC300 G01 value (FB215 output), FC12'}, {'key': 'aspi.current', 'addr': 'DB30.DBD0', 'label': 'Cutter-feeder current', 'note': 'PEW752 scaled (FC30)'}, {'key': 'aspi.current_avg', 'addr': 'DB30.DBD40', 'label': 'Cutter-feeder current – average of 10', 'note': 'FC30 net 10: mean of DB30.DBD76…112, used by the speed regulation'}] if v2 else [],
         'alarm_groups': alarm_groups,
         'alarms': alarms,
         'groups': groups,

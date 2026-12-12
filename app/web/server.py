@@ -159,6 +159,10 @@ def create_app(ctx):
         st['refused'] = {'n': len(ref), 'of': len(getattr(eng.plan, 'items', []) or []), 'areas': ref[:12]}
         return jsonify(st)
 
+    def key_values():
+        cur = eng.analog_ring[-1][1] if eng.analog_ring else {}
+        return [dict(k, value=cur.get(k['key'])) for k in (eng.M.get('key_values') or [])]
+
     @app.route('/api/overview')
     def overview():
         s = eng.snap
@@ -207,6 +211,7 @@ def create_app(ctx):
                         'robots': robots, 'alarms': eng.active_list()[:40],
                         'scan': {'last': s.get(st_['last']) if s and st_.get('last') else None,
                                  'max': s.get(st_['max']) if s and st_.get('max') else None},
+                        'key_values': key_values(),
                         'has_energy': bool(eng.M.get('energy')),
                         'energy': energy, 'energy_kwh_total': round(eng.counters.get('energy.kWh', 0), 1)})
 
@@ -715,7 +720,12 @@ def create_app(ctx):
         out = {}
         for t in tags[:12]:
             r = db.execute('SELECT id FROM tags WHERE addr=?', (t,)).fetchone()
+            if not r and eng.trend_key(t):             # trend point asked by its PLC address
+                r = db.execute('SELECT id FROM tags WHERE addr=?', (eng.trend_key(t),)).fetchone()
             if not r:
+                pa = A.parse(t)
+                if pa and not pa.is_bit and not eng.trend_key(t):
+                    eng.add_user_trend(t)               # recorded from now on
                 out[t] = []
                 continue
             rows = db.execute('SELECT ts, v FROM trend WHERE tag=? AND ts>=? AND ts<? ORDER BY ts', (r[0], t0, t1)).fetchall()

@@ -57,6 +57,7 @@ class Engine:
                        'started': time.time(), 'errors': 0}
         self.lock = threading.RLock()
         self.stop_flag = False
+        self.user_trends = dict(self.hist.kv_get('user_trends') or {})   # analog addresses added on the Courbes page
         self.build_plan()
         self.build_alarms()
         self.active = {}        # key -> dict(row id, start, def)
@@ -230,6 +231,38 @@ class Engine:
         self.plan = p
         log.info('read plan: %s', p.summary())
 
+    def trend_key(self, addr):
+        """Trend tag name for a PLC address (trend points are stored under their key)."""
+        for k, (ad, _) in (self.M.get('trend_points') or {}).items():
+            if ad == addr:
+                return k
+        return None
+
+    def add_user_trend(self, addr):
+        """Record an analog address asked on the Courbes page from now on (read plan rebuilt if needed)."""
+        a = A.parse(addr)
+        if not a or a.is_bit or addr in self.user_trends or len(self.user_trends) >= 40:
+            return False
+        typ = 'int'
+        if a.size == 4:
+            typ = 'dint'
+            if a.area == 'DB':
+                for f in (self.model.base['dbs'].get(str(a.db)) or {}).get('fields', []):
+                    if f.get('byte') == a.byte and f.get('bit') is None:
+                        typ = 'real' if f.get('type') == 'REAL' else 'dint'
+                        break
+                else:
+                    typ = 'real'
+            else:
+                typ = 'real'
+        self.user_trends[addr] = typ
+        self.hist.kv_set('user_trends', self.user_trends)
+        try:
+            self.build_plan()
+        except Exception:
+            log.exception('read plan rebuild after adding %s', addr)
+        return True
+
     def auto_db_ranges(self):
         M = self.M
         addrs = []
@@ -248,6 +281,7 @@ class Engine:
             addrs += [d.get(k) for k in ('actual_word', 'run_bit', 'fault_bit', 'ready_bit', 'speed_ref', 'dp_missing_bit')]
             addrs += [v[0] for v in (d.get('analog') or {}).values()]
         addrs += [v[0] for v in (M.get('trend_points') or {}).values()]
+        addrs += list(getattr(self, 'user_trends', {}) or {})
         addrs += [v for k, v in (M.get('energy') or {}).items() if isinstance(v, str) and re.match(r'^DB\d+\.DB', v)]
         for g in M.get('groups', []):
             addrs += [g.get(k) for k in ('auto_run', 'manual_run', 'aux_auto')] + list(g.get('problem_bits') or [])
@@ -860,6 +894,10 @@ class Engine:
                 if last is not None and now - self.status['started'] > 120:
                     out['energy.P_kW_avg2min'] = round(sum(x[1] for x in self._kwh_win) * 30, 1)
                 self.trend_last['_kwh'] = (now, v)
+        for ad, typ in list((self.user_trends or {}).items()):
+            v = snap.get_real(ad) if typ == 'real' else snap.get(ad)
+            if v is not None and v == v and abs(v) < 1e12:
+                out[ad] = round(v, 3)
         for k, ad in self.cfg.get('trend_extra', {}).items():
             v = snap.get(ad)
             if v is not None:
