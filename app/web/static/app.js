@@ -132,6 +132,8 @@ async function refreshStatus() {
     const b = [];
     if (STATUS.greek_lost > 0) b.push(`⚠ The STL export lost its Greek characters (${STATUS.greek_lost} chars shown as “…”). Logic and addresses are exact; re-export the source zipped and run tools/build_model.py to get readable names.`);
     if (!STATUS.connected && STATUS.plc_error) b.push('PLC communication: ' + esc(STATUS.plc_error));
+    const rf = STATUS.refused;
+    if (STATUS.connected && rf && rf.n) b.push(`⚠ Connected, but the CPU refuses ${rf.n} of ${rf.of} read areas (${esc(rf.areas.join(', '))}${rf.n > rf.areas.length ? ' …' : ''}) – ${rf.n === rf.of ? 'no data at all: wrong station behind the gateway, or wrong rack/slot' : 'these values stay empty'}. Last error: ${esc(STATUS.plc_error || '–')}`);
     $('#banner').innerHTML = b.join('<br>');
   } catch (e) { $('#conn').className = 'pill bad'; $('#conn').textContent = 'SERVER?'; }
 }
@@ -1068,7 +1070,7 @@ routes.system = async () => {
     $('#watest').onclick = async () => { try { const r = await post('/api/whatsapp/test'); alert(`Queued for ${r.queued} person(s).`); waLoad(); } catch (e) { alert(e.message); } };
   };
   waLoad().catch(() => {});
-  every(() => { $('#sys').innerHTML = `<table>${[['PLC', STATUS.plc_ip], ['Connected', STATUS.connected], ['CPU', STATUS.cpu], ['Poll cycle', STATUS.poll_ms + ' ms'], ['Cycles', STATUS.cycles], ['Read requests', STATUS.stats?.reads], ['Errors', STATUS.stats?.errors], ['Reconnects', STATUS.stats?.reconnects], ['Last error', STATUS.plc_error || '–'], ['Read plan (bytes)', JSON.stringify(STATUS.read_plan)], ['Force block', STATUS.force_installed ? 'installed' : 'not installed'], ['Energy meter', STATUS.energy_valid ? 'valid' : 'not plausible']].map(r => `<tr><td>${r[0]}</td><td class="small">${esc(r[1])}</td></tr>`).join('')}</table>`; }, 2000);
+  every(() => { $('#sys').innerHTML = `<table>${[['PLC', STATUS.plc_ip], ['Connected', STATUS.connected], ['CPU', STATUS.cpu], ['Poll cycle', STATUS.poll_ms + ' ms'], ['Cycles', STATUS.cycles], ['Read requests', STATUS.stats?.reads], ['Errors', STATUS.stats?.errors], ['Reconnects', STATUS.stats?.reconnects], ['Last error', STATUS.plc_error || '–'], ['Areas refused by the CPU', STATUS.refused ? `${STATUS.refused.n} / ${STATUS.refused.of}${STATUS.refused.n ? ': ' + STATUS.refused.areas.join(', ') : ''}` : '–'], ['Read plan (bytes)', JSON.stringify(STATUS.read_plan)], ['Force block', STATUS.force_installed ? 'installed' : 'not installed'], ['Energy meter', STATUS.energy_valid ? 'valid' : 'not plausible']].map(r => `<tr><td>${r[0]}</td><td class="small">${esc(r[1])}</td></tr>`).join('')}</table>`; }, 2000);
 };
 
 /* ------------------------------------------------------------------ plant (all machines) */

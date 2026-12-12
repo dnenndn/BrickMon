@@ -152,6 +152,11 @@ def create_app(ctx):
                    'force_installed': force.installed, 'site': cfg.get('site', {}).get('name', 'Brick packing line'),
                    'read_plan': eng.plan.summary(), 'active_alarms': len(eng.active), 'now': time.time(),
                    'greek_lost': model.base['source']['greek_lost'], 'energy_valid': eng.energy_valid})
+        # areas the CPU refuses (wrong station behind a gateway, DB missing…): connected but no data
+        bad = dict(getattr(eng.plan, 'bad', None) or {})
+        now = time.time()
+        ref = [f'{a}{d if d is not None else ""}.{st0}' for (a, d, st0), t in bad.items() if now - t < 300]
+        st['refused'] = {'n': len(ref), 'of': len(getattr(eng.plan, 'items', []) or []), 'areas': ref[:12]}
         return jsonify(st)
 
     @app.route('/api/overview')
