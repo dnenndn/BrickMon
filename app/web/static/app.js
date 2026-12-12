@@ -173,12 +173,15 @@ async function keyValues(kv) {
   if (Date.now() - KV_T < 60000) return;
   KV_T = Date.now();
   const t1 = Date.now() / 1000, t0 = t1 - 8 * 3600;
-  const r = await api(`/api/trend?tags=${kv.map(k => k.key).join(',')}&from=${t0}&to=${t1}`);
+  const keys = kv.flatMap(k => [k.key, ...(k.refs || []).map(x => x.key)]);
+  const r = await api(`/api/trend?tags=${keys.join(',')}&from=${t0}&to=${t1}`);
+  const hold = p => p.length ? p.concat([[t1, p[p.length - 1][1]]]) : p;
   kv.forEach((k, i) => { const el = $(`#kvc${i}`); if (!el) return;
     const pts = (r[k.key] || []).slice();
     if (pts.length) pts.push([t1, k.value != null ? +k.value : pts[pts.length - 1][1]]);   // stored on change: holds until now
     if (!pts.length) { el.innerHTML = '<div class="empty small">No data recorded yet for this period.</div>'; return; }
-    plotSeries(el, [{name: k.label, pts, color: ['#d93636', '#2457c5', '#19a974', '#e08a00'][i % 4]}], Math.max(320, el.clientWidth || 420), 180); });
+    const refs = (k.refs || []).map((x, j) => ({name: x.label, pts: hold(r[x.key] || []), color: ['#e08a00', '#e08a00', '#b42318'][j % 3], dash: [5, 4]})).filter(x => x.pts.length);
+    plotSeries(el, [{name: k.label, pts, color: ['#d93636', '#2457c5', '#19a974', '#e08a00'][i % 4]}, ...refs], Math.max(320, el.clientWidth || 420), 180); });
 }
 routes.overview = async () => {
   KV_T = 0;

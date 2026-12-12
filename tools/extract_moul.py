@@ -55,11 +55,11 @@ TEXTS = {   # addr -> (English, French)
     'DB100.DBX77.4': ('Extruder motor thermal trip – direct start (E126.6)', 'Thermique mouleuse'),
     'DB100.DBX77.5': ('Extruder clutch pressure missing (SP01 I4.7)', 'Pression embrayage mouleuse'),
     'DB100.DBX76.3': ('Extruder gearbox oil level low (SL02 I5.7, T27)', 'Niveau huile mouleuse'),
-    'DB100.DBX76.0': ('Right cutter-feeder (aspi) thermal trip (QM03 I5.2)', 'Thermique piocheur droit'),
+    'DB100.DBX76.0': ('Right piocheur (aspi) thermal trip (QM03 I5.2)', 'Thermique piocheur droit'),
     'DB100.DBX79.7': ('Degasser overload – G02 value DB21.DBD132 > 210 for 10 s and > 230 for 6 s', 'Surcharge malaxeur'),
     'DB100.DBX78.0': ('Degasser overload – G02 value DB21.DBD132 > 230 for 6 s (stops AUTO)', 'Surcharge malaxeur'),
     'DB100.DBX79.3': ('Wetting: input I8.0 (spare in the symbol table) missing', 'Entrée I8.0 absente (mouillage)'),
-    'DB100.DBX79.2': ('Left cutter-feeder (aspi) thermal trip (QM04 I5.3)', 'Thermique piocheur gauche'),
+    'DB100.DBX79.2': ('Left piocheur (aspi) thermal trip (QM04 I5.3)', 'Thermique piocheur gauche'),
     'DB100.DBX76.2': ('Extrusion pressure MAXIMUM (SP11B I5.6, T25)', 'Pression maxi mouleuse'),
     'DB100.DBX76.4': ('Hardness meter (durometer) not working (T39)', 'Duromètre hors service'),
     'DB100.DBX79.0': ('Vacuum pump thermal trip (FR07/QM08/QM09 I6.4)', 'Thermique pompe à vide'),
@@ -73,7 +73,7 @@ TEXTS = {   # addr -> (English, French)
     'DB100.DBX127.4': ('Clay preparation line not ready (T48)', 'Travaux préparation pas prêts'),
     'DB100.DBX124.0': ('Extruder running with clutch in and pressure ≥ max set-point (DB22.DBD196 ≥ DBD188)', 'Pression ≥ consigne maxi'),
     'DB100.DBX124.1': ('Extrusion pressure MINIMUM (SP11A I5.5, T26)', 'Pression mini mouleuse'),
-    'DB100.DBX124.2': ('Cutter-feeder current above maximum zone (T52)', 'Courant piocheurs au-dessus du maxi'),
+    'DB100.DBX124.2': ('Piocheur current above maximum zone (T52)', 'Courant piocheurs au-dessus du maxi'),
     'DB100.DBX124.3': ('Automatic speed regulation (R.A.V.) alarm – AUTO 2 (T71)', 'Alarme R.A.V. automatique 2'),
     'DB100.DBX123.4': ('No clay on the feed belt (E2.6)', 'Pas d\'argile sur tapis'),
     'DB100.DBX124.5': ('Die emptying (svuotamento trafilatura) selected (SA16 I3.0)', 'Vidange tréfilage'),
@@ -314,7 +314,7 @@ def main():
             {'label': 'Extruder hours – BM (DB99.DBD12)', 'addr': 'DB99.DBD12'},
             *([] if v2 else [{'label': 'Extrusion pressure bar (DB22.DBD196)', 'addr': 'DB22.DBD196', 'real': True}]),
             {'label': 'Pressure max set-point (DB22.DBD188)', 'addr': 'DB22.DBD188', 'real': True},
-            {'label': 'Cutter-feeder current (DB30.DBD0)', 'addr': 'DB30.DBD0', 'real': True},
+            {'label': 'Piocheur current (DB30.DBD0)', 'addr': 'DB30.DBD0', 'real': True},
         ],
     }
     energy = {'kwh_total': 'DB8.DBD22', 'pulses_total': 'DB8.DBD6', 'kwh_per_pulse': 'DB8.DBD14',
@@ -332,7 +332,7 @@ def main():
             'AUTO time, stops with their cause, energy and kWh per extrusion hour; the hour meters DB96–DB99 are shown as is.')
     finding('info', 'Pressure and current analogs',
             'Extrusion pressure PEW754 is scaled 0–85 into DB22.DBD196 (compared with the max set-point DB22.DBD188); '
-            'cutter-feeder (aspi) current PEW752 is scaled into DB30.DBD0 and drives the automatic speed regulation '
+            'piocheur (aspi) current PEW752 is scaled into DB30.DBD0 and drives the automatic speed regulation '
             'REG_MAT (FC30). Both are trended every poll.')
 
     station = 'MOULESE B2 Q6'
@@ -380,7 +380,7 @@ def main():
     machine = {
         'machine': {'id': 'B2_MOUL', 'name': 'Mouleuse', 'group': 'B2', 'type': 'extrusion',
                     'description': 'Vacuum extruder: degasser (malaxeur, inverter G02) → vacuum chamber + pump → extruder '
-                                   '(mouleuse, inverter G01) with cutter-feeders (aspi) and automatic speed regulation; '
+                                   '(mouleuse, inverter G01) with piocheurs (aspi, digger shafts) and automatic speed regulation; '
                                    'consents to/from clay preparation and the cutter.'},
         'plc': {'cpu': 'CPU 314C-2 DP 6ES7 314-6CG03-0AB0 FW V2.6 ("' + station + '")', 'ip': '', 'rack': 0, 'slot': 2,
                 'mpi': '2', 'mpi_baud': '187.5_KBPS', 'watchdog_ms': '150', 'step7': 'V5.6 + HF1', 'profibus_baud': '1.5_MBPS'},
@@ -405,11 +405,12 @@ def main():
         'cycle_counters': {'degasser_clutch': 'Q12.7', 'extruder_clutch': 'Q9.2' if v2 else 'Q13.2', 'vacuum_pump_starts': 'Q13.7',
                            'wetting_valve': 'Q13.5', 'aspi_right': 'Q13.3', 'aspi_left': 'Q13.4'},
         'trend_points': ({'aspi.current': ['DB30.DBD0', 'real'], 'degasser.g02_pcd_x0_01': ['DB21.DBD132', 'real'],
-                          'extruder.g01_load': ['DB22.DBD132', 'real'], 'aspi.current_avg': ['DB30.DBD40', 'real']} if v2 else
+                          'extruder.g01_load': ['DB22.DBD132', 'real'], 'aspi.current_avg': ['DB30.DBD40', 'real'],
+                          'aspi.limit_low': ['DB30.DBD16', 'real'], 'aspi.limit_high': ['DB30.DBD20', 'real'], 'aspi.limit_max': ['DB30.DBD24', 'real']} if v2 else
                          {'extrusion.pressure_bar': ['DB22.DBD196', 'real'], 'extrusion.pressure_max': ['DB22.DBD188', 'real'],
                           'aspi.current': ['DB30.DBD0', 'real']}),
         # Overview card 'Motor loads and currents'
-        'key_values': [{'key': 'degasser.g02_pcd_x0_01', 'addr': 'DB21.DBD132', 'label': 'Degasser (malaxeur) – drive G02 load', 'note': 'FC11 alarms: > 210 for 10 s, > 230 for 6 s (stops AUTO)'}, {'key': 'extruder.g01_load', 'addr': 'DB22.DBD132', 'label': 'Extruder (mouleuse) – drive G01 load', 'note': 'Danfoss FC300 G01 value (FB215 output), FC12'}, {'key': 'aspi.current', 'addr': 'DB30.DBD0', 'label': 'Cutter-feeder current', 'note': 'PEW752 scaled (FC30)'}, {'key': 'aspi.current_avg', 'addr': 'DB30.DBD40', 'label': 'Cutter-feeder current – average of 10', 'note': 'FC30 net 10: mean of DB30.DBD76…112, used by the speed regulation'}] if v2 else [],
+        'key_values': [{'key': 'degasser.g02_pcd_x0_01', 'addr': 'DB21.DBD132', 'label': 'Degasser (malaxeur) – drive G02 load', 'note': 'FC11 alarms: > 210 for 10 s, > 230 for 6 s (stops AUTO)'}, {'key': 'extruder.g01_load', 'addr': 'DB22.DBD132', 'label': 'Extruder (mouleuse) – drive G01 load', 'note': 'Danfoss FC300 G01 value (FB215 output), FC12'}, {'key': 'aspi.current', 'addr': 'DB30.DBD0', 'label': 'Piocheur current', 'note': 'PEW752 scaled (FC30), 0 when the right piocheur KM03 is off'}, {'key': 'aspi.current_avg', 'addr': 'DB30.DBD40', 'label': 'Piocheur current – average of 10', 'note': 'FC30 REG_MAT: mean of the last 10 samples; under the low limit (DB30.DBD16) → M32.0, over the high limit (DB30.DBD20) → M32.1, over the maximum (DB30.DBD24) → alarm', 'refs': [{'key': 'aspi.limit_low', 'label': 'Low limit'}, {'key': 'aspi.limit_high', 'label': 'High limit'}, {'key': 'aspi.limit_max', 'label': 'Maximum'}]}] if v2 else [],
         'alarm_groups': alarm_groups,
         'alarms': alarms,
         'groups': groups,

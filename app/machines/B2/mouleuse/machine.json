@@ -4,7 +4,7 @@
   "name": "Mouleuse",
   "group": "B2",
   "type": "extrusion",
-  "description": "Vacuum extruder: degasser (malaxeur, inverter G02) → vacuum chamber + pump → extruder (mouleuse, inverter G01) with cutter-feeders (aspi) and automatic speed regulation; consents to/from clay preparation and the cutter."
+  "description": "Vacuum extruder: degasser (malaxeur, inverter G02) → vacuum chamber + pump → extruder (mouleuse, inverter G01) with piocheurs (aspi, digger shafts) and automatic speed regulation; consents to/from clay preparation and the cutter."
  },
  "plc": {
   "cpu": "CPU 314C-2 DP 6ES7 314-6CG03-0AB0 FW V2.6 (\"Mouleuse_B2\")",
@@ -85,7 +85,7 @@
     "real": true
    },
    {
-    "label": "Cutter-feeder current (DB30.DBD0)",
+    "label": "Piocheur current (DB30.DBD0)",
     "addr": "DB30.DBD0",
     "real": true
    }
@@ -183,6 +183,18 @@
   ],
   "aspi.current_avg": [
    "DB30.DBD40",
+   "real"
+  ],
+  "aspi.limit_low": [
+   "DB30.DBD16",
+   "real"
+  ],
+  "aspi.limit_high": [
+   "DB30.DBD20",
+   "real"
+  ],
+  "aspi.limit_max": [
+   "DB30.DBD24",
    "real"
   ]
  },
@@ -1218,7 +1230,7 @@
    "fc": "FC1222",
    "net": 11,
    "line": 14101,
-   "text": "Right cutter-feeder (aspi) thermal trip (QM03 I5.2)",
+   "text": "Right piocheur (aspi) thermal trip (QM03 I5.2)",
    "text2": "Thermique piocheur droit",
    "latched": true,
    "possibly_disabled": false,
@@ -1353,7 +1365,7 @@
    "fc": "FC1222",
    "net": 12,
    "line": 14110,
-   "text": "Left cutter-feeder (aspi) thermal trip (QM04 I5.3)",
+   "text": "Left piocheur (aspi) thermal trip (QM04 I5.3)",
    "text2": "Thermique piocheur gauche",
    "latched": true,
    "possibly_disabled": false,
@@ -1683,7 +1695,7 @@
    "fc": "FC30",
    "net": 14,
    "line": 13146,
-   "text": "Cutter-feeder current above maximum zone (T52)",
+   "text": "Piocheur current above maximum zone (T52)",
    "text2": "Courant piocheurs au-dessus du maxi",
    "latched": false,
    "possibly_disabled": false,
@@ -4070,7 +4082,7 @@
   {
    "sev": "info",
    "title": "Pressure and current analogs",
-   "detail": "Extrusion pressure PEW754 is scaled 0–85 into DB22.DBD196 (compared with the max set-point DB22.DBD188); cutter-feeder (aspi) current PEW752 is scaled into DB30.DBD0 and drives the automatic speed regulation REG_MAT (FC30). Both are trended every poll."
+   "detail": "Extrusion pressure PEW754 is scaled 0–85 into DB22.DBD196 (compared with the max set-point DB22.DBD188); piocheur (aspi) current PEW752 is scaled into DB30.DBD0 and drives the automatic speed regulation REG_MAT (FC30). Both are trended every poll."
   },
   {
    "sev": "info",
@@ -4194,14 +4206,28 @@
   {
    "key": "aspi.current",
    "addr": "DB30.DBD0",
-   "label": "Cutter-feeder current",
-   "note": "PEW752 scaled (FC30)"
+   "label": "Piocheur current",
+   "note": "PEW752 scaled (FC30), 0 when the right piocheur KM03 is off"
   },
   {
    "key": "aspi.current_avg",
    "addr": "DB30.DBD40",
-   "label": "Cutter-feeder current – average of 10",
-   "note": "FC30 net 10: mean of DB30.DBD76…112, used by the speed regulation"
+   "label": "Piocheur current – average of 10",
+   "note": "FC30 REG_MAT: mean of the last 10 samples; under the low limit (DB30.DBD16) → M32.0, over the high limit (DB30.DBD20) → M32.1, over the maximum (DB30.DBD24) → alarm",
+   "refs": [
+    {
+     "key": "aspi.limit_low",
+     "label": "Low limit"
+    },
+    {
+     "key": "aspi.limit_high",
+     "label": "High limit"
+    },
+    {
+     "key": "aspi.limit_max",
+     "label": "Maximum"
+    }
+   ]
   }
  ]
 }

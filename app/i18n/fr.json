@@ -901,12 +901,17 @@
   "no value read": "aucune valeur lue",
   "Degasser (malaxeur) – drive G02 load": "Malaxeur – charge variateur G02",
   "Extruder (mouleuse) – drive G01 load": "Mouleuse – charge variateur G01",
-  "Cutter-feeder current": "Courant alimentateur",
-  "Cutter-feeder current – average of 10": "Courant alimentateur – moyenne sur 10",
   "FC11 alarms: > 210 for 10 s, > 230 for 6 s (stops AUTO)": "Alarmes FC11 : > 210 pendant 10 s, > 230 pendant 6 s (arrête l’AUTO)",
   "Danfoss FC300 G01 value (FB215 output), FC12": "Valeur Danfoss FC300 G01 (sortie FB215), FC12",
   "PEW752 scaled (FC30)": "PEW752 mis à l’échelle (FC30)",
-  "FC30 net 10: mean of DB30.DBD76…112, used by the speed regulation": "FC30 réseau 10 : moyenne de DB30.DBD76…112, utilisée par la régulation de vitesse"
+  "FC30 net 10: mean of DB30.DBD76…112, used by the speed regulation": "FC30 réseau 10 : moyenne de DB30.DBD76…112, utilisée par la régulation de vitesse",
+  "Piocheur current": "Courant piocheurs",
+  "Piocheur current – average of 10": "Courant piocheurs – moyenne sur 10",
+  "Low limit": "Limite basse",
+  "High limit": "Limite haute",
+  "Maximum": "Maximum",
+  "PEW752 scaled (FC30), 0 when the right piocheur KM03 is off": "PEW752 mis à l’échelle (FC30), 0 quand le piocheur droit KM03 est arrêté",
+  "FC30 REG_MAT: mean of the last 10 samples; under the low limit (DB30.DBD16) → M32.0, over the high limit (DB30.DBD20) → M32.1, over the maximum (DB30.DBD24) → alarm": "FC30 REG_MAT : moyenne des 10 derniers échantillons ; sous la limite basse (DB30.DBD16) → M32.0, au-dessus de la limite haute (DB30.DBD20) → M32.1, au-dessus du maximum (DB30.DBD24) → alarme"
  },
  "templates": {
   "(90 % within {} s)": "(90 % en moins de {} s)",
@@ -958,7 +963,6 @@
   "Counter-current fan {}": "Ventilateur contre-courant {}",
   "Current {}": "{} actuel",
   "Current {}{}": "{}{} actuel",
-  "Cutter-feeder current ({})": "Courant coupeur-alimentateur ({})",
   "Cylinder {} ({}) {} feedback timeout": "Vérin {} ({}) {} : temps de retour capteur dépassé",
   "Cylinder {} ({}) {}: reed switch not": "Vérin {} ({}) {} : capteur reed non",
   "Cylinder {} {} {} is getting slower": "Vérin {} {} {} devient plus lent",
@@ -1367,7 +1371,8 @@
   "{} other bits of the kiln movement link also watched: no change seen (shown here as soon as one changes).": "{} autres bits de la liaison avec l’automate de mouvement four aussi surveillés : aucun changement vu (affichés ici dès qu’un change).",
   "Burners {} + {}": "Brûleurs {} + {}",
   "⚠ Connected, but the CPU refuses {} of {} read areas ({}) – no data at all: wrong station behind the gateway, or wrong rack/slot. Last error: {}": "⚠ Connecté, mais la CPU refuse {} des {} zones de lecture ({}) – aucune donnée : mauvaise station derrière la passerelle, ou mauvais rack/emplacement. Dernière erreur : {}",
-  "⚠ Connected, but the CPU refuses {} of {} read areas ({}) – these values stay empty. Last error: {}": "⚠ Connecté, mais la CPU refuse {} des {} zones de lecture ({}) – ces valeurs restent vides. Dernière erreur : {}"
+  "⚠ Connected, but the CPU refuses {} of {} read areas ({}) – these values stay empty. Last error: {}": "⚠ Connecté, mais la CPU refuse {} des {} zones de lecture ({}) – ces valeurs restent vides. Dernière erreur : {}",
+  "Piocheur current ({})": "Courant coupeur-piocheurs ({})"
  },
  "words": {
   "long bench": "banc long",
@@ -1445,7 +1450,6 @@
   "oil level": "niveau d'huile",
   "vacuum pump": "pompe à vide",
   "vacuum chamber": "chambre à vide",
-  "cutter-feeder": "coupeur-alimentateur",
   "line gripper": "pince de ligne",
   "gripper head": "tête de pince",
   "gripper heads": "têtes de pince",
@@ -1646,6 +1650,8 @@
   "5th": "5e",
   "6th": "6e",
   "7th": "7e",
-  "8th": "8e"
+  "8th": "8e",
+  "piocheur": "piocheur",
+  "cutter-feeder": "piocheur"
  }
 }
