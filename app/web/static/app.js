@@ -608,7 +608,7 @@ routes.dryer = async () => {
     <div class="card" style="margin-top:14px"><h2>Burner temperature and setpoint
       <select id="dvp" class="small" style="margin-left:10px"><option value="8">8 h</option><option value="24" selected>24 h</option><option value="72">3 days</option><option value="168">7 days</option></select></h2>
       <div class="small muted">Per burner: measured temperature (solid) and setpoint (dashed). Recorded since this version was installed.</div>
-      <div class="grid g3" id="dvtrend" style="margin-top:8px"></div></div>
+      <div class="grid g2" id="dvtrend" style="margin-top:8px"></div></div>
     <div class="grid g2" style="margin-top:14px"><div class="card"><h2>Fans</h2><div class="tbl-wrap" id="dfan"></div></div>
     <div class="card"><h2>Probes</h2><div class="tbl-wrap" id="dprobe"></div></div></div>`;
   const badge = st => `<span class="badge ${st === 'ok' ? 'green' : st === 'error' ? 'red' : st === 'no data' ? '' : st === 'not read by PLC' ? '' : 'amber'}">${esc(st)}</span>`;
@@ -642,10 +642,17 @@ routes.dryer = async () => {
     const hrs = +($('#dvp')?.value || 24), t1 = Date.now() / 1000, t0 = t1 - hrs * 3600;
     const box = $('#dvtrend');
     if (!box) return;
-    if (!box.children.length) box.innerHTML = d.veins.map((v, i) => `<div><div class="small"><b>Burner ${i + 1}</b></div>
+    const groups = d.chart_groups || d.veins.map((_, i) => [i]);
+    if (!box.children.length) box.innerHTML = groups.map((g, gi) => { const v = d.veins[g[0]];
+      const more = g.slice(1).map(i => d.veins[i]).filter(Boolean);
+      return `<div><div class="small"><b>${g.length > 1 ? `Burners ${g.map(i => i + 1).join(' + ')}` : `Burner ${g[0] + 1}`}</b></div>
       <div class="small muted"><span>Setpoint</span> <span class="mono notr">${esc(v.ctrl_sp_addr || '')}</span> <b class="notr" id="dvsp_${v.key}"></b>
-      · <span>Measured</span> <span class="mono notr">${esc(v.ctrl_pv_addr || '')}</span> <b class="notr" id="dvpv_${v.key}"></b></div><div id="dvt_${v.key}"></div></div>`).join('');
-    for (const v of d.veins) {
+      · <span>Measured</span> <span class="mono notr">${esc(v.ctrl_pv_addr || '')}</span> <b class="notr" id="dvpv_${v.key}"></b></div>
+      ${more.length ? `<div class="small muted"><span>Same measured value and setpoint as</span> <span class="notr">${more.map(m => `${esc(m.ctrl_sp_addr || '')} / ${esc(m.ctrl_pv_addr || '')}`).join(', ')}</span></div>` : ''}
+      <div id="dvt_${v.key}"></div></div>`; }).join('');
+    for (const g of groups) {
+      const v = d.veins[g[0]];
+      if (!v) continue;
       const sp = $(`#dvsp_${v.key}`), pv = $(`#dvpv_${v.key}`);
       if (sp) sp.textContent = v.ctrl_sp != null ? `${v.ctrl_sp} °C` : '–';
       if (pv) pv.textContent = v.ctrl_pv != null ? `${v.ctrl_pv} °C` : '–';

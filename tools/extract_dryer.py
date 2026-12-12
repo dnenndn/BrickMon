@@ -425,7 +425,7 @@ def main():
                 'watchdog_ms': None, 'step7': 'TIA Portal', 'profibus_baud': None},
         'shifts': {'source': 'plant shifts (the dryer PLC has no shift logic)', 'starts': ['05:00', '13:00', '21:00']},
         'production': production,
-        'dryer': {'n': n, 'prefix': S, 'running': running, 'temps': temps, 'hums': hums, 'pressures': pres, 'common': common,
+        'dryer': {'n': n, 'prefix': S, 'chart_groups': [[0, 1], [2]], 'running': running, 'temps': temps, 'hums': hums, 'pressures': pres, 'common': common,
                   'veins': veins, 'gas': gas, 'autoarr_db': autoarr, 'read': sorted(read)},
         'trend_points': trend_points,
         'clock': {}, 'clock_bytes': [], 'log_dbs': ['10'], 'ob_faults': [], 'scan_time': {'last': 'MW50'},

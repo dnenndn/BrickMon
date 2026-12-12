@@ -362,7 +362,7 @@ enabled = true
 [machines.plc]
 # CPU 314C-2 DP "MOULESE B2 Q6": no Ethernet either – MPI address 2, 187.5 kbit/s.
 # If it is on the same MPI cable as the déchargeur, use the SAME gateway IP with target MPI address 2.
-ip = ""                        # <<< SET: IP address of the MPI gateway
+ip = "192.168.1.250"           # MPI gateway in front of the 314C-2 DP (target MPI address 2)
 rack = 0
 slot = 2                       # gateways taking the MPI address from the slot: slot = 2
 poll_ms = 800

@@ -17,6 +17,16 @@ CREATE INDEX IF NOT EXISTS ds_ts ON dryer_stats(ts);"""
 
 
 class DryerTracker:
+    def chart_groups(self, nv):
+        """Burner charts: veins drawn on one chart (burners 1 and 2 share measured value and setpoint on site).
+        [machines.dryer] chart_groups in config.toml, else machine.json dryer.chart_groups, else one chart per vein."""
+        g = (self.eng.cfg.get('dryer') or {}).get('chart_groups') or self.D.get('chart_groups')
+        if not g:
+            return [[i] for i in range(nv)]
+        g = [[i for i in grp if 0 <= i < nv] for grp in g]
+        seen = {i for grp in g for i in grp}
+        return [grp for grp in g if grp] + [[i] for i in range(nv) if i not in seen]
+
     def __init__(self, eng):
         self.eng = eng
         self.D = eng.M['dryer']
@@ -142,7 +152,8 @@ class DryerTracker:
                 'hums': [self._sensor(snap, s) for s in D.get('hums', [])],
                 'pressures': [self._sensor(snap, s) for s in D.get('pressures', [])],
                 'common': [self._sensor(snap, s) for s in D.get('common', [])],
-                'veins': veins, 'fans': fans, 'gas_m3': gas, 'run_h': round(c.get('dry:run_s', 0) / 3600, 1)}
+                'veins': veins, 'fans': fans, 'gas_m3': gas, 'run_h': round(c.get('dry:run_s', 0) / 3600, 1),
+                'chart_groups': self.chart_groups(len(veins))}
 
     # ------------------------------------------------------------------ period summary (shift report)
     def summary(self, t0, t1):

@@ -893,7 +893,8 @@
   "karelino L7 back, manual": "karelino L7 arrière, manuel",
   "wagonPositionVisBut – wagon in position (OP lamp)": "wagonPositionVisBut – wagon en position (voyant pupitre)",
   "unknown bit from the kiln movement PLC (MPI)": "bit inconnu de l’automate de mouvement four (MPI)",
-  "unknown bit of the kiln movement link (MPI)": "bit inconnu de la liaison mouvement four (MPI)"
+  "unknown bit of the kiln movement link (MPI)": "bit inconnu de la liaison mouvement four (MPI)",
+  "Same measured value and setpoint as": "Même mesure et consigne que"
  },
  "templates": {
   "(90 % within {} s)": "(90 % en moins de {} s)",
@@ -1351,7 +1352,8 @@
   "{} partial": "{} partielles",
   "usual forward time {} s": "temps d’avance habituel {} s",
   "One stroke = the pusher leaves the back end switch {} and comes back; full = it reached the front end switch {}. Look for something that comes back every 3 piles: a partial stroke, a longer forward time.": "Une course = le pousseur quitte la fin de course arrière {} et revient ; complète = il a atteint la fin de course avant {}. Cherchez ce qui revient toutes les 3 piles : une course partielle, un temps d’avance plus long.",
-  "{} other bits of the kiln movement link also watched: no change seen (shown here as soon as one changes).": "{} autres bits de la liaison avec l’automate de mouvement four aussi surveillés : aucun changement vu (affichés ici dès qu’un change)."
+  "{} other bits of the kiln movement link also watched: no change seen (shown here as soon as one changes).": "{} autres bits de la liaison avec l’automate de mouvement four aussi surveillés : aucun changement vu (affichés ici dès qu’un change).",
+  "Burners {} + {}": "Brûleurs {} + {}"
  },
  "words": {
   "long bench": "banc long",
