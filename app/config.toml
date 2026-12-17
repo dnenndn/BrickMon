@@ -602,6 +602,12 @@ m_max = 1300                   # ALL.nnn alarm bits live in MB1200..MB1291
 [machines.limits]
 stall_min = 15
 
+# Database growing too fast? The System page "Database size" lists the bits writing the most events.
+# [machines.retention]
+# events_days = 14                  # bit-change log kept 14 days for this machine (default 60)
+# [machines.logging]
+# event_skip = ["M500-M599"]        # signals left out of the event log (still in the flight recorder)
+
 [machines.pieces]
 # Pieces lost between the kiln-car unloading and the packing (Production page, shift report):
 # lost = stacks emptied × per_stack − packs made × per_pack. One car = 3 stacks = 3240 pieces.

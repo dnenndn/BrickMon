@@ -705,6 +705,40 @@ class Engine:
         self.prev = snap
 
     # ---------------------------------------------------------------- event log
+    _skip_rules = None
+
+    def skip_event(self, ad):
+        """[machines.logging] event_skip = ["M200-M299", "I3.0", "DB190", "Q5"]: bits kept out of the event log
+        (still in the flight recorder). An entry is a byte range of an area, one byte, one bit, or a whole DB."""
+        if self._skip_rules is None:
+            rules = []
+            for x in self.cfg.get('logging', {}).get('event_skip', []) or []:
+                x = str(x).strip().upper().replace('E', 'I', 1) if str(x).strip().upper().startswith('E') else str(x).strip().upper()
+                m = re.fullmatch(r'DB(\d+)', x)
+                if m:
+                    rules.append(('DB', int(m.group(1)), None, None)); continue
+                m = re.fullmatch(r'([IQM])(\d+)\.(\d)', x)
+                if m:
+                    rules.append(('BIT', m.group(1), int(m.group(2)), int(m.group(3)))); continue
+                m = re.fullmatch(r'([IQM])(\d+)(?:-[IQM]?(\d+))?', x)
+                if m:
+                    lo = int(m.group(2)); hi = int(m.group(3)) if m.group(3) else lo
+                    rules.append(('RANGE', m.group(1), lo, hi))
+            self._skip_rules = rules
+        if not self._skip_rules:
+            return False
+        if ad.startswith('DB'):
+            db = int(ad[2:ad.index('.')])
+            return any(r[0] == 'DB' and r[1] == db for r in self._skip_rules)
+        area, rest = ad[0], ad[1:]
+        byte, bit = (int(v) for v in rest.split('.'))
+        for r in self._skip_rules:
+            if r[0] == 'BIT' and r[1] == area and r[2] == byte and r[3] == bit:
+                return True
+            if r[0] == 'RANGE' and r[1] == area and r[2] <= byte <= r[3]:
+                return True
+        return False
+
     def _log_changes(self, prev, snap):
         now = snap.ts
         if now - self.toggle_window > 60:
@@ -743,6 +777,8 @@ class Engine:
                                 continue
                             if area in ('I', 'Q') and ad not in self.model.symbols and not self.cfg.get('logging', {}).get(
                                     'log_unnamed_io', True):
+                                continue
+                            if self.skip_event(ad):
                                 continue
                             self.hist.event(now, ad, v)
 

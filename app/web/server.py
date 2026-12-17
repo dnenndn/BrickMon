@@ -702,6 +702,28 @@ def create_app(ctx):
         return jsonify({'ok': True})
 
     # ------------------------------------------------------------ trends / events
+    @app.route('/api/diag/dbsize')
+    def diag_dbsize():
+        """What fills this machine's database: size per table, events per day, the bits writing the most."""
+        now = time.time()
+        info = hist.size_info()
+        info['tables_mb'] = hist.table_mb()
+        top = hist.top_event_tags(now - 86400, 25)
+        info['events_per_day'] = sum(c for _, _, c in top) if top else 0
+        try:
+            with hist.lock:
+                info['events_per_day'] = hist.db.execute('SELECT COUNT(*) FROM events WHERE ts >= ?',
+                                                         (now - 86400,)).fetchone()[0]
+        except Exception:
+            pass
+        info['top'] = [{'addr': a, 'name': n or (model.symbols.get(a) or {}).get('name', ''), 'per_day': c,
+                        'pct': round(100 * c / info['events_per_day'], 1) if info['events_per_day'] else 0}
+                       for a, n, c in top]
+        r = eng.cfg.get('retention', {})
+        info['events_days'] = r.get('events_days', 60)
+        info['event_skip'] = eng.cfg.get('logging', {}).get('event_skip', [])
+        return jsonify(info)
+
     @app.route('/api/diag/slow')
     def slow_requests_m():
         return jsonify(sorted(SLOW, key=lambda r: -r['ts']))

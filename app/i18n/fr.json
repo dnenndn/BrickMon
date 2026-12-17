@@ -913,7 +913,14 @@
   "PEW752 scaled (FC30), 0 when the right piocheur KM03 is off": "PEW752 mis à l’échelle (FC30), 0 quand le piocheur droit KM03 est arrêté",
   "FC30 REG_MAT: mean of the last 10 samples; under the low limit (DB30.DBD16) → M32.0, over the high limit (DB30.DBD20) → M32.1, over the maximum (DB30.DBD24) → alarm": "FC30 REG_MAT : moyenne des 10 derniers échantillons ; sous la limite basse (DB30.DBD16) → M32.0, au-dessus de la limite haute (DB30.DBD20) → M32.1, au-dessus du maximum (DB30.DBD24) → alarme",
   "day…": "jour…",
-  "30 days": "30 jours"
+  "30 days": "30 jours",
+  "Database size (this machine)": "Taille de la base (cette machine)",
+  "Bit changes written in the last 24 h": "Changements de bits enregistrés sur 24 h",
+  "kept": "conservés",
+  "left out": "exclus",
+  "Signal": "Signal",
+  "Changes / 24 h": "Changements / 24 h",
+  "% of all": "% du total"
  },
  "templates": {
   "(90 % within {} s)": "(90 % en moins de {} s)",
@@ -1374,7 +1381,9 @@
   "Burners {} + {}": "Brûleurs {} + {}",
   "⚠ Connected, but the CPU refuses {} of {} read areas ({}) – no data at all: wrong station behind the gateway, or wrong rack/slot. Last error: {}": "⚠ Connecté, mais la CPU refuse {} des {} zones de lecture ({}) – aucune donnée : mauvaise station derrière la passerelle, ou mauvais rack/emplacement. Dernière erreur : {}",
   "⚠ Connected, but the CPU refuses {} of {} read areas ({}) – these values stay empty. Last error: {}": "⚠ Connecté, mais la CPU refuse {} des {} zones de lecture ({}) – ces valeurs restent vides. Dernière erreur : {}",
-  "Piocheur current ({})": "Courant coupeur-piocheurs ({})"
+  "Piocheur current ({})": "Courant coupeur-piocheurs ({})",
+  "on disk ({} MB free inside, given back little by little)": "sur le disque ({} Mo libres à l’intérieur, rendus petit à petit)",
+  "To keep a chatty signal out of the event log (it stays in the flight recorder), add it to {} in config.toml, e.g. {}.": "Pour exclure un signal trop bavard du journal (il reste dans l’enregistreur de vol), ajoutez-le à {} dans config.toml, par ex. {}."
  },
  "words": {
   "long bench": "banc long",

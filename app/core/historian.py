@@ -139,6 +139,27 @@ class Historian:
             out['free_mb'] = round(fr * ps / 1e6, 1)
         return out
 
+    def table_mb(self):
+        """Space per table and index in MB (dbstat when SQLite has it, else empty)."""
+        try:
+            with self.lock:
+                rows = self.db.execute('SELECT name, SUM(pgsize) FROM dbstat GROUP BY name').fetchall()
+        except sqlite3.Error:
+            return {}
+        idx = {'ev_ts': 'events', 'ev_tag': 'events', 'tr_tag': 'trend', 'al_start': 'alarms', 'al_key': 'alarms',
+               'pr_ts': 'production', 'st_start': 'states', 'sp_start': 'stops', 'cyl_idx': 'cyl'}
+        out = {}
+        for n, b in rows:
+            t = idx.get(n, n)
+            out[t] = out.get(t, 0) + (b or 0) / 1e6
+        return {k: round(v, 1) for k, v in sorted(out.items(), key=lambda x: -x[1]) if v >= 0.05}
+
+    def top_event_tags(self, since, limit=25):
+        """Bits writing the most events since `since`: [(addr, name, count)]."""
+        with self.lock:
+            return self.db.execute('SELECT t.addr, t.name, COUNT(*) c FROM events e JOIN tags t ON t.id = e.tag '
+                                   'WHERE e.ts >= ? GROUP BY e.tag ORDER BY c DESC LIMIT ?', (since, limit)).fetchall()
+
     def kv_get(self, k, default=None):
         r = self.db.execute('SELECT v FROM kv WHERE k=?', (k,)).fetchone()
         return json.loads(r[0]) if r else default

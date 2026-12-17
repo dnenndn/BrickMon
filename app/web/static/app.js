@@ -1045,6 +1045,13 @@ routes.network = async () => {
 /* ------------------------------------------------------------------ system */
 routes.system = async () => {
   const [m, c, n] = await Promise.all([api('/api/model'), api('/api/config'), api('/api/notify/log')]);
+  api('/api/diag/dbsize').then(d => { const el = $('#dbsize'); if (!el) return;
+    const tb = Object.entries(d.tables_mb || {}).map(([k, v]) => `${esc(k)} ${v} MB`).join(' · ');
+    el.innerHTML = `<div><b class="notr">${d.mb} MB</b> on disk (${d.free_mb} MB free inside, given back little by little) · <span class="notr">${tb}</span></div>
+      <div style="margin-top:4px"><span>Bit changes written in the last 24 h</span>: <b class="notr">${(d.events_per_day || 0).toLocaleString()}</b> · <span>kept</span> <span class="notr">${d.events_days}</span> <span>days</span>${(d.event_skip || []).length ? ` · <span>left out</span>: <span class="mono notr">${esc(d.event_skip.join(', '))}</span>` : ''}</div>
+      ${(d.top || []).length ? `<table style="margin-top:6px"><tr><th>Signal</th><th>Name</th><th class="num">Changes / 24 h</th><th class="num">% of all</th></tr>${d.top.map(r =>
+        `<tr><td class="mono notr">${esc(r.addr)}</td><td class="notr">${esc(r.name || '')}</td><td class="num">${r.per_day.toLocaleString()}</td><td class="num">${r.pct}</td></tr>`).join('')}</table>
+      <div class="small muted" style="margin-top:4px">To keep a chatty signal out of the event log (it stays in the flight recorder), add it to <span class="mono notr">[machines.logging] event_skip</span> in config.toml, e.g. <span class="mono notr">event_skip = ["M500-M599", "I3.0"]</span>.</div>` : ''}`; }).catch(() => {});
   api('/api/diag/slow').then(L => { const el = $('#slowreq'); if (!el) return;
     el.innerHTML = L.length ? `<table><tr><th>Time</th><th class="num">Seconds</th><th class="num">kB</th><th>Request</th></tr>${L.slice(0, 40).map(r =>
       `<tr><td>${fmtT(r.ts)}</td><td class="num">${r.s}</td><td class="num">${r.kb}</td><td class="mono">${esc(r.path)}</td></tr>`).join('')}</table>` : 'None – every request answered in less than 1 s.'; }).catch(() => {});
@@ -1064,6 +1071,7 @@ routes.system = async () => {
   ${(m.changes || []).length ? `<div class="card" style="margin-top:14px"><h2>Program changes since the previous version</h2>
   ${m.changes.map(c => `<details><summary><b>${esc(c.what)}</b> (${c.items.length})</summary><ul class="small">${c.items.map(x => `<li>${esc(clean(x))}</li>`).join('')}</ul></details>`).join('')}</div>` : ''}
   <div class="card" style="margin-top:14px"><h2>Slow pages (more than 1 s, all machines, since BrickMon started)</h2><div id="slowreq" class="small muted">…</div></div>
+  <div class="card" style="margin-top:14px"><h2>Database size (this machine)</h2><div id="dbsize" class="small muted">…</div></div>
   <div class="card" style="margin-top:14px"><h2>Telegram messages</h2><div id="tgset" class="small muted">…</div></div>
   <div class="card" style="margin-top:14px"><h2>Database and diagnostic export</h2><div id="dbsize" class="small muted">…</div><div id="dbtop"></div>
     <div class="flex" style="margin-top:8px;gap:8px;align-items:center">Last <input id="dgdays" type="number" min="1" max="31" value="3" style="width:60px"> days
