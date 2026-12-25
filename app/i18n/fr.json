@@ -922,7 +922,9 @@
   "Changes / 24 h": "Changements / 24 h",
   "% of all": "% du total",
   "push": "poussée",
-  "line off": "ligne arrêtée"
+  "line off": "ligne arrêtée",
+  "follows": "suit la ligne",
+  "Energy meter hidden: no pulses from the meter – check its wiring.": "Compteur d'énergie masqué : aucune impulsion du compteur – vérifier son câblage."
  },
  "templates": {
   "(90 % within {} s)": "(90 % en moins de {} s)",
@@ -1389,7 +1391,8 @@
   "During the push: {} – short drop-out, not counted as a fault": "Pendant la poussée : {} – coupure brève, non comptée comme défaut",
   "Line shut down: no group running for more than {} min": "Ligne arrêtée : aucun groupe en marche depuis plus de {} min",
   "Line shut down: no group running for more than {} min ({})": "Ligne arrêtée : aucun groupe en marche depuis plus de {} min ({})",
-  "{} (lasted more than {} s after the push)": "{} (a duré plus de {} s après la poussée)"
+  "{} (lasted more than {} s after the push)": "{} (a duré plus de {} s après la poussée)",
+  "Stopped with {}": "Arrêté avec {}"
  },
  "words": {
   "long bench": "banc long",

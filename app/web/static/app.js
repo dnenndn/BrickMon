@@ -250,7 +250,7 @@ routes.overview = async () => {
       (o.plc_list || []).map(c => `${esc(c.label)}: <b>${c.value ?? '–'}</b>${c.text ? ' ' + esc(clean(c.text)) : ''}`).join(' · ') +
       (en['energy.kWh_meter'] !== undefined ? `<br>Energy meter ${en['energy.kWh_meter']} kWh${en['energy.P_kW_avg2min'] !== undefined ? ` · power ≈ ${en['energy.P_kW_avg2min']} kW (2-min average)` : ''} · counted by BrickMon ${o.energy_kwh_total} kWh` :
        en['energy.P_kW'] !== undefined ? `<br>Power ${en['energy.P_kW']} kW · U ${en['energy.U12']}/${en['energy.U23']}/${en['energy.U31']} V · energy total ${o.energy_kwh_total} kWh`
-        : `<br><span class="muted">${o.has_energy ? 'Energy meter values not plausible / not available.' : 'No energy meter read by this PLC program.'}</span>`);
+        : `<br><span class="muted">${o.energy_hidden ? 'Energy meter hidden: no pulses from the meter – check its wiring.' : o.has_energy ? 'Energy meter values not plausible / not available.' : 'No energy meter read by this PLC program.'}</span>`);
   }, 2000);
 };
 

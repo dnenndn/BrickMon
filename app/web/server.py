@@ -212,7 +212,7 @@ def create_app(ctx):
                         'scan': {'last': s.get(st_['last']) if s and st_.get('last') else None,
                                  'max': s.get(st_['max']) if s and st_.get('max') else None},
                         'key_values': key_values(),
-                        'has_energy': bool(eng.M.get('energy')),
+                        'has_energy': bool(eng.M.get('energy')), 'energy_hidden': eng.energy_hidden,
                         'energy': energy, 'energy_kwh_total': round(eng.counters.get('energy.kWh', 0), 1)})
 
     # ------------------------------------------------------------ alarms
@@ -313,6 +313,7 @@ def create_app(ctx):
         addrs |= {w.get('addr') for w in P.get('wagon_sensors') or []}           # car sensor study
         addrs |= set(eng._push_cfg().get('bits') or [])
         addrs -= set((eng.cfg.get('diag') or {}).get('export_skip') or [])
+        addrs |= set((M.get('trend_points') or {}).keys())        # analog values are stored under their name
         addrs |= {a.strip() for a in (request.args.get('addr') or '').split(',') if a.strip()}
         addrs.discard(None)
         db = hist.reader()
@@ -676,7 +677,7 @@ def create_app(ctx):
             cyl.append(row)
         cyl_plc = any(c.get('err_up') for c in eng.M['cylinders'])
         robots = []
-        cyc_on = set(eng.cycle_counters())
+        cyc_on = set(eng.counter_names())
         for k_, v_ in sorted(C.items()):
             if k_.startswith('cyc:') and k_[4:] in cyc_on:
                 robots.append({'n': k_, 'name': k_[4:].replace('_', ' '), 'run_h': '–', 'faults': '–', 'fault_h': '–', 'cycles': int(v_)})

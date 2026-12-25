@@ -166,7 +166,8 @@
   "vacuum_pump_starts": "Q13.7",
   "wetting_valve": "Q13.5",
   "aspi_right": "Q13.3",
-  "aspi_left": "Q13.4"
+  "aspi_left": "Q13.4",
+  "clay_prep_alarm_reset": "Q124.2"
  },
  "trend_points": {
   "aspi.current": [

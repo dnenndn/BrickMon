@@ -403,7 +403,8 @@ def main():
             *([] if v2 else []), {'key': 'PMAX', 'addr': 'Q13.6', 'text': 'Extrusion pressure maximum lamp (HL80)', 'area': 'Extruder', 'severity': 'warning', 'debounce': 2},
         ],
         'cycle_counters': {'degasser_clutch': 'Q12.7', 'extruder_clutch': 'Q9.2' if v2 else 'Q13.2', 'vacuum_pump_starts': 'Q13.7',
-                           'wetting_valve': 'Q13.5', 'aspi_right': 'Q13.3', 'aspi_left': 'Q13.4'},
+                           'wetting_valve': 'Q13.5', 'aspi_right': 'Q13.3', 'aspi_left': 'Q13.4',
+                           'clay_prep_alarm_reset': 'Q124.2'},   # SH18_A reset of the clay preparation alarms (~5000/day)
         'trend_points': ({'aspi.current': ['DB30.DBD0', 'real'], 'degasser.g02_pcd_x0_01': ['DB21.DBD132', 'real'],
                           'extruder.g01_load': ['DB22.DBD132', 'real'], 'aspi.current_avg': ['DB30.DBD40', 'real'],
                           'aspi.limit_low': ['DB30.DBD16', 'real'], 'aspi.limit_high': ['DB30.DBD20', 'real'], 'aspi.limit_max': ['DB30.DBD24', 'real']} if v2 else

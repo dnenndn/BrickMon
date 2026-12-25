@@ -42,6 +42,9 @@ class Engine:
         if cfg.get('var_dir') and cfg.get('id'):        # movements found in the data and confirmed by an engineer
             from .movements import load_learned, merge
             self.M['cylinders'] = merge(self.M.get('cylinders', []), load_learned(cfg['var_dir'], cfg['id']))
+        self.energy_hidden = bool((cfg.get('energy') or {}).get('hidden'))
+        if self.energy_hidden:              # [machines.energy] hidden = true: meter sends no pulses, card hidden
+            self.M['energy'] = None
         if not self.robots_in_use():        # robots taken out of service: no robot alarms / counters
             for r in self.M.get('robots', []):
                 r['active'] = False
@@ -1376,6 +1379,50 @@ class Engine:
     def cycle_counters(self):
         return self.cfg.get('maintenance', {}).get('cycle_counters', self.M.get('cycle_counters', {})) or {}
 
+    def counter_names(self):
+        """Names of the cyc:* counters in use (cycle counters + short-run counters)."""
+        return set(self.cycle_counters()) | set(self.cfg.get('short_runs') or {})
+
+    def _short_runs(self, snap, prev):
+        """[machines.short_runs] name = {addr, max_s}: runs of an output shorter than max_s (e.g. extruder)."""
+        for name, sr in (self.cfg.get('short_runs') or {}).items():
+            ad = sr.get('addr')
+            v, pv = snap.get(ad), prev.get(ad)
+            if v is None or pv is None:
+                continue
+            k = f'_sr_{name}'
+            if v and not pv:
+                self.counters[k] = snap.ts
+            elif pv and not v and self.counters.get(k):
+                if snap.ts - self.counters[k] < float(sr.get('max_s', 120)):
+                    self.counters[f'cyc:{name}'] += 1
+                self.counters[k] = 0
+
+    def _follow_group(self, g, now, sid):
+        """[breakdowns] follow = {lead = 1, groups = [2, 4], window_s = 60}: a follower group stopping with the lead
+        group is part of the lead's stop ('follows'), so one line stop is counted once."""
+        fc = self._bd_cfg().get('follow') or {}
+        lead = fc.get('lead')
+        if not lead:
+            return
+        win = float(fc.get('window_s', 60))
+        followers = set(fc.get('groups') or [])
+        db = self.hist.db
+        title = next((x.get('title') or x.get('area') for x in self.groups() if x['n'] == lead), f'group {lead}')
+        if g['n'] in followers:
+            lid = self.open_stops.get(lead)
+            r = db.execute('SELECT start FROM stops WHERE id=?', (lid,)).fetchone() if lid else None
+            if r and abs(now - r[0]) <= win:
+                self.hist.execute("UPDATE stops SET kind='follows', cause_text=? WHERE id=? AND kind!='fault'",
+                                  (f'Stopped with {title}', sid))
+        elif g['n'] == lead:
+            for n in followers:
+                fid = self.open_stops.get(n)
+                r = db.execute('SELECT start FROM stops WHERE id=?', (fid,)).fetchone() if fid else None
+                if r and abs(now - r[0]) <= win:
+                    self.hist.execute("UPDATE stops SET kind='follows', cause_text=? WHERE id=? AND kind!='fault'",
+                                      (f'Stopped with {title}', fid))
+
     def _stop_begin(self, g, now, st):
         cands = []
         excused = []
@@ -1411,6 +1458,10 @@ class Engine:
         cur = self.hist.execute('INSERT INTO stops(grp,start,kind,cause_key,cause_text) VALUES(?,?,?,?,?)',
                                 (g['n'], now, kind, cause[1], text))
         self.open_stops[g['n']] = cur.lastrowid
+        try:
+            self._follow_group(g, now, cur.lastrowid)
+        except Exception:
+            log.exception('follow group')
         if not cause[1]:
             self.stops_pending.append((cur.lastrowid, g, now, st))
         try:
@@ -1694,6 +1745,7 @@ class Engine:
         for name, ad in self.cycle_counters().items():
             if snap.get(ad) and not prev.get(ad):
                 C[f'cyc:{name}'] += 1
+        self._short_runs(snap, prev)
         # cylinders: cycles + travel time
         for c in self.M['cylinders']:
             self._cylinder(c, snap, prev, now)

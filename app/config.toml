@@ -412,6 +412,21 @@ extra_outputs = [[124, 126]]   # integrated DO16 (Q124.0..Q125.7)
 [machines.limits]
 stall_min = 15
 
+[machines.breakdowns]
+# One line stop = one stop: degasser, extruder and vacuum pump stopping within 60 s of the extrusion line (group 1)
+# are recorded as "follows" and not counted again (a stop with its own alarm stays a fault).
+follow = { lead = 1, groups = [2, 3, 4], window_s = 60 }
+# No group running for 2 h with no alarm, a slave missing or only A009 "clay preparation line not ready" = line off.
+line_off_after_min = 120
+line_off_causes = '^(DP\d+M|PN\d+|PLC9)$'
+
+[machines.short_runs]
+# Extruder runs shorter than 2 min, counted per shift (Maintenance page and shift report, next to the starts).
+extruder_short_runs = { addr = "Q9.2", max_s = 120 }
+
+[machines.energy]
+hidden = true                  # meter pulses I124.0 do not arrive (3 in 4 days): energy card hidden until fixed
+
 [[machines]]
 id = "B3_DECH"
 group = "B3"
