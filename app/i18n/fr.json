@@ -928,7 +928,8 @@
   "These drives report no motor current to the PLC: current columns hidden.": "Ces variateurs ne transmettent pas le courant moteur à l'automate : colonnes courant masquées.",
   "power cut": "coupure de courant",
   "Plant power events": "Coupures d'alimentation de l'usine",
-  "Plant power event": "Coupure d'alimentation de l'usine"
+  "Plant power event": "Coupure d'alimentation de l'usine",
+  "Micro-stops": "Micro-arrêts"
  },
  "templates": {
   "(90 % within {} s)": "(90 % en moins de {} s)",

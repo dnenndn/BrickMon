@@ -22,7 +22,7 @@ def _states_run(db, grp, t0, t1):
 def reclassify(eng, apply=False):
     db = eng.hist.db
     out = {'cause_other_zone': 0, 'cause_already_on': 0, 'push': 0, 'follows': 0, 'line_off': 0,
-           'production_rows_removed': 0, 'production_removed': {}}
+           'production_rows_removed': 0, 'production_removed': {}, 'micro': 0}
     groups = {g['n']: g for g in eng.groups()}
     areas = {g.get('area') for g in groups.values()}
     cyl_area = {c['index']: c.get('area') for c in eng.M.get('cylinders', [])}
@@ -42,8 +42,18 @@ def reclassify(eng, apply=False):
         if apply:
             db.execute('UPDATE stops SET kind=?, cause_key=?, cause_text=? WHERE id=?', (kind, key, text, sid))
 
+    ms = float(bd.get('min_stop_s', 0) or 0)
+    if ms > 0:                                   # short stops -> micro-stops
+        short = db.execute('SELECT id, grp, start, end FROM stops WHERE end IS NOT NULL AND end - start < ?', (ms,)).fetchall()
+        out['micro'] = len(short)
+        if apply and short:
+            db.execute('CREATE TABLE IF NOT EXISTS micro_stops(ts REAL, grp INTEGER, dur REAL)')
+            db.executemany('INSERT INTO micro_stops VALUES(?,?,?)', [(r[2], r[1], round(r[3] - r[2], 1)) for r in short])
+            db.executemany('DELETE FROM breakdowns WHERE stop_id=?', [(r[0],) for r in short])
+            db.executemany('DELETE FROM stops WHERE id=?', [(r[0],) for r in short])
     rows = db.execute('SELECT id, grp, start, end, kind, cause_key, cause_text FROM stops WHERE end IS NOT NULL '
-                      'ORDER BY start').fetchall()
+                      + ('AND end - start >= ? ' if ms > 0 and not apply else '') + 'ORDER BY start',
+                      (ms,) if ms > 0 and not apply else ()).fetchall()
     stops = [dict(zip(('id', 'grp', 'start', 'end', 'kind', 'key', 'text'), r)) for r in rows]
     for s in stops:
         g = groups.get(s['grp'])

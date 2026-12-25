@@ -68,7 +68,7 @@ def run(cfg, mdef, apply):
     hist.flush()
     print(f'{mid}: stops left open closed {n_open}; cause from another zone {r["cause_other_zone"]}; cause already on '
           f'{r["cause_already_on"]}; push drop-outs {r["push"]}; follow the line {r["follows"]}; line off '
-          f'{r["line_off"]}; production rows removed {r["production_rows_removed"]} {r["production_removed"] or ""}'
+          f'{r["line_off"]}; short stops -> micro-stops {r["micro"]}; production rows removed {r["production_rows_removed"]} {r["production_removed"] or ""}'
           + (f'; kiln cars out {ko["before"]} -> {ko["after"]} (one per car, after its 2nd push)' if ko else '')
           + (f'; mixed probe error counts reset {pe}' if pe else '')
           + ('' if apply else '   (nothing written – add --apply)'))

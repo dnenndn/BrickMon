@@ -150,6 +150,12 @@ def compute(engine, start, end, breakdowns=True):
         pg = per_grp.get(g['n'], {'n': 0, 'dur': 0, 'fault_n': 0, 'fault_dur': 0})
         run = g['states'].get('RUN', 0)
         g['stops'] = pg['n']
+        try:
+            mr = db.execute('SELECT COUNT(*), COALESCE(SUM(dur), 0) FROM micro_stops WHERE grp=? AND ts>=? AND ts<?',
+                            (g['n'], start, end)).fetchone()
+        except Exception:
+            mr = (0, 0)
+        g['micro_stops'], g['micro_s'] = int(mr[0]), round(mr[1])
         g['stop_time'] = round(pg['dur'])
         g['mtbf_min'] = round(run / pg['fault_n'] / 60, 1) if pg['fault_n'] else None
         g['mttr_min'] = round(pg['fault_dur'] / pg['fault_n'] / 60, 1) if pg['fault_n'] else None
@@ -490,7 +496,9 @@ th{background:#f5f7fb;font-weight:600}.kpis{display:flex;gap:10px;flex-wrap:wrap
                 + '</table>')
     out.append('<h2>Availability per group</h2><table><tr><th>Group</th><th class="num">Run</th><th class="num">Fault</th>'
                '<th class="num">Manual</th><th class="num">Stopped</th><th class="num">Avail.</th><th class="num">Stops</th>'
-               '<th class="num">MTBF (min)</th><th class="num">MTTR (min)</th></tr>')
+               '<th class="num">MTBF (min)</th><th class="num">MTTR (min)</th>'
+               + ('<th class="num">Micro-stops</th>' if any(g.get('micro_stops') for g in res['groups']) else '') + '</tr>')
+    micro = any(g.get('micro_stops') for g in res['groups'])
     for g in res['groups']:
         s = g['states']
         cls = 'ok' if g['availability'] >= 85 else 'warn' if g['availability'] >= 60 else 'bad'
@@ -498,7 +506,9 @@ th{background:#f5f7fb;font-weight:600}.kpis{display:flex;gap:10px;flex-wrap:wrap
                    f'<td class="num">{_fmt_dur(s.get("FAULT"))}</td><td class="num">{_fmt_dur(s.get("MANUAL"))}</td>'
                    f'<td class="num">{_fmt_dur(s.get("STOPPED", 0) + s.get("STARTING", 0))}</td>'
                    f'<td class="num {cls}">{g["availability"]} %</td><td class="num">{g.get("stops", 0)}</td>'
-                   f'<td class="num">{g.get("mtbf_min") or "–"}</td><td class="num">{g.get("mttr_min") or "–"}</td></tr>')
+                   f'<td class="num">{g.get("mtbf_min") or "–"}</td><td class="num">{g.get("mttr_min") or "–"}</td>'
+                   + (f'<td class="num">{g.get("micro_stops", 0)} ({_fmt_dur(g.get("micro_s", 0))})</td>' if micro else '')
+                   + '</tr>')
     out.append('</table>')
     if res.get('power_events'):
         out.append('<h2>Plant power events</h2><p class="muted">Several machines lost their CPU, a phase or a supply at '

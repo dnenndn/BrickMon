@@ -660,8 +660,14 @@ stall_min = 15
 # Database growing too fast? The System page "Database size" lists the bits writing the most events.
 # [machines.retention]
 # events_days = 14                  # bit-change log kept 14 days for this machine (default 60)
-# [machines.logging]
-# event_skip = ["M500-M599"]        # signals left out of the event log (still in the flight recorder)
+[machines.logging]
+# Pusher memories and "material in push" of lines 1 and 2: 49 % of the event log (export 17–25 Dec 2026).
+event_skip = ["M304.1", "M304.2", "M373.7", "M404.1", "M404.2", "M473.7"]
+
+[machines.breakdowns]
+# The AUTO bits of zones 3 / 4 drop for a few seconds ~2000 times a day (waiting for bricks): stops shorter than this
+# are micro-stops (count and time per zone in the shift report), not stops.
+min_stop_s = 30
 
 [machines.pieces]
 # Pieces lost between the kiln-car unloading and the packing (Production page, shift report):

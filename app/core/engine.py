@@ -128,6 +128,9 @@ class Engine:
         if self.hist.kv_get(f'cnt@{int(self.shift["start"])}') is None:
             self.hist.kv_set(f'cnt@{int(self.shift["start"])}', dict(self.counters, _ts=time.time()))
         self.stops_pending = []
+        with self.hist.lock:
+            self.hist.db.execute('CREATE TABLE IF NOT EXISTS micro_stops(ts REAL, grp INTEGER, dur REAL)')
+            self.hist.db.commit()
         try:
             self.close_orphan_stops()
         except Exception:
@@ -561,6 +564,14 @@ class Engine:
         for k in self.cfg.get('alarms', {}).get('disabled', []):
             defs.pop(k, None)
         zones = {g['n'] for g in M.get('groups', [])}
+        for ps in M.get('power_safety', []):      # "Emergency stop circuit zone 10": stops zone 10 only
+            mz = re.search(r'\bzone (\d+)\b', ps.get('what') or '', re.I)
+            k = f'PWR{ps["addr"]}'
+            if mz and k in defs:
+                n = int(mz.group(1))
+                gz = [g['n'] for g in M.get('groups', []) if re.match(rf'^zone {n}\b', g.get('title') or g.get('area') or '', re.I)]
+                if gz or n in zones:
+                    defs[k].op_groups = tuple(gz) or (n,)
         for d in M.get('drives', []):            # a drive fault stops its own zone only
             z = d.get('zone')
             if isinstance(z, int) and z in zones:
@@ -1755,6 +1766,14 @@ class Engine:
         sid = self.open_stops.pop(n, None)
         if sid is None:
             return
+        ms = float(self._bd_cfg().get('min_stop_s', 0) or 0)
+        if ms > 0:
+            r = self.hist.db.execute('SELECT start FROM stops WHERE id=?', (sid,)).fetchone()
+            if r and now - r[0] < ms:          # micro-stop: counted per zone, not listed as a stop
+                self.hist.execute('INSERT INTO micro_stops VALUES(?,?,?)', (r[0], n, round(now - r[0], 1)))
+                self.hist.execute('DELETE FROM breakdowns WHERE stop_id=?', (sid,))
+                self.hist.execute('DELETE FROM stops WHERE id=?', (sid,))
+                return
         self.hist.execute('UPDATE stops SET end=? WHERE id=?', (now, sid))
         try:
             self.explain_stop(sid, now)
