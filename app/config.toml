@@ -338,6 +338,27 @@ extra_outputs = []
 starts = ["05:00", "13:00", "21:00"]
 names = ["Morning", "Afternoon", "Night"]
 
+[machines.logging]
+# The two bench servo pushers move every ~13 s (about 80 000 bit changes a day = 73 % of the event log).
+# Not logged one by one any more: their strokes are counted (cycle counters servo_pusher_*_bench_up), their alarms stay.
+event_skip = ["Q41.4", "Q41.5", "I42.4", "I42.5", "I42.6", "Q51.4", "Q51.5", "I52.4", "I52.5", "I52.6"]
+
+[machines.breakdowns]
+# Drive 1U112 (PROFIBUS slave 26, 4th chain short bench) drops out for ~40 s at almost every push.
+# During a push (one of the bits on within window_s) it is not counted as the cause of a stop;
+# if it lasts longer than max_s it becomes the cause (fault) from then on.
+push_dropout = { alarms = ["DP26M"], bits = ["M6.2", "Q2.1"], window_s = 60, max_s = 120 }
+# No group running for this long and no alarm other than a PROFIBUS / PROFINET slave missing = line shut down
+# (drives powered off), recorded as "line off", not as a fault. 0 = off.
+line_off_after_min = 120
+
+[machines.diag]
+# Signals left out of the diagnostic export: link with the handling PLC (all zero; M204.4 stays in the car study)
+# and the robot signals that never move while the robots are out of service. M550.1 / M570.1 ("wagon in position
+# to robot") do change at every push and stay in.
+export_skip = ["MD200", "MD204", "I20.4", "M10.5", "M551.1", "M551.2", "M551.4", "M571.1", "M571.2", "M571.4",
+               "Q0.2", "Q0.3", "M6.3", "M897.5"]
+
 [[machines.production.check_counters]]   # independent check: every time the pusher reaches its forward end
 key = "strokes"                           # (auto AND manual) – compare with the pillars counted from M6.2
 label = "Pusher strokes (forward limit switch I1.5, all modes)"

@@ -920,7 +920,9 @@
   "left out": "exclus",
   "Signal": "Signal",
   "Changes / 24 h": "Changements / 24 h",
-  "% of all": "% du total"
+  "% of all": "% du total",
+  "push": "poussée",
+  "line off": "ligne arrêtée"
  },
  "templates": {
   "(90 % within {} s)": "(90 % en moins de {} s)",
@@ -1383,7 +1385,11 @@
   "⚠ Connected, but the CPU refuses {} of {} read areas ({}) – these values stay empty. Last error: {}": "⚠ Connecté, mais la CPU refuse {} des {} zones de lecture ({}) – ces valeurs restent vides. Dernière erreur : {}",
   "Piocheur current ({})": "Courant coupeur-piocheurs ({})",
   "on disk ({} MB free inside, given back little by little)": "sur le disque ({} Mo libres à l’intérieur, rendus petit à petit)",
-  "To keep a chatty signal out of the event log (it stays in the flight recorder), add it to {} in config.toml, e.g. {}.": "Pour exclure un signal trop bavard du journal (il reste dans l’enregistreur de vol), ajoutez-le à {} dans config.toml, par ex. {}."
+  "To keep a chatty signal out of the event log (it stays in the flight recorder), add it to {} in config.toml, e.g. {}.": "Pour exclure un signal trop bavard du journal (il reste dans l’enregistreur de vol), ajoutez-le à {} dans config.toml, par ex. {}.",
+  "During the push: {} – short drop-out, not counted as a fault": "Pendant la poussée : {} – coupure brève, non comptée comme défaut",
+  "Line shut down: no group running for more than {} min": "Ligne arrêtée : aucun groupe en marche depuis plus de {} min",
+  "Line shut down: no group running for more than {} min ({})": "Ligne arrêtée : aucun groupe en marche depuis plus de {} min ({})",
+  "{} (lasted more than {} s after the push)": "{} (a duré plus de {} s après la poussée)"
  },
  "words": {
   "long bench": "banc long",

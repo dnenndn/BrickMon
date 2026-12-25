@@ -47,6 +47,8 @@ class Engine:
                 r['active'] = False
             self.M['extra_alarms'] = [x for x in self.M.get('extra_alarms', [])
                                       if not x.get('robot') and x.get('area') != 'Robots']
+            rc = set(self.M.get('robot_cycle_counters') or [])
+            self.M['cycle_counters'] = {k: v for k, v in (self.M.get('cycle_counters') or {}).items() if k not in rc}
         self.plc = plc
         self.hist = hist
         self.notifier = notifier
@@ -93,6 +95,9 @@ class Engine:
         self._kwh_win = deque()
         self.prod_time_acc = defaultdict(float)
         self.drive_live = {}
+        self.drive_last_ok = {}           # drive tag -> (ts, live values) while its PROFIBUS slave was present
+        self.push_last = None             # last time a push bit was on ([breakdowns] push_dropout)
+        self._push_upgraded = set()
         self.clock_bytes = set(self.M.get('clock_bytes', CLOCK_BYTES))
         self.mid = self.M.get('machine', {}).get('id', '')
         self.trend_last = {}
@@ -307,8 +312,15 @@ class Engine:
         return {k: (max(0, s0 - (s0 % 2)), e0 + (e0 % 2)) for k, (s0, e0) in out.items()}
 
     # ================================================================ alarm catalogue
+    def _groups_of_bit(self, bit):
+        """Alarm groups of the PLC alarms whose condition reads this bit (e.g. a PROFIBUS slave-missing bit)."""
+        needle = json.dumps(bit)
+        return tuple(sorted({al['group'] for al in self.M.get('alarms', [])
+                             if al.get('group') and needle in json.dumps(al.get('expr'))}))
+
     def build_alarms(self):
         defs = {}
+        self.dp_drive = {}                # slave-missing alarm key -> drive tag
         M = self.M
         sev_cfg = self.cfg.get('alarms', {})
         ag_area = {g['index']: g.get('area', '') for g in M['alarm_groups']}
@@ -365,7 +377,11 @@ class Engine:
                 continue
             k = f'DP{s["dp"]}'
             defs[k + 'M'] = AlarmDef(k + 'M', 'rule', f'PROFIBUS slave {s["dp"]} ({s["name"]}) missing', 'critical',
-                                     'Network', addr=s['missing_bit'], hint=s.get('symbol_comment', ''))
+                                     'Network', addr=s['missing_bit'], hint=s.get('symbol_comment', ''),
+                                     groups=self._groups_of_bit(s['missing_bit']))
+            for d_ in M.get('drives', []):
+                if d_.get('dp_address') == s['dp'] or d_.get('dp_missing_bit') == s['missing_bit']:
+                    self.dp_drive[k + 'M'] = d_['tag']
             if s.get('error_bit'):
                 defs[k + 'E'] = AlarmDef(k + 'E', 'rule', f'PROFIBUS slave {s["dp"]} ({s["name"]}) diagnostic error',
                                          'warning', 'Network', addr=s['error_bit'])
@@ -674,6 +690,13 @@ class Engine:
         if self.stops_pending:
             self._refine_stops(now)
         try:
+            if self._push_cfg():
+                self._push_track(snap)
+                self._push_dropout_check(now)
+            self._line_off_check(now)
+        except Exception:
+            log.exception('push drop-out / line off')
+        try:
             self._breakdown_live(now)
         except Exception:
             log.exception('breakdown live message')
@@ -883,6 +906,13 @@ class Engine:
                                          'cmd_fwd': snap.get(d['cmd'].get('fwd')) if d.get('cmd') else None,
                                          'cmd_rev': snap.get(d['cmd'].get('rev')) if d.get('cmd') else None,
                                          'setpoint_raw': snap.get(f'QW{pi + 2}')}
+        for d in self.M['drives']:          # last values while the drive's PROFIBUS slave was present (drop-out record)
+            mb = d.get('dp_missing_bit')
+            if mb and d['tag'] in self.drive_live and snap.get(mb) == 0:
+                lv = self.drive_live[d['tag']]
+                self.drive_last_ok[d['tag']] = (snap.ts, {k: lv.get(k) for k in (
+                    'sw', 'running', 'fault', 'ready', 'warning', 'bus', 'speed_hz', 'speed_pct', 'current',
+                    'cmd_fwd', 'cmd_rev', 'run_bit', 'source') if k in lv})
         for e in self.M['encoders']:
             v = snap.get(e['value'])
             if v is not None:
@@ -993,9 +1023,15 @@ class Engine:
                         self._alarm_end(k, t0)
 
     def _alarm_start(self, d, ts):
+        det = {'addr': d.addr, 'hint': d.hint}
+        if d.key in self.dp_drive:             # PROFIBUS drive drop-out: what the drive said just before, push timing
+            tag = self.dp_drive[d.key]
+            lo = self.drive_last_ok.get(tag)
+            det['drive'] = dict(lo[1], tag=tag, age_s=round(ts - lo[0], 1)) if lo else {'tag': tag}
+            det['push_age_s'] = round(ts - self.push_last, 1) if self.push_last is not None else None
+            det['others'] = sorted(k for k in self.active if k != d.key and re.match(r'^DP\d+M$', k))
         cur = self.hist.execute('INSERT INTO alarms(key,source,no,text,severity,area,start,details) VALUES(?,?,?,?,?,?,?,?)',
-                                (d.key, d.source, d.no, d.text, d.severity, d.area, ts,
-                                 json.dumps({'addr': d.addr, 'hint': d.hint})))
+                                (d.key, d.source, d.no, d.text, d.severity, d.area, ts, json.dumps(det)))
         self.active[d.key] = {'id': cur.lastrowid, 'start': ts, 'def': d}
         if d.severity == 'critical':
             self.pending_incidents.append({'key': d.key, 'ts': ts, 'due': ts + self.cfg.get('recorder', {}).get('post_s', 20),
@@ -1273,14 +1309,86 @@ class Engine:
                             severity='info', key=f'NOTRUN{int(self.idle_since)}')
         self.notrun_sent = True
 
+    def _alarm_for_group(self, d, g):
+        """An alarm with groups counts only for the operating groups holding one of them; one without groups
+        (BrickMon rule / system alarm) counts for every group."""
+        if d.groups:
+            return bool(set(d.groups) & set(g.get('alarm_groups', []) + [0]))
+        return d.source in ('rule', 'system')
+
+    # ---- [breakdowns] push_dropout = {alarms = ["DP26M"], bits = ["M6.2", "Q2.1"], window_s = 60, max_s = 120}
+    def _push_cfg(self):
+        return self._bd_cfg().get('push_dropout') or {}
+
+    def _push_track(self, snap):
+        bits = self._push_cfg().get('bits') or []
+        if any(snap.get(b) for b in bits):
+            self.push_last = snap.ts
+
+    def _at_push(self, t):
+        return self.push_last is not None and 0 <= t - self.push_last <= float(self._push_cfg().get('window_s', 60))
+
+    def _push_dropout_check(self, now):
+        """A drop-out excused at the push that goes on longer than max_s: from then on it is the stop's cause."""
+        pc = self._push_cfg()
+        mx = float(pc.get('max_s', 120))
+        for k in pc.get('alarms') or []:
+            a = self.active.get(k)
+            if not a or now - a['start'] < mx or (k, a['start']) in self._push_upgraded:
+                continue
+            self._push_upgraded.add((k, a['start']))
+            d = a['def']
+            for g in self.groups():
+                sid = self.open_stops.get(g['n'])
+                if sid is None or not self._alarm_for_group(d, g):
+                    continue
+                r = self.hist.db.execute('SELECT kind, start FROM stops WHERE id=?', (sid,)).fetchone()
+                if r and r[0] != 'fault' and r[1] >= a['start'] - 15:
+                    self.hist.execute("UPDATE stops SET kind='fault', cause_key=?, cause_text=? WHERE id=?",
+                                      (k, f'{d.text} (lasted more than {round(mx)} s after the push)', sid))
+                    try:
+                        self.explain_stop(sid, now)
+                    except Exception:
+                        log.exception('breakdown explanation')
+
+    # ---- [breakdowns] line_off_after_min = 120: long shutdown, only a slave-missing alarm (drives powered off)
+    def _line_off_check(self, now):
+        bd = self._bd_cfg()
+        thr = float(bd.get('line_off_after_min', 0) or 0) * 60
+        if thr <= 0 or self.idle_since is None or now - self.idle_since < thr:
+            return
+        rx = re.compile(bd.get('line_off_causes') or r'^(DP\d+M|PN\d+)$')
+        for n, sid in list(self.open_stops.items()):
+            r = self.hist.db.execute('SELECT kind, start, cause_key, cause_text FROM stops WHERE id=?', (sid,)).fetchone()
+            if not r or r[0] == 'line off' or r[1] < self.idle_since - 60:
+                continue
+            if r[2] and not rx.match(r[2]):
+                continue
+            txt = f'Line shut down: no group running for more than {round(thr / 60)} min'
+            if r[3]:
+                txt += f' ({r[3]})'
+            self.hist.execute("UPDATE stops SET kind='line off', cause_text=? WHERE id=?", (txt, sid))
+            try:
+                self.explain_stop(sid, now)
+            except Exception:
+                log.exception('breakdown explanation')
+
+    def cycle_counters(self):
+        return self.cfg.get('maintenance', {}).get('cycle_counters', self.M.get('cycle_counters', {})) or {}
+
     def _stop_begin(self, g, now, st):
         cands = []
+        excused = []
+        push_alarms = set(self._push_cfg().get('alarms') or [])
+        at_push = bool(push_alarms) and self._at_push(now)
         for k, a in self.active.items():
             d = a['def']
-            if d.severity != 'critical':
+            if d.severity != 'critical' or not self._alarm_for_group(d, g):
                 continue
-            if set(d.groups) & set(g.get('alarm_groups', []) + [0]) or d.source in ('rule', 'system'):
-                cands.append((a['start'], k, d.text))
+            if at_push and k in push_alarms:
+                excused.append(d.text)
+                continue
+            cands.append((a['start'], k, d.text))
         cands.sort()
         recent = [c for c in cands if now - 15 <= c[0] <= now + 2]
         cause = (recent or cands or [(None, '', '')])[0]
@@ -1289,7 +1397,10 @@ class Engine:
             cause = (now, f'CYL{mv["index"]}{mv["dir"]}', f'{mv["name"]} {mv["dir"]}: end sensor {mv["sensor"]} not reached')
         kind = 'fault' if cause[1] else ('manual' if st == 'MANUAL' else 'operator/no alarm')
         text = cause[2]
-        if not cause[1]:
+        if not cause[1] and excused:
+            kind = 'manual' if st == 'MANUAL' else 'push'
+            text = f'During the push: {excused[0]} – short drop-out, not counted as a fault'
+        elif not cause[1]:
             try:
                 tr = self.model.trace(g['auto_run'], self.snap, want=1, max_depth=6)
                 rc = [r for r in tr['root_causes'] if r['v'] is not None][:3]
@@ -1315,8 +1426,14 @@ class Engine:
                 keep.append((sid, g, t0, st))
                 continue
             db = self.hist.db
-            row = db.execute("SELECT key, text FROM alarms WHERE severity='critical' AND start BETWEEN ? AND ? "
-                             "ORDER BY start LIMIT 1", (t0 - 15, t0 + 6)).fetchone()
+            push_alarms = set(self._push_cfg().get('alarms') or [])
+            row = None
+            for r_ in db.execute("SELECT key, text FROM alarms WHERE severity='critical' AND start BETWEEN ? AND ? "
+                                 "ORDER BY start", (t0 - 15, t0 + 6)).fetchall():
+                if r_[0] in push_alarms and self._at_push(t0):
+                    continue
+                row = r_
+                break
             if row:
                 ok = True
                 d = self.alarm_defs.get(row[0])
@@ -1574,7 +1691,7 @@ class Engine:
             cb = robot_cycle_bits.get(str(r['n'])) or r.get('cycle_bit')
             if cb and snap.get(cb) and not prev.get(cb):
                 C[k + ':cycles'] += 1
-        for name, ad in self.cfg.get('maintenance', {}).get('cycle_counters', self.M.get('cycle_counters', {})).items():
+        for name, ad in self.cycle_counters().items():
             if snap.get(ad) and not prev.get(ad):
                 C[f'cyc:{name}'] += 1
         # cylinders: cycles + travel time

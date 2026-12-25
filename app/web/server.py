@@ -310,6 +310,9 @@ def create_app(ctx):
         for ad, sv in model.symbols.items():
             if rx.search((sv.get('name') or '') + ' ' + (sv.get('comment') or '')):
                 addrs.add(ad)
+        addrs |= {w.get('addr') for w in P.get('wagon_sensors') or []}           # car sensor study
+        addrs |= set(eng._push_cfg().get('bits') or [])
+        addrs -= set((eng.cfg.get('diag') or {}).get('export_skip') or [])
         addrs |= {a.strip() for a in (request.args.get('addr') or '').split(',') if a.strip()}
         addrs.discard(None)
         db = hist.reader()
@@ -342,6 +345,22 @@ def create_app(ctx):
                                                      "OR k LIKE 'wagon%' ORDER BY k", (), ['key', 'value']))
             zf.writestr('stops.csv', table('SELECT * FROM stops WHERE start>=? ORDER BY start', (t0,),
                                            [d[1] for d in db.execute('PRAGMA table_info(stops)')]))
+            # PROFIBUS drive drop-outs: the drive's last values before each one and the time since the push
+            buf = _io.StringIO()
+            w = csv.writer(buf)
+            dcols = ['tag', 'age_s', 'sw', 'running', 'fault', 'ready', 'warning', 'bus', 'speed_hz', 'speed_pct',
+                     'current', 'cmd_fwd', 'cmd_rev', 'run_bit', 'source']
+            w.writerow(['start', 'end', 'key', 'push_age_s', 'others'] + dcols)
+            for r in db.execute("SELECT key, start, end, details FROM alarms WHERE key LIKE 'DP%M' AND start>=? "
+                                "ORDER BY start", (t0,)):
+                try:
+                    det = json.loads(r['details'] or '{}')
+                except ValueError:
+                    det = {}
+                dv = det.get('drive') or {}
+                w.writerow([r['start'], r['end'], r['key'], det.get('push_age_s'), ' '.join(det.get('others') or [])]
+                           + [dv.get(c) for c in dcols])
+            zf.writestr('dp_drops.csv', buf.getvalue())
             zf.writestr('about.txt', f'BrickMon diagnostic export – machine {ctx["id"]} ({ctx.get("name", "")})\n'
                                      f'from {datetime.fromtimestamp(t0):%Y-%m-%d %H:%M} to {datetime.fromtimestamp(t1):%Y-%m-%d %H:%M}\n'
                                      f'shift starts: {eng.shift_starts()}\n'
@@ -657,8 +676,9 @@ def create_app(ctx):
             cyl.append(row)
         cyl_plc = any(c.get('err_up') for c in eng.M['cylinders'])
         robots = []
+        cyc_on = set(eng.cycle_counters())
         for k_, v_ in sorted(C.items()):
-            if k_.startswith('cyc:'):
+            if k_.startswith('cyc:') and k_[4:] in cyc_on:
                 robots.append({'n': k_, 'name': k_[4:].replace('_', ' '), 'run_h': '–', 'faults': '–', 'fault_h': '–', 'cycles': int(v_)})
         for r in eng.M['robots']:
             if not r.get('active', True):

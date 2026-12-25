@@ -208,8 +208,9 @@ def compute(engine, start, end, breakdowns=True):
         robots.append({'n': r['n'], 'name': r['name'], 'cycles': delta(k + ':cycles'), 'faults': delta(k + ':faults'),
                        'fault_min': round((delta(k + ':fault_s') or 0) / 60, 1),
                        'run_h': round((delta(k + ':run_s') or 0) / 3600, 2)})
+    cyc_on = set(engine.cycle_counters()) if hasattr(engine, 'cycle_counters') else None
     for k in sorted(c_now):
-        if k.startswith('cyc:'):
+        if k.startswith('cyc:') and (cyc_on is None or k[4:] in cyc_on):
             robots.append({'n': k, 'name': k[4:].replace('_', ' '), 'cycles': delta(k), 'faults': None, 'fault_min': 0, 'run_h': None})
     res['robots'] = robots
     cyl = []

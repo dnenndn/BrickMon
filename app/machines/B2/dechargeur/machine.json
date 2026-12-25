@@ -531,7 +531,9 @@
   "robot_long_wagon_full": "M571.2",
   "kiln_pulse": "M897.5",
   "gripper_line_close": "Q101.4",
-  "gripper_line_up": "Q102.5"
+  "gripper_line_up": "Q102.5",
+  "servo_pusher_short_bench_up": "Q41.4",
+  "servo_pusher_long_bench_up": "Q51.4"
  },
  "reset": {
   "pb": [
@@ -6714,6 +6716,34 @@
     "name": "wagonPositionVisBut – wagon in position (OP lamp)"
    },
    {
+    "addr": "I102.3",
+    "name": "PN device 3 input I102.3 – releases Q105.5 (FC115)"
+   },
+   {
+    "addr": "I102.4",
+    "name": "PN device 3 input I102.4 – releases Q105.4 (FC115)"
+   },
+   {
+    "addr": "I102.5",
+    "name": "PN device 3 input I102.5 – blocks the gripper layer counter reset (FC430)"
+   },
+   {
+    "addr": "I102.6",
+    "name": "PN device 3 input I102.6 – blocks Q105.5 (FC115)"
+   },
+   {
+    "addr": "I102.7",
+    "name": "PN device 3 input I102.7 – blocks Q105.4 (FC115)"
+   },
+   {
+    "addr": "Q105.4",
+    "name": "output Q105.4 (FC115: I102.4 and not I102.7)"
+   },
+   {
+    "addr": "Q105.5",
+    "name": "output Q105.5 (FC115: I102.3 and not I102.6)"
+   },
+   {
     "addr": "M200.0",
     "name": "unknown bit from the kiln movement PLC (MPI)",
     "optional": true
@@ -12092,5 +12122,10 @@
   "cylinders": 25,
   "timers": 158,
   "io": 353
- }
+ },
+ "robot_cycle_counters": [
+  "robot_short_wagon_full",
+  "robot_long_wagon_full",
+  "kiln_pulse"
+ ]
 }
