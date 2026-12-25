@@ -1393,7 +1393,9 @@
   "Line shut down: no group running for more than {} min ({})": "Ligne arrêtée : aucun groupe en marche depuis plus de {} min ({})",
   "{} (lasted more than {} s after the push)": "{} (a duré plus de {} s après la poussée)",
   "Stopped with {}": "Arrêté avec {}",
-  "{}: {} reading errors in 8 h – check the wiring and the transmitter": "{} : {} erreurs de lecture en 8 h – vérifier le câblage et le transmetteur"
+  "{}: {} reading errors in 8 h – check the wiring and the transmitter": "{} : {} erreurs de lecture en 8 h – vérifier le câblage et le transmetteur",
+  "No alarm of this zone (was: {})": "Pas d'alarme de cette zone (était : {})",
+  "No new alarm – {} was already on when the zone started": "Pas de nouvelle alarme – {} était déjà active au démarrage de la zone"
  },
  "words": {
   "long bench": "banc long",

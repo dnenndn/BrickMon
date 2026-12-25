@@ -25,13 +25,15 @@ CLOCK_BYTES = {50, 51, 52, 230}  # default CPU clock / pulse bytes: never log (m
 
 
 class AlarmDef:
-    __slots__ = ('key', 'source', 'no', 'text', 'severity', 'area', 'groups', 'addr', 'fn', 'notify', 'hint', 'debounce')
+    __slots__ = ('key', 'source', 'no', 'text', 'severity', 'area', 'groups', 'addr', 'fn', 'notify', 'hint', 'debounce',
+                 'op_groups')
 
     def __init__(self, key, source, text, severity='critical', area='', groups=(), addr=None, fn=None, notify=True,
                  hint='', no=None, debounce=1.0):
         self.key, self.source, self.text, self.severity, self.area = key, source, text, severity, area
         self.groups, self.addr, self.fn, self.notify, self.hint, self.no = tuple(groups), addr, fn, notify, hint, no
         self.debounce = debounce
+        self.op_groups = ()           # operating groups (zones) this alarm can stop, when known (drive zone)
 
 
 class Engine:
@@ -101,6 +103,7 @@ class Engine:
         self.drive_live = {}
         self.drive_last_ok = {}           # drive tag -> (ts, live values) while its PROFIBUS slave was present
         self.push_last = None             # last time a push bit was on ([breakdowns] push_dropout)
+        self.run_start = {}               # group -> time it last went to RUN
         self._push_upgraded = set()
         self.clock_bytes = set(self.M.get('clock_bytes', CLOCK_BYTES))
         self.mid = self.M.get('machine', {}).get('id', '')
@@ -123,6 +126,10 @@ class Engine:
         if self.hist.kv_get(f'cnt@{int(self.shift["start"])}') is None:
             self.hist.kv_set(f'cnt@{int(self.shift["start"])}', dict(self.counters, _ts=time.time()))
         self.stops_pending = []
+        try:
+            self.close_orphan_stops()
+        except Exception:
+            log.exception('closing stops left open')
         self.event_alarms = {}   # key -> time the one-off alarm ends by itself
         self.pillars = PillarTracker(self)
         from .kiln import KilnTracker
@@ -342,6 +349,22 @@ class Engine:
                 words.update(range(a.byte, a.byte + max(2, a.size)))
         return words - bools
 
+    def close_orphan_stops(self):
+        """Stops still open in the database at start-up were left by a restart (the open stops live in memory):
+        end them when BrickMon last saw the machine (last event / last counter save), not 'now'."""
+        db = self.hist.db
+        with self.hist.lock:
+            rows = db.execute('SELECT id, start FROM stops WHERE end IS NULL').fetchall()
+            if not rows:
+                return 0
+            last = max([x for x in (db.execute('SELECT MAX(ts) FROM events').fetchone()[0],
+                                    db.execute('SELECT MAX(updated) FROM counters').fetchone()[0]) if x] or [0])
+            for sid, st in rows:
+                db.execute('UPDATE stops SET end=? WHERE id=?', (max(st, min(last or st, time.time())), sid))
+            db.commit()
+        log.info('%d stop(s) left open by a restart closed', len(rows))
+        return len(rows)
+
     def _groups_of_bit(self, bit):
         """Alarm groups of the PLC alarms whose condition reads this bit (e.g. a PROFIBUS slave-missing bit)."""
         needle = json.dumps(bit)
@@ -531,6 +554,13 @@ class Engine:
         # disabled by config
         for k in self.cfg.get('alarms', {}).get('disabled', []):
             defs.pop(k, None)
+        zones = {g['n'] for g in M.get('groups', [])}
+        for d in M.get('drives', []):            # a drive fault stops its own zone only
+            z = d.get('zone')
+            if isinstance(z, int) and z in zones:
+                for suf in ('', 'S', 'W', 'T', 'C'):
+                    if f'DRV{d["tag"]}{suf}' in defs:
+                        defs[f'DRV{d["tag"]}{suf}'].op_groups = (z,)
         self.alarm_defs = defs
 
     def _drive_fault_neg_fn(self, d):
@@ -1239,6 +1269,12 @@ class Engine:
                 if last is not None and val != last:
                     d = val - last if val > last else (val if val < lim else 0)   # day / shift reset
                     delta = d if 0 < d < lim else 0
+                    # live: one cycle adds 2 pillars (1 wagon); a bigger jump without catch-up is the counter being
+                    # set / corrected in the PLC, not production
+                    mx = int(c.get('max_step', 1 if c.get('part') == 'wagons' else 4))
+                    if not catchup and delta > mx:
+                        log.warning('%s: PLC counter jumped by %s (%s -> %s) – not counted as production', key, delta, last, val)
+                        delta = 0
                 self.prod_last[key] = val
                 self.counters[f'prod_last.{key}'] = val
             else:
@@ -1295,6 +1331,8 @@ class Engine:
                     self.hist.execute('INSERT INTO states VALUES(?,?,?,?)', (since, now, g['n'], old))
                 self.group_state[g['n']] = st
                 self.group_state_since[g['n']] = now
+                if st == 'RUN':
+                    self.run_start[g['n']] = now
                 if old == 'RUN' and st != 'RUN':
                     self._stop_begin(g, now, st)
                 if st == 'RUN' and g['n'] in self.open_stops:
@@ -1344,6 +1382,8 @@ class Engine:
     def _alarm_for_group(self, d, g):
         """An alarm with groups counts only for the operating groups holding one of them; one without groups
         (BrickMon rule / system alarm) counts for every group."""
+        if getattr(d, 'op_groups', ()):
+            return g['n'] in d.op_groups
         if d.groups:
             return bool(set(d.groups) & set(g.get('alarm_groups', []) + [0]))
         return d.source in ('rule', 'system')
@@ -1461,6 +1501,9 @@ class Engine:
             d = a['def']
             if d.severity != 'critical' or not self._alarm_for_group(d, g):
                 continue
+            rs = self.run_start.get(g['n'])
+            if rs is not None and a['start'] < rs - 2:
+                continue            # already on when the group started: it did not stop it
             if at_push and k in push_alarms:
                 excused.append(d.text)
                 continue
@@ -1484,6 +1527,8 @@ class Engine:
                     text = 'No alarm. Missing: ' + '; '.join(f'{r["addr"]} {r.get("comment") or r.get("name")}' for r in rc)
             except Exception:
                 pass
+        self.hist.execute('UPDATE stops SET end=? WHERE grp=? AND end IS NULL AND id!=?',
+                          (now, g['n'], self.open_stops.get(g['n']) or -1))      # left open by a restart
         cur = self.hist.execute('INSERT INTO stops(grp,start,kind,cause_key,cause_text) VALUES(?,?,?,?,?)',
                                 (g['n'], now, kind, cause[1], text))
         self.open_stops[g['n']] = cur.lastrowid
@@ -1558,7 +1603,9 @@ class Engine:
         return out
 
     def _stop_movement(self, g, now):
-        ms = self.movement_status(now)
+        areas = {x.get('area') for x in self.groups()}
+        ms = [m for m in self.movement_status(now)          # a movement of another zone did not stop this one
+              if not m['area'] or m['area'] not in areas or m['area'] == g.get('area')]
         for m in ms:
             if m['timed_out']:
                 return m

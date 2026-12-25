@@ -462,6 +462,10 @@ addr = "I6.0"
 [machines.limits]
 stall_min = 15
 
+[machines.logging]
+# Pusher memories of zones 2 and 3 (2MEM_AV / 3MEM_AV spintore): ~4000 changes a day each, 53 % of the event log.
+event_skip = ["M204.1", "M204.2", "M304.1", "M304.2"]
+
 
 [machines.wagon_sensor]
 # Car sensor study: BrickMon records the car sensors at every push (Production page, "Car sensor study").
