@@ -164,3 +164,21 @@ def kiln_cars_out(eng, apply=False):
         db.execute('UPDATE counters SET value=? WHERE key=?', (eng.counters['prod.wagons_out'], 'prod.wagons_out'))
         db.commit()
     return {'before': int(before), 'after': len(new)}
+
+
+def kiln_probe_errors_reset(eng, apply=False):
+    """Error counts of the kiln temperature probes that share their key with a pressure transmitter were mixed
+    (an error of one and not the other counted at every read): reset them; from now on they are kept apart."""
+    K = eng.M.get('kiln') or {}
+    keys = sorted({p['key'] for p in K.get('probes', [])} & {p['key'] for p in K.get('pressures', [])})
+    if not keys:
+        return {}
+    out = {k: int(eng.counters.get(f'kiln:probe:{k}:errors', 0)) for k in keys}
+    if apply:
+        db = eng.hist.db
+        for k in keys:
+            eng.counters[f'kiln:probe:{k}:errors'] = 0
+            db.execute('UPDATE counters SET value=0 WHERE key=?', (f'kiln:probe:{k}:errors',))
+            db.execute("DELETE FROM kiln_stats WHERE key=? AND metric='errors'", (f'probe:{k}',))
+        db.commit()
+    return out

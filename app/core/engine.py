@@ -104,6 +104,7 @@ class Engine:
         self.drive_last_ok = {}           # drive tag -> (ts, live values) while its PROFIBUS slave was present
         self.push_last = None             # last time a push bit was on ([breakdowns] push_dropout)
         self.run_start = {}               # group -> time it last went to RUN
+        self._trips, self._trip_alerted = {}, {}
         self._push_upgraded = set()
         self.clock_bytes = set(self.M.get('clock_bytes', CLOCK_BYTES))
         self.mid = self.M.get('machine', {}).get('id', '')
@@ -1449,6 +1450,21 @@ class Engine:
             except Exception:
                 log.exception('breakdown explanation')
 
+    def _drive_trip(self, tag, now):
+        """[drives] trips_24h (5): a drive tripping again and again (fan, motor, its supply) – one warning per 24 h."""
+        n = int((self.cfg.get('drives') or {}).get('trips_24h', 5))
+        q = self._trips.setdefault(tag, deque())
+        q.append(now)
+        while q and now - q[0] > 86400:
+            q.popleft()
+        last = self._trip_alerted.get(tag)
+        if n > 0 and len(q) >= n and (last is None or now - last > 86400):
+            self._trip_alerted[tag] = now
+            self.event_alarm(f'DRVTRIPS:{tag}', f'Drive {tag}: {len(q)} faults in 24 h – check the motor, the drive and '
+                             f'its supply', 'warning', area='Drives', hold_s=3600)
+            return True
+        return False
+
     def cycle_counters(self):
         return self.cfg.get('maintenance', {}).get('cycle_counters', self.M.get('cycle_counters', {})) or {}
 
@@ -1804,6 +1820,7 @@ class Engine:
                 C[key + ':starts'] += 1
             if lv.get('fault') and not self.cyl_state.get('drvf' + d['tag']):
                 C[key + ':faults'] += 1
+                self._drive_trip(d['tag'], now)
             self.cyl_state['drv' + d['tag']] = run
             self.cyl_state['drvf' + d['tag']] = lv.get('fault')
         # robots: running time, faults, cycles

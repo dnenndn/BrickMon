@@ -38,6 +38,11 @@ class KilnTracker:
         self.prev = {}
         self.last_ts = None
         self.acc = defaultdict(float)          # (key, metric) -> value since the last flush
+        # the pressure transmitters have the same keys as some temperature probes (TIRO_1, TIRO_2, BOV_EXT): their
+        # counters and errors are kept apart under P.<key>
+        self.probes = [dict(p, ck=p['key']) for p in self.K.get('probes', [])]
+        self.pres = [dict(p, ck='P.' + p['key']) for p in self.K.get('pressures', [])]
+        self.pulse_wait = {}                   # burner -> seconds in a pulsing stage since its last pulse
         self.last_flush = time.time()
         self.per_car = int((self.K.get('pusher') or {}).get('pushes_per_wagon') or 3)
         if 'kiln:car_pushes' not in eng.counters:            # first start: continue from the old ÷3 remainder
@@ -55,6 +60,26 @@ class KilnTracker:
         self.out_push = int(fl.get('out_push', 2) or 2) % self.per_car     # push of the car after which PH4 opens
 
     # ------------------------------------------------------------------ helpers
+    def _pulse_watch(self, snap, b, dt, now):
+        """Burner in a pulsing stage (2–4) whose pulse valve has not switched for [kiln] pulse_alert_min (30) min of
+        pulsing: pulse valve, its output or the burner held – one warning until it pulses again."""
+        if not b.get('stage') or not b.get('pulse_valve'):
+            return
+        st, pv = snap.get(b['stage']), snap.get(b['pulse_valve'])
+        k = b['key']
+        if pv is not None and self.prev.get(f'pw:{k}') is not None and pv != self.prev.get(f'pw:{k}'):
+            self.pulse_wait[k] = 0
+        self.prev[f'pw:{k}'] = pv
+        if st in (2, 3, 4) and dt:
+            self.pulse_wait[k] = self.pulse_wait.get(k, 0) + dt
+        lim = float((self.eng.cfg.get('kiln') or {}).get('pulse_alert_min', 30)) * 60
+        if lim > 0 and self.pulse_wait.get(k, 0) >= lim and f'KPULSE:{k}' not in self.eng.active:
+            self.eng.event_alarm(f'KPULSE:{k}', f'{b["label"]}: pulsing stage but the pulse valve has not switched for '
+                                 f'{round(self.pulse_wait[k] / 60)} min – check the pulse valve and its output',
+                                 'warning', area='Burners', hint=f'pulse valve {b["pulse_valve"]}, stage {b["stage"]}',
+                                 hold_s=6 * 3600)
+
+    # ------------------------------------------------------------------ helpers (2)
     def _edge(self, key, v):
         p = self.prev.get(key)
         self.prev[key] = v
@@ -134,8 +159,10 @@ class KilnTracker:
                 pv = snap.get(b['pulse_valve'])
                 if pv is not None and self._edge(f'pulse:{k}', pv):
                     self._add(k, 'pulses', 1)
-        for s in self.K.get('probes', []) + self.K.get('pressures', []):
-            k = f'probe:{s["key"]}'
+        for b in self.K.get('burners', []):
+            self._pulse_watch(snap, b, dt, now)
+        for s in self.probes + self.pres:
+            k = f'probe:{s["ck"]}'
             err = snap.get(s['err']) if s.get('err') else None
             if err is not None and self._edge(f'err:{k}', err):
                 self._add(k, 'errors', 1)
@@ -223,8 +250,8 @@ class KilnTracker:
         return {'key': s['key'], 'label': s['label'], 'zone': s.get('zone'), 'in_profile': s.get('in_profile'),
                 'pv': pv, 'sp': sp, 'lo': lo, 'hi': hi, 'raw': raw, 'state': state,
                 'dev': round(pv - sp, 1) if pv is not None and sp else None,
-                'errors_total': int(c.get(f'kiln:probe:{s["key"]}:errors', 0)),
-                'out_min_total': round(c.get(f'kiln:probe:{s["key"]}:out_s', 0) / 60)}
+                'errors_total': int(c.get(f'kiln:probe:{s.get("ck", s["key"])}:errors', 0)),
+                'out_min_total': round(c.get(f'kiln:probe:{s.get("ck", s["key"])}:out_s', 0) / 60)}
 
     def current(self, snap=None):
         snap = snap or self.eng.snap
@@ -232,7 +259,7 @@ class KilnTracker:
             return {'ok': False}
         c = self.eng.counters
         dl = self.eng.drive_live
-        probes = [self._sensor(snap, s) for s in self.K.get('probes', [])]
+        probes = [self._sensor(snap, s) for s in self.probes]
         pmap = {p['key']: p for p in probes}
         burners = []
         for b in self.K.get('burners', []):
@@ -284,7 +311,7 @@ class KilnTracker:
             doors.append({'key': d['key'], 'label': d['label'], 'closed': snap.get(d['closed']),
                           **{m: int(c.get(k + m, 0)) for m in ('open_auto', 'open_manual', 'close_auto', 'close_manual')}})
         gas = snap.get(self.K['gas']['m3']) if self.K.get('gas') else None
-        return {'ok': True, 'ts': snap.ts, 'probes': probes, 'pressures': [self._sensor(snap, s) for s in self.K.get('pressures', [])],
+        return {'ok': True, 'ts': snap.ts, 'probes': probes, 'pressures': [self._sensor(snap, s) for s in self.pres],
                 'burners': burners, 'dampers': dampers, 'fans': fans, 'pusher': pusher, 'gas_m3': gas, 'stages': STAGES,
                 'doors': doors}
 
@@ -311,10 +338,10 @@ class KilnTracker:
                             'pulses': int(s.get('pulses', 0)),
                             'stage_pct': {i: round(100 * s.get(f'stage{i}_s', 0) / tot) for i in range(6)} if tot else {}})
         probes = []
-        for p in self.K.get('probes', []) + self.K.get('pressures', []):
-            s = stats.get(f'probe:{p["key"]}', {})
+        for p in self.probes + self.pres:
+            s = stats.get(f'probe:{p["ck"]}', {})
             if s.get('out_s') or s.get('errors'):
-                probes.append({'key': p['key'], 'label': p['label'], 'out_min': round(s.get('out_s', 0) / 60),
+                probes.append({'key': p['ck'], 'label': p['label'] if p in self.probes else f'Pressure {p["label"]}', 'out_min': round(s.get('out_s', 0) / 60),
                                'errors': int(s.get('errors', 0))})
         iv = [r[0] for r in ps]
         tg = [r[1] for r in ps if r[1]]
