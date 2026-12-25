@@ -10,7 +10,7 @@ Counters (engine.counters, kept across restarts):
 The same quantities go every 5 minutes to the table dryer_stats so a shift report can sum them per period.
 """
 import time
-from collections import defaultdict
+from collections import defaultdict, deque
 
 SCHEMA = """CREATE TABLE IF NOT EXISTS dryer_stats(ts REAL, key TEXT, metric TEXT, value REAL);
 CREATE INDEX IF NOT EXISTS ds_ts ON dryer_stats(ts);"""
@@ -37,6 +37,8 @@ class DryerTracker:
         self.last_ts = None
         self.acc = defaultdict(float)
         self.last_flush = time.time()
+        self.err_times = defaultdict(deque)      # probe key -> times of its reading errors (last 8 h)
+        self.err_alerted = {}
 
     # ------------------------------------------------------------------ helpers
     def sensors(self):
@@ -79,6 +81,7 @@ class DryerTracker:
             err = snap.get(s['err']) if s.get('err') else None
             if err is not None and self._edge(f'err:{k}', err):
                 self._add(k, 'errors', 1)
+                self._probe_error_alert(s, now)
             if err or not dt or not run or s.get('scaled') is False:
                 continue
             pv, lo, hi = self._val(snap, s['pv']), snap.get(s['lo']), snap.get(s['hi'])
@@ -86,6 +89,20 @@ class DryerTracker:
                 self._add(k, 'out_s', dt)
         if now - self.last_flush > 300:
             self.flush(now)
+
+    def _probe_error_alert(self, s, now):
+        """[dryer] probe_errors_8h (20): a probe that keeps losing its reading = loose wire or failing transmitter."""
+        thr = int((self.eng.cfg.get('dryer') or {}).get('probe_errors_8h', 20))
+        q = self.err_times[s['key']]
+        q.append(now)
+        while q and now - q[0] > 8 * 3600:
+            q.popleft()
+        last = self.err_alerted.get(s['key'])
+        if thr > 0 and len(q) >= thr and (last is None or now - last > 8 * 3600):
+            self.err_alerted[s['key']] = now
+            self.eng.event_alarm(f'DRYERR:{s["key"]}', f'{s["label"]}: {len(q)} reading errors in 8 h – check the wiring '
+                                 f'and the transmitter', 'warning', area='Dryer',
+                                 hint=f'error bit {s.get("err")}, input {s.get("raw") or "?"}', hold_s=3600)
 
     def flush(self, now=None):
         now = now or time.time()

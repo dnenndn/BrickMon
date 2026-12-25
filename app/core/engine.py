@@ -42,6 +42,7 @@ class Engine:
         if cfg.get('var_dir') and cfg.get('id'):        # movements found in the data and confirmed by an engineer
             from .movements import load_learned, merge
             self.M['cylinders'] = merge(self.M.get('cylinders', []), load_learned(cfg['var_dir'], cfg['id']))
+        self.analog_in = self._analog_in_bytes()
         self.energy_hidden = bool((cfg.get('energy') or {}).get('hidden'))
         if self.energy_hidden:              # [machines.energy] hidden = true: meter sends no pulses, card hidden
             self.M['energy'] = None
@@ -315,6 +316,32 @@ class Engine:
         return {k: (max(0, s0 - (s0 % 2)), e0 + (e0 % 2)) for k, (s0, e0) in out.items()}
 
     # ================================================================ alarm catalogue
+    def _analog_in_bytes(self):
+        """Input bytes that hold numbers (analog words), not sensors: IW/ID tags, dryer probe raw inputs, drive
+        speed / current words (the status word stays). A byte that also has Bool tags is never treated as analog."""
+        words, bools = set(), set()
+        for ad in self.model.symbols:
+            a = A.parse(ad)
+            if not a or a.area != 'I':
+                continue
+            if a.kind in ('word', 'dword'):
+                words.update(range(a.byte, a.byte + a.size))
+            elif a.kind == 'bit':
+                bools.add(a.byte)
+        D = self.M.get('dryer') or {}
+        for s in D.get('temps', []) + D.get('hums', []) + D.get('pressures', []) + D.get('common', []):
+            a = A.parse(s['raw']) if s.get('raw') else None
+            if a and a.area == 'I':
+                words.update(range(a.byte, a.byte + max(2, a.size)))
+        for d in self.M.get('drives', []):
+            if d.get('pi') and d.get('kind') != 'hardwired' and not d.get('maybe_disabled'):
+                words.update(range(d['pi'] + 2, d['pi'] + 8))
+        for x in (self.cfg.get('logging') or {}).get('analog_inputs', []) or []:
+            a = A.parse(x)
+            if a and a.area == 'I':
+                words.update(range(a.byte, a.byte + max(2, a.size)))
+        return words - bools
+
     def _groups_of_bit(self, bit):
         """Alarm groups of the PLC alarms whose condition reads this bit (e.g. a PROFIBUS slave-missing bit)."""
         needle = json.dumps(bit)
@@ -791,6 +818,8 @@ class Engine:
             for i in range(n):
                 if buf[i] != pbuf[i] and valid[i] and pvalid[i]:
                     if area == 'M' and i in self.clock_bytes:
+                        continue
+                    if area == 'I' and i in self.analog_in:      # analog value, kept in the trends
                         continue
                     x = buf[i] ^ pbuf[i]
                     for bit in range(8):
@@ -1701,7 +1730,7 @@ class Engine:
             buf, valid = ia
             pbuf = pi[0]
             for i in range(min(len(buf), len(pbuf), 128)):
-                if valid[i] and buf[i] != pbuf[i]:
+                if valid[i] and buf[i] != pbuf[i] and i not in self.analog_in:
                     r = buf[i] & ~pbuf[i]
                     for bit in range(8):
                         if r >> bit & 1:
