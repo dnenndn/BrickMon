@@ -925,7 +925,10 @@
   "line off": "ligne arrêtée",
   "follows": "suit la ligne",
   "Energy meter hidden: no pulses from the meter – check its wiring.": "Compteur d'énergie masqué : aucune impulsion du compteur – vérifier son câblage.",
-  "These drives report no motor current to the PLC: current columns hidden.": "Ces variateurs ne transmettent pas le courant moteur à l'automate : colonnes courant masquées."
+  "These drives report no motor current to the PLC: current columns hidden.": "Ces variateurs ne transmettent pas le courant moteur à l'automate : colonnes courant masquées.",
+  "power cut": "coupure de courant",
+  "Plant power events": "Coupures d'alimentation de l'usine",
+  "Plant power event": "Coupure d'alimentation de l'usine"
  },
  "templates": {
   "(90 % within {} s)": "(90 % en moins de {} s)",
@@ -1398,7 +1401,9 @@
   "No alarm of this zone (was: {})": "Pas d'alarme de cette zone (était : {})",
   "No new alarm – {} was already on when the zone started": "Pas de nouvelle alarme – {} était déjà active au démarrage de la zone",
   "{}: pulsing stage but the pulse valve has not switched for {} min – check the pulse valve and its output": "{} : étage en impulsions mais la vanne d'impulsion n'a pas commuté depuis {} min – vérifier la vanne d'impulsion et sa sortie",
-  "Drive {}: {} faults in 24 h – check the motor, the drive and its supply": "Variateur {} : {} défauts en 24 h – vérifier le moteur, le variateur et son alimentation"
+  "Drive {}: {} faults in 24 h – check the motor, the drive and its supply": "Variateur {} : {} défauts en 24 h – vérifier le moteur, le variateur et son alimentation",
+  "Plant power event – {}": "Coupure d'alimentation de l'usine – {}",
+  "{}: more than {} ignitions in one hour – the burner keeps switching on and off (short cycling): wears the ignition electrode and flame sensor; check the control band / burner size for the demand": "{} : plus de {} allumages en une heure – le brûleur s'allume et s'éteint sans cesse : use l'électrode d'allumage et la sonde de flamme ; vérifier la bande de régulation / la taille du brûleur"
  },
  "words": {
   "long bench": "banc long",

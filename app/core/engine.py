@@ -105,6 +105,7 @@ class Engine:
         self.push_last = None             # last time a push bit was on ([breakdowns] push_dropout)
         self.run_start = {}               # group -> time it last went to RUN
         self._trips, self._trip_alerted = {}, {}
+        self.power_until = 0              # stops starting before this belong to a plant power event
         self._push_upgraded = set()
         self.clock_bytes = set(self.M.get('clock_bytes', CLOCK_BYTES))
         self.mid = self.M.get('machine', {}).get('id', '')
@@ -1100,6 +1101,12 @@ class Engine:
         cur = self.hist.execute('INSERT INTO alarms(key,source,no,text,severity,area,start,details) VALUES(?,?,?,?,?,?,?,?)',
                                 (d.key, d.source, d.no, d.text, d.severity, d.area, ts, json.dumps(det)))
         self.active[d.key] = {'id': cur.lastrowid, 'start': ts, 'def': d}
+        try:
+            from .plantpower import PLANT
+            if PLANT.is_power(self, d):
+                PLANT.report(self, ts, d.text)
+        except Exception:
+            log.exception('plant power watch')
         if d.severity == 'critical':
             self.pending_incidents.append({'key': d.key, 'ts': ts, 'due': ts + self.cfg.get('recorder', {}).get('post_s', 20),
                                            'alarm_id': cur.lastrowid, 'title': d.text,
@@ -1450,6 +1457,16 @@ class Engine:
             except Exception:
                 log.exception('breakdown explanation')
 
+    def power_event(self, ev):
+        """Called by the plant power watch: record the event and turn this machine's stops of that moment into
+        'power cut' (not breakdowns)."""
+        lst = [e for e in (self.hist.kv_get('power_events') or []) if abs(e['start'] - ev['start']) > 1]
+        lst.append({'start': ev['start'], 'end': ev['end'], 'machines': ev['machines']})
+        self.hist.kv_set('power_events', sorted(lst, key=lambda e: e['start'])[-200:])
+        self.power_until = max(self.power_until, ev['end'] + 300)
+        self.hist.execute("UPDATE stops SET kind='power cut', cause_text='Plant power event – ' || COALESCE(cause_text, '') "
+                          "WHERE start BETWEEN ? AND ? AND kind != 'power cut'", (ev['start'] - 60, ev['end'] + 120))
+
     def _drive_trip(self, tag, now):
         """[drives] trips_24h (5): a drive tripping again and again (fan, motor, its supply) – one warning per 24 h."""
         n = int((self.cfg.get('drives') or {}).get('trips_24h', 5))
@@ -1552,6 +1569,9 @@ class Engine:
         cur = self.hist.execute('INSERT INTO stops(grp,start,kind,cause_key,cause_text) VALUES(?,?,?,?,?)',
                                 (g['n'], now, kind, cause[1], text))
         self.open_stops[g['n']] = cur.lastrowid
+        if now <= self.power_until:
+            self.hist.execute("UPDATE stops SET kind='power cut', cause_text=? WHERE id=?",
+                              (f'Plant power event – {text}' if text else 'Plant power event', cur.lastrowid))
         try:
             self._follow_group(g, now, cur.lastrowid)
         except Exception:

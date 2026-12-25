@@ -564,6 +564,11 @@ m_max = 400
 [machines.limits]
 stall_min = 60
 
+[machines.power]
+# Gas servo protection A001 trips on a power dip: with another PLC losing CPU / phase / supply within 5 min it is
+# part of a plant power event (stops = power cut), alone it stays a fault.
+alarms = ["PLC1"]
+
 [[machines]]
 id = "DRY_B2"
 group = "B2"
@@ -588,6 +593,11 @@ m_max = 400
 [machines.limits]
 stall_min = 60
 
+[machines.power]
+# Gas servo protection A001 trips on a power dip: with another PLC losing CPU / phase / supply within 5 min it is
+# part of a plant power event (stops = power cut), alone it stays a fault.
+alarms = ["PLC1"]
+
 [[machines]]
 id = "DRY_B3"
 group = "B3"
@@ -611,6 +621,11 @@ m_max = 400
 
 [machines.limits]
 stall_min = 60
+
+[machines.power]
+# Gas servo protection A001 trips on a power dip: with another PLC losing CPU / phase / supply within 5 min it is
+# part of a plant power event (stops = power cut), alone it stays a fault.
+alarms = ["PLC1"]
 
 [[machines]]
 id = "COSMEC"

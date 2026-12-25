@@ -154,6 +154,7 @@ def compute(engine, start, end, breakdowns=True):
         g['mtbf_min'] = round(run / pg['fault_n'] / 60, 1) if pg['fault_n'] else None
         g['mttr_min'] = round(pg['fault_dur'] / pg['fault_n'] / 60, 1) if pg['fault_n'] else None
     res['stops'] = stop_list[-200:]
+    res['power_events'] = [ev for ev in (hist.kv_get('power_events') or []) if start <= ev['start'] < end]
     if breakdowns:            # the web page does not show them: only the printed / sent reports
         res['breakdowns'] = _breakdowns(engine, db, stop_list, now)
     if getattr(engine, 'kiln', None) is not None:
@@ -499,6 +500,13 @@ th{background:#f5f7fb;font-weight:600}.kpis{display:flex;gap:10px;flex-wrap:wrap
                    f'<td class="num {cls}">{g["availability"]} %</td><td class="num">{g.get("stops", 0)}</td>'
                    f'<td class="num">{g.get("mtbf_min") or "–"}</td><td class="num">{g.get("mttr_min") or "–"}</td></tr>')
     out.append('</table>')
+    if res.get('power_events'):
+        out.append('<h2>Plant power events</h2><p class="muted">Several machines lost their CPU, a phase or a supply at '
+                   'the same time: their stops are counted as power cut, not as breakdowns.</p><table><tr><th>Time</th>'
+                   '<th>Machines</th></tr>' + ''.join(
+                       f'<tr><td>{datetime.fromtimestamp(ev["start"]):%d/%m %H:%M:%S}</td><td>'
+                       + '; '.join(f'{e(m)}: {e(", ".join(t))}' for m, t in sorted(ev['machines'].items())) + '</td></tr>'
+                       for ev in res['power_events']) + '</table>')
     out.append('<h2>Downtime Pareto (by cause)</h2>')
     if res['pareto']:
         out.append('<table><tr><th>Cause</th><th class="num">Stops</th><th class="num">Duration</th></tr>')

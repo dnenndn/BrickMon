@@ -10,6 +10,7 @@ long shutdowns = line off, and jumps of the B3 FB190 counter counted as producti
 """
 import argparse
 import sqlite3
+import time
 import sys
 import tempfile
 from pathlib import Path
@@ -21,6 +22,7 @@ from core.engine import Engine  # noqa: E402
 from core.historian import Historian  # noqa: E402
 from core.logic import LogicModel  # noqa: E402
 from core.reclass import kiln_cars_out, kiln_probe_errors_reset, reclassify  # noqa: E402
+from core.plantpower import RX, history_events  # noqa: E402
 
 
 class _Quiet:
@@ -58,6 +60,9 @@ def run(cfg, mdef, apply):
     n_open = hist.db.execute('SELECT COUNT(*) FROM stops WHERE end IS NULL').fetchone()[0]
     eng = Engine(mcfg, LogicModel(data), None, hist, _Quiet())     # closes the stops left open by a restart
     r = reclassify(eng, apply=apply)
+    keys = set((mcfg.get('power') or {}).get('alarms') or []) | {'SYS_CPU'}
+    power = [(a, mid, (mcfg.get('plc') or {}).get('ip') or mid, t) for k, t, a, sev in hist.db.execute(
+        'SELECT key, text, start, severity FROM alarms') if k in keys or (sev == 'critical' and RX.search(t or ''))]
     ko = kiln_cars_out(eng, apply=apply)
     pe = kiln_probe_errors_reset(eng, apply=apply)
     hist.flush()
@@ -67,6 +72,7 @@ def run(cfg, mdef, apply):
           + (f'; kiln cars out {ko["before"]} -> {ko["after"]} (one per car, after its 2nd push)' if ko else '')
           + (f'; mixed probe error counts reset {pe}' if pe else '')
           + ('' if apply else '   (nothing written – add --apply)'))
+    return {'id': mid, 'eng': eng, 'power': power}
 
 
 def main():
@@ -82,8 +88,19 @@ def main():
         ms = [m for m in ms if m['id'] in a.machine]
     if not ms:
         sys.exit('give --machine ID or --all')
-    for m in ms:
-        run(cfg, m, a.apply)
+    done = [x for x in (run(cfg, m, a.apply) for m in ms) if x]
+    # plant power events: machines of different PLCs losing CPU / phase / supply within 5 min
+    evs = history_events([p for x in done for p in x['power']])
+    for x in done:
+        mine = [ev for ev in evs if x['id'] in ev['machines']]
+        if a.apply:
+            for ev in mine:
+                x['eng'].power_event(ev)
+            x['eng'].hist.flush()
+        if mine:
+            print(f'{x["id"]}: plant power events {len(mine)}: '
+                  + ', '.join(f'{time.strftime("%d/%m %H:%M", time.localtime(ev["start"]))} ({len(ev["machines"])} machines)'
+                              for ev in mine))
 
 
 if __name__ == '__main__':

@@ -27,7 +27,7 @@ CREATE INDEX IF NOT EXISTS hs_key ON health_stats(key, metric, ts);"""
 DEFAULTS = {'pid_more_min': 15, 'speed_over_pct': 15, 'speed_over_hz': 2.0, 'speed_window_min': 30, 'baseline_days': 7,
             'baseline_min_hours': 24, 'actuator_dev': 10, 'actuator_min': 10, 'stuck_min': 60, 'jumps_per_h': 6,
             'jump_temp': 25, 'jump_hum': 15, 'jump_pres': 20, 'frozen_min': 5, 'open_s': 10,
-            'lockouts_8h': 3, 'push_slower_pct': 30, 'push_slower_s': 5, 'eff_over_pct': 15, 'eff_days': 30}
+            'lockouts_8h': 3, 'ignitions_per_h': 20, 'push_slower_pct': 30, 'push_slower_s': 5, 'eff_over_pct': 15, 'eff_days': 30}
 AREA = 'Equipment health'
 
 
@@ -121,6 +121,12 @@ class HealthMonitor:
             defs[k] = AlarmDef(k, 'rule', f'{lab}: value jumping (more than {self.c["jumps_per_h"]} jumps per hour) – loose '
                                           'wire, bad thermocouple or transmitter', 'warning', AREA, fn=flag(k), addr=p['pv'])
         for b in self.burners:
+            if b.get('fire') and self.c['ignitions_per_h']:
+                k = f'HSHORT:{b["key"]}'
+                defs[k] = AlarmDef(k, 'rule', f'{b["label"]}: more than {self.c["ignitions_per_h"]} ignitions in one hour – '
+                                              'the burner keeps switching on and off (short cycling): wears the ignition '
+                                              'electrode and flame sensor; check the control band / burner size for the demand',
+                                   'warning', AREA, fn=flag(k), addr=b['fire'])
             if b['locks']:
                 k = f'HBLO:{b["key"]}'
                 defs[k] = AlarmDef(k, 'rule', f'{b["label"]}: locked out {self.c["lockouts_8h"]} times or more in 8 h – '
@@ -246,10 +252,16 @@ class HealthMonitor:
             st = self.st[f'bur:{k}']
             if b.get('fire'):
                 f = snap.get(b['fire'])
+                ign = st.setdefault('ign', deque())
                 if f and st.get('fire') == 0:
                     self.eng.counters[f'hl:{k}:ignitions'] += 1
                     self._add(k, 'ignitions', 1)
+                    ign.append(now)
                 st['fire'] = f
+                while ign and ign[0] < now - 3600:
+                    ign.popleft()
+                if self.c['ignitions_per_h']:
+                    self._set(f'HSHORT:{k}', len(ign) > self.c['ignitions_per_h'])
             locks = st.setdefault('locks', deque())
             for ad in b['locks']:
                 v = snap.get(ad)
