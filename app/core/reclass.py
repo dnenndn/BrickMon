@@ -125,3 +125,42 @@ def reclassify(eng, apply=False):
             db.executemany('DELETE FROM breakdowns WHERE stop_id=?', [(i,) for i in changed])   # rebuilt when shown
         db.commit()
     return out
+
+
+def kiln_cars_out(eng, apply=False):
+    """Recount the stored kiln cars out: one per car, after the 2nd push of the car (positions from the cars in,
+    counted after each 3rd push), at the exit-door opening that follows that push (or the push itself)."""
+    import bisect
+    db = eng.hist.db
+    try:
+        pushes = [r[0] for r in db.execute('SELECT ts FROM kiln_push ORDER BY ts')]
+    except Exception:
+        return None
+    if not pushes or getattr(eng, 'kiln', None) is None:
+        return None
+    k = eng.kiln
+    per, outp = k.per_car, k.out_push
+    ins = [r[0] for r in db.execute("SELECT ts FROM production WHERE line='kiln' AND item='wagons' ORDER BY ts")]
+    third = sorted({bisect.bisect_right(pushes, t) - 1 for t in ins if bisect.bisect_right(pushes, t) > 0})
+    if not third:
+        return None
+    ref = third[0]                                   # index of a 3rd push: position of push i = (i - ref) % per
+    doors = [r[0] for r in db.execute("SELECT ts FROM kiln_door WHERE door=? AND action='open' ORDER BY ts",
+                                      (k.out_door or '',))] if k.out_door else []
+    new = []
+    for i, t in enumerate(pushes):
+        if (i - ref) % per != outp:
+            continue
+        nxt = pushes[i + 1] if i + 1 < len(pushes) else t + 3600
+        j = bisect.bisect_right(doors, t)
+        new.append(doors[j] if j < len(doors) and doors[j] < nxt else t)
+    lo, hi = pushes[0], pushes[-1] + 3600
+    before = db.execute("SELECT COALESCE(SUM(n),0) FROM production WHERE line='kiln' AND item='wagons_out' "
+                        "AND ts BETWEEN ? AND ?", (lo, hi)).fetchone()[0]
+    if apply:
+        db.execute("DELETE FROM production WHERE line='kiln' AND item='wagons_out' AND ts BETWEEN ? AND ?", (lo, hi))
+        db.executemany('INSERT INTO production VALUES(?,?,?,?,?,?)', [(t, 'kiln', 'wagons_out', 1, '', None) for t in new])
+        eng.counters['prod.wagons_out'] = eng.counters.get('prod.wagons_out', 0) - before + len(new)
+        db.execute('UPDATE counters SET value=? WHERE key=?', (eng.counters['prod.wagons_out'], 'prod.wagons_out'))
+        db.commit()
+    return {'before': int(before), 'after': len(new)}

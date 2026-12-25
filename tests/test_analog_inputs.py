@@ -16,9 +16,10 @@ def test_dryer_analog_bytes_found(tmp_path):
     assert 8 not in e.analog_in and 2 not in e.analog_in          # gas meter pulses, burner status bits
 
 
-def test_byte_with_bool_tags_is_not_analog(tmp_path):
+def test_byte_with_a_used_bool_tag_is_not_analog(tmp_path):
     e = engine(tmp_path, 'FOUR1')
-    assert 102 not in e.analog_in
+    e.model.base.setdefault('xref_read', {})['I102.2'] = [{'block': 'FC1', 'net': 1}]
+    assert 102 not in e._analog_in_bytes()
 
 
 def test_drive_speed_words_analog_status_word_not(tmp_path):

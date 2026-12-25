@@ -20,7 +20,7 @@ import brickmon  # noqa: E402
 from core.engine import Engine  # noqa: E402
 from core.historian import Historian  # noqa: E402
 from core.logic import LogicModel  # noqa: E402
-from core.reclass import reclassify  # noqa: E402
+from core.reclass import kiln_cars_out, reclassify  # noqa: E402
 
 
 class _Quiet:
@@ -58,10 +58,12 @@ def run(cfg, mdef, apply):
     n_open = hist.db.execute('SELECT COUNT(*) FROM stops WHERE end IS NULL').fetchone()[0]
     eng = Engine(mcfg, LogicModel(data), None, hist, _Quiet())     # closes the stops left open by a restart
     r = reclassify(eng, apply=apply)
+    ko = kiln_cars_out(eng, apply=apply)
     hist.flush()
     print(f'{mid}: stops left open closed {n_open}; cause from another zone {r["cause_other_zone"]}; cause already on '
           f'{r["cause_already_on"]}; push drop-outs {r["push"]}; follow the line {r["follows"]}; line off '
           f'{r["line_off"]}; production rows removed {r["production_rows_removed"]} {r["production_removed"] or ""}'
+          + (f'; kiln cars out {ko["before"]} -> {ko["after"]} (one per car, after its 2nd push)' if ko else '')
           + ('' if apply else '   (nothing written – add --apply)'))
 
 

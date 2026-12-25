@@ -924,7 +924,8 @@
   "push": "poussée",
   "line off": "ligne arrêtée",
   "follows": "suit la ligne",
-  "Energy meter hidden: no pulses from the meter – check its wiring.": "Compteur d'énergie masqué : aucune impulsion du compteur – vérifier son câblage."
+  "Energy meter hidden: no pulses from the meter – check its wiring.": "Compteur d'énergie masqué : aucune impulsion du compteur – vérifier son câblage.",
+  "These drives report no motor current to the PLC: current columns hidden.": "Ces variateurs ne transmettent pas le courant moteur à l'automate : colonnes courant masquées."
  },
  "templates": {
   "(90 % within {} s)": "(90 % en moins de {} s)",

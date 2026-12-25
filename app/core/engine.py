@@ -327,13 +327,17 @@ class Engine:
         """Input bytes that hold numbers (analog words), not sensors: IW/ID tags, dryer probe raw inputs, drive
         speed / current words (the status word stays). A byte that also has Bool tags is never treated as analog."""
         words, bools = set(), set()
+        base = getattr(self.model, 'base', {}) or {}
+        xr, xw = base.get('xref_read') or {}, base.get('xref_write') or {}
+        if not xr and not xw:                    # no cross reference in the model: every Bool tag counts
+            xr = {ad: 1 for ad in self.model.symbols}
         for ad in self.model.symbols:
             a = A.parse(ad)
             if not a or a.area != 'I':
                 continue
             if a.kind in ('word', 'dword'):
                 words.update(range(a.byte, a.byte + a.size))
-            elif a.kind == 'bit':
+            elif a.kind == 'bit' and (ad in xr or ad in xw):     # an unused Bool tag (old program) does not count
                 bools.add(a.byte)
         D = self.M.get('dryer') or {}
         for s in D.get('temps', []) + D.get('hums', []) + D.get('pressures', []) + D.get('common', []):

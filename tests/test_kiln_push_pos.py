@@ -136,16 +136,20 @@ def test_car_in_is_counted_when_ph1_opens_after_the_third_push(tmp_path):
     assert count(e, 'wagons') == 1
 
 
-def test_car_out_is_counted_when_ph4_opens_after_two_pushes(tmp_path):
+def test_car_out_is_counted_when_ph4_opens_after_the_second_push_of_each_car(tmp_path):
+    # site: PH4 opens after the 2nd push of each car – one car out per 3 pushes, not one every 2 pushes
     e, P, D, s = _kiln(tmp_path)
     t = T0 + 1
     t = push(e, s, t, P)
-    t = door(e, s, t, D['PH4'])                       # only 1 push: not a car out
+    t = door(e, s, t, D['PH4'])                       # 1st push of the car: not a car out
     assert count(e, 'wagons_out') == 0
     t = push(e, s, t, P)
-    t = door(e, s, t, D['PH4'])
+    t = door(e, s, t, D['PH4'])                       # 2nd push: a car comes out
     assert count(e, 'wagons_out') == 1
     t = push(e, s, t, P)
+    t = push(e, s, t, P)
+    t = door(e, s, t, D['PH4'])                       # 3rd and 1st push of the next car: no car yet
+    assert count(e, 'wagons_out') == 1
     t = push(e, s, t, P)
     t = door(e, s, t, D['PH4'])
     assert count(e, 'wagons_out') == 2

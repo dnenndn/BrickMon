@@ -45,14 +45,14 @@ class KilnTracker:
         self.last_auto_push = None
         names = (eng.cfg.get('kiln_doors') or {})
         self.doors = [dict(d, label=names.get(d['key'], d['label'])) for d in self.K.get('doors', [])]
-        # cars in / out (site): after the 3rd push of a car the entrance door PH1 opens and the car goes in; after every
-        # 2nd push the exit door PH4 opens and a car comes out. A car is counted when its door opens; a door opened
+        # cars in / out (site): after the 3rd push of a car the entrance door PH1 opens and the car goes in; after the
+        # 2nd push of each car (one car out per 3 pushes) the exit door PH4 opens and a car comes out. A car is counted when its door opens; a door opened
         # without those pushes (by hand, maintenance) is not a car. config.toml [machines.kiln_flow] changes the doors.
         fl = eng.cfg.get('kiln_flow') or {}
         keys = {d['key'] for d in self.doors}
         self.in_door = fl.get('in_door', 'PH1') if fl.get('in_door', 'PH1') in keys else None
         self.out_door = fl.get('out_door', 'PH4') if fl.get('out_door', 'PH4') in keys else None
-        self.out_pushes = int(fl.get('out_pushes', 2) or 2)
+        self.out_push = int(fl.get('out_push', 2) or 2) % self.per_car     # push of the car after which PH4 opens
 
     # ------------------------------------------------------------------ helpers
     def _edge(self, key, v):
@@ -97,9 +97,7 @@ class KilnTracker:
                 if not self.in_door or C.get('kiln:in_due'):
                     self._car(now, 'wagons')                  # no door signal, or the last opening was missed
                 C['kiln:in_due'] = 1 if self.in_door else 0
-            C['kiln:out_pushes'] = int(C.get('kiln:out_pushes', 0)) + 1
-            if C['kiln:out_pushes'] >= self.out_pushes:       # every 2nd push: a car is ready to come out
-                C['kiln:out_pushes'] = 0
+            if n == self.out_push:                            # 2nd push of the car: a car is ready to come out
                 if not self.out_door or C.get('kiln:out_due'):
                     self._car(now, 'wagons_out')
                 C['kiln:out_due'] = 1 if self.out_door else 0
@@ -120,7 +118,7 @@ class KilnTracker:
                 self._car(now, 'wagons')                      # PH1 opened after the 3rd push: the car goes in
             if act == 'open' and d['key'] == self.out_door and self.eng.counters.get('kiln:out_due'):
                 self.eng.counters['kiln:out_due'] = 0
-                self._car(now, 'wagons_out')                  # PH4 opened after 2 pushes: a car comes out
+                self._car(now, 'wagons_out')                  # PH4 opened after the 2nd push: a car comes out
             self._add(f'door:{d["key"]}', f'{act}_{mode}', 1)
             self.eng.hist.execute('INSERT INTO kiln_door VALUES(?,?,?,?)', (now, d['key'], act, mode))
         for b in self.K.get('burners', []):

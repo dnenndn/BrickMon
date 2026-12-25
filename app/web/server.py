@@ -362,6 +362,14 @@ def create_app(ctx):
                 w.writerow([r['start'], r['end'], r['key'], det.get('push_age_s'), ' '.join(det.get('others') or [])]
                            + [dv.get(c) for c in dcols])
             zf.writestr('dp_drops.csv', buf.getvalue())
+            zf.writestr('alarms.csv', table('SELECT key, source, no, text, severity, area, start, end FROM alarms '
+                                            'WHERE start>=? OR end IS NULL ORDER BY start', (t0,),
+                                            ['key', 'source', 'no', 'text', 'severity', 'area', 'start', 'end']))
+            have = {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+            for tb in ('kiln_push', 'kiln_door', 'kiln_stats', 'dryer_stats', 'health_stats'):   # tracker records
+                if tb in have:
+                    zf.writestr(f'{tb}.csv', table(f'SELECT * FROM {tb} WHERE ts>=? ORDER BY ts', (t0,),
+                                                   [d[1] for d in db.execute(f'PRAGMA table_info({tb})')]))
             zf.writestr('about.txt', f'BrickMon diagnostic export – machine {ctx["id"]} ({ctx.get("name", "")})\n'
                                      f'from {datetime.fromtimestamp(t0):%Y-%m-%d %H:%M} to {datetime.fromtimestamp(t1):%Y-%m-%d %H:%M}\n'
                                      f'shift starts: {eng.shift_starts()}\n'
@@ -660,6 +668,8 @@ def create_app(ctx):
                            'fc': d['fc'], **lv, 'run_h': round(rs / 3600, 1), 'starts': int(C.get(k + ':starts', 0)),
                            'faults': int(C.get(k + ':faults', 0)), 'max_i': C.get(k + ':max_i'),
                            'avg_i': round(C.get(k + ':sum_i', 0) / rs, 1) if rs else None})
+            if not C.get(k + ':max_i') and lv.get('current') in (None, 0):    # this drive reports no current
+                drives[-1].update(max_i=None, avg_i=None, current=None)
         cyl = []
         for c in eng.M['cylinders']:
             def sa(k):
@@ -696,12 +706,12 @@ def create_app(ctx):
         outputs.sort(key=lambda r: -r['ops'])
         inputs = []
         for ad, s in model.symbols.items():
-            if re.match(r'^I\d+\.\d$', ad):
+            if re.match(r'^I\d+\.\d$', ad) and int(ad[1:ad.index('.')]) not in eng.analog_in:
                 inputs.append({'addr': ad, 'name': s['name'], 'comment': s['comment'], 'ops': int(C.get(f'in:{ad}:ops', 0)),
                                'last': C.get(f'in:{ad}:last')})
         inputs.sort(key=lambda r: -r['ops'])
         pm = R.pm_items(dict(C), cfg.get('maintenance', {}).get('pm', []), hist.kv_get)
-        return jsonify({'drives': drives, 'cylinders': cyl, 'cyl_plc': cyl_plc, 'robots': robots, 'outputs': outputs[:400], 'inputs': inputs[:500],
+        return jsonify({'has_current': any(d.get('max_i') or d.get('current') for d in drives), 'drives': drives, 'cylinders': cyl, 'cyl_plc': cyl_plc, 'robots': robots, 'outputs': outputs[:400], 'inputs': inputs[:500],
                         'pm': pm, 'energy_kwh_total': round(C.get('energy.kWh', 0), 1)})
 
     @app.route('/api/cylinder/<int:idx>')
